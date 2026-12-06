@@ -171,6 +171,12 @@ footer{font-size:12.5px;color:var(--muted)}
 .dk{width:14px;height:14px}
 .dplan{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}
 .dplan li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.step h2 .stog{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font:600 13px var(--body);padding:0 10px;cursor:pointer}
+.step h2 .stog:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step.min{padding-block:10px;gap:0}
+.step.min > :not(h2){display:none}
+.step.min h2{font-size:19px;color:var(--muted)}
+.steptools{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -183,6 +189,7 @@ footer{font-size:12.5px;color:var(--muted)}
     <div class="field"><label class="label" for="aff">Playing as</label><select id="aff" data-act="aff"></select></div>
     <div id="lockNote"></div>
     <p id="fignote"></p>
+    <div class="steptools"><button type="button" class="linkbtn" id="minAll">Minimise all steps</button><button type="button" class="linkbtn" id="maxAll">Show all steps</button></div>
   </header>
   <section class="step" id="s1"></section>
   <section class="step" id="s2"></section>
@@ -2656,8 +2663,32 @@ function render(){
     <button type="button" class="linkbtn" data-act="newgame">Start a new game</button>`;
   document.getElementById('fignote').textContent = 'Mission building in table order. ' + (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
   document.getElementById('foot').textContent = `Source: ${A.source} Card text is not reproduced; check the card when in doubt.`;
+  stepToggles();
   save();
 }
+
+/* ---------- Minimising steps: which ones are closed is remembered in this browser ---------- */
+let MIN_STEPS;
+try { MIN_STEPS = new Set(JSON.parse(localStorage.getItem('mcp-gameday-min') || '[]')); } catch(e){ MIN_STEPS = new Set(); }
+function saveMin(){ try { localStorage.setItem('mcp-gameday-min', JSON.stringify([...MIN_STEPS])); } catch(e){} }
+function stepToggles(){
+  document.querySelectorAll('#gdView .step').forEach(sec => {
+    const h = sec.querySelector('h2'); if(!h) return;
+    const closed = MIN_STEPS.has(sec.id);
+    sec.classList.toggle('min', closed);
+    let b = h.querySelector('.stog');
+    if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'stog'; h.appendChild(b); }
+    b.textContent = closed ? 'Show' : 'Hide';
+    b.setAttribute('aria-expanded', String(!closed));
+    b.setAttribute('aria-label', (closed ? 'Show ' : 'Hide ') + h.textContent.replace(/(Show|Hide)$/, '').trim());
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.stog');
+  if(b){ const id = b.closest('.step').id; MIN_STEPS.has(id) ? MIN_STEPS.delete(id) : MIN_STEPS.add(id); saveMin(); stepToggles(); return; }
+  if(e.target.closest('#minAll')){ document.querySelectorAll('#gdView .step').forEach(s => MIN_STEPS.add(s.id)); saveMin(); stepToggles(); }
+  else if(e.target.closest('#maxAll')){ MIN_STEPS.clear(); saveMin(); stepToggles(); }
+});
 
 // Overrides below a changed step are cleared so the suggestions flow down.
 function clearFrom(level){
