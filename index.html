@@ -155,6 +155,21 @@ footer{font-size:12.5px;color:var(--muted)}
 
 .rcards h3{font:600 12px/1.2 var(--body,inherit);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px;opacity:.8}
 .rcards .pill{font-size:11px;padding:0 6px;vertical-align:1px}
+
+.dwrap{display:grid;gap:6px;justify-items:center}
+.dmap{width:100%;max-width:380px;height:auto;display:block}
+.dBoard{fill:var(--bg);stroke:var(--line);stroke-width:.15}
+.dTheirs{fill:var(--bad-soft)}.dYours{fill:var(--accent-soft)}
+.dMid{stroke:var(--muted);stroke-width:.12;stroke-dasharray:.6 .5}.dLane{stroke:var(--line);stroke-width:.1}
+.dtS{fill:var(--ink)}.dtE{fill:var(--accent)}
+.dLine{stroke:var(--muted);stroke-width:.14;stroke-dasharray:.5 .4}
+.dMark{fill:var(--surface);stroke:var(--ink);stroke-width:.18}.dMark.lead{stroke:var(--accent);stroke-width:.35}
+.dNum{font:700 1.5px var(--body);fill:var(--ink);text-anchor:middle}
+.dEdge{font:600 1.4px var(--body);fill:var(--muted);text-anchor:middle}
+.dkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}.dkey span{display:inline-flex;align-items:center;gap:5px}
+.dk{width:14px;height:14px}
+.dplan{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.dplan li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -175,6 +190,7 @@ footer{font-size:12.5px;color:var(--muted)}
   <section class="step" id="s5"></section>
   <section class="step" id="s6"></section>
   <section class="step" id="s7"></section>
+  <section class="step" id="s8d"></section>
   <section class="step" id="s8"></section>
   <section class="step" id="s9"></section>
   <footer id="foot"></footer>
@@ -2356,6 +2372,109 @@ function squadRolesHtml(s){
     <p class="note">Battlefield roles from SG Protocol (May 2025), adjusted or filled in from current cards where marked.</p></details>`;
 }
 
+/* ===================== DEPLOYMENT (step 8) =====================
+   Token positions from Jarvis Protocol's crisis maps (read 6 Dec 2026). MAPS holds x from the left edge and y from the top
+   edge on the 36 x 36 table as the cards draw it: the top (red) edge is the player without priority, the bottom (blue) edge
+   the player with priority. A Range of n is 2n on this grid, so deployment (within Range 3 of your edge) is the 6 nearest. */
+const MAPS = {"A":[[6,14],[8,16],[28,20],[30,22]],"B":[[8,14],[28,14],[8,22],[28,22]],"C":[[6,18],[18,18],[30,18]],"D":[[6,18],[18,10],[30,18],[18,26]],"E":[[18,10],[18,18],[18,26]],"F":[[10,14],[26,14],[18,18],[10,22],[26,22]],"G":[[14,14],[22,14],[14,22],[22,22]],"H":[[14,18],[22,18]],"I":[[10,16],[18,18],[26,20]],"J":[[6,18],[18,16],[18,20],[30,18]],"K":[[8,18],[16,18],[20,18],[28,18]],"L":[[14,16],[18,16],[22,16],[14,20],[18,20],[22,20]],"M":[[12,14],[24,14],[12,22],[24,22]],"N":[[10,14],[26,14],[10,22],[26,22]],"O":[[6,18],[10,18],[26,18],[30,18]],"P":[[18,10],[10,18],[26,18],[18,26]],"R":[[10,18],[26,18]],"S":[[14,14],[22,14],[22,22],[14,22]],"T":[[10,10],[26,10],[26,26],[10,26]],"U":[[14,16],[28,16],[8,20],[22,20]],"W":[[14,14],[28,14],[8,22],[22,22]],"X":[[18,12],[24,18],[18,24],[12,18]],"Y":[[18,10],[24,20],[18,26],[12,16]],"Z":[[22,14],[22,22],[14,18]],"AA":[[14,16],[22,20]],"AB":[[8,18],[18,18],[28,18]],"AC":[[14,14],[22,14],[22,22],[14,22]]};
+const CMAP = {"po":"Y","as":"W","gs":"M","wp":"R","inf":"B","st":"D","dm":"I","ld":"S","mm":"B","su":"Z","sp":"F","xm":"X","sk":"J","ug":"N","si":"F","me":"L","sa":"U","jb":"T","ss":"D","sv":"AA","id":"O","al":"C","sc":"AC","ev":"AB","sw":"G","gw":"E","ci":"D","dl":"P","mf":"H","ri":"D","pr":"D","mk":"G","dd":"E","io":"C","tcl":"C","rs":"E","pp":"K","tca":"F","cube":"F","fg":"D","mo":"E","lv":"C","sh":"J"};
+const CMAP_IDX = {tcl: [0, 2]};   // Terrigen Clouds: the two points near the side edges of Map C
+const LANES = ['left', 'centre', 'right'], LANE_X = [6, 18, 30];
+const DEP_SCORE = {
+  run: {'Extract Runner': 5, 'Extract Stealer': 4, 'Pay to Flip Specialist': 2},
+  hold: {'Backpoint Sitter': 5, 'Secure Specialist': 4, 'Tank': 2, 'Bodyguard': 2, 'Support': 1},
+  contest: {'Tank': 4, 'Secure Specialist': 4, 'Brawler': 3, 'Taunt': 3, 'Bodyguard': 2, 'Damage Dealer': 1},
+  pressure: {'Damage Dealer': 5, 'Glass Cannon': 4, 'Brawler': 3, 'Control': 2},
+  support: {'Support': 5, 'Control': 4, 'Bodyguard': 2}
+};
+const DEP_ORDER = {hold: 1, contest: 2, support: 3, run: 4, pressure: 5};
+function depTokens(k){
+  const pts = MAPS[CMAP[k]]; if(!pts) return [];
+  return (CMAP_IDX[k] || pts.map((_, i) => i)).map(i => pts[i]);
+}
+function deployPlan(d){
+  const prio = !!st.prio;
+  // Your edge always at the bottom: X from your left, D = distance from your edge.
+  const view = ([x, y]) => prio ? {X: x, D: 36 - y} : {X: 36 - x, D: y};
+  const objs = [];
+  d.ids.forEach(k => depTokens(k).forEach(p => objs.push({k, type: CRISES[k].type, ...view(p)})));
+  objs.forEach((o, i) => { if(objs.slice(0, i).some(q => Math.abs(q.X - o.X) < .8 && Math.abs(q.D - o.D) < .8)) o.X += 1.4; });
+  objs.forEach(o => { o.lane = o.X <= 12 ? 0 : o.X >= 24 ? 2 : 1; o.zone = o.D <= 14 ? 'near' : o.D >= 22 ? 'far' : 'mid'; });
+
+  const jobs = [];
+  const ext = objs.filter(o => o.type === 'E');
+  [0, 1, 2].forEach(l => { const t = ext.filter(o => o.lane === l); if(!t.length) return;
+    const w = 5 + t.reduce((s, o) => s + (o.zone === 'near' ? 2 : o.zone === 'mid' ? 1.5 : .5), 0);
+    jobs.push({kind: 'run', lane: l, w, targets: t}); });
+  objs.filter(o => o.type === 'S').forEach(o => jobs.push(o.zone === 'far'
+    ? {kind: 'pressure', lane: o.lane, w: 3, targets: [o]}
+    : {kind: o.zone === 'near' ? 'hold' : 'contest', lane: o.lane, w: o.zone === 'near' ? 8 : 9, targets: [o]}));
+  jobs.sort((a, b) => b.w - a.w);
+  const n = d.squad.length;
+  const top = jobs.slice(0, n);
+  const busy = [0, 1, 2].map(l => objs.filter(o => o.lane === l && o.zone !== 'near').length);
+  const hot = busy.indexOf(Math.max(...busy));
+  while(top.length < n) top.push(top.length % 2 ? {kind: 'support', lane: 1, w: 1, targets: []} : {kind: 'pressure', lane: hot, w: 2, targets: [], flex: true});
+
+  const score = (k, kind) => { const ro = ocRole(A.chars[k].n); if(!ro) return 0;
+    return Math.max(0, ...ro.list.map(r => DEP_SCORE[kind][r] || 0)); };
+  const left = [...d.squad], plan = [], open = [...top];
+  while(left.length && open.length){
+    let best = null;
+    open.forEach(j => left.forEach(k => { const s = score(k, j.kind) * 10 + j.w; if(!best || s > best.s) best = {s, j, k}; }));
+    plan.push({k: best.k, job: best.j, fit: score(best.k, best.j.kind)});
+    left.splice(left.indexOf(best.k), 1); open.splice(open.indexOf(best.j), 1);
+  }
+  plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
+  return {prio, objs, plan};
+}
+const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
+function depJobText(j, leaderName){
+  const t = j.targets[0], s = t ? CRISES[t.k].s : '', L = j.targets.length === 1 ? depPos(t.X) : LANES[j.lane];
+  if(j.kind === 'run') return j.targets.length === 1 ? `Run the ${esc(s)} token, ${L}` : `Run the ${j.targets.length} ${esc(s)} tokens, ${L}`;
+  if(j.kind === 'hold') return `Hold the ${esc(s)} point on your side, ${L}`;
+  if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}`;
+  if(j.kind === 'pressure') return t ? `Pressure their ${esc(s)} point, ${L}` : `Damage, ${LANES[j.lane]}, where most objectives are contested`;
+  return `Support from the centre, near ${esc(leaderName)}`;
+}
+function deployHtml(d){
+  if(!d.squad.length) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No squad yet: build one in step 6 and the plan appears here.</p>`;
+  if(!d.ids.every(k => CMAP[k])) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No map for one of these crises yet.</p>`;
+  const P = deployPlan(d), Y = D => 36 - D;
+  const lanesUsed = [[], [], []]; P.plan.forEach((p, i) => lanesUsed[p.job.lane].push(i));
+  const mark = P.plan.map((p, i) => { const g = lanesUsed[p.job.lane], at = g.indexOf(i);
+    return {x: LANE_X[p.job.lane] + (at - (g.length - 1) / 2) * 3.2, y: 33}; });
+  const tok = o => o.type === 'S'
+    ? `<rect x="${(o.X - .8).toFixed(2)}" y="${(Y(o.D) - .8).toFixed(2)}" width="1.6" height="1.6" transform="rotate(45 ${o.X.toFixed(2)} ${Y(o.D).toFixed(2)})" class="dtS"/>`
+    : `<circle cx="${o.X.toFixed(2)}" cy="${Y(o.D).toFixed(2)}" r=".9" class="dtE"/>`;
+  const lines = P.plan.map((p, i) => p.job.targets.map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
+  const marks = P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${i + 1}</text></g>`).join('');
+  const svg = `<svg viewBox="-1 -2.6 38 41.2" class="dmap" role="img" aria-label="Map of both crises' tokens with your edge at the bottom">
+    <rect x="0" y="0" width="36" height="36" class="dBoard"/>
+    <rect x="0" y="0" width="36" height="6" class="dTheirs"/><rect x="0" y="30" width="36" height="6" class="dYours"/>
+    <line x1="0" y1="18" x2="36" y2="18" class="dMid"/><line x1="12" y1="0" x2="12" y2="36" class="dLane"/><line x1="24" y1="0" x2="24" y2="36" class="dLane"/>
+    ${lines}${P.objs.map(tok).join('')}${marks}
+    <text x="18" y="-.8" class="dEdge">Their edge</text><text x="18" y="38.2" class="dEdge">Your edge</text></svg>`;
+  const nm = k => esc(A.chars[k].n);
+  const leaderName = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader';
+  const rows = P.plan.map((p, i) => { const ro = ocRole(A.chars[p.k].n);
+    return `<li><b>${i + 1}. ${nm(p.k)}</b>${p.k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="note">${ro ? esc(ro.text) : 'no role yet'}</span><br>${depJobText(p.job, leaderName)}${p.fit ? '' : ' <span class="note">(nobody built for this; best available)</span>'}</li>`; }).join('');
+  const sides = ['near', 'mid', 'far'].map(z => [z, P.objs.filter(o => o.type === 'S' && o.zone === z).length]);
+  const extN = P.objs.filter(o => o.type === 'E').length;
+  const glass = P.plan.filter(p => { const ro = ocRole(A.chars[p.k].n); return ro && ro.has('Glass Cannon'); }).map(p => A.chars[p.k].n);
+  const crit = d.ids.map(k => `${esc(CRISES[k].s)} (Map ${CMAP[k]})`).join(' and ');
+  return `<h2><span class="num">8</span>Deployment</h2>
+    <p class="note">${P.prio ? 'You have priority: you deploy from the blue edge of the crisis maps and place first.' : 'They have priority: you deploy from the red edge and they place first.'} Change it in Setup. The map is turned so your edge is at the bottom.</p>
+    <div class="dwrap">${svg}
+      <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span></div></div>
+    <p class="note">${crit}. Secure points: ${sides.map(([z, c]) => `${c} ${z === 'near' ? 'on your side' : z === 'mid' ? 'in the middle' : 'on their side'}`).join(', ')}. Extract tokens: ${extN}.</p>
+    <ol class="dplan">${rows}</ol>
+    <div class="advice"><b>Deployment order:</b> ${P.plan.map((p, i) => nm(p.k)).join(' → ')}. ${P.prio
+      ? 'You place first, so put down the pieces whose spot is obvious and keep the runners and hitters until you’ve seen where theirs go.'
+      : 'They place first, so you can answer them: keep your runners and hitters back and put them opposite whatever they commit.'} If one side has more characters, its extra pieces go down at the end.</div>
+    <p class="note"><b>Round 1:</b> priority is rolled again after deployment, so they may move first. ${glass.length ? `Keep ${esc(glass.join(' and '))} back from the front of your zone or behind cover.` : 'Keep fragile pieces behind cover or back from the front of your zone.'} Lanes, not exact spots: terrain decides the rest.</p>`;
+}
+
 function render(){
   A = DATA[st.aff];
   { const ln = document.getElementById('lockNote'), L = DATA.locked;
@@ -2483,10 +2602,13 @@ function render(){
     <h2><span class="num">7</span>Five tactics</h2>
     ${(() => { const tl = tactics(d.squad,d.leader,d.ids,d.threat); return tl.length ? `<ol class="tactics">${tl.map(t=>`<li><span class="tn">${esc(t[0])}</span><span class="why">${esc(t[1])}</span></li>`).join('')}</ol>` : (A.cards ? `<p class="note">None of your roster’s ten tactics can be played by this squad.</p>` : `<p class="note">No tactic suggestions for this roster yet.</p>`); })()}`;
 
-  // 8 Notes
+  // 8 Deployment
+  document.getElementById('s8d').innerHTML = deployHtml(d);
+
+  // 9 Notes
   const cn = k => { const c=cd(k); return `<div class="crisis-note"><h3>${esc(c.n)}</h3><p class="note">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)} · ${d.rolled?'rolled mission':k===d.mine?'your card':'their card'}</p><p>${esc(c.note)}</p></div>`; };
   document.getElementById('s8').innerHTML = `
-    <h2><span class="num">8</span>Crisis and matchup notes</h2>
+    <h2><span class="num">9</span>Crisis and matchup notes</h2>
     ${cn(d.mine)}${d.theirs!==d.mine?cn(d.theirs):''}
     <div class="crisis-note"><h3>Into ${esc(opp.n)}</h3>${m ? `<p class="note"><span class="pill ${m.cls}">${m.rec?esc(m.rec):'No overall record'}</span></p>` : ''}<p>${esc(m ? m.note : `No matchup notes for ${A.name} into ${opp.n} yet.`)}</p></div>`;
   // 9 Their leaders and characters
@@ -2501,7 +2623,7 @@ function render(){
     <p class="note">Leaderships are declared after both squads deploy. Pick theirs to put its notes first and update the target order.</p></div>` : '';
   const det = ocDetails(d.squad);
   document.getElementById('s9').innerHTML = `
-    <h2><span class="num">9</span>Their leaders and characters</h2>
+    <h2><span class="num">10</span>Their leaders and characters</h2>
     ${lconfirm}
     ${lcards ? `<div class="lnotes">${lcards}</div>` : `<p class="note">Tick their possible leaders in Setup to see how each Leadership plays and how to face it.</p>`}
     ${det || `<p class="note">Add their characters in Setup for a target order and card-by-card notes.</p>`}
