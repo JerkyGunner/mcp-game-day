@@ -2395,6 +2395,21 @@ const DEP_SCORE = {
   pressure: {'Damage Dealer': 5, 'Glass Cannon': 4, 'Brawler': 3, 'Control': 2},
   support: {'Support': 5, 'Control': 4, 'Bodyguard': 2}
 };
+/* Extract crises where a character can carry only one token (card text, Jarvis Protocol, 6 Dec 2026): "can hold only 1",
+   or a source a holder can't take from again. Hammers, Cube Fragments and Legacy Cures stack; Research Station is about the Researcher. */
+const ONE_EACH = new Set(['al', 'id', 'me', 'pp', 'ss', 'sh', 'sk', 'si', 'tca', 'mo', 'ug', 'ev', 'jb', 'sc', 'sa', 'sv']);
+const EXT_TOK = {al: ['Power Core', 'Power Cores'], lv: ['Legacy Cure', 'Legacy Cures'], ev: ['Evidence', 'Evidence tokens', 'Server'], fg: ['Celestial Hammer', 'Celestial Hammers'],
+  id: ['Inhuman Weapon', 'Inhuman Weapons'], jb: ['Prisoner', 'Prisoners', 'Cell'], me: ['Senator', 'Senators'], pp: ['Disturbance', 'Disturbances'],
+  rs: ['Researcher', 'Researcher and Evac Points'], sv: ['Supplies', 'Supplies'], ss: ['Sample', 'Samples'], sc: ['Nanite', 'Nanites', 'Factory'],
+  sh: ['Keycard', 'Keycards'], sk: ['Skrull Agent', 'Skrull Agents'], si: ['Spider-Infected', 'Spider-Infected'], cube: ['Cube Fragment', 'Cube Fragments'],
+  sa: ['Mutant', 'Mutants', 'Haven'], tca: ['Canister', 'Canisters'], mo: ['Spellbook', 'Spellbooks'], ug: ['Guest', 'Guests']};
+const EXT_NOTE = {
+  sv: 'Supplies can only be picked up while another of your characters contests them, and the holder drops them if it ends an activation without an ally within Range 2: send the carrier with a partner.',
+  pp: 'Picking up a Disturbance deals 1 damage unless an ally is within Range 2, and holders near an ally score a bonus VP: carry them in pairs.',
+  lv: 'Cures stack, but each one already held costs 1 Power to pick up another, and a character holding all three is KO’d for 6 VP.',
+  fg: 'Hammers stack: one character can carry several.',
+  cube: 'Fragments stack, but each one deals 1 damage to its holder every Cleanup.'
+};
 const DEP_ORDER = {hold: 1, contest: 2, support: 3, guard: 3, run: 4, pressure: 5};
 function depTokens(k){
   const pts = MAPS[CMAP[k]]; if(!pts) return [];
@@ -2411,9 +2426,16 @@ function deployPlan(d){
 
   const jobs = [];
   const ext = objs.filter(o => o.type === 'E');
-  [0, 1, 2].forEach(l => { const t = ext.filter(o => o.lane === l); if(!t.length) return;
-    const w = 5 + t.reduce((s, o) => s + (o.zone === 'near' ? 2 : o.zone === 'mid' ? 1.5 : .5), 0);
-    jobs.push({kind: 'run', lane: l, w, targets: t}); });
+  const n0 = d.squad.length, cap = Math.max(2, Math.ceil(n0 / 2));
+  d.ids.filter(k => CRISES[k].type === 'E').forEach(k => {
+    const t = ext.filter(o => o.k === k);
+    if(ONE_EACH.has(k)){
+      // One token per character: every token needs its own carrier. Nearest first; past half the squad they rank below the points.
+      const zw = {near: 8.5, mid: 8.3, far: 3};
+      [...t].sort((a, b) => a.D - b.D).forEach((o, i) => jobs.push({kind: 'run', one: true, lane: o.lane, w: zw[o.zone] - i * .05 - (i >= cap ? 5 : 0), targets: [o]}));
+    } else [0, 1, 2].forEach(l => { const tl = t.filter(o => o.lane === l); if(!tl.length) return;
+      jobs.push({kind: 'run', lane: l, w: 5 + tl.reduce((s, o) => s + (o.zone === 'near' ? 2 : o.zone === 'mid' ? 1.5 : .5), 0), targets: tl}); });
+  });
   objs.filter(o => o.type === 'S').forEach(o => jobs.push(o.zone === 'far'
     ? {kind: 'pressure', lane: o.lane, w: 3, targets: [o]}
     : {kind: o.zone === 'near' ? 'hold' : 'contest', lane: o.lane, w: o.zone === 'near' ? 8 : 9, targets: [o]}));
@@ -2462,6 +2484,11 @@ function deployPlan(d){
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
   const t = j.targets[0], s = t ? CRISES[t.k].s : '', L = j.targets.length === 1 ? depPos(t.X) : LANES[j.lane];
+  const tk = t && EXT_TOK[t.k];
+  if(j.kind === 'run' && tk){
+    if(j.one) return tk[2] ? `Take ${tk[0] === 'Evidence' ? 'an' : 'a'} ${tk[0] === 'Evidence' ? 'Evidence token' : tk[0]} from a ${tk[2]}, ${L} (one per character)` : `Grab ${tk[0] === 'Supplies' ? 'the' : 'a'} ${tk[0]}, ${L} (one per character)`;
+    return j.targets.length === 1 ? `Run the ${tk[0]}, ${L}` : `Run the ${j.targets.length} ${tk[1]}, ${L}`;
+  }
   if(j.kind === 'run') return j.targets.length === 1 ? `Run the ${esc(s)} token, ${L}` : `Run the ${j.targets.length} ${esc(s)} tokens, ${L}`;
   if(j.kind === 'hold') return `Hold the ${esc(s)} point on your side, ${L}`;
   if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}`;
@@ -2496,11 +2523,16 @@ function deployHtml(d){
   const extN = P.objs.filter(o => o.type === 'E').length;
   const glass = P.plan.filter(p => { const ro = ocRole(A.chars[p.k].n); return ro && ro.has('Glass Cannon'); }).map(p => A.chars[p.k].n);
   const crit = d.ids.map(k => `${esc(CRISES[k].s)} (Map ${CMAP[k]})`).join(' and ');
+  const ek = d.ids.find(k => CRISES[k].type === 'E');
+  const carriers = P.plan.filter(p => p.job.kind === 'run' && p.job.one).length;
+  const extNote = !ek ? '' : ONE_EACH.has(ek)
+    ? ` <b>${esc(EXT_TOK[ek] ? EXT_TOK[ek][1] : CRISES[ek].s + ' tokens')} are one per character</b>, so each needs its own carrier: this plan sends ${carriers} for ${extN}.${EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : ''}`
+    : (EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : '');
   return `<h2><span class="num">8</span>Deployment</h2>
     <p class="note">${P.prio ? 'You have priority: you deploy from the blue edge of the crisis maps and place first.' : 'They have priority: you deploy from the red edge and they place first.'} Change it in Setup. The map is turned so your edge is at the bottom.</p>
     <div class="dwrap">${svg}
       <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span></div></div>
-    <p class="note">${crit}. Secure points: ${sides.map(([z, c]) => `${c} ${z === 'near' ? 'on your side' : z === 'mid' ? 'in the middle' : 'on their side'}`).join(', ')}. Extract tokens: ${extN}.</p>
+    <p class="note">${crit}. Secure points: ${sides.map(([z, c]) => `${c} ${z === 'near' ? 'on your side' : z === 'mid' ? 'in the middle' : 'on their side'}`).join(', ')}. Extract tokens: ${extN}.${extNote}</p>
     <ol class="dplan">${rows}</ol>
     <div class="advice"><b>Deployment order:</b> ${P.plan.map((p, i) => nm(p.k)).join(' → ')}. ${P.prio
       ? 'You place first, so put down the pieces whose spot is obvious and keep the runners and hitters until you’ve seen where theirs go.'
