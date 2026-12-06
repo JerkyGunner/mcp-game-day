@@ -163,6 +163,7 @@ footer{font-size:12.5px;color:var(--muted)}
 .dMid{stroke:var(--muted);stroke-width:.12;stroke-dasharray:.6 .5}.dLane{stroke:var(--line);stroke-width:.1}
 .dtS{fill:var(--ink)}.dtE{fill:var(--accent)}
 .dLine{stroke:var(--muted);stroke-width:.14;stroke-dasharray:.5 .4}
+.dPair{stroke:var(--accent);stroke-width:.4}
 .dMark{fill:var(--surface);stroke:var(--ink);stroke-width:.18}.dMark.lead{stroke:var(--accent);stroke-width:.35}
 .dNum{font:700 1.5px var(--body);fill:var(--ink);text-anchor:middle}
 .dEdge{font:600 1.4px var(--body);fill:var(--muted);text-anchor:middle}
@@ -2387,7 +2388,7 @@ const DEP_SCORE = {
   pressure: {'Damage Dealer': 5, 'Glass Cannon': 4, 'Brawler': 3, 'Control': 2},
   support: {'Support': 5, 'Control': 4, 'Bodyguard': 2}
 };
-const DEP_ORDER = {hold: 1, contest: 2, support: 3, run: 4, pressure: 5};
+const DEP_ORDER = {hold: 1, contest: 2, support: 3, guard: 3, run: 4, pressure: 5};
 function depTokens(k){
   const pts = MAPS[CMAP[k]]; if(!pts) return [];
   return (CMAP_IDX[k] || pts.map((_, i) => i)).map(i => pts[i]);
@@ -2410,22 +2411,45 @@ function deployPlan(d){
     ? {kind: 'pressure', lane: o.lane, w: 3, targets: [o]}
     : {kind: o.zone === 'near' ? 'hold' : 'contest', lane: o.lane, w: o.zone === 'near' ? 8 : 9, targets: [o]}));
   jobs.sort((a, b) => b.w - a.w);
-  const n = d.squad.length;
-  const top = jobs.slice(0, n);
-  const busy = [0, 1, 2].map(l => objs.filter(o => o.lane === l && o.zone !== 'near').length);
-  const hot = busy.indexOf(Math.max(...busy));
-  while(top.length < n) top.push(top.length % 2 ? {kind: 'support', lane: 1, w: 1, targets: []} : {kind: 'pressure', lane: hot, w: 2, targets: [], flex: true});
-
   const score = (k, kind) => { const ro = ocRole(A.chars[k].n); if(!ro) return 0;
     return Math.max(0, ...ro.list.map(r => DEP_SCORE[kind][r] || 0)); };
-  const left = [...d.squad], plan = [], open = [...top];
-  while(left.length && open.length){
+  const isGuard = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.has('Bodyguard', 'Taunt')); };
+  const plan = [], open = [...jobs];
+  const take = (k, j) => { plan.push({k, job: j, fit: j.kind === 'guard' ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
+  let left = [...d.squad];
+  // 1. The leader takes a near or middle job, never the far point or a run on their own.
+  const lead = left.includes(d.leader) ? d.leader : null;
+  if(lead){
+    const opts = open.filter(j => j.kind === 'contest' || j.kind === 'hold');
+    const j = opts.sort((a, b) => (score(lead, b.kind) * 10 + b.w) - (score(lead, a.kind) * 10 + a.w))[0] || {kind: 'support', lane: 1, w: 1, targets: []};
+    take(lead, j); left = left.filter(k => k !== lead);
+  }
+  // 2. Guards (Bodyguard or Taunt) stay with someone, the leader first: dedicated guards before damage pieces, one guard (two in a squad of six).
+  const busyRole = k => { const ro = ocRole(A.chars[k].n); return ro && ro.has('Damage Dealer', 'Extract Runner', 'Secure Specialist') ? 1 : 0; };
+  const guards = left.filter(isGuard).sort((a, b) => busyRole(a) - busyRole(b)).slice(0, d.squad.length >= 6 ? 2 : 1);
+  left = left.filter(k => !guards.includes(k));
+  // 3. Everyone else: best fit of character and job, most important jobs first.
+  const top = open.slice(0, left.length);
+  const busy = [0, 1, 2].map(l => objs.filter(o => o.lane === l && o.zone !== 'near').length);
+  const hot = busy.indexOf(Math.max(...busy));
+  while(top.length < left.length) top.push(top.length % 2 ? {kind: 'support', lane: 1, w: 1, targets: []} : {kind: 'pressure', lane: hot, w: 2, targets: [], flex: true});
+  // Most important job first; each goes to the free character who suits it best, minus half of what they'd bring to a job still open.
+  top.sort((a, b) => b.w - a.w);
+  while(left.length && top.length){
+    const j = top.shift(), rest = top;
     let best = null;
-    open.forEach(j => left.forEach(k => { const s = score(k, j.kind) * 10 + j.w; if(!best || s > best.s) best = {s, j, k}; }));
-    plan.push({k: best.k, job: best.j, fit: score(best.k, best.j.kind)});
-    left.splice(left.indexOf(best.k), 1); open.splice(open.indexOf(best.j), 1);
+    left.forEach(k => { const v = score(k, j.kind) * 10 - .5 * Math.max(0, ...rest.map(r => score(k, r.kind) * 10)); if(!best || v > best.v) best = {v, k}; });
+    const fit = score(best.k, j.kind);
+    take(best.k, j.kind === 'pressure' && !fit ? {kind: 'support', lane: 1, w: 1, targets: []} : j);
+    left.splice(left.indexOf(best.k), 1);
   }
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
+  guards.forEach((g, gi) => {
+    const cover = gi === 0 && lead ? plan.find(p => p.k === lead)
+      : [...plan].filter(p => p.job.kind !== 'guard' && p.k !== lead).sort((a, b) => A.chars[b.k].t - A.chars[a.k].t)[0];
+    if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
+    plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job}, fit: 1});
+  });
   return {prio, objs, plan};
 }
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
@@ -2435,6 +2459,7 @@ function depJobText(j, leaderName){
   if(j.kind === 'hold') return `Hold the ${esc(s)} point on your side, ${L}`;
   if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}`;
   if(j.kind === 'pressure') return t ? `Pressure their ${esc(s)} point, ${L}` : `Damage, ${LANES[j.lane]}, where most objectives are contested`;
+  if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
   return `Support from the centre, near ${esc(leaderName)}`;
 }
 function deployHtml(d){
@@ -2447,13 +2472,14 @@ function deployHtml(d){
   const tok = o => o.type === 'S'
     ? `<rect x="${(o.X - .8).toFixed(2)}" y="${(Y(o.D) - .8).toFixed(2)}" width="1.6" height="1.6" transform="rotate(45 ${o.X.toFixed(2)} ${Y(o.D).toFixed(2)})" class="dtS"/>`
     : `<circle cx="${o.X.toFixed(2)}" cy="${Y(o.D).toFixed(2)}" r=".9" class="dtE"/>`;
-  const lines = P.plan.map((p, i) => p.job.targets.map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
+  const pairs = P.plan.map((p, i) => p.job.kind === 'guard' ? (() => { const o = P.plan.findIndex(q => q.k === p.job.of); return o < 0 ? '' : `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${mark[o].x.toFixed(2)}" y2="${mark[o].y}" class="dPair"/>`; })() : '').join('');
+  const lines = P.plan.map((p, i) => p.job.kind === 'guard' ? '' : p.job.targets.map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
   const marks = P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${i + 1}</text></g>`).join('');
   const svg = `<svg viewBox="-1 -2.6 38 41.2" class="dmap" role="img" aria-label="Map of both crises' tokens with your edge at the bottom">
     <rect x="0" y="0" width="36" height="36" class="dBoard"/>
     <rect x="0" y="0" width="36" height="6" class="dTheirs"/><rect x="0" y="30" width="36" height="6" class="dYours"/>
     <line x1="0" y1="18" x2="36" y2="18" class="dMid"/><line x1="12" y1="0" x2="12" y2="36" class="dLane"/><line x1="24" y1="0" x2="24" y2="36" class="dLane"/>
-    ${lines}${P.objs.map(tok).join('')}${marks}
+    ${lines}${pairs}${P.objs.map(tok).join('')}${marks}
     <text x="18" y="-.8" class="dEdge">Their edge</text><text x="18" y="38.2" class="dEdge">Your edge</text></svg>`;
   const nm = k => esc(A.chars[k].n);
   const leaderName = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader';
