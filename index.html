@@ -2392,7 +2392,7 @@ const DEP_SCORE = {
   run: {'Extract Runner': 5, 'Extract Stealer': 4, 'Pay to Flip Specialist': 2},
   hold: {'Backpoint Sitter': 5, 'Secure Specialist': 4, 'Tank': 2, 'Bodyguard': 2, 'Support': 1},
   contest: {'Tank': 4, 'Secure Specialist': 4, 'Brawler': 3, 'Taunt': 3, 'Bodyguard': 2, 'Damage Dealer': 1},
-  pressure: {'Damage Dealer': 5, 'Glass Cannon': 4, 'Brawler': 3, 'Control': 2},
+  pressure: {'Damage Dealer': 5, 'Glass Cannon': 4, 'Secure Specialist': 4, 'Brawler': 3, 'Control': 2},
   support: {'Support': 5, 'Control': 4, 'Bodyguard': 2}
 };
 /* Extract crises where a character can carry only one token (card text, Jarvis Protocol, 6 Dec 2026): "can hold only 1",
@@ -2437,7 +2437,7 @@ function deployPlan(d){
       jobs.push({kind: 'run', lane: l, w: 5 + tl.reduce((s, o) => s + (o.zone === 'near' ? 2 : o.zone === 'mid' ? 1.5 : .5), 0), targets: tl}); });
   });
   objs.filter(o => o.type === 'S').forEach(o => jobs.push(o.zone === 'far'
-    ? {kind: 'pressure', lane: o.lane, w: 3, targets: [o]}
+    ? {kind: 'pressure', lane: o.lane, w: o.D <= 24 ? 4 : 3, targets: [o]}
     : {kind: o.zone === 'near' ? 'hold' : 'contest', lane: o.lane, w: o.zone === 'near' ? 8 : 9, targets: [o]}));
   jobs.sort((a, b) => b.w - a.w);
   const score = (k, kind) => { const ro = ocRole(A.chars[k].n); if(!ro) return 0;
@@ -2457,12 +2457,28 @@ function deployPlan(d){
   const busyRole = k => { const ro = ocRole(A.chars[k].n); return ro && ro.has('Damage Dealer', 'Extract Runner', 'Secure Specialist') ? 1 : 0; };
   const guards = left.filter(isGuard).sort((a, b) => busyRole(a) - busyRole(b)).slice(0, d.squad.length >= 6 ? 2 : 1);
   left = left.filter(k => !guards.includes(k));
-  // 3. Everyone else: best fit of character and job, most important jobs first.
+  // 3. Specialists do their speciality: Secure Specialists and Backpoint Sitters take points (pressuring theirs included),
+  //    Extract Runners and Stealers take tokens. A specialist only heads for a far point if the others can still cover
+  //    every point left on your side and in the middle (anyone can carry a token).
+  const isSec = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.has('Secure Specialist', 'Backpoint Sitter')); };
+  const isRun = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.has('Extract Runner', 'Extract Stealer')); };
+  const secJob = j => ['hold', 'contest'].includes(j.kind) || (j.kind === 'pressure' && j.targets.length);
+  for(;;){
+    let best = null;
+    left.filter(k => isSec(k) || isRun(k)).forEach(k => open.forEach(j => {
+      if(!((isSec(k) && secJob(j)) || (isRun(k) && j.kind === 'run'))) return;
+      if(j.kind === 'pressure'){ const others = left.length - 1, need = open.filter(o => o !== j && (o.kind === 'hold' || o.kind === 'contest')).length; if(need > others) return; }
+      const v = score(k, j.kind) * 10 + j.w; if(!best || v > best.v) best = {v, k, j};
+    }));
+    if(!best) break;
+    take(best.k, best.j); left.splice(left.indexOf(best.k), 1);
+  }
+  // 4. Everyone else: most important job first, each to the free character who suits it best,
+  //    minus half of what they'd bring to a job still open.
   const top = open.slice(0, left.length);
   const busy = [0, 1, 2].map(l => objs.filter(o => o.lane === l && o.zone !== 'near').length);
   const hot = busy.indexOf(Math.max(...busy));
   while(top.length < left.length) top.push(top.length % 2 ? {kind: 'support', lane: 1, w: 1, targets: []} : {kind: 'pressure', lane: hot, w: 2, targets: [], flex: true});
-  // Most important job first; each goes to the free character who suits it best, minus half of what they'd bring to a job still open.
   top.sort((a, b) => b.w - a.w);
   while(left.length && top.length){
     const j = top.shift(), rest = top;
