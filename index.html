@@ -2516,9 +2516,18 @@ function deployHtml(d){
   if(!d.squad.length) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No squad yet: build one in step 6 and the plan appears here.</p>`;
   if(!d.ids.every(k => CMAP[k])) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No map for one of these crises yet.</p>`;
   const P = deployPlan(d), Y = D => 36 - D;
-  const lanesUsed = [[], [], []]; P.plan.forEach((p, i) => lanesUsed[p.job.lane].push(i));
-  const mark = P.plan.map((p, i) => { const g = lanesUsed[p.job.lane], at = g.indexOf(i);
-    return {x: LANE_X[p.job.lane] + (at - (g.length - 1) / 2) * 3.2, y: 33}; });
+  // Each marker sits straight below what it's heading for, so the lines run up and don't cross. A multi-token run
+  // aims at its nearest token; supports sit in their lane; a guard sits beside the character it guards.
+  const want = P.plan.map(p => { const t = [...p.job.targets].sort((a, b) => a.D - b.D)[0]; return t ? t.X : LANE_X[p.job.lane]; });
+  P.plan.forEach((p, i) => { if(p.job.kind === 'guard'){ const o = P.plan.findIndex(q => q.k === p.job.of); if(o >= 0) want[i] = want[o] + .01; } });
+  // Markers that would touch merge into a group, spaced evenly and centred on what its members aim at.
+  const GAP = 3, order = P.plan.map((_, i) => i).sort((a, b) => want[a] - want[b] || a - b), xs = [];
+  const place = g => { const w = (g.m.length - 1) * GAP; g.c = Math.min(34.4 - w / 2, Math.max(1.6 + w / 2, g.m.reduce((t, i) => t + want[i], 0) / g.m.length)); g.l = g.c - w / 2; g.r = g.c + w / 2; return g; };
+  let groups = order.map(i => place({m: [i]}));
+  for(let merged = true; merged;){ merged = false;
+    for(let n = 1; n < groups.length; n++) if(groups[n].l - groups[n - 1].r < GAP - 1e-6){ groups.splice(n - 1, 2, place({m: [...groups[n - 1].m, ...groups[n].m]})); merged = true; break; } }
+  groups.forEach(g => g.m.forEach((i, n) => { xs[i] = g.l + n * GAP; }));
+  const mark = P.plan.map((p, i) => ({x: xs[i], y: 33}));
   const tok = o => o.type === 'S'
     ? `<rect x="${(o.X - .8).toFixed(2)}" y="${(Y(o.D) - .8).toFixed(2)}" width="1.6" height="1.6" transform="rotate(45 ${o.X.toFixed(2)} ${Y(o.D).toFixed(2)})" class="dtS"/>`
     : `<circle cx="${o.X.toFixed(2)}" cy="${Y(o.D).toFixed(2)}" r=".9" class="dtE"/>`;
