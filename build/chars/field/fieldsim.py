@@ -48,7 +48,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
  # action to reload) left out: he rarely reaches 8 Power.
- 'bob-agent-of-hydra': {'atk': '4:0:1 9:0:sp8:sd3:ld'},
+ 'bob-agent-of-hydra': {'b': '$8rld', 'atk': '4:0:1 9:0:sp8:sd3:ld'},   # $8rld: Make it Spicy, Bob! (action: a Loaded token)
  'hood': {'b': 'dr2@PE'},                                # becomes Possessed (reduce 2) once damaged; a Mystic hit turns him back
  'the-immortal-hulk': {'b': 'imm'},
  # added in the 7 Dec audit: rules the first card-text pass missed
@@ -152,6 +152,10 @@ GRUNT_ACT = {'elektra': 'xg460 av12', 'shadowland-daredevil': 'xg460 av12', 'red
              'ultron-metal-tyrant': 'xg445 av9 xc15 pq30'}
 GRUNT_ATK = {'elektra': [('8', '5', '9')], 'shadowland-daredevil': [('7', '3', '8'), ('7', '6', '8')],
              'multiple-man': [('7', '3', '8')], 'sandman': [('8', '4', '9')]}
+# each Grunt attack's type, read from its card on Jarvis Protocol (9 Dec): Hand Ninjas, Duplicates, Sand Constructs and
+# S.H.I.E.L.D. Agents Physical; Hydra Troopers and Ultron Drones Energy
+GRUNT_TY = {'elektra': 'P', 'shadowland-daredevil': 'P', 'multiple-man': 'P', 'sandman': 'P', 'nick-fury': 'P',
+            'red-skull-master-of-hydra': 'E', 'ultron-metal-tyrant': 'E'}
 ZONE = ('znh', 'znw', 'zt', 'zf', 'zca'); RETAL = ('rt', 'rta', 'rtw', 'rtf', 'ca', 'caa', 'pw'); ACTIVE = ('xdh', 'xdw', 'xf', 'xt', 'xc', 'xu', 'xg')
 
 def parse_side(s):
@@ -400,25 +404,27 @@ def reroll(f, table, k, allow_fail=False, want_success=False):
     return np.where(pick, new, f), pick.sum(1)
 
 
-def collision(n, enemy_p=3):   # rulebook p.18: 3 damage less the dodge successes (Physical dice, criticals add dice)
-    d = roll(np.full(n, enemy_p)); return np.maximum(0, 3 - okmask(d, DEF).sum(1))
+def def_dice(ty, n):   # n draws from the field's defence for an attack type (9 Dec: replaces the flat 3 dice outside attacks too)
+    ks, ws = DEFDIST[ty]; return rng.choice(ks, size=n, p=ws)
 
-def extra_damage(c, n, enemy_p=3):
+def collision(n):   # rulebook p.18: 3 damage less the dodge successes (the field's Physical defence, criticals add dice)
+    d = roll(def_dice('P', n)); return np.maximum(0, 3 - okmask(d, DEF).sum(1))
+
+def extra_damage(c, n, slug=None):
     k = c['k']
-    if k == 'xt': return np.where(rng.random(n) < c['n'] / 100, collision(n, enemy_p), 0)
+    if k == 'xt': return np.where(rng.random(n) < c['n'] / 100, collision(n), 0)
     if k == 'xc': return (rng.random(n) < c['n'] / 100).astype(int)
     if k == 'xu':
         pt, q = divmod(c['n'], 100); u = rng.random(n)
-        return np.where(u < pt / 100, collision(n, enemy_p), (rng.random(n) < q / 100).astype(int) * (u >= pt / 100))
-    if k == 'xg':   # a Grunt's attack: d dice against 3 defence dice, p% of the Parent's activations
-        d, p = divmod(c['n'], 100)
-        a = okmask(roll(np.full(n, d)), ATT).sum(1); b = okmask(roll(np.full(n, enemy_p)), DEF).sum(1)
+        return np.where(u < pt / 100, collision(n), (rng.random(n) < q / 100).astype(int) * (u >= pt / 100))
+    if k == 'xg':   # a Grunt's attack: d dice against the field's defence for its type (GRUNT_TY), p% of the Parent's activations
+        d, p = divmod(c['n'], 100); ty = GRUNT_TY.get(slug)
+        a = okmask(roll(np.full(n, d)), ATT).sum(1); b = okmask(roll(def_dice(ty, n) if ty else np.full(n, 3)), DEF).sum(1)
         return np.where(rng.random(n) < p / 100, np.maximum(0, a - b), 0)
     if k in ('znh', 'znw', 'rtw', 'xdh', 'xdw'):
         p = {'znh': 3 / 8, 'znw': 2 / 8, 'rtw': 2 / 8, 'xdh': 4 / 8, 'xdw': 2 / 8}[k]
         return rng.binomial(c['n'], p, size=n)
-    if k == 'zt':   # collision: 3 damage less the enemy's dodge successes (Physical 3)
-        d = roll(np.full(n, enemy_p)); return np.maximum(0, 3 - okmask(d, DEF).sum(1))
+    if k == 'zt': return collision(n)   # collision: 3 damage less the enemy's dodge successes
     if k in ('zf', 'xf'): return c['n'] * (rng.random(n) < .5)
     if k in ('rt', 'rta'): return np.full(n, c['n'] or 1)
     if k == 'rtf': return (rng.random(n) < 1 - (7 / 8) ** 6).astype(int)
@@ -743,6 +749,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
     # and on defence rerolls (Master of the Horsemen); eg{n}: n/10 tokens a round on average, at most 6
     gsm = np.ones(N, int)   # Mister Sinister's Genetic Samples (DNA Database: start with 1, up to 3)
     loaded = np.ones(N, int)   # Bob's Loaded token (Muy Caliente: one at the start of the game)
+    out_rld = np.zeros(N)   # Make it Spicy, Bob! uses (diagnostic)
     DDT = rules and any(c['k'] == 'ddt' for c in pc[0]); ddt = np.ones(N, int)   # Mephisto's Devil's Deal tokens
     evo = np.zeros(N, int); EG = [sum(c['n'] for c in pc[s] if c['k'] == 'eg') for s in SIDES]
     ERES = [min([c['cost'] for c in pc[s] if c['k'] in ('eab', 'exc')] or [0]) for s in SIDES]
@@ -1252,16 +1259,25 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
             # Slowed (Short movement tool only): out of range, half the time it can't get there this activation
             go = act0 & ~((mc[ai, 9] > 0) & ~in_range & (rng.random(n) < .5)) if rules else act0
             chk = CHARGE.get(card['key'].split('+')[0]) if rules else None
-            chg = np.zeros(n, bool)
+            chg = np.zeros(n, bool); rl = np.zeros(n, bool)
             if chk:
                 if variant == 'real': chg = go & ~in_range & (p >= chk['cost'])
                 elif chk['cost'] == 0: chg = go & ~in_range
                 p -= np.where(chg, chk['cost'], 0)
                 strike(chg, False, chk); strike(go & ~chg & ~(stg & ~in_range), False)
             else:
-                strike(go & ~(stg & ~in_range), False)
+                # Make it Spicy, Bob! (9 Dec): with 8 Power, no Loaded token and in range for both actions, the first action
+                # reloads and the second fires Excessive Violence (if the attack choice still prefers it)
+                if rules and variant == 'real':
+                    for s in SIDES:
+                        for c in pc[s]:
+                            if c['k'] == 'rld': rl |= (sd == s) & go & in_range & ~stg & (loaded[ai] == 0) & (p >= c['cost'])
+                    if rl.any():
+                        p -= np.where(rl, 8, 0); loaded[ai[rl]] = 1; out_rld[ai[rl]] += 1
+                strike(go & ~(stg & ~in_range) & ~rl, False)
             p = np.minimum(p + gain, 10); gain[:] = 0
-            strike(go & (in_range | chg) & ~stg, True)
+            strike(rl, False)
+            strike(go & (in_range | chg) & ~stg & ~rl, True)
             if rules and paid:   # superpowers that buy one more attack after its actions (7 Dec card check)
                 for s in SIDES:
                     for c in pc[s]:
@@ -1297,7 +1313,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                                     dmg = np.where(use, extra_damage(cc, n), 0)
                                 p -= np.where(use, c['cost'], 0)
                             else:
-                                dmg = np.where(ok, extra_damage(c, n), 0); p -= np.where(ok, c['cost'], 0)
+                                dmg = np.where(ok, extra_damage(c, n, card['slug']), 0); p -= np.where(ok, c['cost'], 0)
                             dealt += dmg; out_extra[ai] += dmg
                             if 'xheal' in flags and not noheal:
                                 h = np.minimum(dmg, dmg_on[ai]); stam[ai] += h; dmg_on[ai] -= h
@@ -1310,7 +1326,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                                 out_extra[ai] += dmg
                             else:   # How Can I be of Service?: Place, then an Infernal Bargain (1 damage at most; a token if it damages)
                                 ok = on & (p >= c['cost'])
-                                a_ = okmask(roll(np.full(n, 6)), ATT).sum(1); d_ = okmask(roll(np.full(n, 3)), DEF).sum(1)
+                                a_ = okmask(roll(np.full(n, 6)), ATT).sum(1); d_ = okmask(roll(def_dice('M', n)), DEF).sum(1)   # Infernal Bargain is Mystic
                                 dmg = np.where(ok & (a_ > d_), 1, 0); ddt[ai] = np.minimum(ddt[ai] + dmg, 3)
                             p -= np.where(ok, c['cost'], 0); dealt += dmg
                         if c['k'] == 'exc':   # Consuming Blight, paid with Evolution tokens
