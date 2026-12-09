@@ -1,0 +1,553 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.ia{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ia h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.15;text-wrap:balance}
+.ia h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);text-wrap:balance}
+.ia p{margin:0;max-width:72ch}
+.ia-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ia-lede{font-size:var(--cds-font-size-body);line-height:1.5;margin-top:var(--cds-gap-sm)!important}
+.ia-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ia-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);align-items:center}
+.ia-key{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ia-key span{display:inline-flex;align-items:center;gap:6px}
+.ia-sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ia-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ia-fig{position:relative;width:100%}
+.ia-fig svg{display:block;width:100%;overflow:visible}
+.ia-fig text{font-size:11px;fill:var(--cds-text-secondary)}
+.ia-fig .ia-lab{fill:var(--color-fg);font-size:11px}
+.ia-fig svg text{pointer-events:none}
+.ia-axis text{fill:var(--cds-text-secondary);font-size:11px}
+.ia-axis path,.ia-axis line{stroke:var(--cds-chart-axis)}
+.ia-grid line{stroke:var(--cds-chart-grid)}
+.ia-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);max-width:260px;z-index:2;line-height:1.4}
+.ia-tip b{display:block;color:var(--color-fg)}
+.ia-scroll{overflow-x:auto}
+.ia-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
+.ia-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;cursor:pointer}
+.ia-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.ia-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ia-table tr.chg td:first-child{box-shadow:inset 3px 0 0 var(--color-warn)}
+.ia-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--color-border-line);white-space:nowrap}
+.ia-pill.Change{border-color:var(--color-warn);color:var(--color-warn)}
+.ia-pill.Check{border-color:var(--color-fg-muted)}
+.ia-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--cds-gap-md)}
+.ia-cards h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ia-cards dl{margin:var(--cds-gap-sm) 0 0;display:grid;gap:6px;font-size:var(--cds-font-size-caption);line-height:1.45}
+.ia-cards dt{color:var(--color-fg-muted)}
+.ia-cards dd{margin:0}
+.ia-input{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-width:0;width:200px;max-width:100%}
+.ia details summary{cursor:pointer;color:var(--color-fg-muted)}
+.ia details ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;font-size:var(--cds-font-size-caption);line-height:1.55;max-width:80ch}
+</style>
+
+<div class="ia">
+  <header id="top">
+    <h1>MCP characters: stats, powers and roles</h1>
+    <p class="ia-lede">Across these 28 characters, the always-on dice rules on their cards add an average of <span class="ia-num dash-skeleton" data-draw="avgGain" data-source="summary" data-field="avg_gain" data-row="0">—</span>% to how many attacks it takes to knock them out, and spending Power sensibly brings that to <span class="ia-num dash-skeleton" data-draw="avgReal" data-source="summary" data-field="avg_real" data-row="0">—</span>%. <span class="ia-num dash-skeleton" data-draw="nChange" data-source="summary" data-field="changes" data-row="0">—</span> of them have an objective job (Runner, Thief, Holder or Backline).</p>
+    <p class="ia-muted" style="margin-top:6px">Your Inhumans and Wakanda rosters, plus the splashes you play in them. Every card in the game (239 characters and 6 alternate forms, from Jarvis Protocol, read 7–9 Dec 2026) is modelled with its dice rules and Power, and each is compared with the characters at its Threat.</p>
+    <div class="ia-bar" style="margin-top:var(--cds-gap-md)">
+      <label class="ia-muted" for="iaGroup">Show</label>
+      <select id="iaGroup" class="dash-select ia-group" aria-label="Which characters to show">
+        <option value="all">All characters</option>
+        <optgroup label="My rosters">
+          <option value="roster:inhumans">Inhumans roster</option>
+          <option value="roster:wakanda">Wakanda roster</option>
+        </optgroup>
+        <optgroup label="Affiliation" data-draw="affOpts" data-source="characters"></optgroup>
+      </select>
+      <input id="iaFind" class="ia-input" type="search" placeholder="Find a character" aria-label="Find a character among those shown">
+    </div>
+  </header>
+
+  <section id="map" class="ia-card">
+    <h2>Toughness against damage, compared with same-Threat characters</h2>
+    <p class="ia-muted">Up is tougher, right deals more damage an activation. Both count each card's dice rules and Power spent sensibly. 50 is the middle of characters at the same Threat.</p>
+    <div class="ia-key" style="margin:var(--cds-gap-sm) 0">
+      <span><i class="ia-sw" style="background:var(--dash-c0,#888)" data-draw="sw0"></i>Inhumans</span>
+      <span><i class="ia-sw" data-draw="sw1"></i>Wakanda</span>
+      <span><i class="ia-sw" data-draw="sw2"></i>Your splashes</span>
+      <span><i class="ia-sw" data-draw="sw3"></i>Other characters shown</span>
+      <span><i class="ia-sw" style="background:var(--cds-chart-muted)"></i>Not shown</span>
+    </div>
+    <div class="ia-fig dash-skeleton" style="min-height:420px" data-draw="scatter" data-source="characters"></div>
+  </section>
+
+  <section id="gain" class="ia-card">
+    <h2>What their card rules and Power add to toughness</h2>
+    <p class="ia-muted">Expected number of 6-dice attacks to knock it out, averaged over Physical, Energy and Mystic. Sorted by the realistic figure. For characters that heal, the realistic figure is staying power over a game; the bar marks burst toughness, what it takes to knock them out in one round before healing gets a turn.</p>
+    <div class="ia-key" style="margin-top:var(--cds-gap-sm)">
+      <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" style="fill:var(--color-bg);stroke:var(--color-fg-muted);stroke-width:1.5"></circle></svg>Stats only</span>
+      <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3" style="fill:var(--color-fg-muted)"></circle></svg>Always-on rules</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" style="fill:var(--color-fg)"></circle></svg>Realistic: Power on defence, saving for one spender a round</span>
+      <span><svg width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" transform="rotate(45 7 7)" style="fill:none;stroke:var(--color-fg);stroke-width:1.5"></rect></svg>All-in: every Power on defence</span>
+      <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" style="fill:none;stroke:var(--color-fg-muted);stroke-width:1.5"></circle></svg>Realistic at close range (Martial Artists)</span>
+      <span><svg width="10" height="16" aria-hidden="true"><line x1="5" y1="2" x2="5" y2="14" style="stroke:var(--color-fg);stroke-width:2.5"></line></svg>Burst: no healing between activations (healers only)</span>
+    </div>
+    <div class="ia-scroll" style="max-height:680px;overflow-y:auto;margin-top:var(--cds-gap-sm)">
+      <div class="ia-fig dash-skeleton" style="min-height:360px" data-draw="dumbbell" data-source="focus characters"></div>
+    </div>
+  </section>
+
+  <section id="power" class="ia-card">
+    <h2>What Power buys each character</h2>
+    <p class="ia-muted">Toughness: always-on rules → realistic (all-in in brackets). Damage an activation against the field's defence for each attack's type: free attack only → spending Power on attacks. "vs Threat" is the realistic figure's percentile among characters at the same Threat. Spender share: how often it can afford a Power attack. Biggest gains first.</p>
+    <div class="ia-scroll" style="margin-top:var(--cds-gap-sm);max-height:560px;overflow-y:auto">
+      <table class="ia-table" data-source="focus characters" data-row-key="slug">
+        <thead><tr><th data-field="name">Character</th><th data-field="power_rule">Power rule modelled</th><th data-field="tough_real">Toughness</th><th data-field="tough_real_pct">vs Threat</th><th data-field="damage_real">Damage an activation</th><th data-field="damage_extra">Outside attacks</th><th data-field="damage_real_pct">vs Threat</th><th data-field="spender_share">Spender share</th></tr></thead>
+        <tbody data-draw="powerRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="roles" class="ia-card">
+    <h2>Jobs and traits</h2>
+    <p class="ia-muted">Each character has a job: what it is for on the table. That is an objective job (Runner, Thief, Holder, Backline) where it has one, and a fight job (Frontline, Striker, Enabler). Traits say how it does things, as many as apply. Both start from SG Protocol's community roles, adjusted from the cards; the numbers decide between jobs. 28 characters were also read card by card, and their notes explain the job.</p>
+    <details class="ia-muted" style="margin-top:var(--cds-gap-sm)">
+      <summary>How jobs and traits are decided</summary>
+      <table class="ia-table" style="margin-top:var(--cds-gap-sm)">
+        <thead><tr><th>Job or trait</th><th>Decided on</th></tr></thead>
+        <tbody>
+          <tr><td>Thief</td><td>Card rules that steal tokens or make interacting cheap (community Extract Stealer or Pay to Flip). Always given when present, and it sits beside the best other objective job (Namor: Runner, Thief).</td></tr>
+          <tr><td>Runner</td><td>Extract Runner role (mobility while carrying a token); scored on Extract. A weak runner counts at 0.8. Also from the data alone: Extract 80th or above for its Threat, able to carry, and no community point-holding role (Ghost Rider); not for the 28 hand-reviewed cards.</td></tr>
+          <tr><td>Holder</td><td>Secure Specialist role (staying power); scored on Secure.</td></tr>
+          <tr><td>Backline</td><td>Backpoint Sitter role (Range 4+ free attack); scored on damage and Secure together. If several of Runner, Holder and Backline apply, the highest score wins.</td></tr>
+          <tr><td>Frontline</td><td>Burst toughness vs Threat (×0.6 without front-line presence: a front-line role, Size 3+ or stamina 60th+), +25 for a Tank, Bodyguard, Taunt or Brawler role.</td></tr>
+          <tr><td>Striker</td><td>Damage vs Threat, +25 for a Damage Dealer or Glass Cannon role, +10 for Brawler.</td></tr>
+          <tr><td>Enabler</td><td>Ally help (40 + 15 per support point) +25 for a Support role, or control score ×0.8 +15 for a Control role. The highest fight score wins; beside an objective job it needs 70.</td></tr>
+          <tr><td>Tough, Fragile</td><td>Burst toughness vs Threat 75th or above (or a Tank or Durable role); 15th or below (or Glass Cannon)</td></tr>
+          <tr><td>Hits hard, Controls</td><td>Damage, control score vs Threat 75th or above</td></tr>
+          <tr><td>Heals</td><td>Heals itself: staying power 65th+ and 10+ points above burst toughness</td></tr>
+          <tr><td>Supports, Guards</td><td>2.5+ support points or a Support role; a Bodyguard or Taunt rule</td></tr>
+          <tr><td>Retaliates, Zones, Grunts</td><td>Card rules: hits back when attacked, or when a nearby ally is (Ghost Rider's Wicked's Judgement, Gwenom's Pick on Someone Your Own Size); punishes enemies moving near it; brings Grunts</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:var(--cds-gap-sm)">Checked against Longshanks tournament lists (174 characters, leaders left out): players take Runners and Thieves more (58 vs 47 on a 0–100 demand scale, p 0.016, rerun 8 Dec) and perhaps Tough characters (56 vs 48, p 0.14). An earlier finding that lists with a Fragile character win less often did not hold up in the rerun (lists with any Fragile character won 56% against 57% without). Fight jobs show no link with what players take or what wins.</p>
+    </details>
+    <div class="ia-scroll" style="margin-top:var(--cds-gap-sm);max-height:560px;overflow-y:auto">
+      <table class="ia-table" data-source="focus characters" data-row-key="slug">
+        <thead><tr><th data-field="name">Character</th><th data-field="threat">Threat</th><th data-field="roles_now">Community roles</th><th data-field="job">Job</th><th data-field="traits">Traits</th><th data-field="verdict">Why</th><th>From</th></tr></thead>
+        <tbody data-draw="roleRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="profiles">
+    <h2>Strengths and weaknesses</h2>
+    <p class="ia-muted" style="margin-bottom:var(--cds-gap-md)">From each card's full text, read against the numbers above.</p>
+    <div class="ia-cards" data-draw="cards" data-source="focus"></div>
+  </section>
+
+  <section id="all" class="ia-card">
+    <h2>Compare any character</h2>
+    <p class="ia-muted">All 239 characters and 6 alternate forms. Click a heading to sort; point at a row to see the conditions it inflicts and its objective tricks. Toughness is the expected number of 6-dice attacks to knock it out; damage is per activation against the field's defence for each attack's type. "vs Threat" columns are the realistic figure's percentile among characters at the same Threat. "Burst vs Threat" is the percentile with no healing between activations; for healers the burst figure follows in brackets.</p>
+    <div class="ia-bar" style="margin:var(--cds-gap-sm) 0">
+      <input id="iaSearch" class="ia-input" type="search" placeholder="Search a name" aria-label="Search characters">
+      <select id="iaAff" class="dash-select" data-draw="affs" data-source="characters" aria-label="Affiliation"></select>
+      <span class="ia-muted" data-draw="allCount"></span>
+    </div>
+    <div class="ia-scroll" style="max-height:560px;overflow-y:auto">
+      <table class="ia-table" id="iaAll" data-source="characters" data-row-key="slug">
+        <thead><tr>
+          <th data-field="name" data-sort="name">Character</th><th data-field="threat" data-sort="threat">Threat</th>
+          <th data-field="physical" data-sort="physical">Phys</th><th data-field="energy" data-sort="energy">Energy</th><th data-field="mystic" data-sort="mystic">Mystic</th>
+          <th data-field="stamina_total" data-sort="stamina_total">Stamina</th>
+          <th data-field="tough_stats" data-sort="tough_stats">Tough: stats</th><th data-field="tough_rules" data-sort="tough_rules">Rules</th><th data-field="tough_real" data-sort="tough_real">Realistic</th><th data-field="tough_allin" data-sort="tough_allin">All-in</th><th data-field="tough_real_pct" data-sort="tough_real_pct">vs Threat</th><th data-field="tough_burst_pct" data-sort="tough_burst_pct">Burst vs Threat</th>
+          <th data-field="weakest_to" data-sort="weakest_to">Weakest to</th>
+          <th data-field="damage_free" data-sort="damage_free">Damage: free</th><th data-field="damage_real" data-sort="damage_real">With Power</th><th data-field="damage_real_pct" data-sort="damage_real_pct">vs Threat</th><th data-field="conds_real" data-sort="conds_real">Conditions</th>
+          <th data-field="speed" data-sort="speed">Speed</th><th data-field="mobility_pct" data-sort="mobility_pct">Mobility</th><th data-field="obj_extract_pct" data-sort="obj_extract_pct" title="Extract score vs same-Threat characters: mobility while carrying a token plus token tricks">Extract</th><th data-field="obj_secure_pct" data-sort="obj_secure_pct" title="Secure score vs same-Threat characters: staying power, size, can't be moved, counts double">Secure</th><th data-field="control_pct" data-sort="control_pct" title="Control score vs same-Threat characters: pushes, throws, placing or moving enemies, Power denial, conditions">Control</th><th data-field="support" data-sort="support" title="Support points: rules that help allied characters">Support</th><th data-field="job" data-sort="job">Job</th><th data-field="traits" data-sort="traits">Traits</th>
+        </tr></thead>
+        <tbody data-draw="allRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How the numbers work</summary>
+    <p class="ia-muted">Three kinds of number: <b>fighting</b> (toughness and damage), <b>objectives</b> (Mobility, Extract, Secure) and <b>play</b> (Control, Support). Percentiles compare each character with the 239 at its Threat, except Mobility, which is across the whole field. Data: every card on Jarvis Protocol, read 7–9 Dec 2026.</p>
+    <details open>
+      <summary><b>How far to trust them</b></summary>
+      <p class="ia-muted">Checked against 2,763 single-affiliation lists with games from Longshanks tournaments and leagues (1 Sep to 7 Dec 2026; casual events left out): how often players take each character, and how much more lists with it win. Spearman correlations for 174 characters (leaders left out), 0 = no link, 1 = perfect:</p>
+      <table class="ia-table">
+        <thead><tr><th>Number</th><th>Players take it</th><th>Its lists win more</th></tr></thead>
+        <tbody>
+          <tr><td>Toughness, stats only</td><td>−0.20</td><td>0.12</td></tr>
+          <tr><td>Toughness and damage</td><td>0.06</td><td>0.07</td></tr>
+          <tr><td>Extract</td><td>0.20</td><td>−0.08</td></tr>
+          <tr><td>Secure</td><td>0.04</td><td>0.15</td></tr>
+          <tr><td>Support</td><td>0.05</td><td>0.12</td></tr>
+          <tr><td>Control</td><td>about 0</td><td>about 0</td></tr>
+          <tr><td>What players take</td><td>—</td><td>0.30</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>All of these are weak links, and only "players take it" for Extract and stats-only toughness, and "what players take" against winning, clear chance (p under 0.05). Characters players take more do win more, so the gap is in what the numbers measure.</li>
+        <li>"Its lists win more" is noisy: a list is a roster, not the squad that played, and changing how it is counted moves these figures by 0.05 to 0.1.</li>
+        <li>Control and Support match Game Day's expert role labels closely, so they read the cards correctly; they just don't predict picks or results.</li>
+        <li>Read every number as one part of a character's value, not an overall rating. Leaderships, team tactics and card wording the data doesn't hold matter as much.</li>
+      </ul>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Dice and the duel</b></summary>
+      <ul>
+        <li>Dice: 8 faces (Core Rulebook). Attack success: critical, wild or hit (4 of 8). Defence success: critical, wild or block (3 of 8). Each critical adds a die, once per roll. Triggers with two icons, such as [wild][hit], need one of each.</li>
+        <li>Every card's superpower and attack text was coded into rules the duel can play: rerolls, blanks or failures counting, wilds counting double, extra defence dice, damage reduction, healing, Power gains, attack boosts, Pierce, bonus attacks, extra attacks bought with Power and doubled critical dice. Rules that cost Power are paid from its own Power.</li>
+        <li>The duel: 10,000 games per card and attack type. A plain 6-dice attacker hits it three times a round: one enemy attacks, it activates, then the other enemy attacks twice. That second attack in a turn is what Taskmaster's Intuitive Pattern Recognition defends against.</li>
+        <li>Range: at its first activation it is in range for two attacks 25 to 75% of the time, set by its reach (mobility plus half its free attack's range). Once it has attacked it stays near a target, so later activations are in range 63 to 88% of the time. Otherwise it moves and attacks once, or twice with Charge or a similar superpower.</li>
+        <li>Enemy conditions: the enemy's attacks leave conditions on it as often as the field inflicts them (about 0.4 an attack, Bleed and Stun most often), each working as the rulebook says (Shock, Incinerate, Hex, Bleed, Stagger, Poison, Stun, Judgment; Root costs it about 1 Power an activation if it has superpowers to pay for; Slowed and out of range, it can't reach its target half the time). Immunities on its card block them. Not in the stats-only figure, so an immunity shows as a gain from card rules.</li>
+        <li>Power: 1 a round and 1 per damage suffered (up to 10), plus anything its card adds. <i>Realistic</i> keeps enough for one spender a round and picks the attack worth most, conditions included; <i>all-in</i> spends everything on defence.</li>
+        <li>Each card's gain over its stats-only duel is applied to the exact stats-only figure, so every number is on one scale.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Toughness</b></summary>
+      <ul>
+        <li>The expected number of 6-dice attacks to knock it out (Healthy then Injured), averaged over Physical, Energy and Mystic.</li>
+        <li><i>Burst</i>: the same with no healing, so what a focused round has to get through. Equal to realistic for characters that don't heal.</li>
+        <li>Close-range defence (Martial Artist and the like) counts for the share of attacks made from within its range: 43% within Range 2, 75% within Range 3. Stealth: attackers must be within Range 3, so half count as within Range 2.</li>
+        <li>Alternate forms: Emma Frost defends as Diamond; Ant-Man and Wasp can pay 1 to defend Tiny; Hood counts as Possessed once damaged; Ms. Marvel shrinks back after the activation she Embiggens in.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Damage and conditions</b></summary>
+      <ul>
+        <li>Damage an activation, against the field's defence for each attack's type (since 8 Dec 2026): each attack rolls against the spread of that defence across every card (Physical and Mystic about 3.4 dice, Energy 3.2); an attack whose type the attacker chooses (Apocalypse, Arnim Zola, Bishop, Darkstar, Doctor Strange Sorcerer Supreme, Elsa Bloodstone, both Green Goblins, Hawkeye, Iron Monger, Nick Fury and the Howling Commandos, Omega Red, Omega Sentinel, Psylocke, Red Skull Master of the World, Rogue, Shang-Chi, Spectrum, Ultron) rolls against each enemy's lowest allowed defence (about 3.0 dice for two types, 2.9 for all three). Before, every attack faced 3 dice. Grunt attacks, counter-attacks and How Can I be of Service? still use 3. <i>Free</i>: its free attack with always-on rules. <i>With Power</i>: the best attack it can afford in the duel, plus damage outside attacks.</li>
+        <li>Beams catch a second enemy half the time; Area attacks (every enemy within their range of the attacker) 30, 50 or 70% of the time for Area 1, 2 or 3. Bonuses for attacking the same target again apply to the second attack. Attack rules that heal it (Cable's Askani'Son) or hurt it (War Machine's Empty the Clip) count.</li>
+        <li>Outside attacks: zone rules, retaliation and counter-attacks, and damage superpowers, each paid from its Power. Rules that need the enemy in range fire half the time.</li>
+        <li>Conditions it inflicts affect the duel: Shock (−1 attack die), Hex (no extra dice from criticals), Stagger (no attack half the time), Incinerate (−1 defence die), Bleed (1 damage each enemy activation). They last two enemy activations. Stun, Poison, Root, Judgment and Slow only count in the Conditions column.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Objectives: Mobility, Extract, Secure</b></summary>
+      <ul>
+        <li>Mobility: Speed (Short 1, Medium 1.5, Long 2) plus its best movement power and half the next, weighted by how freely it can be used. Flight or Wall Crawler adds 0.15. Powers that make it drop tokens don't count.</li>
+        <li>Extract: mobility while carrying a token (no movement tied to attacks), +1 for stealing tokens or making enemies drop them, +0.7 for cheap or ranged interacts, +0.3 for passing tokens, −0.5 for dropping tokens when hurt.</li>
+        <li>Secure: realistic staying power, +0.3 for Size 3 or more, +0.5 for refusing pushes and throws, +1 for counting double or scoring extra VP.</li>
+        <li>A dash means its card can't carry Extract tokens or contest Secure objectives.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Play: Control and Support</b></summary>
+      <ul>
+        <li>Control (percentile): push 1, throw an enemy 1 (+0.5 for Size 4+), place or move an enemy 1, pull 0.5, collide 0.3; skip an enemy's activation 1, drain Power 0.7, cut Power gain 0.5, force rerolls or blunt criticals 0.3, traps 0.3; plus half the conditions it inflicts an activation. From Jarvis Protocol's card tags.</li>
+        <li>Support (points): 1 per superpower whose text helps allies (Leaderships and Bodyguard/Taunt redirects left out), +0.5 each for healing, placing, advancing or rescuing allies, +0.25 each for cleansing, protecting or Mystic-shielding them.</li>
+        <li>Bodyguard and Taunt come straight from the card tags.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><b>Not modelled</b></summary>
+      <ul>
+        <li>Positioning (cover, Can't Catch Me, Stealth keeping long-range attackers away altogether), Leaderships, Team Tactics, and objective play beyond the Extract and Secure scores.</li>
+        <li>Bonuses that need terrain (other than throws) or other characters' Grunts, and token economies other than Mephisto's Devil's Deal, Mister Sinister's Genetic Samples and Bob's Loaded token (Sunspot's Flares, Gladiator's Confidence).</li>
+        <li>Two enemies share the attacks; attacks that add dice from the defender assume Size 2, Threat 4, defence 3, 2 Power.</li>
+        <li>Every card's text was checked against its rule codes on 7 Dec 2026. On 8 Dec both sides of every card were compared (27 cards change when Injured) and the missing Injured-side rules added: Bob's But HOW!?, Hela's Queen of Hel (half the time she has three souls), Squirrel Girl's Guardian Squirrel, M.O.D.O.K. Scientist Supreme passing attacks to an ally (half the time an ally is in range; free when Injured), Loki stopping critical dice, Sentinel Prime MK4's Overloading Power Core, Apocalypse's full immunity, Shadowland Daredevil's Area attack, and Phoenix exploding after three Dark Phoenix activations; Green Goblin's zone and Hela's Death's Embrace are now Healthy-only. Left out on purpose: Gladiator's Confidence tokens, Moon Knight's start-of-activation roll, dice that depend on the defender's conditions (Apocalypse, Widow's Kiss, Red Hulk), and the self-damage on Arnim Zola's and Carnage's +2 dice.</li>
+        <li>Throws (8 Dec 2026, every card read again on Jarvis Protocol): collision damage now counts towards damage (rulebook pp. 14 and 18). Terrain thrown at an enemy deals 3 less its dodge successes; an enemy thrown into terrain or a character suffers 1; self-throws that ignore their own collision damage (Pounce and the like) count as hitting the enemy. 80 superpowers and 67 attack rules on 118 characters, among them Cable's Omega Level Threat, Magneto's Fatal Attraction (a second throw each round at 60% of the first's chance) and the Hulk's Strongest One There Is. How often there is something to throw and someone in its path is a judgment call: terrain within Range 2/3/4 75/85/90% of the time, an enemy in the throw's line at Short/Medium/Long 50/70/85%, a thrown enemy hitting something 35/50/60%; Power is spent only when the throw happens. Damage rises most for Magneto (21st to 54th percentile), M'Baku (24th to 65th), the Hulk (62nd to 88th) and Onslaught (70th to 90th). Throws as control (moving enemies) were already in the Control score.</li>
+        <li>Loadouts (8 Dec 2026): Infinity Gem bearers with each legal gem choice, the 16 Servants characters with each Horsemen card they can take (Death, Famine, Pestilence, War), and Apocalypse with Master of the Horsemen are run as cards of their own and ranked at their own Threat. They aren't rows here; MCP Game Day uses them (the Characters tab has a picker on each card, and a locked Servants roster led by Apocalypse uses its assigned Horsemen). Evolution tokens are a pool apart from Power, spent on the card's superpower and on defence rerolls; how many come in a round is a judgment call (Death 1.3, War 1.6, Pestilence 1.5, Famine 0.8). Biggest gains: Apocalypse's damage 21st to 54th percentile and control 29th to 67th; Colossus with War 8th to 46th for damage; Cable with War 51st to 72nd; Toad with Pestilence 68th to 100th for control. Famine adds no damage, so those loadouts change mostly in mobility, control and toughness.</li>
+        <li>Splash damage (8 Dec 2026, every card searched on Jarvis Protocol): Explosive and the rules like it that damage other characters near the defender or the attacker are counted on one attack each of 25 characters. Each is the chance its roll has the trigger icons times the damage it adds: another enemy within Range 2 of the defender 40% of the time (Range 3: 50%); Explosive Force rules that hit everyone near the attacker also hit the defender (1.4 a trigger). Damage to your own characters isn't counted. Biggest gains: The Blob 14th to 56th percentile, Cassandra Nova 38th to 79th, The Mighty Thor 44th to 62nd, Black Panther 35th to 52nd, Mister Sinister 41st to 57th. Bob's Excessive Violence counts once a game (he starts with a Loaded token), with the 3 damage he then suffers. Left out: Sentinel MK4's Injured Plasma Leak (it hurts itself too).</li>
+        <li>Healing. With three attacks a round, a character that heals on its own turn still outlasts the attacker for a while (Gwenom 11.9 attacks to knock out, 7.7 burst); its burst toughness is the better guide against a determined focus.</li>
+      </ul>
+    </details>
+  </details>
+</div>
+
+<script>
+{
+  const G = ['Inhumans', 'Wakanda', 'Your splashes'];
+  window.IA = {group: 'all', q: '', sort: {key: 'threat', dir: -1}, search: '', aff: ''};
+  const col = (g) => dash.colors[G.indexOf(g)] || 'var(--cds-chart-muted)';
+  // your saved rosters, as Game Day holds them (2 Dec 2026)
+  const ROSTERS = {
+    inhumans: ['black-bolt', 'maximus-the-mad', 'medusa', 'gorgon', 'lockjaw', 'karnak', 'toad', 'ghost-spider', 'ultimate-spider-man', 'blue-marvel'],
+    wakanda: ['black-panther', 'king-tchalla', 'killmonger-usurper', 'killmonger', 'shuri', 'okoye', 'hulkbuster', 'angela', 'ultimate-spider-man', 'omega-sentinel'],
+  };
+  const affMode = () => IA.group.startsWith('aff:');
+  const affName = () => IA.group.slice(4);
+  const inAff = (r) => (r.affiliations || '').split(', ').includes(affName());
+  const fieldMode = () => true;   // every view picks from the whole field (characters)
+  const inGroup = (r) => IA.group.startsWith('roster:') ? ROSTERS[IA.group.slice(7)].includes(r.base_slug || r.slug) : affMode() ? inAff(r) : true;
+  const inPick = (r) => inGroup(r) && (!IA.q || r.name.toLowerCase().includes(IA.q));
+  const quiet = () => IA.group === 'all' && !IA.q;   // nothing narrowed: the scatter highlights your 28
+  const shown = (r) => quiet() ? !!r.group : inPick(r);
+  const colFor = (r) => r.group ? col(r.group) : (dash.colors[3] || dash.colors[0]);
+  const ord = (n) => n + (n % 100 >= 10 && n % 100 <= 20 ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th'));
+  const norm = (r) => Object.assign({}, r, {
+    free_damage_rules: r.damage_free, gain_real_pct: Math.round(100 * (r.tough_real / r.tough_stats - 1)), gain_allin_pct: Math.round(100 * (r.tough_allin / r.tough_stats - 1)),
+    tough_rules_close: r.tough_rules_close ?? r.tough_rules, tough_real_close: r.tough_real_close ?? r.tough_real, tough_allin_close: r.tough_allin_close ?? r.tough_allin,
+    always_on_rule: '', power_rule: ''});
+  const focusBy = () => { const f = dash.data('focus'); return f.status === 'ok' ? new Map(f.data.map((x) => [x.slug, x])) : new Map(); };
+  // rows for the toughness chart and Power table: your 28 (focus), or any search or affiliation from the whole field (characters)
+  const setRows = () => {
+    if (fieldMode()) {
+      const s = dash.data('characters'); if (s.status !== 'ok') return {s};
+      const fb = focusBy(); const rows = s.data.filter(inPick).map((r) => fb.get(r.slug) || norm(r)); return {s, rows, all: rows};
+    }
+    const s = dash.data('focus'); if (s.status !== 'ok') return {s};
+    return {s, rows: s.data.filter(inPick), all: s.data};
+  };
+  const inSet = (r) => {
+    if (!fieldMode()) return inPick(r);
+    const c = dash.data('characters'); if (c.status !== 'ok') return false;
+    const m = c.data.find((x) => x.slug === r.slug); return !!m && inPick(m);
+  };
+
+  dash.calc('summary', {
+    title: 'Headline figures', description: 'Average toughness gain from always-on card rules and with Power spent sensibly, and how many roles should change.',
+    inputs: ['focus'],
+    fn: (focus) => [{avg_gain: Math.round(d3.mean(focus, (r) => r.rules_gain_pct)), avg_real: Math.round(d3.mean(focus, (r) => r.gain_real_pct)),
+      changes: focus.filter((r) => /Runner|Thief|Holder|Backline/.test(r.job || '')).length}]
+  });
+
+  const num = (name, field) => dash.draw(name, (el) => {
+    const s = dash.data('summary');
+    if (s.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.textContent = s.status === 'ok' && s.data[0] ? String(s.data[0][field]) : '—';
+  });
+  num('avgGain', 'avg_gain'); num('avgReal', 'avg_real'); num('nChange', 'changes');
+  ['sw0', 'sw1', 'sw2', 'sw3'].forEach((n, i) => dash.draw(n, (el) => { el.style.background = dash.colors[i]; }));
+
+  document.querySelectorAll('.ia-group').forEach((sel) => sel.addEventListener('change', () => {
+    IA.group = sel.value; ['scatter', 'dumbbell', 'powerRows', 'roleRows', 'cards'].forEach((n) => dash.draw(n));
+  }));
+  document.querySelectorAll('#iaFind').forEach((inp) => inp.addEventListener('input', () => {
+    IA.q = inp.value.trim().toLowerCase(); ['scatter', 'dumbbell', 'powerRows', 'roleRows', 'cards'].forEach((n) => dash.draw(n));
+  }));
+  document.querySelectorAll('#iaSearch').forEach((inp) => inp.addEventListener('input', () => { IA.search = inp.value.trim().toLowerCase(); dash.draw('allRows'); dash.draw('allCount'); }));
+  document.querySelectorAll('#iaAll th[data-sort]').forEach((th) => th.addEventListener('click', () => {
+    const k = th.getAttribute('data-sort');
+    IA.sort = {key: k, dir: IA.sort.key === k ? -IA.sort.dir : (k === 'name' || k === 'weakest_to' || k === 'job' || k === 'traits' || k === 'speed' ? 1 : -1)};
+    dash.draw('allRows');
+  }));
+
+  const failed = (el, s, what) => {
+    el.classList.remove('dash-skeleton');
+    if (s.status === 'error') { el.replaceChildren(Object.assign(document.createElement('p'), {className: 'ia-muted', textContent: what + " couldn't load."})); return true; }
+    if (s.status !== 'ok') { el.replaceChildren(document.createTextNode('—')); return true; }
+    return false;
+  };
+
+  function tipFor(el) {
+    let t = el.querySelector('.ia-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'ia-tip'; t.hidden = true; el.appendChild(t); }
+    return t;
+  }
+  function showTip(el, tip, ev, lines) {
+    const [title, ...rest] = lines;
+    tip.replaceChildren(Object.assign(document.createElement('b'), {textContent: title}), ...rest.map((l) => Object.assign(document.createElement('div'), {textContent: l})));
+    tip.hidden = false;
+    const b = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+    if (x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
+    if (y + h > b.height) y = Math.max(0, ev.clientY - b.top - h - 12);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+
+  // 1. Scatter: toughness percentile against spender percentile
+  dash.draw('scatter', (el) => {
+    const s = dash.data('characters');
+    if (s.status === 'loading') return;
+    if (failed(el, s, 'The character data')) return;
+    const W = el.clientWidth || 600, H = Math.max(360, Math.min(520, W * 0.75));
+    const m = {t: 16, r: 16, b: 40, l: 44};
+    const x = d3.scaleLinear([0, 100], [m.l, W - m.r]), y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+    el.querySelectorAll('svg').forEach((n) => n.remove());
+    const svg = d3.select(el).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Scatter of every character: toughness percentile against damage percentile among same-Threat characters, with rules and Power, Inhumans, Wakanda and splash characters highlighted');
+    const tip = tipFor(el);
+    svg.append('g').attr('class', 'ia-grid').selectAll('line').data([25, 50, 75]).join('line')
+      .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', m.t).attr('y2', H - m.b).style('stroke-dasharray', (v) => v === 50 ? null : '2 3');
+    svg.append('g').attr('class', 'ia-grid').selectAll('line').data([25, 50, 75]).join('line')
+      .attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).attr('x1', m.l).attr('x2', W - m.r).style('stroke-dasharray', (v) => v === 50 ? null : '2 3');
+    svg.append('g').attr('class', 'ia-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 5).tickSize(3));
+    svg.append('g').attr('class', 'ia-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(3));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('Damage an activation →');
+    svg.append('text').attr('x', m.l + 4).attr('y', m.t + 2).attr('dy', '0.7em').text('↑ Toughness');
+    const q = [['Tough, hits hard', W - m.r - 4, m.t + 14, 'end'], ['Tough, light damage', m.l + 4, m.t + 26, 'start'], ['Fragile, hits hard', W - m.r - 4, H - m.b - 6, 'end'], ['Fragile, light damage', m.l + 4, H - m.b - 6, 'start']];
+    svg.append('g').selectAll('text').data(q).join('text').attr('x', (d) => d[1]).attr('y', (d) => d[2]).attr('text-anchor', (d) => d[3]).style('opacity', 0.7).text((d) => d[0]);
+    const rows = s.data;
+    const jit = (r) => ((r.slug.length * 37) % 7 - 3) * 0.35;
+    const others = rows.filter((r) => !shown(r));
+    const mine = rows.filter(shown);
+    const dot = (sel, rad) => sel.attr('cx', (r) => x(r.damage_real_pct) + jit(r)).attr('cy', (r) => y(r.tough_real_pct) - jit(r)).attr('r', rad)
+      .on('pointermove', (ev, r) => showTip(el, tip, ev, [r.name + ' (Threat ' + r.threat + ')', 'Toughness: ' + r.tough_real + ' attacks to knock out, ' + ord(r.tough_real_pct) + ' percentile (stats only: ' + ord(r.tough_stats_pct) + ')', ...(r.heals ? ['Burst, before healing: ' + r.tough_burst + ' attacks to knock out, ' + ord(r.tough_burst_pct) + ' percentile'] : []), 'Damage an activation: ' + r.damage_real.toFixed(1) + ', ' + ord(r.damage_real_pct) + ' percentile', ...(r.inflicts ? ['Inflicts ' + r.inflicts + (r.conds_real ? ' (' + r.conds_real.toFixed(1) + ' an activation)' : '')] : []), 'Job: ' + r.job + (r.traits ? ' · ' + r.traits : '')]))
+      .on('pointerleave', () => { tip.hidden = true; });
+    dot(svg.append('g').attr('class', 'ia-dots').selectAll('circle').data(others).join('circle').style('fill', 'var(--cds-chart-muted)').style('opacity', 0.45), 3);
+    dot(svg.append('g').attr('class', 'ia-dots').selectAll('circle').data(mine).join('circle').style('fill', (r) => colFor(r)).style('stroke', 'var(--color-bg)').style('stroke-width', 1), 5.5);
+    // labels with simple collision avoidance
+    const placed = [];
+    svg.selectAll('text').each(function () {   // keep clear of axis titles, ticks and quadrant notes
+      try { const bb = this.getBBox(); if (bb.width) placed.push([bb.x - 2, bb.y - 1, bb.x + bb.width + 2, bb.y + bb.height + 1]); } catch (e) { /* not rendered */ }
+    });
+    const lab = svg.insert('g', 'g.ia-dots');   // labels drawn under the dots, so every dot can be pointed at
+    mine.slice().sort((a, b) => b.tough_real_pct - a.tough_real_pct).forEach((r) => {
+      const cx = x(r.damage_real_pct) + jit(r), cy = y(r.tough_real_pct) - jit(r);
+      const t = lab.append('text').attr('class', 'ia-lab').text(r.name.replace(/, .*/, ''));
+      const w = t.node().getComputedTextLength() || r.name.length * 6, h = 12;
+      const tries = [[cx + 8, cy + 4, 'start'], [cx - 8, cy + 4, 'end'], [cx + 8, cy + 15, 'start'], [cx - 8, cy - 7, 'end'], [cx + 8, cy - 7, 'start'], [cx - 8, cy + 15, 'end']];
+      const ok = tries.find(([tx, ty, an]) => {
+        const x0 = an === 'start' ? tx : tx - w, box = [x0 - 1, ty - h + 1, x0 + w + 1, ty + 3];
+        if (box[0] < 0 || box[2] > W) return false;
+        return !placed.some((p) => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1]);
+      });
+      if (!ok) { t.remove(); return; }
+      const [tx, ty, an] = ok; const x0 = an === 'start' ? tx : tx - w;
+      placed.push([x0, ty - h + 2, x0 + w, ty + 2]);
+      t.attr('x', tx).attr('y', ty).attr('text-anchor', an);
+    });
+  });
+
+  // 2. Dumbbell: stats only -> always-on -> realistic -> all-in
+  dash.draw('dumbbell', (el) => {
+    const set = setRows(), s = set.s;
+    if (s.status === 'loading') return;
+    if (failed(el, s, 'The roster data')) return;
+    const rows = set.rows.slice().sort((a, b) => b.tough_real - a.tough_real);
+    const W = el.clientWidth || 600, rowH = 24, narrow = W < 480, m = {t: 8, r: narrow ? 56 : 84, b: 30, l: narrow ? 104 : 150};
+    const H = m.t + m.b + rows.length * rowH;
+    const top = (r) => Math.max(r.tough_allin, r.tough_allin_close, r.tough_real_close);
+    const x = d3.scaleLinear([0, (d3.max(set.all, top) || 1) * 1.04], [m.l, W - m.r]);
+    const yb = d3.scaleBand(rows.map((r) => r.slug), [m.t, H - m.b]).padding(0.3);
+    el.querySelectorAll('svg').forEach((n) => n.remove());
+    const svg = d3.select(el).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'For each character, expected attacks to knock out from stats alone, with always-on card rules, with Power spent realistically and with all Power on defence');
+    const tip = tipFor(el);
+    svg.append('g').attr('class', 'ia-grid').selectAll('line').data(x.ticks(5)).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', m.t).attr('y2', H - m.b);
+    svg.append('g').attr('class', 'ia-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickSize(3));
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${yb(r.slug) + yb.bandwidth() / 2})`);
+    g.append('text').attr('x', m.l - 8).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'ia-lab')
+      .text((r) => { const n = r.name.replace(/, .*/, ''); return narrow && n.length > 15 ? n.slice(0, 14) + '…' : n; });
+    g.append('line').attr('x1', (r) => x(r.tough_stats)).attr('x2', (r) => x(top(r))).style('stroke', (r) => colFor(r)).style('stroke-width', 2).style('opacity', 0.45);
+    g.append('circle').attr('cx', (r) => x(r.tough_stats)).attr('r', 4).style('fill', 'var(--color-bg)').style('stroke', (r) => colFor(r)).style('stroke-width', 1.5);
+    g.filter((r) => r.tough_rules > r.tough_stats + 0.05).append('circle').attr('cx', (r) => x(r.tough_rules)).attr('r', 3).style('fill', (r) => colFor(r)).style('opacity', 0.7);
+    g.filter((r) => r.tough_allin > r.tough_real + 0.05).append('rect').attr('x', (r) => x(r.tough_allin) - 4.5).attr('y', -4.5).attr('width', 9).attr('height', 9)
+      .attr('transform', (r) => `rotate(45 ${x(r.tough_allin)} 0)`).style('fill', 'var(--color-bg)').style('stroke', (r) => colFor(r)).style('stroke-width', 1.5);
+    g.filter((r) => r.tough_real_close > r.tough_real + 0.05).append('circle').attr('cx', (r) => x(r.tough_real_close)).attr('r', 6.5).style('fill', 'none').style('stroke', (r) => colFor(r)).style('stroke-width', 1.5);
+    g.append('circle').attr('cx', (r) => x(r.tough_real)).attr('r', 5.5).style('fill', (r) => colFor(r)).style('stroke', 'var(--color-bg)').style('stroke-width', 1);
+    g.filter((r) => r.heals && r.tough_burst < r.tough_real - 0.05).append('line').attr('x1', (r) => x(r.tough_burst)).attr('x2', (r) => x(r.tough_burst)).attr('y1', -7).attr('y2', 7)
+      .style('stroke', 'var(--color-fg)').style('stroke-width', 2.5);
+    g.append('text').attr('x', (r) => x(top(r)) + 10).attr('dy', '0.35em')
+      .text((r) => r.gain_allin_pct > r.gain_real_pct + 1 ? '+' + r.gain_real_pct + '% / +' + r.gain_allin_pct + '%' : (r.gain_real_pct > 0 ? '+' + r.gain_real_pct + '%' : ''));
+    g.append('rect').attr('x', m.l).attr('y', -rowH / 2).attr('width', W - m.l - m.r).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => showTip(el, tip, ev, [r.name + ' (Threat ' + r.threat + ')', 'Stats only: ' + r.tough_stats + ' attacks to knock out',
+        'Always-on rules: ' + r.tough_rules + (r.always_on_rule ? ' (' + r.always_on_rule + ')' : ''), 'Realistic: ' + r.tough_real + ' (' + ord(r.tough_real_pct) + ' percentile of Threat ' + r.threat + '), all-in: ' + r.tough_allin,
+        ...(r.tough_real_close > r.tough_real + 0.05 ? ['Close range: ' + r.tough_rules_close + ' / ' + r.tough_real_close + ' / ' + r.tough_allin_close] : []),
+        ...(r.heals ? ['Burst, no healing between activations: ' + r.tough_burst + ' (' + ord(r.tough_burst_pct) + ' percentile)'] : []),
+        ...(r.power_rule ? ['Power rule: ' + r.power_rule] : [])]))
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  // 2b. What Power buys
+  dash.draw('powerRows', (tb) => {
+    const set = setRows();
+    if (set.s.status !== 'ok') { tb.replaceChildren(); return; }
+    const rows = set.rows.slice().sort((a, b) => (b.damage_real - b.free_damage_rules) + (b.tough_real - b.tough_rules) - (a.damage_real - a.free_damage_rules) - (a.tough_real - a.tough_rules));
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.slug;
+      const td = (t, cls) => Object.assign(document.createElement('td'), {textContent: t, className: cls || ''});
+      tr.append(td(r.name), td(r.power_rule || '—'), td(r.tough_rules + ' → ' + r.tough_real + (r.tough_allin > r.tough_real + 0.05 ? ' (' + r.tough_allin + ')' : ''), 'n'),
+        td(ord(r.tough_real_pct) + '', 'n'), td(r.free_damage_rules.toFixed(1) + ' → ' + r.damage_real.toFixed(1), 'n'), td(r.damage_extra ? r.damage_extra.toFixed(1) : '', 'n'), td(ord(r.damage_real_pct) + '', 'n'), td(r.spender_share + '%', 'n'));
+      return tr;
+    }));
+  });
+
+  // 3. Role table
+  dash.draw('roleRows', (tb) => {
+    const f = dash.data('focus');
+    if (f.status !== 'ok') { tb.replaceChildren(); return; }
+    let rows;
+    if (fieldMode()) {
+      const c = dash.data('characters');
+      if (c.status !== 'ok') { tb.replaceChildren(); return; }
+      const fb = new Map(f.data.map((x) => [x.slug, x]));
+      rows = c.data.filter(inPick).map((r) => fb.has(r.slug) ? Object.assign({src: 'Read by hand'}, fb.get(r.slug))
+        : {slug: r.slug, name: r.name, threat: r.threat, roles_now: r.roles, job: r.job, traits: r.traits, verdict: r.job_why, src: 'From the numbers'});
+    } else rows = f.data.filter(inPick).map((r) => Object.assign({src: 'Read by hand'}, r));
+    rows.sort((a, b) => (a.job || '').localeCompare(b.job || '') || a.name.localeCompare(b.name));
+    if (!rows.length) {
+      const tr = document.createElement('tr');
+      tr.append(Object.assign(document.createElement('td'), {colSpan: 7, className: 'ia-muted', textContent: 'No characters match.'}));
+      tb.replaceChildren(tr); return;
+    }
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.slug;
+      const td = (t, cls) => Object.assign(document.createElement('td'), {textContent: t, className: cls || ''});
+      tr.append(td(r.name), td(String(r.threat), 'n'), td(r.roles_now), td(r.job || ''), td(r.traits || ''), td(r.verdict), td(r.src));
+      return tr;
+    }));
+  });
+
+  // 4. Profile cards
+  dash.draw('cards', (el) => {
+    const s = dash.data('focus');
+    if (s.status === 'loading') return;
+    if (failed(el, s, 'The roster profiles')) return;
+    const rows = s.data.filter(inSet).slice().sort((a, b) => G.indexOf(a.group) - G.indexOf(b.group) || b.threat - a.threat || a.name.localeCompare(b.name));
+    if (!rows.length) { el.replaceChildren(Object.assign(document.createElement('p'), {className: 'ia-muted', textContent: 'None of your 28 match: profiles are written for them only.'})); return; }
+    el.replaceChildren(...rows.map((r) => {
+      const c = document.createElement('article'); c.className = 'ia-card'; c.id = 'p-' + r.slug;
+      c.style.borderTop = '3px solid ' + colFor(r);
+      const h = document.createElement('h3'); h.textContent = r.name + ' · Threat ' + r.threat;
+      const sub = Object.assign(document.createElement('div'), {className: 'ia-muted', textContent: r.group + ' · ' + r.job + (r.traits ? ' · ' + r.traits : '')});
+      const dl = document.createElement('dl');
+      [['Strengths', 'strengths'], ['Weaknesses', 'weaknesses'], ['Numbers', null], ['Power rule', 'power_rule']].forEach(([k, f]) => {
+        const dd = document.createElement('dd');
+        dd.textContent = f ? r[f] : r.tough_stats + ' attacks to knock out on stats, ' + r.tough_rules + ' with always-on rules, ' + r.tough_real + ' spending Power realistically'
+          + (r.tough_allin > r.tough_real + 0.05 ? ', ' + r.tough_allin + ' all-in' : '') + (r.tough_real_close > r.tough_real + 0.05 ? ' (' + r.tough_real_close + ' realistic at close range)' : '')
+          + '. Damage an activation: ' + r.free_damage_rules.toFixed(1) + ' free, ' + r.damage_real.toFixed(1) + ' spending Power' + (r.damage_extra ? ' (' + r.damage_extra.toFixed(1) + ' of it outside attacks)' : '') + '. Among Threat ' + r.threat + 's: '
+          + ord(r.tough_stats_pct) + ' percentile for toughness on stats, ' + ord(r.tough_real_pct) + ' with rules and Power, ' + ord(r.damage_real_pct) + ' for damage.'
+          + (r.inflicts ? ' Inflicts ' + r.inflicts + (r.conds_real ? ', ' + r.conds_real.toFixed(1) + ' conditions an activation.' : '.') : '');
+        dl.append(Object.assign(document.createElement('dt'), {textContent: k}), dd);
+      });
+      c.append(h, sub, dl);
+      return c;
+    }));
+  });
+
+  // Show menu: every affiliation in the field
+  dash.draw('affOpts', (og) => {
+    const s = dash.data('characters'); const set = new Set();
+    (s.status === 'ok' ? s.data : []).forEach((r) => r.affiliations.split(', ').forEach((a) => a && set.add(a)));
+    og.replaceChildren(...[...set].sort().map((a) => new Option(a, 'aff:' + a)));
+    const sel = og.closest('select'); if (sel) sel.value = IA.group;
+  });
+
+  // 5. All characters
+  dash.draw('affs', (sel) => {
+    const s = dash.data('characters');
+    const set = new Set();
+    (s.status === 'ok' ? s.data : []).forEach((r) => r.affiliations.split(', ').forEach((a) => a && set.add(a)));
+    sel.replaceChildren(new Option('All affiliations', ''), ...[...set].sort().map((a) => new Option(a, a)));
+    sel.value = IA.aff;
+    sel.onchange = () => { IA.aff = sel.value; dash.draw('allRows'); dash.draw('allCount'); };
+  });
+  const allFiltered = (rows) => rows.filter((r) => (!IA.aff || r.affiliations.split(', ').includes(IA.aff)) && (!IA.search || r.name.toLowerCase().includes(IA.search)));
+  dash.draw('allCount', (el) => {
+    const s = dash.data('characters');
+    el.textContent = s.status === 'ok' ? allFiltered(s.data).length + ' shown' : '';
+  });
+  dash.draw('allRows', (tb) => {
+    const s = dash.data('characters');
+    if (s.status !== 'ok') { tb.replaceChildren(); return; }
+    const {key, dir} = IA.sort;
+    const rows = allFiltered(s.data).sort((a, b) => {
+      const av = a[key], bv = b[key];
+      const c = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv));
+      return dir * c || a.name.localeCompare(b.name);
+    });
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.slug;
+      const td = (t, n) => Object.assign(document.createElement('td'), {textContent: t, className: n ? 'n' : ''});
+      const f1 = (v) => v.toFixed(1);
+      tr.append(td(r.name), td(r.threat, 1), td(r.physical, 1), td(r.energy, 1), td(r.mystic, 1), td(r.stamina_total, 1),
+        td(f1(r.tough_stats), 1), td(f1(r.tough_rules), 1), td(f1(r.tough_real), 1), td(f1(r.tough_allin), 1), td(r.tough_real_pct, 1), td(r.heals ? r.tough_burst_pct + ' (' + f1(r.tough_burst) + ')' : r.tough_burst_pct, 1), td(r.weakest_to),
+        td(f1(r.damage_free), 1), td(f1(r.damage_real), 1), td(r.damage_real_pct, 1), td(r.conds_real ? f1(r.conds_real) : '', 1), td(r.speed), td(r.mobility_pct, 1), td(r.obj_extract_pct ?? '—', 1), td(r.obj_secure_pct ?? '—', 1), td(r.control_pct, 1), td(r.support ? String(r.support) : '', 1), td(r.job), td(r.traits));
+      const tt = [r.inflicts ? 'Inflicts ' + r.inflicts : '', r.obj_tricks ? 'Objectives: ' + r.obj_tricks : ''].filter(Boolean).join(' · ');
+      if (tt) tr.title = tt;
+      if (r.group) tr.style.boxShadow = 'inset 3px 0 0 ' + colFor(r);
+      return tr;
+    }));
+  });
+}
+</script>

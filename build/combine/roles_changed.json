@@ -1,0 +1,787 @@
+[
+[
+"Abomination",
+"Brawler",
+"Brawler, Control"
+],
+[
+"Adam Warlock",
+"Tank, Damage Dealer, Support",
+"Tank (weak), Damage Dealer (weak), Support"
+],
+[
+"Agent Venom",
+"Damage Dealer",
+"Damage Dealer, Extract Runner"
+],
+[
+"Ancient One",
+"Brawler",
+"Brawler, Tank, Extract Runner"
+],
+[
+"Angel",
+"Extract Runner, Support (weak)",
+"Extract Runner (weak), Support (weak), Control"
+],
+[
+"Apocalypse",
+"Brawler, Support",
+"Brawler, Support, Tank"
+],
+[
+"Arnim Zola",
+"Backpoint Sitter, Support",
+"Backpoint Sitter, Support, Tank"
+],
+[
+"Avalanche",
+"Control, Secure Specialist (weak)",
+"Control, Secure Specialist (weak), Zone Denier"
+],
+[
+"Baron Helmut Zemo",
+"Support, Damage Dealer",
+"Support, Damage Dealer, Extract Runner"
+],
+[
+"Baron Strucker",
+"Support",
+"Support, Sustainer"
+],
+[
+"Baron Zemo",
+"Damage Dealer, Extract Runner, Support",
+"Damage Dealer, Extract Runner, Support, Retaliator"
+],
+[
+"Bastion",
+"Backpoint Sitter, Control, Support",
+"Backpoint Sitter, Control, Support, Durable"
+],
+[
+"Beast",
+"Extract Runner, Secure Specialist",
+"Extract Runner (weak), Secure Specialist (weak), Control"
+],
+[
+"Beta Ray Bill",
+"Tank, Extract Runner, Secure Specialist",
+"Tank, Extract Runner (weak), Secure Specialist"
+],
+[
+"Bishop",
+"Damage Dealer, Secure Specialist",
+"Damage Dealer, Secure Specialist (weak), Control"
+],
+[
+"Black Bolt",
+"Bodyguard, Damage Dealer",
+"Bodyguard, Damage Dealer (weak), Tank"
+],
+[
+"Blackheart, Son of Mephisto",
+"Brawler, Control",
+"Brawler (weak), Control"
+],
+[
+"Black Panther",
+"Damage Dealer, Secure Specialist, Extract Runner",
+"Damage Dealer (weak), Secure Specialist, Extract Runner"
+],
+[
+"Black Swan",
+"Damage Dealer",
+"Damage Dealer (weak), Tank, Control"
+],
+[
+"Black Widow",
+"Extract Runner",
+"Extract Runner, Retaliator"
+],
+[
+"Black Widow, Agent of S.H.I.E.L.D.",
+"Damage Dealer",
+"Damage Dealer, Secure Specialist, Retaliator"
+],
+[
+"Bullseye",
+"Backpoint Sitter (weak), Damage Dealer",
+"Backpoint Sitter (weak), Damage Dealer, Retaliator"
+],
+[
+"Cable",
+"Damage Dealer, Support (weak)",
+"Damage Dealer (weak), Support (weak)"
+],
+[
+"Captain America, First Avenger",
+"Brawler",
+"Brawler, Tank"
+],
+[
+"Captain Marvel",
+"Damage Dealer, Backpoint Sitter, Secure Specialist",
+"Damage Dealer (weak), Backpoint Sitter, Secure Specialist"
+],
+[
+"Carnage",
+"Brawler",
+"Brawler, Damage Dealer"
+],
+[
+"Cassandra Nova",
+"Control",
+"Control, Zone Denier"
+],
+[
+"Colossus",
+"Taunt, Tank, Secure Specialist",
+"Taunt, Tank, Secure Specialist, Control"
+],
+[
+"Corvus Glaive",
+"Damage Dealer",
+"Damage Dealer (weak)"
+],
+[
+"Crossbones",
+"Secure Specialist",
+"Secure Specialist (weak)"
+],
+[
+"Crystal",
+"Control, Damage Dealer",
+"Control, Damage Dealer, Extract Runner, Backpoint Sitter"
+],
+[
+"Cyclops",
+"Backpoint Sitter, Control, Support",
+"Backpoint Sitter (weak), Control, Support, Retaliator"
+],
+[
+"Daredevil",
+"Brawler, Extract Runner",
+"Brawler, Extract Runner, Retaliator"
+],
+[
+"Deadpool",
+"Damage Dealer",
+"Damage Dealer, Extract Runner, Sustainer"
+],
+[
+"Doctor Strange",
+"Support, Secure Specialist",
+"Support, Secure Specialist, Sustainer"
+],
+[
+"Doctor Strange, Sorcerer Supreme",
+"Damage Dealer, Control, Support",
+"Damage Dealer, Control, Support, Durable"
+],
+[
+"Doctor Voodoo",
+"Extract Runner, Extract Stealer, Control",
+"Extract Runner (weak), Extract Stealer, Control"
+],
+[
+"Domino",
+"Damage Dealer",
+"Damage Dealer (weak), Durable"
+],
+[
+"Dormammu",
+"Brawler, Control",
+"Brawler, Control, Tank"
+],
+[
+"Dracula",
+"Brawler",
+"Brawler, Damage Dealer, Retaliator"
+],
+[
+"Drax the Destroyer",
+"Tank, Secure Specialist",
+"Tank, Secure Specialist, Control"
+],
+[
+"Ebony Maw",
+"Damage Dealer, Backpoint Sitter, Control",
+"Damage Dealer (weak), Backpoint Sitter, Control"
+],
+[
+"Echo",
+"Extract Runner, Damage Dealer (weak)",
+"Extract Runner, Damage Dealer (weak), Durable"
+],
+[
+"Electro",
+"Damage Dealer, Control (weak)",
+"Damage Dealer (weak), Control (weak), Zone Denier, Retaliator"
+],
+[
+"Elektra",
+"Damage Dealer, Grunt Parent",
+"Damage Dealer, Grunt Parent, Retaliator"
+],
+[
+"Elsa Bloodstone",
+"Backpoint Sitter, Damage Dealer, Control",
+"Backpoint Sitter, Damage Dealer (weak), Control (weak)"
+],
+[
+"Emma Frost",
+"Backpoint Sitter, Damage Dealer, Control",
+"Backpoint Sitter, Damage Dealer (weak), Control, Tank"
+],
+[
+"Enchantress",
+"Secure Specialist, Control, Extract Stealer",
+"Secure Specialist (weak), Control, Extract Stealer"
+],
+[
+"Exodus",
+"Brawler, Control (weak), Support (weak)",
+"Brawler, Control (weak), Support (weak), Sustainer"
+],
+[
+"Frankenstein’s Monster",
+"Brawler",
+"Brawler, Control, Sustainer"
+],
+[
+"Gambit",
+"Damage Dealer",
+"Damage Dealer, Retaliator"
+],
+[
+"Gamora",
+"Damage Dealer, Extract Runner",
+"Damage Dealer, Extract Runner, Retaliator"
+],
+[
+"Ghost Rider",
+"Brawler, Control",
+"Brawler (weak), Control (weak)"
+],
+[
+"Ghost-Spider",
+"Backpoint Sitter, Control, Support",
+"Backpoint Sitter (weak), Control, Support, Extract Runner"
+],
+[
+"Gorgon",
+"Brawler, Taunt",
+"Brawler, Taunt, Damage Dealer"
+],
+[
+"Green Goblin",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter (weak), Damage Dealer (weak), Zone Denier"
+],
+[
+"Groot",
+"Tank, Control",
+"Tank, Control, Sustainer"
+],
+[
+"Gwenom",
+"Secure Specialist, Brawler",
+"Secure Specialist, Brawler, Extract Runner, Sustainer"
+],
+[
+"Gwenpool",
+"Brawler",
+"Brawler, Tank"
+],
+[
+"Havok",
+"Damage Dealer, Backpoint Sitter",
+"Damage Dealer, Backpoint Sitter (weak), Extract Runner"
+],
+[
+"Hawkeye",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter (weak), Damage Dealer, Extract Runner, Retaliator"
+],
+[
+"Heimdall, The All-Seeing",
+"Support, Control",
+"Support, Control, Zone Denier"
+],
+[
+"Hela, Queen of Hel",
+"Damage Dealer",
+"Damage Dealer (weak)"
+],
+[
+"Honey Badger",
+"Taunt, Control",
+"Taunt, Control, Damage Dealer, Sustainer"
+],
+[
+"Hood",
+"Damage Dealer, Support",
+"Damage Dealer, Support, Durable"
+],
+[
+"Hulk",
+"Brawler, Control",
+"Brawler, Control, Damage Dealer"
+],
+[
+"Iceman",
+"Support, Control",
+"Support, Control, Zone Denier"
+],
+[
+"Iron Man",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter, Damage Dealer (weak), Durable"
+],
+[
+"Jack O'Lantern",
+"Control, Extract Runner",
+"Control, Extract Runner, Damage Dealer, Zone Denier"
+],
+[
+"Jean Grey",
+"Support, Damage Dealer",
+"Support, Damage Dealer (weak), Control"
+],
+[
+"Kang the Conqueror",
+"Damage Dealer, Control",
+"Damage Dealer (weak), Control (weak)"
+],
+[
+"Killmonger, Usurper",
+"Brawler",
+"Brawler, Damage Dealer, Extract Runner, Retaliator"
+],
+[
+"King Black Bolt",
+"Brawler, Support (weak)",
+"Brawler, Support (weak), Damage Dealer"
+],
+[
+"Kingpin",
+"Tank, Control",
+"Control, Secure Specialist"
+],
+[
+"King T’Challa",
+"Damage Dealer, Brawler",
+"Damage Dealer, Brawler, Retaliator"
+],
+[
+"Klaw",
+"Brawler, Control",
+"Brawler (weak), Control"
+],
+[
+"Lizard",
+"Extract Runner, Tank, Secure Specialist",
+"Extract Runner (weak), Tank, Secure Specialist, Control"
+],
+[
+"Logan, the Wolverine",
+"Brawler",
+"Brawler, Damage Dealer, Sustainer"
+],
+[
+"Loki, Prince of Lies",
+"Control, Tank, Support",
+"Control (weak), Tank, Support, Retaliator"
+],
+[
+"Magik",
+"Damage Dealer",
+"Damage Dealer (weak)"
+],
+[
+"Magneto",
+"Brawler",
+"Brawler (weak)"
+],
+[
+"Malekith The Accursed",
+"Brawler",
+"Brawler, Damage Dealer"
+],
+[
+"Man-Thing",
+"Tank, Support",
+"Tank (weak), Support, Control, Sustainer"
+],
+[
+"Maximus the Mad",
+"Control, Support",
+"Control, Support (weak)"
+],
+[
+"Medusa",
+"Support, Damage Dealer",
+"Support, Damage Dealer, Control"
+],
+[
+"Mephisto, Lord of Temptation",
+"Brawler",
+"Brawler (weak)"
+],
+[
+"M.O.D.O.K.",
+"Damage Dealer, Control",
+"Damage Dealer (weak), Control"
+],
+[
+"M.O.D.O.K. Scientist Supreme",
+"Backpoint Sitter, Control",
+"Backpoint Sitter, Control, Tank"
+],
+[
+"Moondragon",
+"Support, Control",
+"Support, Control, Tank"
+],
+[
+"Moon Knight",
+"Backpoint Sitter, Extract Runner (weak)",
+"Backpoint Sitter (weak), Extract Runner (weak)"
+],
+[
+"Ms. Marvel",
+"Damage Dealer, Control",
+"Damage Dealer (weak), Control"
+],
+[
+"Multiple Man",
+"Grunt Parent, Secure Specialist",
+"Grunt Parent, Secure Specialist (weak), Pay to Flip Specialist"
+],
+[
+"Mysterio",
+"Control, Secure Specialist",
+"Control, Secure Specialist, Zone Denier"
+],
+[
+"Mystique",
+"Extract Runner",
+"Extract Runner, Pay to Flip Specialist"
+],
+[
+"Namor, the Sub-Mariner",
+"Extract Runner, Extract Stealer, Secure Specialist",
+"Extract Runner, Extract Stealer, Secure Specialist (weak), Pay to Flip Specialist"
+],
+[
+"Nebula",
+"Damage Dealer",
+"Damage Dealer (weak), Tank"
+],
+[
+"Nick Fury",
+"Grunt Parent, Damage Dealer",
+"Grunt Parent, Damage Dealer, Secure Specialist"
+],
+[
+"Nick Fury Sr. & The Howling Commandos",
+"Backpoint Sitter, Damage Dealer, Support",
+"Backpoint Sitter (weak), Damage Dealer, Support"
+],
+[
+"Nightcrawler",
+"Damage Dealer, Extract Runner",
+"Damage Dealer (weak), Extract Runner"
+],
+[
+"Nimrod, the Hunter",
+"Tank, Brawler",
+"Tank, Brawler, Sustainer"
+],
+[
+"N’Kantu, the Living Mummy",
+"Tank, Backpoint Sitter",
+"Tank, Backpoint Sitter (weak)"
+],
+[
+"Nova",
+"Brawler, Control, Secure Specialist",
+"Brawler, Control, Secure Specialist, Damage Dealer"
+],
+[
+"Okoye",
+"Bodyguard",
+"Bodyguard, Tank"
+],
+[
+"Omega Sentinel",
+"Extract Runner, Secure Specialist, Pay to Flip Specialist",
+"Extract Runner, Secure Specialist (weak), Pay to Flip Specialist"
+],
+[
+"Prowler",
+"Extract Runner, Pay to Flip Specialist, Brawler",
+"Extract Runner, Pay to Flip Specialist, Brawler, Damage Dealer"
+],
+[
+"Proxima Midnight",
+"Damage Dealer, Extract Runner",
+"Damage Dealer, Extract Runner, Durable, Retaliator"
+],
+[
+"Psylocke",
+"Damage Dealer",
+"Damage Dealer (weak), Extract Runner"
+],
+[
+"Punisher",
+"Damage Dealer",
+"Damage Dealer, Extract Runner"
+],
+[
+"Pyro",
+"Control",
+"Control, Damage Dealer"
+],
+[
+"Quasar",
+"Tank, Brawler",
+"Tank, Brawler, Damage Dealer"
+],
+[
+"Red Skull",
+"Backpoint Sitter, Support",
+"Backpoint Sitter (weak), Support, Control"
+],
+[
+"Red Skull, Master of the World",
+"Damage Dealer, Control, Support",
+"Damage Dealer (weak), Control, Support"
+],
+[
+"Rescue",
+"Support, Backpoint Sitter",
+"Support, Backpoint Sitter, Durable, Extract Runner"
+],
+[
+"Rhino",
+"Tank, Brawler, Extract Runner (weak)",
+"Brawler, Extract Runner (weak)"
+],
+[
+"Rocket Raccoon",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter (weak), Damage Dealer, Control, Zone Denier"
+],
+[
+"Ronan the Accuser",
+"Brawler",
+"Brawler, Control"
+],
+[
+"Sabretooth",
+"Extract Runner, Brawler",
+"Extract Runner, Brawler, Damage Dealer, Retaliator"
+],
+[
+"Sabretooth, Apex Predator",
+"Brawler, Secure Specialist",
+"Brawler, Secure Specialist, Sustainer"
+],
+[
+"Sandman",
+"Grunt Parent, Brawler, Control",
+"Grunt Parent, Brawler, Control, Sustainer"
+],
+[
+"Scarlet Spider",
+"Secure Specialist, Control",
+"Secure Specialist (weak), Control"
+],
+[
+"Sensational She-Hulk",
+"Brawler, Tank",
+"Brawler, Tank (weak), Retaliator"
+],
+[
+"Shadow King",
+"Control, Brawler",
+"Control (weak), Brawler (weak), Zone Denier"
+],
+[
+"Shang-Chi",
+"Brawler, Secure Specialist, Control",
+"Brawler, Secure Specialist, Control, Tank"
+],
+[
+"She-Hulk",
+"Brawler, Bodyguard, Control",
+"Brawler, Bodyguard (weak), Control"
+],
+[
+"Shocker",
+"Control",
+"Control, Tank"
+],
+[
+"Shuri",
+"Backpoint Sitter, Control, Support",
+"Backpoint Sitter (weak), Control, Support"
+],
+[
+"Silk",
+"Control, Extract Runner",
+"Control, Extract Runner, Zone Denier"
+],
+[
+"Silver Sable",
+"Backpoint Sitter, Control, Support",
+"Backpoint Sitter (weak), Control, Support"
+],
+[
+"Skurge, The Executioner",
+"Taunt, Damage Dealer",
+"Taunt (weak), Damage Dealer"
+],
+[
+"Spectacular Spider-Man",
+"Secure Specialist, Control",
+"Secure Specialist (weak), Control, Extract Runner"
+],
+[
+"Spider-Man 2099",
+"Brawler",
+"Brawler, Control"
+],
+[
+"Spider-Man Noir",
+"Damage Dealer, Control (weak)",
+"Damage Dealer (weak), Control (weak), Durable"
+],
+[
+"Spider-Woman",
+"Extract Runner, Extract Stealer",
+"Extract Runner, Extract Stealer, Secure Specialist"
+],
+[
+"Star-Lord",
+"Damage Dealer, Backpoint Sitter (weak)",
+"Damage Dealer (weak), Backpoint Sitter (weak)"
+],
+[
+"Steve Rogers, Captain America",
+"Brawler (weak)",
+"Brawler (weak), Extract Runner"
+],
+[
+"Storm",
+"Backpoint Sitter, Control",
+"Backpoint Sitter, Control, Damage Dealer"
+],
+[
+"Sunspot",
+"Damage Dealer, Control",
+"Damage Dealer (weak), Control"
+],
+[
+"Supergiant",
+"Control",
+"Control, Tank, Pay to Flip Specialist"
+],
+[
+"Taskmaster",
+"Backpoint Sitter, Tank",
+"Backpoint Sitter, Tank, Retaliator"
+],
+[
+"Thanos, The Mad Titan",
+"Tank, Brawler (arguably), Control, Support",
+"Tank, Control, Support, Secure Specialist"
+],
+[
+"The Black Widow",
+"Extract Runner",
+"Extract Runner, Durable"
+],
+[
+"The Immortal Hulk",
+"Brawler, Control",
+"Brawler, Control, Tank"
+],
+[
+"The Original Human Torch",
+"Extract Stealer, Control",
+"Extract Stealer, Control (weak), Damage Dealer"
+],
+[
+"Thor, Hero of Midgard",
+"Brawler",
+"Brawler, Retaliator"
+],
+[
+"Tigra",
+"Extract Runner, Brawler, Support (weak)",
+"Extract Runner, Brawler, Support (weak), Retaliator"
+],
+[
+"Ultimate Spider-Man",
+"Extract Runner, Control",
+"Extract Runner, Control, Durable, Retaliator"
+],
+[
+"Venom",
+"Brawler, Secure Specialist, Control",
+"Brawler, Control, Damage Dealer, Retaliator"
+],
+[
+"Viper",
+"Extract Runner",
+"Extract Runner, Retaliator"
+],
+[
+"Vulture",
+"Secure Specialist, Control",
+"Secure Specialist (weak), Control"
+],
+[
+"Warriors Three",
+"Brawler, Secure Specialist (weak)",
+"Brawler, Secure Specialist (weak), Damage Dealer, Retaliator"
+],
+[
+"Wasp",
+"Damage Dealer",
+"Damage Dealer (weak), Extract Runner"
+],
+[
+"Werewolf by Night",
+"Brawler, Secure Specialist, Control",
+"Brawler, Secure Specialist, Control, Damage Dealer"
+],
+[
+"Winter Soldier",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter (weak), Damage Dealer"
+],
+[
+"Winter Soldier, Operative",
+"Backpoint Sitter, Damage Dealer",
+"Backpoint Sitter, Damage Dealer, Zone Denier"
+],
+[
+"Wolverine",
+"Brawler",
+"Brawler, Damage Dealer, Sustainer"
+],
+[
+"Wong",
+"Backpoint Sitter, Support",
+"Support"
+],
+[
+"Yondu",
+"Backpoint Sitter, Damage Dealer, Extract Stealer",
+"Backpoint Sitter (weak), Damage Dealer (weak), Extract Stealer, Retaliator"
+]
+]

@@ -1,0 +1,242 @@
+abomination|Strike/P/2/7/0;Hurl Debris/P/3/5/0;Gamma Bomb/P/3/8/4#I‘m the Strongest There Is!/a/3;Radiation Zone/a/3;Gamma Mutated Hide/i/;Irradiated Strength/i/;Immunity [Poison]/i/|###||
+adam-warlock|Karmic Blast/E/3/6/0;Quantum Bolt/M/4/9/5#Universal Translation/a/2;Cosmic Energy Construct/r/2;Chronokinesis/r/4;Being of Immeasurable Power/i/;Flight, Gem Bearer [Bonded Soul, Mind, Power, Reality, Space, Time], Peerless/i/|###||
+agent-venom|Klyntar Firepower/P/4/5/0;Incendiary Grenade/E/3/5/1;Symbiote Special Forces/P/B3/7/4#Symbiote Web Swing/a/2;Project Rebirth 2.0/a/1;All-Star Quarterback/a/3;Symbiotic Instincts/i/;Wallcrawler/i/|###||
+amazing-spider-man|Spider Strike/P/3/5/0;Whatever a Spider Can/P/2/8/4#Friendly Neighborhood Spider-Team (Affiliation: Web Warriors)/l/;Web Swing/a/2;Witty Banter/r/1;Mastered Spider-Sense/i/;Wall Crawler/i/|###||
+ancient-one|Shards of the Seraphim/M/2/5/0;Fangs of Farallah/M/3/4/0;Astral Strike/M/2/8/4#Mists of Hoggoth/a/2;Winds of Watoomb/r/3;Keeper of the Eye of Agamotto/i/;Martial Artist/i/|###||
+angel|Flyby/P/B3/4/0;Avenging Angel/P/3/7/3#Air Lift/r/2;Hostile Takeover/r/2;Healing Factor [1], Flight/i/|###||
+angela|Xiphos, the Sword of the Stars/P/2/6/0;Blades of Ichor/E/4/5/0;Heven‘s Wrath/P/3/5/4#Odinsdottir‘s Might/a/2;Angelic Assassin/r/2;Asgardian/i/;Living Ribbons/i/;Flight/i/|###||
+ant-man|Pym Particle Punch/P/2/4/0;Bullet Ant Barrage/P/B3/7/4#Change Size/a/1;Pym Particle Control/r/1|###|Ant-Sized Uppercut/P/1/6/0#Change Size/a/1;Hitch a Ride/a/0;Stealth/i/;Tiny Superhero/i/|ant-man-second-form
+apocalypse|Biomorphic Arsenal/P/3/7/0;En Sabah Nur's Judgment/E/2/8/3#Apocalypse's Horsemen (Affiliation: Servants of the Apocalypse)/l/;Celestial Technology/r/4;You Will be Remade Through Me/r/1;Only the Strong Remain/i/;Immunity [Bleed, Incinerate, Stun], Peerless/i/|#Immunity [Special Conditions], Peerless/i/##Immunity [Bleed, Incinerate, Stun], Peerless/i/||
+archangel|Razor Wing Strike/P/3/5/0;Avatar of Death/P/3/7/3#Charge/a/2;Wing Shield/r/2;Chosen of Apocalypse/i/;Flight/i/|###||
+arnim-zola|Prototype Weapons/P/4/4/0;Focused Esp Box Blast/E/3/6/2#Experimental Enhancements/a/3;Hydra Engineering/r/100;Scientific Hubris/i/;Immunity [Bleed, Poison]/i/|###||
+avalanche|Seismokinesis/P/B3/4/0;Epicenter of Destruction/P/A2/5/3#Landslide/a/2;Beware Falling Debris/r/3|###||
+baron-helmut-zemo|Sword Strike/P/2/5/0;Adhesive X Pistol/P/4/5/0;Coup de Grâce/P/3/7/3#Army of Evil (Affiliation: Hydra)/l/;Quick Step/a/2;Master Duelist/i/;Strategic Genius/i/|###||
+baron-mordo|Staff of the Living Tribunal/M/3/4/0;Bolts of Bishru/M/4/4/0;Rains of Raggadorr/M/4/7/4#Master of the Occult/a/0;Soul Barb/a/2;Ferocity of Cyttorak/r/2;Vaulting Boots of Valtorr/r/2;Flight/i/|###||
+baron-strucker|Plasma Blast/E/3/5/0;The World is Mine/P/2/7/4#Hydra High Council (Affiliation: Hydra)/l/;Deathspore Virus/a/2;Arrogance/r/1;Tactical Insight/r/1;Healing Factor [1]/i/|###||
+baron-zemo|Sword Strike/P/2/5/0;Steel Rush/P/3/6/2#Charge/a/2;Counter-Strike/r/2;Master Swordsman/r/3;Tactical Insight/r/1|###||
+bastion|Disintegration Blast/E/4/5/0;Tolerance is Extinction/E/B4/8/5#Operation Zero Tolerance (Affiliation: Sentinels)/l/;Advanced Teleportation Matrix/a/2;Prime Nano-Virus Reanimation Protocols/r/1;Enhanced Sentinel Cybernetics/i/;Flight/i/|###||
+beast|Acrobatic Strike/P/3/5/0;Animalistic Freestyle/P/2/6/4#Baser Instincts/a/2;Stars and Garters/r/100;Disconcerting, Yet Provocative!/i/;Wall Crawler/i/|###||
+beta-ray-bill|Stormbreaker/P/2/5/0;Summon the Storm/E/4/6/2;Godhunter/E/2/5/3#Immeasurable Strength/a/3;Korbinite Cybernetics/r/1;Honorbound/i/;Blessed by the All-Father/i/;Flight, Immunity [Bleed, Incinerate, Poison]/i/|###||
+bishop|XSE Blaster/E/4/5/0;Return With Interest/P/A2/7/5#Absorbed Energy Conversion/a/3;Mutant Energy Absorption/i/;Overload/i/;Immunity [Incinerate, Poison, Stun]/i/|###||
+black-bolt|Energy Bolt/E/4/6/0;Master Punch/P/3/7/3#King of the Inhumans (Affiliation: Inhumans)/l/;Anti-Graviton Field/r/2;A King Serves His People/r/1;Focus Power/i/;Inhuman/i/;Flight, Immunity [Poison], Peerless/i/|Whisper/E/B4/10/6###A King Serves His People/r/1||
+black-cat|Cat Claws/P/2/4/0;Troublemaker/P/3/6/2#Grappling Hook/a/2;Master Cat Burglar/a/3;Bad Luck/i/;Stealth/i/|###||
+black-dwarf|Axe Strike/P/2/6/0;Brutal End/P/3/8/3#Black Fury/a/3;Enforced Oblivion/a/2;Intimidating Presence/r/2;Invulnerable Skin/i/|###||
+blackheart-son-of-mephisto|Dark Thunder/M/3/6/0;Hellfire Inferno/E/B3/5/1;Armageddon/M/2/8/4#Formed of Darkness/a/3;Feed on Despair/r/2;Sinister Shadow/i/;Infernal Aura/i/;Immunity [Bleed, Incinerate, Poison]/i/|###||
+black-panther|Strike/P/2/5/0;Kinetic Burst/E/2/6/3#King of Wakanda (Affiliation: Wakanda)/l/;Mantle of the Black Panther/a/2;Pounce/a/2;Vibranium Armor/i/|#Vibranium Armor/r/2##Vibranium Armor/i/||
+black-panther-chosen-of-bast|Panther Strike/M/2/5/0;Spirit Predator/M/2/7/4#Pounce/a/2;Insight of the Ancients/r/1;Stealth/i/;Superior Agility/i/;Wallcrawler/i/|###||
+black-swan|Strike/P/2/5/0;Eye Beam/E/3/5/1;Everything Dies/P/2/8/4#Charge/a/2;Midnight Field/r/100;Telepathic Suggestion/r/1;Flight, Gem Bearer [Power]/i/|###||
+black-widow|Strike/E/2/4/0;Pistol/P/3/4/0;Mixed Technique/P/2/4/2#Counter-Strike/r/2;Martial Artist/i/;Stealth/i/|###||
+black-widow-agent-of-shield|Automatic Pistol/P/3/4/0;Tear Gas/P/A2/4/2;Widow‘s Kiss/E/2/6/3#Interrogate/r/3;Parting Shot/r/2;Stealth/i/|###||
+blade|Katana/M/2/5/0;Throwing Glaives/P/4/4/0;Night of the Dhampir/M/3/7/4#Bump in the Night (Affiliation: Midnight Sons)/l/;Half-Blood Physiology/a/1;Supernatural Senses/r/2;Vampiric Immortality/i/|###||
+blue-marvel|Anti-Matter Blast/E/4/6/0;Let Loose/E/A2/8/5#Time‘s Up/a/3;Anti-Matter Barrier/r/3;Hyper Cosmic Awareness/i/;Living Anti-Matter Reactor/i/;Flight, Immunity [Incinerate, Stun]/i/|###||
+bob-agent-of-hydra|Hydra Pistol/P/3/4/0;Excessive Violence/P/4/9/0#Hydra Tactics/a/2;Make it Spicy, Bob!/a/8;Muy Caliente/i/|#But HOW!?/i/##||
+bullseye|Throwing Knife/P/3/4/0;Pin Cushion/P/4/5/4#Hit and Run/a/2;I Never Miss/r/1;Parting Shot/r/2|###||
+cable|Plasma Rifle/E/5/5/0;Askani‘Son/M/A2/7/5#Wetworks (Affiliation: X-Force)/l/;Body Slide by One/a/2;Omega Level Threat/a/100;Telekinetic Shield/r/2;Techno-Organic Virus Suppression/i/;Immunity [Poison]/i/|###||
+captain-america|Strike/P/2/5/0;Shield Throw/P/4/5/0;Shield Slam/P/2/6/2#A Day Unlike Any Other (Affiliation: Avengers)/l/;Bodyguard/r/2;Vibranium Shield/r/2|#I Can Do This All Day/i/##||
+captain-america-sam-wilson|Shield Throw/P/4/4/0;Redwing Assault/P/3/6/4#All New, All Different (Affiliation: Avengers)/l/;Charge/a/2;Air Lift/r/2;Vibranium Shield/r/2;Flight/i/|###||
+captain-america-first-avenger|Shield Bounce/P/3/5/0;Brooklyn Brawler/P/3/5/4#Earth‘s Mightiest Heroes (Affiliation: Avengers)/l/;Charge/a/2;Perfect Block/r/2|#I Can Do This All Day/i/##||
+captain-marvel|Strike/P/2/5/0;Energy Blast/E/4/4/0;Rocket Punch/E/3/7/3#Binary Form/a/4;Danvers‘ Special/a/3;Energy Absorption/i/;Flight, Immunity [Incinerate, Poison]/i/|###||
+captain-marvel-cosmic-avenger|Photon Blast/E/4/5/0;Sonic Boom/P/3/6/0#Enhanced Energy Absorption/i/;Higher, Further, Faster/i/;You Call That A Punch?/i/;Flight, Immunity [Incinerate, Poison]/i/|###|Binary Blast/E/2/6/1;Warbird/E/3/8/3#I‘m Just Getting Warmed Up/a/2;Ready or Not . . ./a/0;I Don‘t Need a Powerup to Kick Your Butt/r/0;Enhanced Energy Absorption/i/;Flight, Immunity [Incinerate, Poison, Stagger, Stun]/i/|captain-marvel-cosmic-avenger-second-form
+carnage|Symbiote Tendrils/P/3/5/0;Maximum Carnage/P/A2/7/5#Sadistic Glee/a/2;Paint The Town Red/r/3;Arch Nemesis [Eddie Brock]/i/;Symbiotic Serial Killer/i/;Wall Crawler/i/|###||
+cassandra-nova|Psionic Bolt/M/4/5/0;Mind Possession/M/3/6/1;Flesh Manipulation/P/2/8/3#Biokinesis/a/3;Psychic Distraction/r/2;Telekinetic Deflection/r/2;Telepathic Cloak/i/;Flight, Healing Factor [1]/i/|###||
+clea|Demon Claws of Denak/M/4/4/0;Icy Tendrils of Ikthalon/M/4/6/3#Descendant of the Faltine/a/0;Oshtur‘s Mighty Hand/a/3;Vapors of Dormammu/a/3;Talons of Farallah/r/3;Immunity [Incinerate]/i/|###||
+colossus|Strike/P/2/5/0;X-Slam/P/3/7/3#Playing Catch/a/2;Big Brother/r/2;Bozhe Moi/r/2;Organic Steel/i/;Immunity [Bleed]/i/|#Bozhe Moi/i/##Bozhe Moi/r/2||
+corvus-glaive|Strike/P/2/5/0;Atom Splitter/E/4/4/0;Death Blow/P/3/7/4#Glaive‘s Edge/a/3;Husband of Proxima Midnight/r/1;Glaive of Immortality/i/;Gem Bearer [Reality, Time]/i/|###||
+cosmic-ghost-rider|Hellfire Blasters/E/4/6/0;Power Cosmic Penance Stare/M/2/12/8#Interstellar Hellcycle/a/100;Chains of Cyttorak/a/2;Cosmic Justice on Wheels/r/3;I‘m the Spirit of Vengeance, Bearer of the Power Cosmic, and Just A Bit Unstable/i/;Ready to Roll/i/;Flight, Immunity [Bleed, Hex, Incinerate, Poison], Peerless/i/|###||
+crimson-dynamo|Electric Blast/E/B4/5/0;Homing Rockets/P/5/5/2#Unbreakable Red Line (Affiliation: Winter Guard)/l/;Overcharge Capacitors/a/0;Propulsion Thrusters/a/2;Disruption Field/r/2;Carborundum Matrix Alloy/i/;Flight/i/|###||
+crossbones|Strike/P/2/5/0;Overpower/P/3/5/2#Haymaker/a/4;Inured to Pain/r/1;Aggressive/i/|###||
+crossbones-merciless-merc|Plasma Beam/E/B3/5/0;Up Close and Personal/P/2/8/4#Hit and Run/a/2;Aggressive/i/;I Can Take It/i/|###||
+crystal|Earth-Shaker/P/A1/5/0;Hurricane Blast/P/4/4/0;Hydrokinesis/E/4/4/0;Volcanic Surge/E/B3/4/0#Elemental Onslaught/r/4;Elemental Empowerment/i/;Inhuman/i/;Flight, Immunity [Poison]/i/|###||
+cyclops|Optic Blast/E/4/5/0;Optic Devastation/E/B5/7/4#X-Men Blue (Affiliation: Uncanny X-Men)/l/;Field Leader/a/3;Hit and Run/a/2;Quick Draw/r/2|###||
+daredevil|Strike/P/2/5/0;Baton Hook/P/4/4/0;Devil‘s Deliverance/P/A2/6/5#Marvel Knights (Affiliation: Defenders)/l/;Man Without Fear/r/2;Radar Sense/i/;Wall Crawler/i/|#Devil of Hell‘s Kitchen/a/2##Man Without Fear/r/2||
+darkstar|Darkforce Strike/E/4/5/0;Rending Force/P/3/8/3#Dimensional Portal/a/3;Darkforce Barrier/r/3;Flight/i/|###||
+deadpool|Stab/P/2/5/0;Bang/P/4/4/0;Duodenum Poke/P/2/6/3#Merc with a Mouth/a/3;You Can‘t Spell Legendary Without Leg Day/a/2;I Know Karate/i/;Unicorns, Rainbows, and Sugar Plums Dancing Through My Head/i/;Healing Factor [2]/i/|Maximum Effort!/P/2/7/4#All Right, Now it‘s Serious.../i/#Duodenum Poke/P/2/6/3#I Know Karate/i/||
+doc-ock-sinister-scientist|Striking Tentacles/P/3/5/0;Arm Lasers 2.0/E/B4/4/0;Scientific Breakthrough/P/3/7/4#Sinister Six (Affiliation: Spider-Foes)/l/;Ock‘s Grasp/a/3;Scientific Hubris/i/;Wall Crawler/i/|###||
+doctor-octopus|Strike/P/3/4/0;Arm Lasers/E/4/6/3#Ock‘s Clutches/a/3;Scientific Hubris/i/;Wall Crawler/i/|###||
+doctor-strange|Bolts of Bedevilment/E/4/5/0;Crimson Bands of Cyttorak/M/3/6/4#Judgment of the Vishanti (Affiliation: Defenders)/l/;Oshtur‘s Refuge/a/3;Hoggoth‘s Hoary Wisdom/r/2;Eye of Agamotto/i/;Shield of the Seraphim/i/;Flight, Gem Bearer [Soul, Time]/i/|###||
+doctor-strange-sorcerer-supreme|Baleful Bolts of Balthakk/M/3/5/0;Deadly Daggers of Daveroth/P/5/6/1;Shining Circle of the Seraphim/M/A2/7/6#Scalpel of Strange/a/4;Chosen of the Vishanti/i/;Eye of Agamotto/i/;Mystic Armor of Strange/i/;Flight/i/|###||
+doctor-voodoo|Spirit Venom/M/3/5/0;Staff of Legba/M/2/7/3#Possession/a/100;Recall Spirit/r/3;Spirit of Brother Daniel/i/;Flight, Immunity [Hex, Incinerate]/i/|###||
+domino|Automatic Pistols/P/3/4/0;Grenade Bounce/E/4/4/1;Lucky Shot/E/3/6/3#Probability Manipulation/r/100;Things Tend To Go My Way/i/|###||
+dormammu|Shadow Bolt/E/4/6/0;Incantation of Obliteration/M/3/8/5#Flames of the Faltine (Affiliation: Dark Dimension)/l/;Not of This Dimension/a/3;Feel the Power of Darkness!/r/2;Master of the Realm of Darkness/i/;Flight, Immunity [Bleed, Incinerate, Stagger], Peerless/i/|###||
+dracula|Ancestral Blade/P/2/7/0;Blood Feast/P/2/6/1;Fury of the Vampyr/M/3/8/4#Hypnotic Stare/a/2;Eternal Hunger/r/2;Shapeshifting/r/1;Unholy Vampiric Immortality/i/|###||
+drax-the-destroyer|Blades/P/2/5/0;Headbutt/P/2/4/2;Titan Killer/P/2/3/3#The Destroyer/a/3;Driven by Vengeance/r/0;I Can Take It/i/|###||
+ebony-maw|Black Tongue/M/4/6/0;Herald of Doom/M/4/8/4#Telekinetic Powerhouse/a/3;Telekinetic Deflection/r/2;Mind Over Matter/i/;Incredible Psychic Potential/i/;Flight, Gem Bearer [Mind, Space]/i/|###||
+echo|Studied Strike/P/2/4/0;Bullseye/P/4/4/0;I Know Your Moves Better Than You/P/2/6/3#Charge/a/2;Death Dancer/i/;On the Prowl/i/;Wallcrawler/i/|###||
+electro|Electric Discharge/E/4/5/0;Overload the Grid/E/3/6/4#Ride the Wires/a/2;Live Wire/r/2;Electrostatic/r/1;Flight, Immunity [Shock]/i/|###||
+elektra|Ancient Throwing Blades/M/3/5/0;Impale/P/1/8/5#Assassin‘s Step/r/2;Martial Prowess/r/2;Out For Blood/i/;Stealth/i/|###||
+elsa-bloodstone|Monster Hunting Weapons/P/4/5/0;Bloodgem Blast/M/3/6/1#Legion of Monsters (Affiliation: Midnight Sons)/l/;Run and Gun/a/2;Supernatural Senses/r/2;Bearer of the Bloodgem/i/|###||
+emma-frost|Psychic Spike/M/4/5/0;Hands Off/M/3/8/4#Telepathic Lash/a/3;Diamond Form/r/0;Shield Mind/r/2;Power Inhibition/i/|###|Diamond Strike/P/2/5/0;Shatter/P/A2/7/5#Sometimes One Must Get Their Hands Dirty/a/3;Diamond Mind/i/;Far From My Best Look/i/;Psychic Immunity/i/;Immunity [Bleed, Incinerate, Poison, Stun]/i/|emma-frost-second-form
+enchantress|Spurned Affection/E/B3/5/0;Enthrall/M/3/7/3#Amora‘s Kiss/a/3;Hel Hath No Fury/a/3;Siren‘s Call/a/2;Asgardian/i/;Enchanting/i/;Flight/i/|###||
+exodus|Psionic Vampirism/M/2/6/0;Psionic Concussion/M/4/5/0;You Can Do Nothing but Fall/E/A2/7/4#My Faith Can Move Mountains/a/100;Teleportation/a/3;Telekinetic Shield/r/2;Psionic of the Highest Order/i/;Flight, Healing Factor [1], Immunity [Poison]/i/|###||
+frankensteins-monster|Frank‘s Fists/P/2/6/0;Thick Skull/P/2/5/1;The Monster‘s Fury/P/2/6/4#Charge/a/2;Frank‘s Rampage/a/3;Replacement Parts/a/2;Immunity [Shock]/i/|###||
+gambit|Bo Staff/P/2/4/0;Kinetic Ace/E/3/4/0;52 Card Pickup/E/B4/5/3#A Little Something Extra/r/1;Enhanced Agility/r/2;The Cards Always Be In My Favor/i/|###||
+gamora|God Slayer/P/2/6/0;Cosmic Assassin/P/3/6/4#Assassin Leap/a/2;Martial Prowess/r/2;Deadliest Woman in the Galaxy/i/;Stealth/i/|###||
+ghost-rider|Chains of Damnation/E/3/6/0;Flames of Hell/E/B3/5/2;Penance Stare/M/3/5/5#Hell on Wheels/a/3;Wicked‘s Judgement/r/2;Spirit of Vengeance/i/;Immunity [Bleed, Hex, Incinerate, Poison]/i/|###||
+ghost-spider|Spider Technique/P/2/4/0;Impact Webbing/P/4/4/0;Freestyle Beatdown/P/2/6/3#Web Line/a/2;Life Saver/r/2;Wall Crawler/i/|###||
+gladiator|Praetor Punch/P/3/6/0;Eye Beam/E/B4/5/2;Majestor‘s Might/P/3/10/5#For the Empress and Empire!/a/3;Imperial Authority/a/3;The Majestor‘s Bravado/i/;Alpha Strontian Physiology/i/;Flight/i/|###||
+gorgon|Mace Strike/P/2/5/0;Hoof Quake/E/B3/4/0;God Crusher/P/3/8/4#Charge/a/2;You‘re Going to Have to Deal With Me First/r/2;Inhuman/i/;Immunity [Poison]/i/|###||
+green-goblin|Pumpkin Bombs/P/4/5/0;Night of the Goblin/P/3/7/4#Oscorp Weaponry (Affiliation: Spider-Foes)/l/;Hit and Run/a/2;Trick or Treat/r/3;Archnemesis (Peter Parker)/i/;Flight/i/|Pumpkin Bombs/P/4/6/0;Night of the Goblin/P/3/7/3#Glider Ram/a/3;Unstable Psyche/i/#Pumpkin Bombs/P/4/5/0;Night of the Goblin/P/3/7/4#Hit and Run/a/2;Trick or Treat/r/3||
+groot|Strike/P/3/5/0;I Am Groot!/P/2/8/5#Living Plant/a/2;Tangling Vines/a/2|###||
+gwenom|Symbiote Spider Technique/P/3/5/0;Maximum Gwenom/P/3/7/3#Dark Rage/a/3;Pick on Someone Your Own Size/r/2;Spider-Sense/i/;Wall Crawler/i/|###||
+gwenpool|Stabby Swords/P/2/5/0;Gwenpool‘s Bag of Tricks/P/4/4/0;This End Toward Target/E/4/8/4#Travel Through Gutter Space/a/2;Retcon Powers Activate!/r/100;Plot Armor/i/|###||
+havok|Plasma Blast/E/4/5/0;Plasma Wave/E/B4/7/5#Government Sanctioned (Affiliation: X-Factor)/l/;Cosmic Energy Absorption/a/0;Blast Off/a/2;Plasma Dispersion/i/;Immunity [Incinerate]/i/|###||
+hawkeye|Arrow Shot/P/5/5/0#Hook Arrow/a/2;Trick Shot/a/1;Fast Draw/r/1|###||
+heimdall-the-all-seeing|Strike/P/2/5/0;Hofund/P/2/7/3#Guardian of the Bifrost/a/3;All-Seeing Eyes/r/2;Forefend/r/2;Asgardian/i/|###||
+hela-queen-of-hel|Hel-Forged Blade/P/3/5/0;Claim Soul/M/4/6/1;Rain of Hel/P/3/7/3#Army of Hel/a/0;Death‘s Embrace/a/2;Asgardian/i/;Goddess of Death/i/|#Queen of Hel/r/0##Death‘s Embrace/a/2||
+honey-badger|Claw Slash/P/2/5/0;Hamstring/P/2/6/3#Too Dangerous to Ignore/r/2;Anklebiter/i/;Lil‘ Sis/i/;Healing Factor [1]/i/|###||
+hood|Hex Shot/M/3/4/0;Dark Lightning/M/3/6/3#Black Arts/a/3;Invisibility Cloak/r/2;Possessed by Nisanti/i/|###|Razor Talons/P/2/6/0;Empowered Dark Lightning/M/3/8/4#Charge/a/2;Demonic Resilience/i/;Mystic Vulnerability/i/|hood-second-form
+hulk|Strike/P/2/7/0;Thunder Clap/E/B3/5/3;Hulk Smash!/P/2/8/4#Gamma Leap/a/4;Strongest One There Is/a/2;Hulk Not Puny Banner/r/4;Inner Rage/i/;You Won‘t Like Me When I‘m Angry/i/;Immunity [Poison, Stun], Peerless/i/|###||
+hulkbuster|Heavy Repulsor Blast/E/3/6/0;Meteor Punch/P/3/8/3#Hit and Run/a/2;Now I‘m Mad/a/3;Built to Take It/r/2;Hulk-Scale Armor/i/;Enhanced Support Systems [Iron Man (Hulkbuster)]/i/|Rapid Repulsor Blast/E/4/4/0#Always Have a Backup/a/10;New Plan/r/2;Agile Armor/i/;Secondary Support Suit/i/;Flight, Reserve/i/#Heavy Repulsor Blast/E/3/6/0;Meteor Punch/P/3/8/3#Hit and Run/a/2;Now I‘m Mad/a/3;Built to Take It/r/2;Hulk-Scale Armor/i/;Enhanced Support Systems [Iron Man (Hulkbuster)]/i/||
+hulkling|#Teaser/i/|###||
+iceman|Freezing Blast/E/B3/4/0;Chill/E/3/7/3#Freeze and Fade/a/2;Ice Slide/r/2;Cold Snap/i/|###||
+invincible-iron-man|Repulsor Mk 2/E/4/5/0;Billion-Dollar Punch/P/3/7/3;Focused Unibeam/E/5/7/4#Let‘s Get You An Upgrade (Affiliation: S.H.I.E.L.D.)/l/;J.A.R.V.I.S./r/100;I Am Iron Man/r/1;Flight/i/|###||
+iron-fist|Chi Strike/E/2/5/0;Flying Kick/P/3/4/0;The Iron Fist/E/2/9/8#Immortal Weapon/i/;Master Martial Artist/i/|###||
+iron-lad|Concussion Blasts/P/3/5/0;Energy Blast/E/4/4/0;The Once and Future Iron Lad/E/3/7/3#Neurokinetic Armor/a/1;Strength Actuators/a/2;Temporal Divergence/r/2;Flight/i/|###||
+iron-man|Repulsor Blast/E/4/4/0;Homing Rockets/P/5/5/2#Friday AI/a/2;Invincible Iron Man/i/;Flight/i/|Unibeam/E/B5/6/4###||
+iron-monger|Integrated Armaments/P/3/5/0;Aggressive Acquisition/P/2/7/4#Jump Jets/a/2;Onboard Tactical Computer/r/2;Reinforced Armor Plating/i/;Flight/i/|###||
+jack-o-lantern|Blotter Butterscotch Bombs/M/3/5/0;Scythe and Sickle and Flame/M/A2/7/4#Behold, My Broomstick!/a/3;Devil Dolls/a/3;Trick or Treat/r/3;Flight, Immunity [Incinerate]/i/|###||
+jean-grey|Psionic Bolt/M/4/5/0;Telekinetic Force/P/3/9/5#Battlefield Manipulation/a/3;Matter Transmutation/a/3;Shield Mind/r/2;Latent Psychic Potential/i/;Flight/i/|###||
+jubilee|Lumikinetic Blast/E/4/4/0;Princess of Pyrotechnics/E/3/6/4#Fireworks/r/100;Wolverine!/r/0;I Totally Meant to Do That!/i/|###||
+juggernaut|Strike/P/2/5/0;I‘m the Juggernaut/P/2/7/4#Nothing Stops the Juggernaut!/a/3;Nice Punch.../r/1;Helmet/i/;Unstoppable Momentum/i/;Immunity [Stun]/i/|#Avatar of Cyttorak/a/3##Helmet/i/||
+kang-the-conqueror|30th Century Arsenal/E/3/6/0;Neuroshock Field/E/A2/6/3;The Once and Future Kang/E/3/9/6#The Kang Dynasty (Affiliation: Cabal)/l/;Anti-Gravity Device/a/2;Temporal Rewind/r/4;Neurokinetic Chronal Armor/i/;Flight, Peerless/i/|###||
+karnak|Shattering Strike/P/2/5/0;Let me Show You Your Flaw/P/3/7/4#Meditate/a/0;Teachings of the Three Worlds/r/4;Pinpoint Weakness/r/2;Analyzing Strike/i/;Inhuman/i/;Martial Artist/i/|###||
+killmonger|Vibranium Weapons/E/2/5/0;Black Ops Strike/P/3/7/3#Charge/a/2;Special Forces/r/1;Focused on the Kill/i/;Kill Count/i/|###||
+killmonger-usurper|Vibranium Weapons/E/2/5/0;Covert Armament/P/4/4/0;K‘Liluna‘s Fury/P/3/6/3#Strength of the New generation (Affiliation: Wakanda)/l/;Pounce/a/2;Untamed Force/r/2|###||
+king-black-bolt|Sonic Blast/E/B4/5/0;Wrath of the Midnight King/P/3/8/4#Increase the Volume/a/3;Hit and Run/a/2;Telepathic Command/a/2;Inhuman/i/;Anti-Graviton Control/i/;Inhuman King/i/;Flight, Immunity [Poison], Peerless/i/|###||
+kingpin|Headbutt/P/2/5/0;Cane Laser/E/B3/4/0;Hail to the King/P/2/7/3#Illicit Network (Affiliation: Criminal Syndicate)/l/;Street-Level Negotiations/a/2;Intense Physical Conditioning/r/1;Solid Frame/i/|###||
+king-tchalla|Vibranium Spear/E/3/6/0;The Panther‘s Fury/P/2/8/4#Strength of the Ancestors (Affiliation: Wakanda)/l/;Bound/a/3;Royal Rebuke/r/2;Defender of Wakanda/i/;Peerless/i/|###||
+klaw|Sonic Blast/E/3/6/0;Sonic Shockwave/E/B5/7/5#Black Market Entrepreneur (Affiliation: Criminal Syndicate)/l/;Reconstitute Form/a/2;Soundwave Barrier/r/3;Absorb Vibrations/i/;Immunity [Bleed, Incinerate, Poison, Shock]/i/|###||
+kraven-the-hunter|Kukri Strike/P/2/5/0;Spear Thrust/P/3/4/0#Corner the Beast/a/2;Expert Tracker/a/3;Elixir of Calypso/i/|###||
+lady-mastermind|Deadly Illusions/M/5/5/0;Mass Hallucinations/M/A2/6/4#Your Reality is Whatever I Want it to Be/a/100;Brain Fog/i/;Mental Lock/i/;Try a Little Harder Next Time/i/|###||
+lady-sif|Warrior Born/P/2/5/0;Warrior Forged/P/3/7/3#Charge/a/2;Master Swordswoman/r/2;Asgardian/i/;Battle-Tested/i/|###||
+lizard|Tail Whip/P/3/4/0;Cold Blooded/P/2/7/3#Biochemical Breakthrough/a/3;Thick Hide/i/;Healing Factor [1], Wall Crawler/i/|###||
+lockjaw|Bite/P/2/4/0#DROP IT!/a/3;Inter-Dimensional Bloodhound/a/3;Teleport/a/2;Inhuman/i/;Who‘s a Good Boy?/i/;Immunity [Poison]/i/|###||
+logan-the-wolverine|X-Slash/P/3/5/0;Tornado Claw/P/B3/7/4#What I Do Isn‘t Very Nice/a/3;Adamantium Skeleton/i/;Get Out of my Head!/i/;On the Hunt/i/;Healing Factor [2], Immunity [Stun]/i/|###||
+loki-god-of-mischief|Strike/P/2/5/0;Frost Blast/E/B3/4/0;Illusions/M/4/6/3#I am a GOD!/r/2;Trickster/r/3;Asgardian/i/;God of Mischief/i/;Gem Bearer [Mind, Space]/i/|###||
+loki-prince-of-lies|Mischiefs and Magicks/M/3/6/0;Clever Ploy/M/A3/5/4#I Come Bearing Gifts (Affiliation: Asgard)/l/;Go Forth!/a/2;Oh My, What A Pity/r/1;Asgardian/i/;This isn‘t Mischief, This is Mayhem/i/|###||
+luke-cage|Power Man Punch/P/2/5/0;Sweet Christmas/P/3/7/4#Street Fighter/a/2;Too Dangerous to Ignore/r/2;Unbreakable Skin/i/;Immunity [Bleed]/i/|###||
+magik|Soulsword/M/2/5/0;Bolts of Oshtur/E/4/4/0;Darkchylde/M/3/6/4#Limbo Step/a/100;Scrying Mirrors of Limbo/i/;Immunity [Incinerate]/i/|###||
+magneto|Reverse Polarity/P/3/6/0;Magnetic Crush/P/4/7/5#From the Ruins . . . (Affiliation: Brotherhood of Mutants)/l/;Fatal Attraction/a/2;Polarity Shielding/r/2;Master of Magnetism/i/;Flight, Immunity [Shock], Peerless/i/|###||
+malekith-the-accursed|Blade of Midnight/E/2/7/0;Blood Boil/M/B4/5/0;Butcher of Thors/P/3/10/4#The Dark Council (Affiliation: Cabal)/l/;Ferocity/a/3;Cloak of Shadows/r/100;Conqueror of the Ten Realms/i/;Flight, Immunity [Hex, Stun], Peerless/i/|###||
+man-thing|Lashing Tendrils/P/3/5/0;Emotional Agitation/M/3/7/3#Guardian of the Nexus of All Realities/a/3;All Who Know Fear Burn at the Man-Thing‘s Touch/i/;Moss and Mud and Swamp/i/;Healing Factor [2], Immunity [Hex, Stun]/i/|###||
+maverick|Plasma Blasters/E/3/4/0;Adamantium Knife/P/2/5/0;Agent Zero/E/3/7/3#Hit and Run/a/2;Anti-Healing Factor Corrosive/r/2;Kinetic Energy Absorption/i/;Healing Factor [1]/i/|###||
+maximus-the-mad|Brain Freeze/M/4/5/0;Neuro-Annihilation/M/3/9/5#Call me Maximus the Magnificent! (Affiliation: Inhumans)/l/;Did you Forget Why You‘re Here?/a/2;It‘s Madness, My Favorite Kind/r/2;Inhuman/i/;Immunity [Poison]/i/|###||
+mbaku|Knobkerrie/P/3/5/0;Wrath of the Jabari/P/2/8/4#Blessed by Ghekre (Affiliation: Wakanda)/l/;Strength of the White Gorilla/a/2;Chieftain of the Jabari/i/;Solid Frame/i/;Immunity [Stun]/i/|###||
+medusa|Braid Bash/P/3/5/0;Split Ends/P/A2/7/6#Hair Flip/a/3;Royal Decree/a/2;Inhuman/i/;Living Strands/i/;Immunity [Poison]/i/|###||
+mephisto-lord-of-temptation|Hellfire Lash/E/3/6/0;Infernal Bargain/M/2/6/0;Termination Clause/E/B4/6/5#Devil‘s Due/a/1;How Can I be of Service?/a/2;Meet my Associate/r/1;Demonic Contract/i/;Immunity [Incinerate, Poison]/i/|###||
+mirage|Neurokinetic Arrows/M/5/5/0;Psionic Salvo/M/3/7/3#Coming of Age (Affiliation: New Mutants)/l/;Figment of Fantasy/a/2;Telepathic Emotion Manifestation/r/2;Neural Connection/i/;Stealth/i/|###||
+mister-sinister|Genetic Splicing/M/B4/5/0;Recombinant Disintegration/M/A2/6/5#Engineered Perfection/a/0;Genetic Negation/a/1;Such Fun Little Playthings/a/2;Molecular Regeneration/r/0;DNA Database/i/;Flight/i/|###||
+modok|Psionic Blast/M/4/6/0;Doomsday Chair/P/4/7/3#Bow to the Will of M.O.D.O.K.!/a/2;Imbecile! All the World is a Weapon to M.O.D.O.K.!/a/2;Pea-Brain! M.O.D.O.K.‘s Genius is Infinite!/r/100;Psionic Force Field/i/|###Psionic Force Field/i/||
+modok-scientist-supreme|Doomsday Chair Arsenal/P/4/5/0;Psionic Assault/M/3/7/4#Advanced Idea Mechanics (Affiliation: Criminal Syndicate)/l/;By My Calculations, You‘ll Be Dead in Seconds!/a/2;All In This World Are Beneath Me!/r/100;Genius Requires Sacrifice; YOUR Sacrifice to Be Precise!/r/2;I am M.O.D.O.K., Master of the Mental Arts!/i/|#Genius Requires Sacrifice; YOUR Sacrifice to Be Precise!/r/0##Genius Requires Sacrifice; YOUR Sacrifice to Be Precise!/r/2||
+moondragon|Psionic Barrage/M/3/4/0;Dragon of the Moon/M/2/7/3#Charge/a/2;Distracting Illusions/r/1;Shield Mind/r/2;Shao-Lom Martial Artist/i/;Flight, Gem Bearer [Mind]/i/|###||
+moon-knight|Bo Staff/P/2/4/0;Throwing Crescents/P/4/4/0;Avatar of Khonshu/M/3/7/4#Chosen of Khonshu/r/2;Multiple Personalities/i/;Stealth, Wall Crawler/i/|###||
+ms-marvel|Morpho-Punch/P/4/4/0#Embiggen/a/3;Take out the Trash/a/3;Inhuman/i/;Immunity [Poison]/i/|###|High Five/P/3/5/0#Inhuman/i/;Morphogenetics/i/;Polymorph/i/;Immunity [Poison]/i/|ms-marvel-second-form
+multiple-man|Strike/P/2/5/0;Madrox Monkey Pile!/P/3/7/3#X-Factor Investigations (Affiliation: X-Factor)/l/;Duplicate Reabsorption/a/2;Follow the Leads/a/2;Kinetic Duplication/i/;Shared Experiences/i/|###||
+mysterio|Hypnosis Gas/M/3/4/0;Curtain Call/M/2/6/4#Tricks and Traps/r/3;Master of Illusions/i/;Smoke and Mirrors/i/;Stealth/i/;Flight/i/|###||
+mystique|Pistol/P/3/4/0;Espionage/P/2/6/3#Freedom Force (Affiliation: Brotherhood of Mutants)/l/;Expert Sabotage/a/3;Martial Artist/i/;Shapeshifter/i/;Stealth/i/|###||
+namor-the-submariner|Trident/P/2/6/0;Armies of the Deep/P/2/7/3#IMPERIUS REX!/a/3;Atlantean Might/i/;Charismatic Leader/i/;Flight, Gem Bearer [Time]/i/|###||
+nebula|Strike/P/2/4/0;Blaster Pistol/E/3/4/0;Shock Sword Assault/E/3/6/3#Assassin/i/;Cybernetic Enhancements/i/;Immunity [Bleed, Poison, Stun]/i/|###||
+nick-fury|Tactical Knife/P/2/5/0;Fury Special/P/3/5/0;Lead from the Front/P/3/7/3#Last Line of Defense (Affiliation: S.H.I.E.L.D.)/l/;Call in the Cavalry/a/2;Director of S.H.I.E.L.D./i/|###||
+nick-fury-and-the-howling-commandos|Prototype Weapons/P/4/5/0;Grenades!/E/3/4/1;The Show‘s Over/P/3/6/3#Siblings in Arms/a/2;Got Your Back/r/2;Stealth/i/|###||
+nightcrawler|Teleporting Strike/P/3/5/0;Brimstone Blitz/P/2/5/1#BAMF!/a/100;Puff of Smoke/r/0;Unglaublich Acrobatics/r/2;Invisible in Shadow/i/;Wallcrawler/i/|###||
+nimrod|Adaptive Energy Blast/P/3/6/0;Shockweb/E/A2/6/3;Total Annihilation/E/3/8/4#Magnetokinesis/a/3;Teleportation Matrix/a/3;Metahuman Power Recognition and Adaptation Protocol/a/2;Enhanced Sentinel Power Core/i/;Flight, Healing Factor [2], Immunity [Bleed, Poison]/i/|###||
+nkantu-the-living-mummy|Swarili Strike/P/2/5/0;Sever Soul/M/4/6/2#Living Death/a/0;Undead Empowerment/r/0;Alchemical Curse of Nephrus/i/;Anubis‘s Soul Harvester/i/;Immunity [Bleed, Hex, Poison]/i/|###||
+nova|Nova Burst/E/2/5/0;Gravimetric Cannon/E/4/6/0;Lightspeed Lance/E/B5/7/5#Faster Than Light/a/2;Xandarian Worldmind/r/100;Nova Force/i/;Flight, Immunity [Incinerate]/i/|###||
+okoye|Strike/P/2/4/0;Vibranium Spear Blast/E/4/4/0;Vibranium Spear Thrust/P/2/5/4#Bodyguard/r/2;General of the Dora Milaje/i/;Martial Artist/i/|###||
+omega-red|Carbonadium Coils/P/3/5/0;Red Terror/P/3/7/4#Death Factor/a/2;Ensnare/a/2;Carbonadium Armor/i/;Death Spores/i/;Immunity [Poison]/i/|###||
+omega-sentinel|Dynamistic Bio-Blast/P/3/5/0;Engineered Extermination/P/3/7/4#Charge/a/2;Omega Cycle/r/2;Adaptive Nano-Shifting Protocols/i/;Cyberpathy/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+onslaught|Strike/P/2/7/0;Mind Spike/M/3/8/1;Atomic Singularity/E/4/8/6#Mass Mind Control (Affiliation: Onslaught's Grip)/l/;Astral Teleportation/a/5;Magnetic Projection/a/3;Psychic Driver/r/2;Material Astral Manipulation/i/;Flight, Immunity [Bleed, Stagger, Stun], Peerless/i/|###||
+phoenix|Bolts of Flame/E/3/6/0;Firestorm/E/A3/6/6#Cosmically Empowered Telekinesis/a/3;Rejuvenating Flames/a/2;Burning Resolve/r/3;I Am Fire and Life Incarnate/i/;Psionic Nexus/i/;Flight, Immune [Incinerate, Poison], Peerless/i/|Phoenix Blast/E/4/6/0;Molecular Disintegration/E/B4/8/6#Temporal Domination/r/0;All Are Beneath Me/i/;Untamed Cosmic Entity/i/;Flight, Immune [Incinerate, Poison, Stagger, Stun], Peerless, Reserve/i/#Bolts of Flame/E/3/6/0;Firestorm/E/A3/6/6#Cosmically Empowered Telekinesis/a/3;Rejuvenating Flames/a/2;Burning Resolve/r/3;I Am Fire and Life Incarnate/i/;Psionic Nexus/i/;Flight, Immune [Incinerate, Poison], Peerless/i/||
+prime-sentinel-1|Nano Bio-Weapons/E/3/5/0;Nano Power Suppression Systems/E/3/7/3#Guided Infection/r/2;Sentinel Nanotech Corruption/r/0;Sentinel Nanotech Infection/i/;Bastion's Legion/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+prime-sentinel-2|Nano Bio-Weapons/E/3/5/0;Nano Power Suppression Systems/E/3/7/3#Guided Infection/r/2;Sentinel Nanotech Corruption/r/0;Sentinel Nanotech Infection/i/;Bastion's Legion/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+professor-x|Psychic Dart/M/4/5/0;Mental Suggestion/M/3/6/1;Astral Duel/M/3/4/3#Xavier's School for Gifted Youngsters (Affiliation: Uncanny X-Men)/l/;Professor's Guidance/r/100;Telepathic Lock/i/;Omega-Level Telepath/i/|###||
+prowler|Prowler Gauntlet Strike/P/2/5/0;Covert Armament/E/4/4/0;Nothing Personal, Just Business/E/3/8/4#Charge/a/2;You're Right, I Can Do Better/r/2;Custom-Designed Burglar Gadgets/i/;Stealth, Wallcrawler/i/|###||
+proxima-midnight|Strike/P/2/5/0;Spear Throw/E/3/5/0;Quantum Starburst/E/4/7/4#Martial Prowess/r/2;Wife of Corvus Glaive/r/1;Invulnerability/i/|###||
+psylocke|Telekinetic Katana/E/2/5/0;Psi-Bow/M/4/4/0;Psionic Assault/M/3/7/3#Telekinetic Combat Enhancement/a/2;Telepathic Precognition/r/X;Martial Artist/i/;Stealth/i/|###||
+punisher|Hip Fire/P/3/4/0;Aimed Shot/P/5/7/3#No More Second Chances/a/0;Spec Ops Training/a/2;Warzone/a/3;The Fallen/i/|###||
+pyro|Fire Blast/E/4/5/0;Flame Jet/E/B3/4/0;Inferno/E/2/7/3#Firewall/a/3;Stoke the Flames/a/2;Fire Manipulation/i/|###||
+quasar|Quantum Sword/E/2/5/0;Nega-Quantum Blast Wave/E/B3/8/5#Charge/a/2;Quantum Bands/a/2;Force Field/r/2;Kree-Titan Hybrid Physiology/r/1;Flight, Immunity [Poison, Stun]/i/|###||
+quicksilver|Supersonic Strike/P/3/4/0;Cyclonic Vortex/P/3/6/2#Speedster/a/2;Can‘t Catch Me/r/3;Supersonic Reflexes/i/;Wall Crawler/i/|###||
+red-guardian|Strike/P/2/5/0;Shield Throw/P/4/4/0;Siberian Shield Slam/P/2/5/2#Focused Repulsion Field/r/2;Red Guardian‘s Suit/i/|###||
+red-hulk|Blistering Strike/P/2/6/0;Scorched Earth/E/A2/7/4#Necessary Measures (Affiliation: Thunderbolts)/l/;Burning Drop/a/3;Everything Including the Kitchen Sink/a/3;Energy Absorption/i/;Gamma Powered/i/;Immunity [Incinerate, Poison]/i/|###||
+red-skull|Strike/P/2/5/0;Cosmic Blast/E/4/5/0;Unleash the Cube/E/4/7/4#Master of Evil (Affiliation: Cabal)/l/;Cosmic Cube/a/0;Master of the Cube/a/3;Hail Hydra/r/2|###||
+red-skull-master-of-hydra|Blitz Strike/P/3/6/0;Kneel Before Me!/M/2/9/5#World Domination (Affiliation: Hydra)/l/;All-Consuming Obsession/a/0;Empowered Gauntlets/r/2;Leviathan Armor/i/;Cut Off One Head.../i/;Peerless/i/|###||
+red-skull-master-of-the-world|Cosmic Burst/E/4/5/0;Reality Bows to Me!/M/4/7/4#My Cabal is Only for the Strong (Affiliation: Cabal)/l/;Reshape the World/a/3;Nothing is Beyond My Reach/a/4;Power is Only for the One Who Rules/i/|###||
+rescue|Triage/E/4/5/0;Sonic Barrage/E/B4/7/4#Life Support Systems/a/1;Medevac/a/3;Sonic Force Fields/r/2;Rescue Armor/i/;Flight/i/|###||
+rhino|Gore/P/3/5/0#Stampede/a/3;Nobody Ever Accused the Rhino of Good Manners/a/3;Aggressive/i/;Ornery/i/;Rhino Hide/i/|###||
+rocket-raccoon|Plasma Rifle/E/5/5/0;Hadron Enforcer/E/5/7/4#Booby Traps/r/3;Personal Bodyguard/r/0;Nimble/i/;Small Stature/i/|###||
+rogue|Absorbing Strike/P/2/5/0;Southern Hospitality/P/2/7/3#Charge/a/2;Marvelous Strength/a/3;Mutant Absorption/a/2;Kree-Mutant Physiology/i/;Flight, Immunity [Poison]/i/|###||
+ronan-the-accuser|Strike/P/2/5/0;Universal Weapon/E/4/5/0;Kree Justice/E/2/8/4#Judgment/r/2;The Accuser/r/0;Gem Bearer [Power], Immunity [Poison]/i/|###||
+ronin|Shadow Strike/P/2/5/0;The Hawk's Blades/P/4/4/0;The Cutting Wind/P/B3/6/4#Grappling Hook/a/2;Specter of Death/r/2;Martial Artist/i/;Stealth/i/|###||
+sabretooth|Claw Slash/P/2/5/0;Savage Predator/P/2/7/4#No Mercy/a/3;Untamed Force/r/2;Aggressive/i/;Healing Factor [1]/i/|###||
+sabretooth-apex-predator|Claw Slash/P/2/5/0;Bloodthirsty Onslaught/P/3/6/2#Catch, Runt!/a/3;Primal Pounce/a/3;Stop Squealing and Die/a/4;Healing Factor [1]/i/|###||
+sandman|Silicate Strike/P/2/5/0;Sand Blast/P/B3/5/0;Punchin' Your Ticket/P/2/8/4#Reabsorb/a/3;Create Sand Construct/i/;Sand Manipulation/i/;Healing Factor [1], Wall Crawler/i/|###||
+scarlet-spider|Scarlet Strike/P/2/5/0;Impact Webbing/P/4/4/0;Whatever a Spider Can/P/2/8/5#Web Whip/a/2;Proportionate Strength of a Spider/a/3;Spider-Sense/i/;Wall Crawler/i/|###||
+scarlet-witch|Hex Bolt/M/4/6/0;Cruel Twist/M/3/8/6#Telekinesis/a/3;Curse/r/2;Chosen of Chthon/i/;Hex Field/i/;Flight/i/|###||
+sensational-she-hulk|Wall-Shattering Strike/P/2/6/0;Emerald Objection!/P/3/8/4#Approach the Bench!/a/3;Cross Examine/r/2;Case Prep/i/;Gamma Powered/i/;Immunity [Poison]/i/|###||
+sentinel-mk4|Plasma Blast/E/3/5/0;Suppression Protocols/P/3/8/3#Restraint Cables/a/2;Master Mold/i/;Power Matrix/i/;Sentinel Programming/i/;Acceptable Collateral Damage/i/;Flight, Immunity [Bleed, Poison]/i/|Plasma Leak/E/2/5/0#Damaged Power Matrix/i/#Plasma Blast/E/3/5/0#Power Matrix/i/||
+sentinel-prime-mk4|Plasma Blast MK 2/E/3/6/0;Suppression Protocols MK 2/P/4/8/3#Mutant Hunters (Affiliation: Sentinels)/l/;Restraint Cables/a/2;Pattern Analysis/r/100;Power Matrix/i/;Sentinel Programming/i/;Flight, Immunity [Bleed, Poison]/i/|#Overloading Power Core/i/##Power Matrix/i/||
+shadowcat|Phasing Strike/P/2/4/0;Get‘em Lockheed!/E/3/4/0;Intangible Assault/P/3/7/3#Phase Rush/a/2;Can‘t Touch This/r/2;Stealth/i/|###||
+shadow-king|Mental Shackle/M/3/6/0;Astral Disintegration/M/2/5/4#Astral Fiend/a/0;Immortal Essence/a/3;Nightmare Visions/r/4;Omega Level Multi-Versal Entity/i/|###||
+shadowland-daredevil|Coordinated Strike/P/2/5/0;Baton Snare/P/4/4/0;Demon‘s Devastation/P/2/7/3#Shadow War (Affiliation: Criminal Syndicate)/l/;Radar Sense/i/;Stealth, Wall Crawler/i/|Demon‘s Devastation/M/2/7/3#There is Only the Beast/a/3#Demon‘s Devastation/P/2/7/3#||
+shang-chi|Ten Thousand Shapes Strike/P/2/6/0;Rising Phoenix Kick/E/3/5/0#Hidden Flower Under the Leaves/a/2;Dragon Chases Its Tail/r/2;Five Elements Fist/r/1;Supreme Martial Artist/i/|Dim Mak/M/2/10/5#Sixty-Four Infinite Palms/r/2;Wild Goose Leaves the Flock/r/3#Rising Phoenix Kick/E/3/5/0#Dragon Chases Its Tail/r/2;Five Elements Fist/r/1||
+she-hulk|Sensational Uppercut/P/2/7/0;The Defense Rests/P/3/10/5#Defenders of Arcadia (Affiliation: A-Force)/l/;Clear the Court/a/3;Superior Weight Training/a/3;Legal Defense/r/2;Gamma Transfusion/i/;Immunity [Poison]/i/|###||
+shocker|Vibro-Shock Strike/P/3/5/0;Shake ‘em Down/E/3/7/4#Vibrational Shield/r/2;If the Ground is Rocking.../i/;Immunity [Stun]/i/|###||
+shuri|Panther Gauntlets/E/5/6/0;Sonic Crush/E/2/7/4#Super Genius/r/1;Upgrades/r/100;Head of Wakanda R&D/i/|###||
+silk|Spider Strike/P/3/5/0;Fingertip Spinnerets/P/B3/5/0;The Spectacular Spinning Jenny/P/A2/7/5#Caught in the Web/r/2;Silk Sense/i/;Web of the Bride/i/;Wallcrawler/i/|###||
+silver-sable|Tactical Takedown/P/5/5/0;Headshot/P/5/6/3#Shot Caller/a/3;Want My Help? Pay Up./r/0;Sniper Nest/i/;Wall Crawler/i/|#Protect the Asset!/r/2##Want My Help? Pay Up./r/0||
+sin|Automatic Pistol/P/3/4/0;Make It Personal/P/2/6/3#Red Mayhem (Affiliation: Cabal)/l/;Hit and Run/a/2;Partners in Crime/r/0;Heir to the Wicked/i/;Stealth/i/|###||
+skurge-the-executioner|Battle-Axe/P/2/6/0;The Executioner/P/3/8/4#Storm Giant Strength/a/3;Right-Hand Man/r/2;Aggressive/i/;Asgardian/i/|###||
+spectacular-spider-man|Swinging Strike/P/3/5/0;Impact Webbing/P/4/4/0;Web-Head Wallop/P/2/7/4#Web-Slinger/a/2;Proportionate Strength of a Spider/a/3;Spider-Sense/i/;Wall Crawler/i/|###||
+spectrum|Gamma Strike/P/2/6/0;Photon Blast/E/B4/4/0;Pulsar Wave/P/3/8/4#Stronger Together Than Apart (Affiliation: Mighty Avengers)/l/;Energy Boost/r/2;Multi-Spectrum Energy Absorption/i/;Flight, Immunity [Bleed, Incinerate, Poison]/i/|###||
+speed|#Teaser/i/|###||
+spider-ham|Porker Hijinx/P/2/4/0;Here's Pie in Your Eye/P/4/4/0;Who's You Calling a Cartoon?/P/2/6/4#Web Yoink/a/2;Animation Domination/i/;Spider-Nonsense/i/;Wallcrawler/i/|###||
+spider-man-miles-morales|Webline Kick/P/3/4/0;Venom Blast/E/2/7/3#Great Responsibility (Affiliation: Web Warriors)/l/;Web Swing/a/2;Spider-Sense/i/;Stealth/i/;Wall Crawler/i/|###||
+spider-man|Strike/P/2/5/0;Impact Webbing/P/4/4/0;Taser Webs/E/3/6/2#Web Line/a/2;Web-a-pult/a/3;Spider-Sense/i/;Wall Crawler/i/|###||
+spider-man-2099|Spider Talons/P/2/6/0;Organic Web Shot/P/4/5/0;2099 Sends Its Regards/P/3/8/4#Web Whip/a/2;Acceleration Decoy/r/3;Future Tech Genius/i/;Healing Factor [1], Wallcrawler/i/|###||
+spider-man-noir|The Ol‘ One, Two/P/3/4/0;Crime Fighting Arsenal/P/B4/5/3#Hit the Pavement/a/2;Inured to Pain/r/1;Spider-Sense/i/;Wallcrawler/i/|###||
+spider-woman|Bio-Electric Strike/E/3/5/0;Intoxicating Blast/E/2/7/3#I Don‘t Fly, I Glide/a/2;Interrogate/r/3;Martial Artist/i/;Immunity [Poison], Stealth, Wall Crawler/i/|###||
+squirrel-girl|Knuckle Spike Strike/P/3/5/0;Army of Squirrels/P/4/6/2#Tippy-Toe Takedown!/a/100;Tippy Come Back!/r/0;Squirrelese/i/;Wall Crawler/i/|#Guardian Squirrel/i/##Tippy Come Back!/r/0||
+star-lord|Element Gun/E/4/5/0;Full Auto/E/4/7/3#Winging It (Affiliation: Guardians of the Galaxy)/l/;Hit and Run/a/2;Plucky Attitude/i/;Flight, Gem Bearer [Power]/i/|###||
+steve-rogers-captain-america|Stars and Stripes Strike/P/3/5/0;I Don‘t Like Bullies/P/2/7/3#On Your Left/a/2;I've Knocked Out Tyrants Over 200 Times/r/3;Vibranium Shield/r/2|###||
+storm|Lightning Bolt/E/4/4/0;Ice Blizzard/P/B3/4/0;Hurricane/P/A2/6/4#X-Men Gold (Affiliation: Uncanny X-Men)/l/;Eye of the Storm/a/2;Tempest/a/3;Goddess of Storms/i/;Flight, Immunity [Shock]/i/|###||
+sunspot|UV Strike/E/2/5/0;Dark Solar Blast/E/3/7/3#High Energy Conversion/a/2;Sunburn/a/2;Thermokinesis/r/0;Flare State/i/|###||
+supergiant|Mental Vampire/M/3/5/0;Devastate Intellect/M/2/8/8#Submit!/a/100;Supreme Control/r/2;Ethereal/i/;Omnipathy/i/;Gem Bearer [Soul]/i/|###||
+taskmaster|Sword Strike/P/2/5/0;Shield Throw/P/4/4/0;Mnemonic Technique/P/2/4/2#Photographic Reflexes/r/2;Intuitive Pattern Recognition/i/;Martial Artist/i/;Rogue Agent/i/|###||
+thanos-the-mad-titan|Strike/P/2/6/0;Cosmic Blast/E/3/5/0#Death‘s Agenda (Affiliation: Black Order)/l/;Cosmic Portal/a/2;Death‘s Decree/r/2;Being of Immeasurable Power/i/;Gem Bearer [Mind, Power, Reality, Soul, Space, Time], Immunity [Stun], Peerless/i/|###Cosmic Portal/a/2||
+the-black-widow|Shock Batons/E/2/5/0;Widow Stingers/E/4/4/0;Deadly Origins/P/2/7/4#Calculated Risk/r/2;All that Matters is the Mission/i/;Martial Artist/i/;Stealth/i/|###||
+the-blob|Strike/P/2/5/0;Thunderous Splash/P/3/7/3#Catch Little Man!/a/3;Ha, Ha, Ha, That Tickles!/r/1;Nothing Can Move The Blob!/i/|###||
+the-immortal-hulk|Smash/P/2/7/0;Gamma Burst/P/3/10/5#Gamma Leap/a/3;Leave Hulk ALONE!!!/a/3;Endless Rage/i/;Immortality/i/;The Green Door/i/;Immunity [Hex, Poison, Stun], Peerless/i/|###||
+the-leader|Mental Bolts/M/4/5/0;Engines of Destruction/P/3/7/3#I Have Calculated All Possible Outcomes to Your Defeat (Affiliation: Intelligencia)/l/;You Are Here to Obey/a/3;Psychokinesis/a/3;Mental Monolith/i/;Immunity [Poison]/i/|###||
+mighty-thor|Hammer Strike/P/3/6/0;Lightning Blast/E/4/8/4#Renegade Thor of Asgardia (Affiliation: Asgard)/l/;For Midgard!/a/3;Inner Strength/a/3;If She be Worthy/r/2;Blessed by the All-Mother/i/;Flight, Immunity [Shock]/i/|###||
+the-orb|Evil Eye/M/3/5/0;Eye Way or the Highway/M/B4/7/5#Eye Speed Chase/a/3;Eye See You!/r/2;Archnemesis [Ghost Rider]/i/;Wall Crawler/i/|###||
+the-original-human-torch|Burn Baby Burn/E/B3/4/0;Nova Burst/E/B2/4/1#Hit and Run/a/2;Too Hot to Handle/a/3;Like Touching a Stovetop/r/2;Controlled Burn/i/;Flight, Immunity [Incinerate]/i/|###||
+the-wrecking-crew|Indestructi-Ball/P/3/5/0;Piledriver/P/2/6/0;Wrecking Bar Fling/M/B4/4/0#Bulldoze/a/3;Let‘s Take‘em Down Boys!/r/3;Enchanted by Karnilla/i/|###||
+thor-hero-of-midgard|Odinson‘s Ire/E/3/6/0;I Would Have Words With Thee!/P/3/10/4#Have at Thee!/a/3;The Power of Thor/a/3;I Say Thee NAY, Villain!/r/3;Asgardian/i/;Flight, Immunity [Shock], Peerless/i/|###||
+thor-prince-of-asgard|Strike/P/2/6/0;Hammer Throw/P/5/5/1;God of Thunder/E/A2/7/4#Prince of Asgard (Affiliation: Asgard)/l/;For Asgard!/a/3;Strongest Avenger/a/3;Asgardian/i/;Flight, Immunity [Shock, Stun]/i/|###||
+tigra|Feline Slash/P/3/5/0;Sorry, No Autographs/P/3/7/3#Ambush Predator/a/3;Mess With the Cat and You Get the Claws/r/2;Empathetic Aura/i/;On the Prowl/i/;Superior Agility/i/|###||
+toad|Tongue Lash/P/3/4/0;Spit Acid/E/2/5/2#Finders Keepers/a/2;Hop/a/2;Slippery/r/2;Prehensile Tongue/i/;Wall Crawler/i/|###||
+ulik|Pounders/P/2/6/0;Shatter Mountains, Shatter Bones/P/2/9/5#Bad Manners/a/3;Crushing Leap/a/3;Trollish Temper/i/;Trollhide/i/|###||
+ultimate-spider-man|Swinging Strike/P/3/5/0;Stun Web/E/4/4/0;Mastered Venom Blast/E/2/8/4#Web Swing/a/2;You Did You. Now Imma Do My Thing./r/2;Ultimate Spider-Sense/i/;Stealth, Wall Crawler/i/|###||
+ultron|Strike/P/2/6/0;Energy Blast/E/4/5/0;Metallic Fury/P/3/7/3#Kinetic Field Generator/a/3;All Will Be Metal/i/;Analyze and Annihilate/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+ultron-metal-tyrant|Concussion Blasters/E/4/6/0;Extinction Protocols/P/3/8/4#Kinetic Field Generator/a/3;Encephalo-Beam/a/2;Metal Mind/i/;I Will Create a Better Age/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+ursa-major|Bear-Handed Slap/P/2/5/0;Bear-Armed Brawler/P/2/7/3#Charge/a/2;Ursine Temper/a/2;Aggressive/i/|###||
+valkyrie|Strike/P/2/5/0;Dragon Fang/P/2/7/3#Asgardian Might/a/3;Charge/a/2;Warrior of Legend/a/2;Asgardian/i/|###||
+valkyrie-and-elendil|Dragonfang/P/2/5/0;Geirr/P/3/4/0;Fury of the Valkyrior/P/3/5/4#Take Wing/a/3;Need a Lift?/r/2;Guardian of Valhalla/i/;Asgardian/i/;Flight/i/|###||
+venom|Symbiote Tendrils/P/3/5/0;We Are Venom/P/3/7/3#Klyntar Rage/a/3;Web Snare/a/2;So Many Snacks/r/2;Symbiotic Instincts/i/;Wall Crawler/i/|###||
+viper|Poisoned Blade/P/2/5/0;Assassin‘s Pistol/P/3/4/0;Viper Strike/P/3/6/3#Displacement Ring/a/2;Coiled Serpent/r/2;Stealth/i/|###||
+vision|Solar Energy Beam/E/B4/5/0;Synthezoid Avenger/P/3/7/4#Calculated Trajectory/a/2;Synthesis/a/0;Rapid Phase/r/2;Phasing/i/;Flight, Immunity [Bleed, Poison]/i/|###||
+vulture|Raptor Strike/P/2/5/0;Skyline Hunter/P/3/8/4#Hit and Run/a/2;Abduct/r/2;Scientific Hubris/i/;Flight/i/|###||
+warlock|T-O Talons/P/2/5/0;Buster Cannon/E/4/5/0;Self Must Protect Selffriend/E/3/7/4#Techno-Organic Absorption/a/2;Transmode Virus Infection/a/2;Unstable Outline/i/;Immunity [Bleed, Poison]/i/|###||
+war-machine|Metal Storm/P/B3/5/0;Rocket Pods/P/4/4/0;Empty the Clip/P/3/8/4#Reload/a/3;Titanium Armor Plating/i/;Flight/i/|###||
+warriors-three|Hridgandr/P/2/5/0;Fimbuldraugr/P/3/4/0;Brandrheid Undrsigr/P/2/4/4#Strike One for Volstagg!/a/2;My Steel Shall Strike for Thee/r/2;Grim Resolve/i/;Asgardian/i/|###||
+wasp|Size-Changing Smack Down/P/3/5/0#Change Size/a/1;Pym Discs/a/3;Pym Particle Control/r/1;Flight/i/|###|Stinger Blast/E/2/5/0;Wasp‘s Fury/E/3/6/2#Change Size/a/1;Tiny Superhero/i/;Flight, Stealth/i/|wasp-second-form
+weapon-x|Berserker Rage/P/2/5/0;Uncontrollable Weapon/P/2/7/4#Charge/a/2;Adamantium Skeleton/i/;Savagery Protocols/i/;Healing Factor [3]/i/|Berserker Rage/P/A2/5/0#Aimless Aggression/i/;Berserker Wrath/i/#Berserker Rage/P/2/5/0#Savagery Protocols/i/||
+werewolf-by-night|Savage Slash/P/3/6/0;Lethal Lycanthrope/P/2/7/3#Pounce/a/2;Unearthly Howl/a/2;Midnight Massacre/r/2;Healing Factor [2]/i/|###||
+wiccan|#Teaser/i/|###||
+winter-soldier|Assault Rifle/P/5/4/0;Red Fury/P/2/7/4#Hydra Tactics/a/2;Got Your Back/r/3;Rogue Agent/i/;Spetsnaz Training/i/|###||
+winter-soldier-operative|Spec Ops Rifle/P/5/5/0;Concussion Grenade/E/3/5/1;The Red Agent/P/3/7/3#Hit and Run/a/2;Kill Box/r/3;Spetsnaz Training/i/;Stealth/i/|###||
+wolverine|Adamantium Slash/P/2/5/0;Berserker Barrage/P/3/7/3#The Best At What I Do . . ./a/2;Adamantium Skeleton/i/;Healing Factor [2], Immunity [Stun]/i/|#Wild Rage/i/;Healing Factor [2], Immunity [Stagger, Stun]/i/##Healing Factor [2], Immunity [Stun]/i/||
+wong|Strike/P/2/4/0#Faithful Assistant/a/2;Meditate/a/0;The Vishanti‘s Blessing/a/1;Servant to the Sorcerer Supreme/i/|###||
+x-23|Adamantium Slash/P/2/5/0;Claw Rush/P/3/6/2#Frenzy/r/2;Assassin Training/i/;Big Sis/i/;Healing Factor [2]/i/|###||
+yondu|Yaka Arrow/E/5/5/0;Whistle While You Work/E/4/6/3#Hit and Run/a/2;Ravager Code: Steal Everything/r/1;Quickdraw/r/2;The Pirate Way/i/|###||

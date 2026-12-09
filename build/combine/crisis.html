@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Crisis Roller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: game-night table talk; quick, punchy, no fuss.
+   IDEA: two crisis cards dealt onto the table with a Threat token dropped between them.
+   PICTURE: the generated mission image itself, large, at the top — the thing you copy.
+   COLOUR and TYPE: near-black table, crimson Secure, cobalt Extract, yellow Threat token; Bebas Neue + Barlow.
+   LAYOUT: image first, big Roll button, then per-card controls and options in two columns that stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0f1114);--panel:light-dark(#ffffff,#1a1d22);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#545b66,#9aa3ae);--line:light-dark(#d5d9df,#2c313a);--sec:#c8102e;--ext:#0a5cc8;--tok:#ffc72c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,48px)/1.05 'Bebas Neue',Impact,sans-serif;margin:0 0 4px;letter-spacing:.5px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.stage{background:#0b0c0f;border-radius:14px;padding:clamp(6px,1.2vw,12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.stage img{display:block;width:100%;height:auto;border-radius:8px;user-select:auto;-webkit-touch-callout:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px;align-items:center}
+button,select{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 16px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--tok);outline-offset:2px}
+.roll{background:var(--tok);color:#14161a;border-color:#d9a400;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:1px;padding:0 28px;min-height:52px}
+.roll:active{transform:translateY(1px)}
+.hint{color:var(--mute);font-size:14px}
+#status{font-size:14px;font-weight:600;min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h2{font:700 20px/1.2 'Barlow Condensed',sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row select{flex:1 1 220px;width:100%}
+label.tog{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+label.tog input{width:20px;height:20px;accent-color:var(--tok)}
+fieldset{border:0;margin:0 0 10px;padding:0}
+legend{font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{display:inline-flex}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--tok);outline-offset:2px}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+.foot a{color:inherit}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute)}
+.drop.over{border-color:var(--tok);color:var(--ink)}
+.drop input{display:none}
+.imgs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.imgs li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.imgs li img{width:36px;height:50px;object-fit:cover;border-radius:4px;flex:none}
+.imgs li span{flex:1 1 160px}
+.imgs select{min-height:40px;font-size:14px;flex:1 1 200px}
+.wide{grid-column:1/-1}
+.count{font-weight:600}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.roll{flex:1 1 100%}}
+@media(prefers-reduced-motion:no-preference){.stage img.fresh{animation:deal .35s ease-out}@keyframes deal{from{opacity:.2;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Crisis Roller</h1>
+  <p class="sub">Random Secure, Extract and Threat for casual games. Roll, then copy the image straight into your chat.</p>
+
+  <div class="stage"><img id="out" alt="Rolled mission"></div>
+
+  <div class="actions">
+    <button class="roll" id="rollAll" type="button">Roll mission</button>
+    <button id="copyImg" type="button">Copy image</button>
+    <button id="copyTxt" type="button">Copy as text</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="hint">If Copy image is blocked, right-click the image (or long-press on a phone) and choose Copy image or Save image.</p>
+
+  <div class="grid">
+    <section class="box">
+      <h2><span class="chip" style="background:var(--sec)"></span>Secure</h2>
+      <div class="row">
+        <select id="selS" aria-label="Secure crisis"></select>
+        <button type="button" id="rollS">Re-roll</button>
+      </div>
+      <label class="tog"><input type="checkbox" id="lockS"> Keep this one when rolling</label>
+    </section>
+    <section class="box">
+      <h2><span class="chip" style="background:var(--ext)"></span>Extract</h2>
+      <div class="row">
+        <select id="selE" aria-label="Extract crisis"></select>
+        <button type="button" id="rollE">Re-roll</button>
+      </div>
+      <label class="tog"><input type="checkbox" id="lockE"> Keep this one when rolling</label>
+    </section>
+    <section class="box">
+      <h2><span class="chip" style="background:var(--tok)"></span>Threat</h2>
+      <fieldset>
+        <legend>How to pick it</legend>
+        <div class="seg" id="tmode">
+          <label><input type="radio" name="tm" value="cards" checked><span>One of the two cards</span></label>
+          <label><input type="radio" name="tm" value="1620"><span>Any 16–20</span></label>
+          <label><input type="radio" name="tm" value="1520"><span>Any 15–20</span></label>
+          <label><input type="radio" name="tm" value="fixed"><span>Fixed</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <select id="selT" aria-label="Threat value"></select>
+        <button type="button" id="rollT">Re-roll</button>
+      </div>
+    </section>
+    <section class="box">
+      <h2>Card pool and image</h2>
+      <fieldset>
+        <legend>Crises to draw from</legend>
+        <div class="seg" id="pool">
+          <label><input type="radio" name="pl" value="op" checked><span>Organised play (24)</span></label>
+          <label><input type="radio" name="pl" value="all"><span>All standard (43)</span></label>
+          <label><input type="radio" name="pl" value="cas"><span>Rotated only (19)</span></label>
+        </div>
+      </fieldset>
+      <label class="tog"><input type="checkbox" id="cotw"> Title the image “Crisis of the Week”</label>
+      <label class="tog"><input type="checkbox" id="notes" checked> Show rule notes on the cards</label>
+      <label class="tog"><input type="checkbox" id="norep" checked> Don't repeat the last 3 rolls</label>
+    </section>
+    <section class="box wide">
+      <h2>Card images <span class="count" id="imgCount"></span></h2>
+      <p class="hint" style="margin:0 0 10px">Load your own pictures of the crisis cards (photos, scans, or images you've saved from Jarvis) and the shared image shows the real cards, setup maps included. They're stored in this browser only and matched to crises by file name. Anything unmatched waits below for you to pick a crisis.</p>
+      <label class="drop" id="drop"><input type="file" id="files" accept="image/*,.zip,application/zip" multiple>
+        <b>Drop card images or a zip here</b> or click to choose files</label>
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="setS">Picture for current Secure…</button>
+        <button type="button" id="setE">Picture for current Extract…</button>
+        <label class="tog"><input type="checkbox" id="useImgs" checked> Use card pictures in the image</label>
+        <button type="button" id="clearImgs">Remove all pictures</button>
+      </div>
+      <input type="file" id="oneFile" accept="image/*" hidden>
+      <ul class="imgs" id="unmatched"></ul>
+    </section>
+  </div>
+
+  <p class="foot">Crisis names, Threat and max VP per round from Jarvis Protocol (read Nov 2026). Rule notes are short paraphrases where we've read the card; not every crisis has one, so check the real card before playing. Card pictures aren't bundled with the page; the ones you load stay on your device. Pools: “organised play” is Jarvis's challenger list; “rotated” cards are legal in standard play only. </p>
+</main>
+
+<canvas id="cv" width="1200" height="720" hidden></canvas>
+
+<script>
+{
+const C={
+ po:['Power Overload! Factory Goes Up in Flames','S',19,5,0,'','Three or more characters within Range 1 of a conduit take damage; bonus for holding conduits far apart.'],
+ as:['Assault Ships Make Sweeping Search','S',16,4,0,'',''],
+ gs:['Guardians Save Shi’ar Empress in Style','S',17,4,0,'','The flip rolls three dice and needs more successes than Healthy enemies contesting.'],
+ wp:['Wedding Party Targeted in Terrible Attack','S',20,4,0,'',''],
+ inf:['Infinity Formula Goes Missing','S',17,4,0,'','Contesting characters gain 1 Power.'],
+ st:['Strike Team Secures Shield Relay','S',17,4,0,'','Flipped with a Physical defence roll; defence reroll near a controlled point.'],
+ dm:['Deadly Meteors Mutate Civilians','S',17,3,0,'','Flipped with an Energy defence roll; a failure deals 1 damage.'],
+ ld:['Lockdown! Security Systems Stymie Breakout','S',18,3,0,'',''],
+ mm:['Mutant Madman Turns City Into Lethal Amusement Park','S',18,4,0,'','Flipped with a Physical defence roll; the controller deals damage each Cleanup.'],
+ su:['Survivors Search for Safe Shelters','S',20,3,0,'',''],
+ sp:['Super-Powered Scoundrels Form Sinister Syndicate','S',20,5,0,'','Five Ambush points: spread out.'],
+ xm:['X-Men Infiltrate Secret Weapons Facility','S',17,5,0,'','Flipped with an Energy defence roll.'],
+ sk:['Skrulls Infiltrate World Leadership','E',20,4,0,'Civilian','A character can hold only one Skrull Agent.'],
+ ug:['Unexpected Guests Crash Royal Wedding','E',17,4,0,'Civilian','Holders not near a Secure objective are pushed by the opponent each Power Phase.'],
+ si:['Spider-Infected Invade Manhattan','E',17,5,0,'Civilian','Five tokens; the opponent may Advance your holders each Power Phase.'],
+ me:['Mutant Extremists Target U.S. Senators','E',19,6,0,'Civilian','Six tokens; a holder gets one move action a turn.'],
+ sa:['Surprise Assault! Mutant Homes Destroyed','E',16,4,0,'Civilian','Tokens reset every round.'],
+ jb:['Jailbreak Leads to Mass Mutant Escape','E',20,4,0,'Civilian',''],
+ ss:['Scientific Samples Found in Discovered Universe','E',17,5,0,'Asset','Bonus VP only if every holder is within Range 2 of a Secure objective.'],
+ sv:['Salvaged Supplies Fuel Resistance Efforts','E',18,4,0,'Asset',''],
+ id:['Inhumans Deploy Advanced Weaponry','E',18,4,0,'Asset',''],
+ al:['Alien Ship Crashes in Downtown','E',17,3,0,'Asset','A holder with 3+ Power risks damaging itself and everyone within Range 2.'],
+ sc:['Sentinel Schematics Sabotaged','E',17,4,0,'Asset','A holder adds a die to attacks within Range 2.'],
+ ev:['Evidence of Experimental Soldiers Exposed','E',19,3,0,'Asset','Tokens reset every round.'],
+ sw:['S.W.O.R.D. Establishes Base on Moon’s Blue Area','S',15,4,1,'','Consoles flipped by Interact, a die roll if contested. Whoever controls more pushes an enemy each Power Phase.'],
+ gw:['Gamma Wave Sweeps Across Midwest','S',15,4,1,'','Three shelters; the far one is worth 2 VP. Characters not within Range 2 of one take 1 damage each Cleanup.'],
+ ci:['Cosmic Invasion! Black Order Descends on Earth','S',16,4,1,'','A die roll per character near a vault: 2 Power, and the opponent pushes it a short distance.'],
+ dl:['Deadline to Destruction','S',16,4,1,'','Interact to make an enemy Extract holder within Range 3 drop tokens or take 1 damage.'],
+ mf:['Mayor Fisk Vows to Find Missing Witnesses','S',16,4,1,'','Two-VP Witnesses the opponent moves each Cleanup; damage and Stun within Range 1.'],
+ ri:['Riots Spark Over Extremis 3.0','S',17,4,1,'','Interact to heal 1 damage from a character within Range 2.'],
+ pr:['Portals Overrun City With Spider-People','S',18,4,1,'','Flip by rolling Energy defence; on a failure the opponent Places you within Range 2.'],
+ mk:['M’Kraan Crystal Gets Heroes Home','S',19,4,1,'','Flip by Interact, a single die if contested. Extract holders contesting gain 1 Power.'],
+ dd:['Demons Downtown! Has Our Comeuppance Come Due?','S',19,3,1,'','Characters within Range 1 of a portal gain Incinerate each Power Phase.'],
+ io:['Intrusions Open Across City as Seals Collapse','S',19,3,1,'','Interact to drop objectives and move to another portal; a bad roll lets the opponent place you.'],
+ tcl:['Terrigen Clouds Sweep Over City','S',20,4,1,'','Two-VP clouds the opponent moves each Cleanup; damage and Poison within Range 1.'],
+ rs:['Research Station Attacked','E',15,3,1,'Civilian + Asset','One Researcher worth 2 VP, +1 near your evac point; the securing player moves it each Power Phase.'],
+ pp:['Paranoia Pummels Populace','E',16,5,1,'Asset','Pickup deals 1 damage unless an ally is within Range 2; bonus VP for holders near an ally.'],
+ tca:['Terrigen Canisters Fuel Doomsday Device','E',17,5,1,'Asset','Pickup rolls Physical defence or the holder is Poisoned; holders move at Short speed.'],
+ cube:['Struggle for the Cube Continues','E',17,5,1,'Asset','Each fragment held deals 1 damage in Cleanup and gives 1 Power.'],
+ fg:['Fear Grips World as “Worthy” Terrorize Cities','E',18,4,1,'Asset','Hammers add an attack die each; a holder pays 1 Power before playing a Team Tactic.'],
+ mo:['The Montesi Formula Found','E',18,3,1,'Asset','Three spellbooks, each granting a once-per-turn Mystic attack that cannot be modified.'],
+ lv:['Deadly Legacy Virus Cured?','E',19,3,1,'Asset','Extra cures cost Power to pick up. One character holding all three is KO’d for 6 VP.'],
+ sh:['Ship Security Breached in Royal Rescue','E',20,4,1,'Asset','Holders gain 1 Power when they interact with an objective.']
+};
+const K=Object.keys(C), $=id=>document.getElementById(id);
+const name=k=>C[k][0], typ=k=>C[k][1], thr=k=>C[k][2], vp=k=>C[k][3], cas=k=>C[k][4], tok=k=>C[k][5], note=k=>C[k][6];
+let st={s:null,e:null,t:null,tFrom:null,pool:'op',tm:'cards',notes:true,norep:true,lockS:false,lockE:false,useImgs:true,cotw:false,hist:{S:[],E:[]}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('mcpCrisisRoller')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mcpCrisisRoller',JSON.stringify(st))}catch(e){}};
+const inPool=k=>st.pool==='all'||(st.pool==='op'?!cas(k):!!cas(k));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+function pick(T){
+  const cur=T==='S'?st.s:st.e;
+  let opts=K.filter(k=>typ(k)===T&&inPool(k)&&k!==cur);
+  if(st.norep){const f=opts.filter(k=>!st.hist[T].includes(k));if(f.length)opts=f}
+  const k=rnd(opts);
+  st.hist[T]=[k,...st.hist[T]].slice(0,3);
+  return k;
+}
+function pickThreat(){
+  if(st.tm==='cards'){const a=thr(st.s),b=thr(st.e);if(a===b){st.t=a;st.tFrom='both'}else{const s=Math.random()<.5;st.t=s?a:b;st.tFrom=s?'S':'E'}}
+  else if(st.tm==='1620'||st.tm==='1520'){const lo=st.tm==='1620'?16:15;st.t=lo+Math.floor(Math.random()*(21-lo));st.tFrom=null}
+  else{st.tFrom=null;if(!st.t)st.t=18}
+}
+function rollAll(){
+  if(!st.lockS||!st.s||!inPool(st.s))st.s=pick('S');
+  if(!st.lockE||!st.e||!inPool(st.e))st.e=pick('E');
+  pickThreat();refresh(true);
+}
+
+/* ---------- controls ---------- */
+function fillSelects(){
+  for(const [id,T] of [['selS','S'],['selE','E']]){
+    const list=K.filter(k=>typ(k)===T).sort((a,b)=>thr(a)-thr(b)||name(a).localeCompare(name(b)));
+    $(id).innerHTML=list.map(k=>`<option value="${k}">${thr(k)} · ${name(k)}${cas(k)?' (rotated)':''}</option>`).join('');
+  }
+  $('selT').innerHTML=[15,16,17,18,19,20].map(v=>`<option value="${v}">Threat ${v}</option>`).join('');
+}
+function syncControls(){
+  $('selS').value=st.s;$('selE').value=st.e;$('selT').value=st.t;
+  $('lockS').checked=st.lockS;$('cotw').checked=st.cotw;$('useImgs').checked=st.useImgs;$('lockE').checked=st.lockE;$('notes').checked=st.notes;$('norep').checked=st.norep;
+  document.querySelector(`input[name=tm][value="${st.tm}"]`).checked=true;
+  document.querySelector(`input[name=pl][value="${st.pool}"]`).checked=true;
+  $('rollT').disabled=st.tm==='fixed';
+}
+
+/* ---------- drawing ---------- */
+const cv=$('cv'),x=cv.getContext('2d');
+function rr(X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function wrap(t,X,Y,maxW,lh,maxLines){
+  const w=t.split(' ');let line='',n=0;
+  for(let i=0;i<w.length;i++){
+    const test=line?line+' '+w[i]:w[i];
+    if(x.measureText(test).width>maxW&&line){
+      if(n===maxLines-1){while(x.measureText(line+'…').width>maxW)line=line.slice(0,-1);x.fillText(line+'…',X,Y+n*lh);return n+1}
+      x.fillText(line,X,Y+n*lh);n++;line=w[i];
+    }else line=test;
+  }
+  if(line){x.fillText(line,X,Y+n*lh);n++}
+  return n;
+}
+function fitName(t,maxW){
+  for(const s of [52,46,40,36,32]){x.font=`400 ${s}px "Bebas Neue"`;const words=t.split(' ');let lines=1,line='';
+    for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>maxW&&line){lines++;line=w}else line=test}
+    if(lines<=3)return s}
+  return 32;
+}
+function card(k,X,Y,W,H,used){
+  const T=typ(k),col=T==='S'?'#c8102e':'#0a5cc8';
+  x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=24;x.shadowOffsetY=10;rr(X,Y,W,H,22);x.fillStyle='#1b1e24';x.fill();x.restore();
+  rr(X,Y,W,H,22);x.save();x.clip();
+  const g=x.createLinearGradient(X,Y,X,Y+H);g.addColorStop(0,'#22262e');g.addColorStop(1,'#16181d');x.fillStyle=g;x.fillRect(X,Y,W,H);
+  x.fillStyle=col;x.fillRect(X,Y,W,92);
+  x.fillStyle='rgba(255,255,255,.08)';x.fillRect(X,Y,W,4);
+  x.restore();
+  // threat badge
+  const bx=X+60,by=Y+46;
+  x.beginPath();x.arc(bx,by,36,0,7);x.fillStyle='#f4f4f4';x.fill();
+  x.lineWidth=used?7:4;x.strokeStyle=used?'#ffc72c':'#0b0c0f';x.stroke();
+  x.fillStyle='#14161a';x.font='400 40px "Bebas Neue"';x.textAlign='center';x.textBaseline='middle';x.fillText(thr(k),bx,by+2);
+  // type
+  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='400 44px "Bebas Neue"';
+  x.fillText(T==='S'?'SECURE':'EXTRACT',X+112,Y+62);
+  x.font='600 18px "Barlow Condensed"';x.fillStyle='#8b94a0';
+  x.fillText(cas(k)?'ROTATED · STANDARD ONLY':'ORGANISED PLAY POOL',X+24,Y+H-22);
+  // name
+  const s=fitName(name(k),W-48);x.font=`400 ${s}px "Bebas Neue"`;x.fillStyle='#fff';
+  const nl=wrap(name(k),X+24,Y+92+20+s,W-48,s*1.02,3);
+  let yy=Y+92+20+s+nl*s*1.02+14;
+  // facts
+  x.font='600 22px "Barlow Condensed"';x.fillStyle='#c9d0d9';
+  const facts=[`Max Threat ${thr(k)}`,`Up to ${vp(k)} VP a round`];if(tok(k))facts.push(`${tok(k)} tokens`);
+  let fx=X+24;
+  for(const f of facts){const w=x.measureText(f).width+24;if(fx+w>X+W-20){fx=X+24;yy+=40}
+    rr(fx,yy,w,32,16);x.fillStyle='rgba(255,255,255,.08)';x.fill();x.fillStyle='#e4e8ee';x.fillText(f,fx+12,yy+23);fx+=w+8}
+  yy+=66;
+  if(st.notes&&note(k)){x.font='400 21px Barlow';x.fillStyle='#aeb6c1';wrap(note(k),X+24,yy,W-48,29,Math.max(1,Math.floor((Y+H-yy-50)/29)))}
+  if(used){x.font='700 18px "Barlow Condensed"';x.fillStyle='#ffc72c';x.textAlign='right';x.fillText('THREAT USED',X+W-24,Y+H-22);x.textAlign='left'}
+}
+const SW=476,GAP=168,LX=40,RX=40+SW+GAP;
+function imgH(k){const im=IM.get(k);return st.useImgs&&im?Math.round(SW*im.height/im.width):0}
+function imgCard(k,X,Y,slot,used){
+  const im=IM.get(k),h=imgH(k),y=Y+Math.round((slot-h)/2);
+  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=26;x.shadowOffsetY=10;rr(X,y,SW,h,16);x.fillStyle='#000';x.fill();x.restore();
+  x.save();rr(X,y,SW,h,16);x.clip();x.drawImage(im,X,y,SW,h);x.restore();
+  if(used){rr(X-4,y-4,SW+8,h+8,19);x.lineWidth=6;x.strokeStyle='#ffc72c';x.stroke();
+    x.font='700 20px "Barlow Condensed"';const t='THREAT USED',w=x.measureText(t).width+28;
+    rr(X+SW/2-w/2,y+h-18,w,34,17);x.fillStyle='#ffc72c';x.fill();x.fillStyle='#14161a';x.textAlign='center';x.fillText(t,X+SW/2,y+h+6);x.textAlign='left'}
+}
+function draw(){
+  const slot=Math.max(580,imgH(st.s),imgH(st.e)),W=1200,H=100+slot+(st.useImgs&&(imgH(st.s)||imgH(st.e))?78:44);
+  if(cv.height!==H)cv.height=H;
+  x.clearRect(0,0,W,H);
+  const bg=x.createRadialGradient(600,H/2,80,600,H/2,800);bg.addColorStop(0,'#24282f');bg.addColorStop(1,'#0b0c0f');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.fillStyle='#fff';x.font='400 46px "Bebas Neue"';x.textBaseline='alphabetic';x.fillText(st.cotw?'CRISIS OF THE WEEK':'MCP CASUAL MISSION',44,66);
+  x.font='500 20px Barlow';x.fillStyle='#9aa3ae';x.textAlign='right';
+  x.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),W-44,62);x.textAlign='left';
+  const uS=st.tFrom==='S'||st.tFrom==='both',uE=st.tFrom==='E'||st.tFrom==='both';
+  imgH(st.s)?imgCard(st.s,LX,100,slot,uS):card(st.s,LX,100+Math.round((slot-580)/2),SW,580,uS);
+  imgH(st.e)?imgCard(st.e,RX,100,slot,uE):card(st.e,RX,100+Math.round((slot-580)/2),SW,580,uE);
+  const cx=600,cy=100+slot/2;
+  x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=20;x.shadowOffsetY=6;x.beginPath();x.arc(cx,cy,70,0,7);x.fillStyle='#ffc72c';x.fill();x.restore();
+  x.beginPath();x.arc(cx,cy,70,0,7);x.lineWidth=6;x.strokeStyle='#0b0c0f';x.stroke();
+  x.beginPath();x.arc(cx,cy,57,0,7);x.lineWidth=2;x.strokeStyle='rgba(0,0,0,.35)';x.stroke();
+  x.fillStyle='#14161a';x.textAlign='center';x.font='600 18px "Barlow Condensed"';x.fillText('THREAT',cx,cy-27);
+  x.font='400 68px "Bebas Neue"';x.fillText(st.t,cx,cy+34);x.textAlign='left';
+  if(st.useImgs&&(imgH(st.s)||imgH(st.e))){x.font='500 16px Barlow';x.fillStyle='#6f7884';x.textAlign='center';
+    x.fillText(`Secure: ${name(st.s)}   ·   Extract: ${name(st.e)}`,600,H-16);x.textAlign='left'}
+}
+async function refresh(fresh){
+  save();syncControls();
+  try{await Promise.all(['400 46px "Bebas Neue"','600 18px "Barlow Condensed"','400 21px Barlow','500 20px Barlow'].map(f=>document.fonts.load(f)))}catch(e){}
+  draw();const img=$('out');img.src=cv.toDataURL('image/png');
+  img.alt=`Secure: ${name(st.s)} (${thr(st.s)}). Extract: ${name(st.e)} (${thr(st.e)}). Threat ${st.t}.`;
+  if(fresh){img.classList.remove('fresh');void img.offsetWidth;img.classList.add('fresh')}
+}
+const say=t=>{$('status').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('status').textContent='',3500)};
+function asText(){return `MCP mission\nSecure: ${name(st.s)} (Threat ${thr(st.s)})\nExtract: ${name(st.e)} (Threat ${thr(st.e)})\nThreat: ${st.t}`}
+
+/* ---------- card pictures (kept in this browser) ---------- */
+const IM=new Map();let db=null;const pending=[];
+function idb(){return new Promise(res=>{try{const r=indexedDB.open('mcpCrisisRollerImgs',1);r.onupgradeneeded=()=>r.result.createObjectStore('imgs');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function tx(mode,fn){return new Promise(res=>{if(!db)return res(null);try{const t=db.transaction('imgs',mode),s=t.objectStore('imgs'),r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>res(null)}catch(e){res(null)}})}
+async function toImg(blob){const u=URL.createObjectURL(blob);const im=new Image();im.src=u;await im.decode();return im}
+async function setImg(k,blob){try{IM.set(k,await toImg(blob));await tx('readwrite',s=>s.put(blob,k))}catch(e){say('That file could not be read as an image.')}}
+async function loadImgs(){db=await idb();if(!db)return;
+  const keys=await tx('readonly',s=>s.getAllKeys())||[];
+  for(const k of keys){if(!C[k])continue;const b=await tx('readonly',s=>s.get(k));if(b)try{IM.set(k,await toImg(b))}catch(e){}}}
+const STOP=new Set(['the','in','of','a','an','for','to','as','with','over','has','our','on','up','its','and','s','crisis','card','mcp','secure','extract','extraction','png','jpg','jpeg','webp']);
+const toks=t=>t.toLowerCase().normalize('NFKD').replace(/[.’'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w&&!STOP.has(w));
+function match(fname){
+  const f=new Set(toks(fname.replace(/\.[^.]+$/,'')));let best=null,bs=0,second=0;
+  for(const k of K){const t=toks(name(k));if(!t.length)continue;const sc=t.filter(w=>f.has(w)).length/t.length;
+    if(sc>bs){second=bs;bs=sc;best=k}else if(sc>second)second=sc}
+  return bs>=.6&&bs-second>=.2?best:null;
+}
+function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=rej;document.head.append(s)})}
+async function unzip(f){
+  const Z=await loadJSZip(),z=await Z.loadAsync(f),out=[];
+  for(const e of Object.values(z.files)){if(e.dir||!/\.(png|jpe?g|webp)$/i.test(e.name)||/(^|\/)(__MACOSX|\.)/.test(e.name))continue;
+    const ext=e.name.split('.').pop().toLowerCase(),b=await e.async('blob');
+    out.push(new File([b],e.name.split('/').pop(),{type:ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg'}))}
+  return out;
+}
+async function addFiles(list){
+  let n=0;const all=[];
+  for(const f of list){if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){say('Opening zip…');try{all.push(...await unzip(f))}catch(e){say('Could not open that zip.')}}else all.push(f)}
+  list=all;
+  for(const f of list){if(!f.type.startsWith('image/'))continue;const k=match(f.name);
+    if(k){await setImg(k,f);n++}else pending.push(f)}
+  renderImgs();refresh();
+  say(`${n} matched${pending.length?`, ${pending.length} waiting for you to pick a crisis`:''}.`);
+}
+function renderImgs(){
+  $('imgCount').textContent=`· ${IM.size} of ${K.length} loaded`;
+  const opts='<option value="">Which crisis is this?</option>'+K.slice().sort((a,b)=>name(a).localeCompare(name(b))).map(k=>`<option value="${k}">${name(k)}${IM.has(k)?' ✓':''}</option>`).join('');
+  $('unmatched').innerHTML=pending.map((f,i)=>`<li><img src="${URL.createObjectURL(f)}" alt=""><span></span><select data-i="${i}">${opts}</select></li>`).join('');
+  [...$('unmatched').querySelectorAll('span')].forEach((s,i)=>s.textContent=pending[i].name);
+}
+$('unmatched').onchange=async e=>{const i=+e.target.dataset.i,k=e.target.value;if(!k)return;await setImg(k,pending[i]);pending.splice(i,1);renderImgs();refresh()};
+$('files').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const dz=$('drop');
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addFiles([...e.dataTransfer.files])};
+let target=null;
+$('setS').onclick=()=>{target=st.s;$('oneFile').click()};$('setE').onclick=()=>{target=st.e;$('oneFile').click()};
+$('oneFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f&&target){await setImg(target,f);renderImgs();refresh();say(`Picture set for ${name(target)}.`)}};
+$('useImgs').onchange=e=>{st.useImgs=e.target.checked;refresh()};
+let armed=false;
+$('clearImgs').onclick=async()=>{if(!armed){armed=true;$('clearImgs').textContent='Click again to remove all';setTimeout(()=>{armed=false;$('clearImgs').textContent='Remove all pictures'},3000);return}
+  armed=false;$('clearImgs').textContent='Remove all pictures';IM.clear();pending.length=0;await tx('readwrite',s=>s.clear());renderImgs();refresh();say('Pictures removed.')};
+
+/* ---------- events ---------- */
+$('rollAll').onclick=rollAll;
+$('rollS').onclick=()=>{st.s=pick('S');if(st.tm==='cards')pickThreat();refresh(true)};
+$('rollE').onclick=()=>{st.e=pick('E');if(st.tm==='cards')pickThreat();refresh(true)};
+$('rollT').onclick=()=>{pickThreat();refresh(true)};
+$('selS').onchange=e=>{st.s=e.target.value;if(st.tm==='cards')pickThreat();refresh()};
+$('selE').onchange=e=>{st.e=e.target.value;if(st.tm==='cards')pickThreat();refresh()};
+$('selT').onchange=e=>{st.t=+e.target.value;st.tm='fixed';st.tFrom=null;refresh()};
+$('lockS').onchange=e=>{st.lockS=e.target.checked;save()};
+$('lockE').onchange=e=>{st.lockE=e.target.checked;save()};
+$('cotw').onchange=e=>{st.cotw=e.target.checked;refresh()};
+$('notes').onchange=e=>{st.notes=e.target.checked;refresh()};
+$('norep').onchange=e=>{st.norep=e.target.checked;save()};
+$('tmode').onchange=e=>{st.tm=e.target.value;if(st.tm!=='fixed')pickThreat();else st.tFrom=null;refresh()};
+$('pool').onchange=e=>{st.pool=e.target.value;save()};
+$('copyImg').onclick=async()=>{
+  try{
+    const blob=new Promise(r=>cv.toBlob(r,'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    say('Image copied — paste it into your chat.');
+  }catch(e){say('Copy blocked here — right-click or long-press the image instead.')}
+};
+$('copyTxt').onclick=async()=>{try{await navigator.clipboard.writeText(asText());say('Text copied.')}catch(e){say('Copy blocked — select the text in the image alt instead.')}};
+document.addEventListener('keydown',e=>{if(e.key===' '&&!['INPUT','SELECT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();rollAll()}});
+
+fillSelects();
+(async()=>{await loadImgs();renderImgs();
+if(!st.s||!C[st.s]||!st.e||!C[st.e]||!st.t)rollAll();else refresh();})();
+}
+</script>
+</body>
+</html>

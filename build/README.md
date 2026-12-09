@@ -1,0 +1,35 @@
+# Build pipeline
+
+This folder holds everything used to build `../index.html` (MCP Game Day) and the data behind the
+"MCP characters: stats, powers and roles" page. A clean run from this folder reproduces the published
+page byte for byte (checked 9 Dec 2026).
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `build.py` | Assembles Game Day from `combine/` and runs each `*_stage.py` in turn (analysis, roles, cards, gems, meters, Horsemen, leader). The stage files run inside `build.py`'s namespace, so they don't run on their own. |
+| `combine/` | Page shells (`gameday.html`, `crisis.html`), deployment script and crisis map data. |
+| `chars/` | Character model: `metrics.py` (dice maths), `effective.py`, `sim.py`, `build_data.py` (rows, roles, verdicts), `field_build.py` (merges the duel results), `rebuild_characters.py` (characters page). Their outputs (`characters.json`, `focus.json`, `roles.json` …) are included. |
+| `chars/field/` | The duel simulator `fieldsim.py`, its inputs (`cards.txt`, `extras.json`, `conds_raw.txt`, `objdata.txt`, `objcarry.txt`, `oppchars.json`, `jarvistags.txt`, `supporttext.txt`, `jarvis_cards.txt`) and its stored results (`field*.json`). |
+
+## Rebuilding
+
+The scripts use absolute paths under `/home/claude`, so copy this folder there (or swap the prefix
+with `sed`) before running.
+
+1. Only if the model changed: rerun the duel. `python3 fieldsim.py <keys>` writes `field_part.json`
+   and `python3 fieldsim.py burst <keys>` writes `field_burst_part.json`; merge them into `field.json`
+   and `field_burst.json` (or the `_gems` files for loadout keys containing `+`). A full run of all
+   334 keys takes about 4 minutes on two processes.
+2. In `chars/`: `python3 metrics.py && python3 build_data.py && python3 field_build.py && python3 build_data.py && python3 rebuild_characters.py`
+3. In the root: `python3 build.py`, which writes `combine/index.html`.
+
+Publishing the page and uploading `characters.json` and `focus.json` to the characters page is done
+from Claude's artifact tools, not from here.
+
+## Sources
+
+Stats, attack and power names, costs and the coded effects in the data files were read from Jarvis
+Protocol on 7 Dec 2026. No card rules text is stored: effects are reduced to codes and counts, so check
+the real card when in doubt. The rulebook is the authority where the two differ.

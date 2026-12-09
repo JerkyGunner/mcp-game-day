@@ -1,0 +1,245 @@
+abomination#5#Abomination#4,3,3,7|dr1 gD pp1|7:0:1 5:0:1 8:4#=
+adam-warlock#7#Adam Warlock#3,4,3,7|$2db2 dr1z|6:0:d 9:5#3,4,3,8|$2db2 dr1z|6:0:d 9:5
+agent-venom#4#Agent Venom#4,2,3,7||5:0:d 5:1 7:4:x-d#=
+amazing-spider-man#5#Amazing Spider-Man#4,4,3,7|$2ab2 gC rr99|5:0:d 8:4#=
+ancient-one#4#Ancient One#2,3,5,7|rr2 pp1 bl@PE~c|5:0:d 4:0:1 8:4#2,3,5,6|rr2 pp1 bl@PE~c|5:0:d 4:0:1 8:4
+angel#3#Angel#3,3,3,6||4:0:1:x-d 7:3#=
+angela#5#Angela#4,4,4,7|pp1|6:0:d 5:0 9:4:xCWH-o-f#4,4,4,8|pp1|6:0:d 5:0 9:4:xCWH-o-f
+ant-man#3#Ant-Man#3,2,3,6||4:0:d 7:4:x-d#=
+ant-man/tiny#3#Ant-Man#3,2,3,6|rr99|6:0:d#=
+apocalypse#6#Apocalypse#4,4,4,7|heal1|7:0:d 8:3#4,4,4,8|heal1 immall|7:0:d 8:3
+archangel#4#Archangel#4,3,4,7|$2db2@PE aw2|5:0:d 7:3#=
+arnim-zola#3#Arnim Zola#2,3,4,7|$3ab2 pr3 gC|4:0:1 6:2#2,3,4,6|$3ab2 pr3 gC|4:0:1 6:2
+avalanche#3#Avalanche#4,3,3,6||4:0:1:x-d 5:3:x-a2#=
+baron-helmut-zemo#4#Baron Helmut Zemo#4,3,4,6|rr1 ar1|5:0:d:s2 5:0 7:3#4,3,4,7|rr1 ar1|5:0:d:s2 5:0 7:3
+baron-mordo#3#Baron Mordo#2,4,4,6|gA2|4:0:d 4:0:1 7:4#=
+baron-strucker#3#Baron Strucker#4,3,3,6|$1af $1rr1|5:0:d 7:4#=
+baron-zemo#3#Baron Zemo#3,3,4,6|$3rr99@P~c $1rr1|5:0:d 6:2#3,3,4,5|$3rr99@P~c $1rr1|5:0:d 6:2
+bastion#4#Bastion#4,4,3,7|pp1 dr1|5:0:d 8:5:x-d#4,4,3,6|pp1 dr1|5:0:d 8:5:x-d
+beast#3#Beast#4,2,3,6|pr3 gF|5:0:d 6:4#4,2,3,5|pr3 gF|5:0:d 6:4
+beta-ray-bill#4#Beta Ray Bill#4,4,3,6|$1dr1z pp1|5:0:d 6:2:rr2 7:3#=
+bishop#4#Bishop#3,4,3,7|wc|5:0:d 7:5:x-a2 8:6:x-a2 9:7:x-a2 10:8:x-a2#3,4,3,6|wc|5:0:d 7:5:x-a2 8:6:x-a2 9:7:x-a2 10:8:x-a2
+black-bolt#5#Black Bolt#4,4,3,6|$2db2 pp1 rr1 ar1|6:0:d 7:3#4,4,3,9|$2db2 pp1 rr1 ar1|6:0:d 7:3 10:6:x-d
+black-cat#3#Black Cat#3,3,3,5|nc|4:0:d 6:2:cap1#=
+black-dwarf#4#Black Dwarf#4,3,3,7|$2ab2 dr1|6:0:d 8:3#4,3,3,8|$2ab2 dr1|6:0:d 8:3
+blackheart-son-of-mephisto#5#Blackheart, Son of Mephisto#4,3,4,8|$2fs pp1|6:0:d 5:1:x-d 8:4#4,3,4,7|$2fs pp1|6:0:d 5:1:x-d 8:4
+black-panther#4#Black Panther#4,3,3,6|$2ara|5:0:d 6:3#4,3,3,7|$2ara $2db2@PE|5:0:d 6:3
+black-panther-chosen-of-bast#3#Black Panther, Chosen of Bast#3,3,3,6||5:0:d 7:4:ra#=
+black-swan#4#Black Swan#4,4,3,7|pwb|5:0:d 5:1 8:4#=
+black-widow#2#Black Widow#3,2,4,4|bl@PE~c|4:0:d 4:0 4:2#=
+black-widow-agent-of-shield#3#Black Widow, Agent of S.H.I.E.L.D.#4,3,3,6||4:0:1 4:2:x-a2 6:3#=
+blade#4#Blade#4,3,4,6|$2rr99f@PM|5:0:d 4:0:1 7:4:ra#4,3,4,7|$2rr99f@PM|5:0:d 4:0:1 7:4:ra
+blue-marvel#5#Blue Marvel#4,4,4,7|$3rr99f gF fs af|6:0:d 8:5:x-a2#4,4,4,6|$3rr99f gF fs af|6:0:d 8:5:x-a2
+bob-agent-of-hydra#2#Bob, Agent of Hydra#2,2,2,3||4:0:1 9:0#2,2,2,3|bh|4:0:1 9:0
+bullseye#2#Bullseye#3,3,2,4||4:0:1 5:4#=
+cable#5#Cable#3,3,4,7|$2db2 pp1|5:0:d:rr1 7:5:x-a2:h1#3,3,4,8|$2db2 pp1|5:0:d:rr1 7:5:x-a2:h1
+captain-america#4#Captain America#4,4,3,6|$2db2@PE|5:0:d 5:0:1 6:2#4,4,3,7|$2db2@PE bl|5:0:d 5:0:1 6:2
+captain-america-sam-wilson#3#Captain America#3,3,3,5|$2db2@PE|4:0:1 6:4#3,3,3,6|$2db2@PE|4:0:1 6:4
+captain-america-first-avenger#4#Captain America, First Avenger#4,4,3,7|$2db2|5:0:d 7:4#4,4,3,6|$2db2 bl|5:0:d 7:4
+captain-marvel#4#Captain Marvel#3,4,3,7|$4bf wc@E|5:0:d 4:0:1:ra 7:3#=
+captain-marvel-cosmic-avenger#5#Captain Marvel, Cosmic Avenger#4,4,4,7|wc@EM gD|5:0:d 6:0:d#4,4,4,8|wc@EM gD|5:0:d 6:0:d
+captain-marvel-cosmic-avenger/binary#5#Captain Marvel, Cosmic Avenger#4,4,4,7|wc@EM|6:1 8:3#4,4,4,8|wc@EM|6:1 8:3
+carnage#4#Carnage#5,1,1,8|$2ab2|5:0:d 7:5:x-a2#5,1,1,7|$2ab2|5:0:d 7:5:x-a2
+cassandra-nova#5#Cassandra Nova#2,3,4,8|pp1|5:0:d 6:1 8:3#2,3,4,7|pp1|5:0:d 6:1 8:3
+clea#3#Clea#2,3,4,7|gA3 $3ab2|4:0:1 6:3#2,3,4,6|gA3 $3ab2|4:0:1 6:3
+colossus#4#Colossus#4,3,3,7|$2db2@PE dr1|5:0:d 7:3#4,3,3,7|bl@PE dr1|5:0:d 7:3
+corvus-glaive#4#Corvus Glaive#3,3,3,7|dr1|5:0:d 4:0:1 7:4#3,3,3,6|dr1|5:0:d 4:0:1 7:4
+cosmic-ghost-rider#6#Cosmic Ghost Rider#4,4,4,9|pp2 fs af|6:0:1 12:8#4,4,4,7|pp2 fs af|6:0:1 12:8
+crimson-dynamo#4#Crimson Dynamo#4,3,4,6|gA2 $2er2h dr1|5:0:1:x-d 5:2#=
+crossbones#3#Crossbones#4,2,2,6|$4ab3 $1dr1z|5:0:d 5:2#4,2,2,5|$4ab3 $1dr1z|5:0:d 5:2
+crossbones-merciless-merc#3#Crossbones, Merciless Merc#4,2,2,6|dr1|5:0:1:x-d 8:4#4,2,2,5|dr1|5:0:1:x-d 8:4
+crystal#3#Crystal#3,3,3,6|rr1 ar1|5:0:1:x-a1 4:0:1 4:0:1 4:0:1:x-d#=
+cyclops#4#Cyclops#4,3,3,7|$2f5~f|5:0:d 7:4:x-d#=
+daredevil#4#Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 6:5:x-a2#4,3,3,7|bl@PE|5:0:d 4:0 6:5:x-a2
+darkstar#3#Darkstar#3,3,4,6|$3db2@PE|5:0:1:rr2 8:3#=
+deadpool#3#Deadpool#3,3,4,5|rr1 ar1|5:0:d 4:0:1 6:3#3,3,4,6|rr1 ar1|5:0:d 4:0:1 7:4:1
+doc-ock-sinister-scientist#4#Doc Ock, Sinister Scientist#4,4,3,7|gC|5:0:d:w2 4:0:x-d 7:4#=
+doctor-octopus#3#Doctor Octopus#4,3,4,6|gC|4:0:d:w2 6:3#=
+doctor-strange#5#Doctor Strange#3,4,4,7|$2db2 rrall ara gB|5:0:d 6:4#=
+doctor-strange-sorcerer-supreme#5#Doctor Strange, Sorcerer Supreme#3,3,5,7|pp2 rrall ara wc@EM|5:0:d 6:1 7:6:x-a2#=
+doctor-voodoo#4#Doctor Voodoo#2,2,4,6|db2|5:0:d 7:3#=
+domino#3#Domino#3,3,3,5|ppm nc|4:0:1 4:1 6:3#3,3,3,6|ppm nc|4:0:1 4:1 6:3
+dormammu#8#Dormammu#4,4,5,10|af|6:0 8:5#4,4,5,12|af|6:0 8:5
+dracula#5#Dracula#4,3,4,7||7:0:d 6:1 8:4:ra#=
+drax-the-destroyer#3#Drax the Destroyer#3,3,2,6|dr1|5:0:d 4:2 3:3:fury#=
+ebony-maw#5#Ebony Maw#2,4,6,8|myst pp2|6:0:1 8:4#2,4,6,7|myst pp2|6:0:1 8:4
+echo#3#Echo#3,3,3,5|echo|4:0:1:s3 4:0:1 6:3#3,3,3,6|echo|4:0:1:s3 4:0:1 6:3
+electro#4#Electro#3,4,3,7||5:0:d 6:4#=
+elektra#4#Elektra#4,3,3,7|$2f5~c gO|5:0:1 8:5#=
+elsa-bloodstone#4#Elsa Bloodstone#4,3,4,7|$2rr99f@PM|5:0:d 6:1 7:2 8:3 9:4#=
+emma-frost#4#Emma Frost#2,3,5,7||5:0:d 8:4#=
+emma-frost/diamond#4#Emma Frost#5,5,4,7|bl@M|5:0:d 7:5#=
+enchantress#4#Enchantress#2,2,5,7|pp1 myst|5:0:1:x-d 7:3#2,2,5,6|pp1 myst|5:0:1:x-d 7:3
+exodus#5#Exodus#4,4,4,8|$2db2 pp1|6:0:d 5:0:1 7:4:x-a2#4,4,4,7|$2db2 pp1|6:0:d 5:0:1 7:4:x-a2
+frankensteins-monster#4#Frankenstein‘s Monster#4,3,3,8||6:0:1 5:1 6:4:fury#4,3,3,7||6:0:1 5:1 6:4:fury
+gambit#3#Gambit#3,3,3,5|w2 aw2|4:0:1 4:0:d 5:3:x-d#3,3,3,6|w2 aw2|4:0:1 4:0:d 5:3:x-d
+gamora#4#Gamora#3,3,3,7|$2f5~c aw2|6:0:d 6:4#=
+ghost-rider#5#Ghost Rider#3,4,4,8||6:0:d 5:2:x-d 7:5#3,4,4,7||6:0:d 5:2:x-d 7:5
+ghost-spider#3#Ghost-Spider#3,3,3,6||4:0:d:s3 4:0:1 6:3#3,3,3,5||4:0:d:s3 4:0:1 6:3
+gladiator#6#Gladiator#4,5,4,9|pp1|6:0:d 5:2:x-d 10:5#=
+gorgon#3#Gorgon#4,3,3,6|rr1 ar1|5:0:d 4:0:x-d 8:4#4,3,3,5|rr1 ar1|5:0:d 4:0:x-d 8:4
+green-goblin#4#Green Goblin#4,3,3,8||5:0:d 7:4#3,3,5,6||6:0:d 7:3
+groot#3#Groot#4,2,3,7||5:0:d 8:5#=
+gwenom#4#Gwenom#4,2,3,7|rr2@PE|5:0:d:sra 7:3:hd#4,2,3,8|rr2@PE|5:0:d:sra 7:3:hd
+gwenpool#4#Gwenpool#4,3,4,6|pr3 dr1|5:0:d 4:0:1 8:4#4,3,4,7|pr3 dr1|5:0:d 4:0:1 8:4
+havok#4#Havok#3,4,4,7|gA2 aw2|5:0:d 7:5:x-d#3,4,4,6|gA2 aw2|5:0:d 7:5:x-d
+hawkeye#3#Hawkeye#4,2,2,5||5:0:d#4,2,2,6||5:0:d
+heimdall-the-all-seeing#3#Heimdall, The All-Seeing#3,3,3,6|pp1|5:0:d 7:3#=
+hela-queen-of-hel#4#Hela, Queen of Hel#4,4,4,7|pp1|5:0:d 6:1 7:3#4,4,4,5|pp1 xlf50|5:0:d 6:1 7:3
+honey-badger#2#Honey Badger#3,2,2,5||5:0:d 6:3#3,2,2,4||5:0:d 6:3
+hood#3#Hood#2,2,3,5|$2mbl|4:0:1 6:3#2,2,3,6|$2mbl|4:0:1 6:3
+hood/possessed#3#Hood#2,2,3,5|dr2@PE|6:0:d 8:4#2,2,3,6|dr2@PE|6:0:d 8:4
+hulk#6#Hulk#4,3,3,20|$4rr99f@PE pp2 afury4 noinj|7:0:d 5:3:x-d 8:4#=
+hulkbuster#6#Hulkbuster#4,3,3,14||6:0:d 8:3#2,2,3,6|rr2@PE|4:0:1
+iceman#3#Iceman#4,3,3,6||4:0:1:x-d 7:3#=
+invincible-iron-man#4#Invincible Iron Man#4,3,3,7|$1dr1z|5:0:d 7:3 7:4:sd2c#=
+iron-fist#3#Iron Fist#3,3,3,5|pp1 bl@PE~c|5:0:d 4:0:1 9:8#3,3,3,6|pp1 bl@PE~c|5:0:d 4:0:1 9:8
+iron-lad#3#Iron Lad#4,3,3,6|$2er2|5:0:d 4:0:1 7:3:ra#=
+iron-man#3#Iron Man#4,3,3,5|$2ab2 dr1|4:0:d 5:2#4,3,3,6|$2ab2 dr1|4:0:d 5:2 6:4:x-d
+iron-monger#3#Iron Monger#3,3,3,6|$2rr2 dr1|5:0:d 7:4#3,3,3,5|$2rr2 dr1|5:0:d 7:4
+jack-o-lantern#3#Jack O'Lantern#3,3,4,6||5:0:1 7:4:x-a2#=
+jean-grey#5#Jean Grey#3,4,5,7|pp2|5:0:d 9:5#3,4,5,8|pp2|5:0:d 9:5
+jubilee#2#Jubilee#2,3,3,4|pr3 gC|4:0:1 6:4#=
+juggernaut#5#Juggernaut#4,3,5,8|$1dr1z gS2 ab3|5:0:d 7:4#4,3,2,8|$1dr1z gS2 ab3|5:0:d 7:4
+kang-the-conqueror#6#Kang the Conqueror#3,4,4,8|hact1|6:0:d 6:3:x-a2 9:6:ra#3,4,4,7|hact1|6:0:d 6:3:x-a2 9:6:ra
+karnak#3#Karnak#3,3,4,5|gA2 rr1 ar1 bl@PE~c|5:0:d 7:4#=
+killmonger#4#Killmonger#4,3,3,7||5:0:d 7:3#=
+killmonger-usurper#4#Killmonger, Usurper#4,3,4,7||5:0:d 4:0:1 6:3#=
+king-black-bolt#6#King Black Bolt#4,4,4,7|$3ab2 rr1 ar1 dr1 pp1|5:0:1:x-d 8:4#4,4,4,8|$3ab2 rr1 ar1 dr1 pp1|5:0:1:x-d 8:4
+kingpin#4#Kingpin#4,3,3,7|$1dr1z|5:0:d 4:0:x-d 7:3#=
+king-tchalla#5#King T‘Challa#4,4,4,7|pp1|6:0:d:rr2 8:4#=
+klaw#5#Klaw#3,5,3,8|gT|6:0:d 7:5:x-d#3,5,3,7|gT|6:0:d 7:5:x-d
+kraven-the-hunter#3#Kraven the Hunter#3,3,3,6|rr1 ar1|5:0:1 4:0:d:s3#=
+lady-mastermind#4#Lady Mastermind#3,3,4,7|myst gEF|5:0:1:cap1 6:4:x-a2#=
+lady-sif#4#Lady Sif#4,3,3,6|$2rr99@P~c pp1 dr1|5:0:d 7:3#4,3,3,7|$2rr99@P~c pp1 dr1|5:0:d 7:3
+lizard#3#Lizard#4,3,3,6|dr1|4:0:d 7:3#4,3,3,5|dr1|4:0:d 7:3
+lockjaw#3#Lockjaw#3,3,3,6|rr1 ar1 gS3|4:0:d#=
+logan-the-wolverine#4#Logan, the Wolverine#4,4,2,6|ar1|5:0:d 7:4:x-d#4,4,2,7|ar1|5:0:d 7:4:x-d
+loki-god-of-mischief#4#Loki, God of Mischief#3,3,4,6|$2bl pp1|5:0:d 4:0:x-d 6:3#3,3,4,6|$2bl pp1 nc|5:0:d 4:0:x-d 6:3
+loki-prince-of-lies#5#Loki, Prince of Lies#4,4,5,7|pp1 ef aef|6:0:d 5:4:x-a3#4,4,5,6|pp1 ef aef|6:0:d 5:4:x-a3
+luke-cage#3#Luke Cage#4,3,3,6|dr1|5:0:d 7:4#4,3,3,5|dr1|5:0:d 7:4
+magik#3#Magik#3,3,4,6|wc@M|5:0:d 4:0:1 6:4#=
+magneto#6#Magneto#4,4,6,7||6:0:d:ra 7:5#4,4,6,8||6:0:d:ra 7:5
+malekith-the-accursed#7#Malekith The Accursed#4,4,4,9|ppm pp1|7:0:d 5:0:1:x-d 10:4#4,4,4,7|ppm pp1|7:0:d 5:0:1:x-d 10:4
+man-thing#3#Man-Thing#3,3,4,6|nc|5:0:d 7:3#3,3,4,5|nc|5:0:d 7:3
+maverick#3#Maverick#3,3,3,6|gD|4:0:1 5:0:d 7:3#=
+maximus-the-mad#4#Maximus the Mad#2,3,5,7|rr1 ar1|5:0:d 9:5#=
+mbaku#4#M‘Baku#4,2,4,8||5:0:d 8:4#4,2,4,7||5:0:d 8:4
+medusa#4#Medusa#3,3,3,7|rr1 ar1|5:0:d 7:6:x-a2#=
+mephisto-lord-of-temptation#5#Mephisto, Lord of Temptation#3,4,4,7||6:0:1 6:0:cap1 6:5:x-d#=
+mirage#3#Mirage#3,3,4,6||5:0:d 7:3#=
+mister-sinister#4#Mister Sinister#3,3,4,7|gC|5:0:1:x-d 6:5:x-a2#=
+modok#5#M.O.D.O.K.#2,3,3,10|pr5 wb|6:0:d 7:3#2,3,3,5|pr5|6:0:d 7:3
+modok-scientist-supreme#4#M.O.D.O.K. Scientist Supreme#3,3,5,8|bl@M $2av50|5:0:d 7:4#3,3,5,6|bl@M av50|5:0:d 7:4
+moondragon#3#Moondragon#3,3,4,6|$1er1h bl~c|4:0:1 7:3#=
+moon-knight#3#Moon Knight#3,3,3,6|$2db2@M|4:0:d:ra 4:0:1 7:4#=
+ms-marvel#3#Ms. Marvel#3,4,3,6|rr1 ar1|4:0:1#=
+ms-marvel/embiggened#3#Ms. Marvel#3,4,3,6|rr1 ar1 ar2|5:0:d#=
+multiple-man#4#Multiple Man#4,3,3,6||5:0:d:rr2 7:3#4,3,3,7||5:0:d:rr2 7:3
+mysterio#3#Mysterio#1,1,5,6|gK myst|4:0:d 6:4#=
+mystique#3#Mystique#3,3,3,6|bl@PE~c|4:0:1 6:3#=
+namor-the-submariner#5#Namor, the Sub-Mariner#4,4,3,7|pp1 rr1 ar1|6:0:d 7:3#=
+nebula#2#Nebula#3,3,2,4|rr1 hact1|4:0:d 4:0:1 6:3#3,3,2,5|rr1 hact1|4:0:d 4:0:1 6:3
+nick-fury#4#Nick Fury#4,3,4,7||5:0:d 5:0:1 7:3#4,3,4,6||5:0:d 5:0:1 7:3
+nick-fury-and-the-howling-commandos#3#Nick Fury & The Howling Commandos#3,3,3,6||5:0:1 4:1 6:3#=
+nightcrawler#4#Nightcrawler#4,3,3,7|$2db2@PE|5:0:d 5:1#=
+nimrod#5#Nimrod, the Hunter#4,4,4,7|$2db2 pp1|6:0:d 6:3:x-a2 8:4#=
+nkantu-the-living-mummy#3#N‘Kantu, the Living Mummy#4,2,4,5|dr1|5:0:d 6:2#=
+nova#5#Nova#4,4,4,7|pr3 gS2 ab3|5:0:1 6:0:1 7:5:x-d#4,4,4,8|pr3 gS2 ab3|5:0:1 6:0:1 7:5:x-d
+okoye#2#Okoye#3,3,3,4||4:0:d 4:0 5:4#=
+omega-red#4#Omega Red#3,3,4,7|dr1|5:0:d 7:4:1:pW#3,3,4,6|dr1|5:0:d 7:4:1:pW
+omega-sentinel#4#Omega Sentinel#3,3,3,7||5:0:d 7:4#3,3,3,6||5:0:d 7:4
+onslaught#8#Onslaught#3,3,4,8|dr1z pp2|7:0:d 8:1 8:6:pl2#3,3,4,9|dr1z pp2|7:0:d 8:1 8:6:pl2
+phoenix#6#Phoenix#4,4,5,8|pp1|6:0:d 6:6:x-a3#4,5,3,13|rr3 ar3 kor3|6:0 8:6:x-d
+prime-sentinel-1#3#Prime Sentinel#3,3,3,6||5:0:d 7:3#=
+prime-sentinel-2#3#Prime Sentinel#3,3,3,6||5:0:d 7:3#=
+professor-x#4#Professor X#2,2,6,7|myst|5:0:d 6:1 7:3#=
+prowler#4#Prowler#4,4,3,7|$2ara|5:0:d 4:0:1 8:4#=
+proxima-midnight#3#Proxima Midnight#3,3,3,6|$2f5~c dr1|5:0:d 5:0 7:4#3,3,3,5|$2f5~c dr1|5:0:d 5:0 7:4
+psylocke#4#Psylocke#3,3,4,7|$2ab2 pr5 bl@PE~c|5:0:d 4:0:1 7:3#3,3,4,6|$2ab2 pr5 bl@PE~c|5:0:d 4:0:1 7:3
+punisher#3#Punisher#3,3,3,6||4:0:1 7:3#=
+pyro#3#Pyro#3,4,3,6|$2ab2|5:0:1 4:0:1:x-d 7:3#=
+quasar#4#Quasar#3,4,4,7|$2db2@PE $1heal1|5:0:d 8:5:x-d#3,4,4,6|$2db2@PE $1heal1|5:0:d 8:5:x-d
+quicksilver#3#Quicksilver#3,3,3,6|rr2@PE|4:0:d 6:2#=
+red-guardian#3#Red Guardian#3,3,4,6|$2bl@PE gD|5:0:1 4:0:1 5:2#=
+red-hulk#5#Red Hulk#4,4,3,8|wc@E pp1|6:0:d 7:4:x-a2#=
+red-skull#4#Red Skull#4,3,3,7|gA3|5:0:d 5:0 7:4#=
+red-skull-master-of-hydra#5#Red Skull, Master of Hydra#4,2,2,7|gA1 db3@E|6:0:1 9:5#4,2,2,6|gA1 db3@E|6:0:1 9:5
+red-skull-master-of-the-world#4#Red Skull, Master of the World#4,3,3,7||5:0:d 7:4#4,3,3,6||5:0:d 7:4
+rescue#3#Rescue#4,3,3,5|$2db2@PE dr1|5:0:1:cap1 7:4:x-d#4,3,3,6|$2db2@PE dr1|5:0:1:cap1 7:4:x-d
+rhino#4#Rhino#3,3,2,7|gD dr1|5:0:d#3,3,2,6|gD dr1|5:0:d
+rocket-raccoon#2#Rocket Raccoon#2,2,3,3||5:0:d 7:4#=
+rogue#4#Rogue#4,3,3,6|dr1|5:0:d 7:3#4,3,3,7|dr1|5:0:d 7:3
+ronan-the-accuser#4#Ronan the Accuser#3,4,4,7||5:0:d 5:0 8:4#3,4,4,8||5:0:d 5:0 8:4
+ronin#4#Ronin#4,3,3,6|bl@PE~c|5:0:d 4:0:1 6:4:x-d#4,3,3,7|bl@PE~c|5:0:d 4:0:1 6:4:x-d
+sabretooth#4#Sabretooth#3,3,3,7|$3ab2|5:0:d 7:4:ra#=
+sabretooth-apex-predator#4#Sabretooth, Apex Predator#4,3,4,7|$4ab3|5:0:d 6:2#=
+sandman#4#Sandman#4,4,3,7||5:0:d 5:0:x-d 8:4#4,4,3,8||5:0:d 5:0:x-d 8:4
+scarlet-spider#4#Scarlet Spider#4,3,3,7|rr2@PE|5:0:d 4:0:1 8:5#4,3,3,6|rr2@PE|5:0:d 4:0:1 8:5
+scarlet-witch#5#Scarlet Witch#3,4,4,7|fs af|6:0:d 8:6#=
+sensational-she-hulk#4#Sensational She-Hulk#4,4,3,7|rrnb pp1|6:0:1 8:4#=
+sentinel-mk4#4#Sentinel MK4#4,4,3,8|gE2 w2@M|5:0:d 6:1:d 7:2:d 8:3#4,4,3,6|gE1 w2@M|5:0:1 8:3
+sentinel-prime-mk4#5#Sentinel Prime MK4#4,4,3,9|pr3 gE2 w2@M|6:0:d 7:1:d 8:2:d 8:3#4,4,3,7|pr3 pp2 w2@M spd49|6:0:d 7:1:d 8:2:d 8:3
+shadowcat#3#Shadowcat#3,3,3,6|$2db2@PE|4:0:d 4:0:1 7:3#=
+shadow-king#5#Shadow King#3,4,5,8|pp1|6:0:d 7:4#3,4,5,7|pp1|6:0:d 7:4
+shadowland-daredevil#4#Shadowland Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 7:3#3,3,4,8|bl@PE|5:0:d 4:0 7:3 7:6:x-a2
+shang-chi#4#Shang-Chi#4,3,4,6|bl~c|6:0:d 5:0:1#4,3,4,6|bl~c|6:0:d 10:5
+she-hulk#6#She-Hulk#4,4,3,10|$3ab3 pp1|7:0:d 10:5#=
+shocker#3#Shocker#4,3,3,6|$2db2@PE ad1~c|5:0:d 7:4#=
+shuri#3#Shuri#3,3,3,6|gF|6:0:1:cap1 7:4#=
+silk#4#Silk#4,3,3,6|rr2f|5:0:d 5:0:1:x-d 7:5:x-a2#=
+silver-sable#4#Silver Sable#3,3,3,7|db2@PE~h|5:0:1 6:3#=
+sin#3#Sin#3,3,4,6|gD|4:0:1 6:3#=
+skurge-the-executioner#3#Skurge, The Executioner#4,3,2,6|pp1|6:0:1 8:4:rr2#=
+spectacular-spider-man#3#Spectacular Spider-Man#3,3,3,5|rr2@PE|5:0:1 4:0:1 7:4#=
+spectrum#4#Spectrum#3,4,4,6|wc|6:0:1 4:0:1:rr2:x-d 8:4#3,4,4,7|wc|6:0:1 4:0:1:rr2:x-d 8:4
+spider-ham#2#Spider-Ham#2,2,2,3|dr1 rr2@PE|4:0:1 4:0 6:4#=
+spider-man-miles-morales#3#Spider-Man#3,3,3,5|$2ab2 rr2@PE|4:0:d 7:3#=
+spider-man#4#Spider-Man#3,3,3,7|rr2@PE|5:0:d 4:0:1 6:2#3,3,3,6|rr2@PE|5:0:d 4:0:1 6:2
+spider-man-2099#5#Spider-Man 2099#4,4,3,7|$3rr99f gC|6:0:d 5:0:1 8:4#=
+spider-man-noir#3#Spider-Man Noir#3,3,3,5|$1dr1z rr2@PE|4:0:d:s3 5:3:x-d#=
+spider-woman#4#Spider-Woman#4,3,3,7|bl@PE~c|5:0:d 7:3#=
+squirrel-girl#4#Squirrel Girl#3,3,3,7|rr2 ar2|5:0:d 6:2#3,3,3,6|rr2 ar2 xl1|5:0:d 6:2
+star-lord#3#Star-Lord#3,3,3,6|rrnb|5:0:d 7:3#=
+steve-rogers-captain-america#4#Steve Rogers, Captain America#4,4,3,7|$3ara $2db2@PE|5:0:d 7:3#=
+storm#3#Storm#3,4,3,6|$2ab2|4:0:d 4:0:x-d 6:4:x-a2#=
+sunspot#4#Sunspot#3,4,3,7||5:0:d 7:3#=
+supergiant#3#Supergiant#1,3,4,6|eth gEC|5:0:1:h1 8:8#=
+taskmaster#3#Taskmaster#3,3,3,6|bl@PE~c|5:0:d 4:0:1 7:2#=
+thanos-the-mad-titan#6#Thanos, The Mad Titan#3,3,4,8|dr1z|6:0:d 5:0 6:1 7:2 8:3#3,3,4,9|dr1z|6:0:d 5:0 6:1 7:2 8:3
+the-black-widow#4#The Black Widow#4,3,4,7|$2rr99f@PM bl@PE~c|5:0:d 4:0:1 7:4#4,3,4,6|$2rr99f@PM bl@PE~c|5:0:d 4:0:1 7:4
+the-blob#3#The Blob#4,2,2,6|$1dr1|5:0:d 7:3#4,2,2,7|$1dr1|5:0:d 7:3
+the-immortal-hulk#7#The Immortal Hulk#4,3,5,15|pp2|7:0:d 10:5#=
+the-leader#3#The Leader#3,4,4,6||5:0:1 7:3#=
+mighty-thor#5#The Mighty Thor#4,4,4,8|$2rr99@PE pp1|6:0:d 8:4#4,4,4,6|$2rr99@PE pp1|6:0:d 8:4
+the-orb#3#The Orb#3,3,4,6|$2rrall|5:0:d 7:5:x-d#=
+the-original-human-torch#3#The Original Human Torch#3,4,2,6||4:0:1:x-d 4:1:x-d 6:3:x-d 8:5:x-d#=
+the-wrecking-crew#4#The Wrecking Crew#4,3,4,7|pp1|5:0:1 6:0 4:0:1:x-d#=
+thor-hero-of-midgard#6#Thor, Hero of Midgard#4,4,4,9|pp1|6:0:d 10:4#4,4,4,8|pp1|6:0:d 10:4
+thor-prince-of-asgard#5#Thor, Prince of Asgard#4,4,4,7|pp1|6:0:d 5:1 7:4:x-a2#4,4,4,8|pp1|6:0:d 5:1 7:4:x-a2
+tigra#4#Tigra#4,3,4,7||5:0:d 7:3#=
+toad#2#Toad#3,3,3,4||4:0:d 5:2#=
+ulik#5#Ulik#4,3,4,7|pp1 dr1|6:0:d 9:5#=
+ultimate-spider-man#4#Ultimate Spider-Man#4,4,3,7|$2ab2|5:0:d 4:0:1 8:4#4,4,3,6|$2ab2|5:0:d 4:0:1 8:4
+ultron#4#Ultron#4,3,4,7|w2@M|6:0:1 5:0:d 7:3#=
+ultron-metal-tyrant#5#Ultron, Metal Tyrant#4,4,5,8|w2@M|6:0:d 8:4#4,4,5,7|w2@M|6:0:d 8:4
+ursa-major#4#Ursa Major#4,3,4,8||5:0:d 7:3#=
+valkyrie#3#Valkyrie#3,3,3,6|pp1|5:0:d 7:3#=
+valkyrie-and-elendil#4#Valkyrie and Elendil#4,3,3,7|pp1|5:0:d 7:0:1 9:4#=
+venom#4#Venom#4,2,3,8||5:0:d 7:3#4,2,3,7||5:0:d 7:3
+viper#3#Viper#3,3,3,6|$2f5~c|5:0:d 4:0:1 6:3:rr2#=
+vision#4#Vision#2,2,4,7|gA2 db3@P|5:0:1:x-d 7:4#=
+vulture#3#Vulture#3,3,3,6|gC|5:0:d 8:4#=
+warlock#3#Warlock#3,3,4,6|db1@PE~f|5:0:d 5:0:1 7:4#=
+war-machine#3#War Machine#4,3,3,5|dr1|5:0:d:x-d 4:0:x-d 8:4:c2:sd2c#4,3,3,6|dr1|5:0:d:x-d 4:0:x-d 8:4:c2:sd2c
+warriors-three#3#Warriors Three#3,3,3,5|pp1|5:0:d 4:0:1 8:4#3,3,3,6|pp1|5:0:d 4:0:1 8:4
+wasp#3#Wasp#3,2,3,6||5:0:d#=
+wasp/tiny#3#Wasp#3,2,3,6|rr99|5:0:d 6:2#=
+weapon-x#3#Weapon X#3,2,3,5||5:0:1 7:4#=
+werewolf-by-night#5#Werewolf by Night#4,4,2,7||6:0:d 7:3#4,4,2,8||6:0:d 7:3
+winter-soldier#3#Winter Soldier#3,3,2,6|rr1~c ar1|4:0:d 7:4#=
+winter-soldier-operative#4#Winter Soldier, Operative#4,3,4,7|rr1~c ar1|5:0:d 5:1 7:3#=
+wolverine#4#Wolverine#4,3,2,8||5:0:d 7:3#4,3,2,6|afury1|5:0:d 7:3
+wong#2#Wong#3,3,3,4|gA1|4:0:1#=
+x-23#3#X-23#3,3,2,5|rr1 ar1|5:0:d 6:2#=
+yondu#4#Yondu#3,4,3,7|$2f5~f|5:0:d 6:3#3,4,3,6|$2f5~f|5:0:d 6:3

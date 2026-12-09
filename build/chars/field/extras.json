@@ -1,0 +1,508 @@
+{
+"ant-man/tiny": {
+"st": 1
+},
+"angel": {
+"Hhf": 1,
+"Ihf": 1
+},
+"baron-helmut-zemo": {
+"H0": "pW",
+"I0": "pW"
+},
+"black-bolt": {
+"H0": "pW",
+"I0": "pW"
+},
+"ancient-one": {
+"H0": "pW",
+"I0": "pW"
+},
+"black-panther-chosen-of-bast": {
+"st": 1,
+"H1": "xWH-o",
+"I1": "xWH-o"
+},
+"black-cat": {
+"st": 1,
+"H0": "pW",
+"I0": "pW"
+},
+"baron-strucker": {
+"Hhf": 1,
+"Ihf": 1
+},
+"bullseye": {
+"H1": "x-o",
+"I1": "x-o"
+},
+"black-widow": {
+"st": 1
+},
+"black-swan": {
+"H1": "pW",
+"H2": "xH-o-f",
+"I1": "pW",
+"I2": "xH-o-f"
+},
+"cassandra-nova": {
+"Hhf": 1,
+"Ihf": 1,
+"H2": "spW14",
+"I2": "spW14"
+},
+"black-widow-agent-of-shield": {
+"st": 1,
+"H0": "x-o",
+"I0": "x-o"
+},
+"blade": {
+"H0": "pW",
+"I0": "pW"
+},
+"captain-america-sam-wilson": {
+"H0": "xW-d",
+"I0": "xW-d"
+},
+"corvus-glaive": {
+"H0": "pW",
+"I0": "pW"
+},
+"doctor-octopus": {
+"H1": "pW",
+"I1": "pW"
+},
+"captain-america": {
+"H1": "xW-d",
+"I1": "xW-d"
+},
+"captain-america-first-avenger": {
+"H0": "xWH-d",
+"H1": "xWHB-d",
+"I0": "xWH-d",
+"I1": "xWHB-d"
+},
+"crossbones-merciless-merc": {
+"H0": "pWF",
+"I0": "pWF"
+},
+"cyclops": {
+"H0": "xWH-d",
+"I0": "xWH-d"
+},
+"deadpool": {
+"Hhf": 2,
+"H0": "xWW-o",
+"H1": "xWH-o",
+"Ihf": 2,
+"I0": "xWW-o",
+"I1": "xWH-o",
+"I2": "spW12"
+},
+"elektra": {
+"st": 1,
+"H0": "pW",
+"I0": "pW"
+},
+"dormammu": {
+"H1": "xCWHF-d",
+"I1": "xCWHF-d"
+},
+"doctor-strange-sorcerer-supreme": {
+"H0": "pW",
+"I0": "pW"
+},
+"domino": {
+"H0": "xH-o",
+"I0": "xH-o",
+"H1": "spW4",
+"I1": "spW4"
+},
+"gamora": {
+"st": 1,
+"H1": "pW:x-d",
+"I1": "pW:x-d"
+},
+"honey-badger": {
+"Hhf": 1,
+"Ihf": 1
+},
+"emma-frost/diamond": {
+"H0": "pC",
+"H1": "pC",
+"I0": "pC",
+"I1": "pC"
+},
+"exodus": {
+"Hhf": 1,
+"Ihf": 1
+},
+"doctor-strange": {
+"H0": "pB",
+"I0": "pB"
+},
+"hood": {
+"H0": "xH-o",
+"I0": "xH-o"
+},
+"havok": {
+"H1": "pW",
+"I1": "pW"
+},
+"gwenpool": {
+"H0": "pW",
+"I0": "pW",
+"H2": "spW4",
+"I2": "spW4"
+},
+"klaw": {
+"H1": "pW",
+"I1": "pW"
+},
+"hulkbuster": {
+"I0": "xW-o",
+"H1": "spW4"
+},
+"jubilee": {
+"H1": "xWH-o",
+"I1": "xWH-o"
+},
+"invincible-iron-man": {
+"H2": "c2",
+"I2": "c2"
+},
+"killmonger": {
+"H0": "pW",
+"I0": "pW"
+},
+"jean-grey": {
+"H0": "pF",
+"I0": "pF",
+"H1": "spW4",
+"I1": "spW4"
+},
+"killmonger-usurper": {
+"H0": "pW",
+"I0": "pW"
+},
+"logan-the-wolverine": {
+"Hhf": 2,
+"H0": "pW",
+"H1": "pW",
+"Ihf": 2,
+"I0": "pW",
+"I1": "pW"
+},
+"jack-o-lantern": {
+"H0": "pW",
+"H1": "pW",
+"I0": "pW",
+"I1": "pW"
+},
+"lizard": {
+"Hhf": 1,
+"Ihf": 1
+},
+"magik": {
+"H0": "pW",
+"I0": "pW"
+},
+"man-thing": {
+"Hhf": 2,
+"Ihf": 2
+},
+"medusa": {
+"H0": "xCW-o",
+"I0": "xCW-o"
+},
+"modok": {
+"H1": "x-d",
+"I1": "x-d"
+},
+"mirage": {
+"st": 1,
+"H1": "xCW-d",
+"I1": "xCW-d"
+},
+"nick-fury-and-the-howling-commandos": {
+"st": 1,
+"H2": "xW-o-f",
+"I2": "xW-o-f"
+},
+"mysterio": {
+"st": 1
+},
+"moon-knight": {
+"st": 1,
+"H1": "xH-o",
+"I1": "xH-o"
+},
+"mystique": {
+"st": 1,
+"H0": "xH-o",
+"I0": "xH-o"
+},
+"maverick": {
+"Hhf": 1,
+"H0": "xH-o",
+"Ihf": 1,
+"I0": "xH-o"
+},
+"nick-fury": {
+"H0": "pW",
+"H1": "pW",
+"H2": "x-o-f",
+"I0": "pW",
+"I1": "pW",
+"I2": "x-o-f"
+},
+"nightcrawler": {
+"H1": "xCH-o-f",
+"I1": "xCH-o-f"
+},
+"moondragon": {
+"H0": "xW-o",
+"I0": "xW-o"
+},
+"nimrod": {
+"Hhf": 2,
+"Ihf": 2
+},
+"psylocke": {
+"st": 1
+},
+"punisher": {
+"H0": "x-o",
+"H1": "pW",
+"I0": "x-o",
+"I1": "pW"
+},
+"prowler": {
+"st": 1,
+"H0": "pW",
+"I0": "pW"
+},
+"proxima-midnight": {
+"H0": "pW",
+"I0": "pW"
+},
+"quicksilver": {
+"H0": "xWH-d",
+"I0": "xWH-d"
+},
+"red-skull-master-of-the-world": {
+"H1": "xCWH-d",
+"I1": "xCWH-d"
+},
+"red-guardian": {
+"H1": "xW-d",
+"I1": "xW-d"
+},
+"sabretooth": {
+"Hhf": 1,
+"H0": "pW",
+"H1": "xWH-o-f",
+"Ihf": 1,
+"I0": "pW",
+"I1": "xWH-o-f"
+},
+"quasar": {
+"H0": "pW",
+"H1": "pW",
+"I0": "pW",
+"I1": "pW"
+},
+"sandman": {
+"Hhf": 1,
+"Ihf": 1
+},
+"shadowcat": {
+"st": 1
+},
+"ronin": {
+"st": 1,
+"H0": "pW",
+"H2": "pW",
+"I0": "pW",
+"I2": "pW"
+},
+"sabretooth-apex-predator": {
+"Hhf": 1,
+"H0": "pW",
+"H1": "pW",
+"Ihf": 1,
+"I0": "pW",
+"I1": "pW"
+},
+"spider-woman": {
+"st": 1
+},
+"shadowland-daredevil": {
+"st": 1
+},
+"spider-man-miles-morales": {
+"st": 1
+},
+"taskmaster": {
+"H1": "xW-d",
+"I1": "xW-d"
+},
+"sin": {
+"st": 1,
+"H0": "x-o",
+"H1": "xW-o",
+"I0": "x-o",
+"I1": "xW-o"
+},
+"steve-rogers-captain-america": {
+"H0": "xWB-o",
+"I0": "xWB-o"
+},
+"spider-man-2099": {
+"Hhf": 1,
+"H0": "pW",
+"Ihf": 1,
+"I0": "pW"
+},
+"valkyrie": {
+"H1": "xCW-o-f",
+"I1": "xCW-o-f"
+},
+"tigra": {
+"H0": "pW",
+"I0": "pW"
+},
+"viper": {
+"st": 1
+},
+"war-machine": {
+"H1": "x-d",
+"H2": "c2",
+"I1": "x-d",
+"I2": "c2"
+},
+"werewolf-by-night": {
+"Hhf": 2,
+"Ihf": 2
+},
+"x-23": {
+"Hhf": 2,
+"H0": "pW",
+"H1": "pW",
+"Ihf": 2,
+"I0": "pW",
+"I1": "pW"
+},
+"okoye": {
+"H2": "pW",
+"I2": "pW"
+},
+"the-black-widow": {
+"st": 1,
+"H2": "xWH-o-f",
+"I2": "xWH-o-f"
+},
+"wasp/tiny": {
+"st": 1
+},
+"ultimate-spider-man": {
+"st": 1
+},
+"winter-soldier": {
+"H0": "xW-o",
+"I0": "xW-o"
+},
+"warriors-three": {
+"H1": "pWH",
+"I1": "pWH"
+},
+"weapon-x": {
+"Hhf": 3,
+"H0": "pW",
+"H1": "xWW-o",
+"Ihf": 3,
+"I0": "pW:x-a2",
+"I1": "xWW-o"
+},
+"winter-soldier-operative": {
+"st": 1
+},
+"yondu": {
+"H1": "pW:xWH-d",
+"I1": "pW:xWH-d"
+},
+"wolverine": {
+"Hhf": 2,
+"H0": "pW",
+"Ihf": 2,
+"I0": "pW"
+},
+"crimson-dynamo": {
+"H1": "spW4",
+"I1": "spW4"
+},
+"hela-queen-of-hel": {
+"H2": "spW4",
+"I2": "spW4"
+},
+"iron-man": {
+"H1": "spW4",
+"I1": "spW4"
+},
+"iron-fist": {
+"H2": "sp5",
+"I2": "sp5"
+},
+"loki-god-of-mischief": {
+"H2": "spWW6",
+"I2": "spWW6"
+},
+"magneto": {
+"H1": "sp4",
+"I1": "sp4"
+},
+"mister-sinister": {
+"H1": "spCWH15",
+"I1": "spCWH15"
+},
+"namor-the-submariner": {
+"H1": "sp2",
+"I1": "sp2"
+},
+"onslaught": {
+"H2": "sp8",
+"I2": "sp8"
+},
+"pyro": {
+"H2": "sp4",
+"I2": "sp4"
+},
+"ronan-the-accuser": {
+"H2": "spW4",
+"I2": "spW4"
+},
+"rocket-raccoon": {
+"H1": "spW4",
+"I1": "spW4"
+},
+"the-blob": {
+"H1": "spW14",
+"I1": "spW14"
+},
+"sunspot": {
+"H1": "spWH4",
+"I1": "spWH4"
+},
+"ultron-metal-tyrant": {
+"H1": "spW6",
+"I1": "spW6"
+},
+"mighty-thor": {
+"H1": "spW8",
+"I1": "spW8"
+},
+"captain-marvel-cosmic-avenger/binary": {
+"H1": "spCW4",
+"I1": "spCW4"
+}
+}

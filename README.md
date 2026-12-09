@@ -15,3 +15,7 @@ The live copy is a Claude artifact. When it runs on claude.ai, a locked roster a
 ## Sources
 
 Crisis and character data, including the crisis maps used for deployment, come from Jarvis Protocol, and event figures come from Longshanks tournament results. Card text isn't reproduced, so check the real card when in doubt.
+
+## Building it
+
+The `build/` folder holds the scripts and data that produce `index.html`. See `build/README.md`.
