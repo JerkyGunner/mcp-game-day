@@ -284,6 +284,9 @@ body.chpop-open{overflow:hidden}
 @media (max-width:700px){.rocrises{grid-template-columns:1fr}}
 .roheat td.jt,.rosq td.jt,.rotrack.jt,.rothr.jt,.rocr .t.jt{border-bottom:0}
 .apptabs{overflow-x:auto;scrollbar-width:none}.apptabs::-webkit-scrollbar{display:none}.apptab{white-space:nowrap;flex:0 0 auto}
+.homelink{font-size:14px;font-weight:600;white-space:nowrap;flex:0 0 auto;align-self:center;padding:6px 12px;margin:0 6px 4px 0;border:1px solid var(--line);border-radius:999px;color:var(--accent);text-decoration:none}
+.homelink:hover{border-color:var(--accent)}
+.homelink[hidden]{display:none}
 .rocrises h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .rocr{display:grid;grid-template-columns:1fr 2.6em minmax(90px,38%);gap:6px;align-items:center;font-size:13.5px;padding:3px 0}
 .rocr .t{font-variant-numeric:tabular-nums;text-align:center;border:1px solid var(--line);border-radius:5px;font-size:12px}
@@ -312,7 +315,8 @@ body.chpop-open{overflow:hidden}
 </style>
 </head>
 <body>
-<nav class="apptabs" aria-label="App"><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false">Roster Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis Roller</button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button></nav>
+<nav class="apptabs" aria-label="App"><a class="homelink" id="homeLink" href="/" hidden>&larr; Tools</a><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false">Roster Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis Roller</button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button></nav>
+<script>/* Back link to the Tools homepage: only on the GitHub Pages copy. */ if(/\.github\.io$/.test(location.hostname)) document.getElementById('homeLink').hidden = false;</script>
 <div id="gdView">
 <div class="summary" aria-live="polite"><div class="summary-inner" id="summary"></div></div>
 <main class="wrap">
