@@ -8,6 +8,8 @@ One web page for Marvel Crisis Protocol game nights, with three tabs:
 
 ## Using it
 
+Live copy: https://jerkygunner.github.io/mcp-game-day/ (GitHub Pages, served from `main`).
+
 Open `index.html` in any browser. It's a single self-contained file, so it needs no install or server. Fonts load from Google Fonts, and the zip import in Crisis Roller loads JSZip from cdnjs, so an internet connection helps.
 
 The live copy is a Claude artifact. When it runs on claude.ai, a locked roster also syncs across your devices. Outside claude.ai that sync is skipped and everything is saved in the browser instead.
