@@ -27,7 +27,7 @@ black-panther#4#Black Panther#4,3,3,6|$2ara|5:0:d 6:3#4,3,3,7|$2ara $2db2@PE|5:0
 black-panther-chosen-of-bast#3#Black Panther, Chosen of Bast#3,3,3,6||5:0:d 7:4:ra#=
 black-swan#4#Black Swan#4,4,3,7|pwb|5:0:d 5:1 8:4#=
 black-widow#2#Black Widow#3,2,4,4|bl@PE~c|4:0:d 4:0 4:2#=
-black-widow-agent-of-shield#3#Black Widow, Agent of S.H.I.E.L.D.#4,3,3,6||4:0:1 4:2:x-a2 6:3#=
+black-widow-agent-of-shield#3#Black Widow, Agent of S.H.I.E.L.D.#4,3,3,6||4:0:1 4:2:x-a2 7:3#=
 blade#4#Blade#4,3,4,6|$2rr99f@PM|5:0:d 4:0:1 7:4:ra#4,3,4,7|$2rr99f@PM|5:0:d 4:0:1 7:4:ra
 blue-marvel#5#Blue Marvel#4,4,4,7|$3rr99f gF fs af|6:0:d 8:5:x-a2#4,4,4,6|$3rr99f gF fs af|6:0:d 8:5:x-a2
 bob-agent-of-hydra#2#Bob, Agent of Hydra#2,2,2,3||4:0:1 9:0#2,2,2,3|bh|4:0:1 9:0

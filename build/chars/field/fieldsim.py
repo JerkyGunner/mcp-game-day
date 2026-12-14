@@ -52,8 +52,9 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'domino': {'b': 'dnc $1arc'},
  'angela': {'b': '$2xak25'},        # Angelic Assassin: after she Dazes or KOs an enemy, Advance and a free Xiphos attack (taken as 25% of activations)
  'valkyrie': {'b': '$2awl'},        # Warrior of Legend: a die becomes a hit for each critical or wild on her next attack
- # Gwenpool's Retcon Powers Activate! also works on her attack rolls; left out (14 Dec): as a 2-Power option it lowered the Power she
- # keeps for her main attack and moved her toughness and conditions more (+0.45 attacks to knock out) than her damage (+0.07)
+ # Gwenpool's Retcon Powers Activate! works on her attack rolls too (14 Dec): 2 Power, reroll 2 attack dice. Marked as an extra
+ # (not her main spender), so the Power she keeps back for This End Toward Target doesn't change
+ 'gwenpool': {'b': '$2apr2'},
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -544,16 +545,16 @@ def cond_rows(a, dm, conds):
     return mask, other
 
 def atk_pmf(dice, rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False):
+            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False):
     a, d, dm = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, tg, hw, bh)
     if xicons is not None:   # bonus attack: same attack again (or the free attack), a second target only half the time
         go = trig(a, xicons) & ((rng.random(NO) < XTGT_P[xtgt]) if xtgt in XTGT_P else True)
-        _, _, dm2 = one_attack(xfree or dice, rr, ra, fs, aw2, flaw, None if xfree else pierce, False, defn, dhex)
+        _, _, dm2 = one_attack(xfree or dice, rr, ra or xra, fs, aw2, flaw, None if xfree else pierce, False, defn, dhex)
         dm = dm + np.where(go, dm2, 0)
     pmf, ev, pf, pc, dm = _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn, dhex)
     if conds:
         mask, other = cond_rows(a, dm, conds)
-        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw, bh)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
+        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw, bh, xra)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
     return pmf, ev, pf, pc
 
 def _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn=3, dhex=False):
@@ -584,8 +585,8 @@ def rows_for(**k):
     """Joint per-roll damage and conditions, for attacks that inflict conditions."""
     pmf_for(**k)
     kk = dict(dict(rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False), **k)
-    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw', 'bh'))
+                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False), **k)
+    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw', 'bh', 'xra'))
     if key not in ROWS:   # cached pmf from before: roll again for the rows
         PMF_CACHE.pop(tuple(sorted(k.items()))); pmf_for(**k)
     return ROWS[key]
@@ -689,7 +690,7 @@ def options(side, rules):
     boosts += [(c['cost'], 0, 'tg') for c in codes if c['k'] == 'atg' and c['cost'] > 0]   # Time Gem
     boosts += [(c['cost'], 0, 'hw') for c in codes if c['k'] == 'ahw' and c['cost'] > 0]   # a hit becomes a wild (Gambit)
     boosts += [(c['cost'], 0, 'wl') for c in codes if c['k'] == 'awl' and c['cost'] > 0]   # Warrior of Legend (Valkyrie)
-    boosts += [(c['cost'], 0, 'apr%d' % c['n']) for c in codes if c['k'] == 'apr' and c['cost'] > 0]   # paid attack rerolls (Gwenpool)
+    boosts += [(c['cost'], 0, 'apr%d' % c['n']) for c in codes if c['k'] == 'apr' and c['cost'] > 0]   # paid attack rerolls (Gwenpool): not a main spender
     rc_free = any(c['k'] == 'arc' and c['cost'] == 0 for c in codes); tg_free = any(c['k'] == 'atg' and c['cost'] == 0 for c in codes)
     fury = next((c['n'] for c in codes if c['k'] == 'afury'), 0)
     out = []
@@ -718,6 +719,8 @@ def options(side, rules):
             if rules and (tg_free or bk == 'tg'): base['tg'] = True
             if rules and bk == 'hw': base['hw'] = True
             if rules and bk == 'wl': base['aw2'] = 2
+            if bk and bk.startswith('apr'): o['aux'] = True
+            if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
             if rules and a.get('ctw'): base['dhex'] = 2   # Cruel Twist
             if rules and any(c['k'] == 'bsh' for c in codes): base['bh'] = True; o['bhp'] = bh_use(a['dice'] + bn)
             if a['conds']: base['conds'] = a['conds']
@@ -757,7 +760,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
     noinj = any('noinj' in s_['codes'] for s_ in sides); hb = 'hb' in flags; imm = 'imm' in flags; om = 'om' in flags; wk = 'wk' in flags
     opts = [options(s_, rules) for s_ in sides]
     HAS_PAID = [any(c['cost'] > 0 for c in pc[s_]) or any(o['cost'] > 0 for o in opts[s_]) for s_ in SIDES]
-    main = [min([o['cost'] for o in op if o['cost'] > 0] or [0]) for op in opts]
+    main = [min([o['cost'] for o in op if o['cost'] > 0 and not o.get('aux')] or [0]) for op in opts]
     pp = [sum(c['n'] for c in pc[s] if c['k'] == 'pp') for s in SIDES]
     pq = [sum(c['n'] for c in pc[s] if c['k'] == 'pq') for s in SIDES]   # +1 Power p% of Power Phases
     SS = sum(c['n'] for c in pc[0] if c['k'] == 'ss') if rules else 0
