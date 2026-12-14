@@ -424,13 +424,21 @@ def def_dice(ty, n):   # n draws from the field's defence for an attack type (9 
 def collision(n):   # rulebook p.18: 3 damage less the dodge successes (the field's Physical defence, criticals add dice)
     d = roll(def_dice('P', n)); return np.maximum(0, 3 - okmask(d, DEF).sum(1))
 
+# A thrown character that collides with another character: that character dodges (3 less its dodge successes, p.14). Change 35
+# (14 Dec, Matthew asked): when a thrown enemy collides, it hits a character rather than terrain 40% of the time, and that character
+# is another enemy three times in four (judgment calls), so 30% of collisions also damage a second enemy. Before, only the thrown
+# enemy's 1 damage was counted.
+THROWN_CHAR = 0.30
+def thrown(n):   # damage from one collision of a thrown enemy: 1 to it, plus the dodge damage to an enemy it hits
+    return 1 + np.where(rng.random(n) < THROWN_CHAR, collision(n), 0)
+
 def extra_damage(c, n, slug=None):
     k = c['k']
     if k == 'xt': return np.where(rng.random(n) < c['n'] / 100, collision(n), 0)
     if k == 'xc': return (rng.random(n) < c['n'] / 100).astype(int)
     if k == 'xu':
         pt, q = divmod(c['n'], 100); u = rng.random(n)
-        return np.where(u < pt / 100, collision(n), (rng.random(n) < q / 100).astype(int) * (u >= pt / 100))
+        return np.where(u < pt / 100, collision(n), np.where((rng.random(n) < q / 100) & (u >= pt / 100), thrown(n), 0))
     if k == 'xg':   # a Grunt's attack: d dice against the field's defence for its type (GRUNT_TY), p% of the Parent's activations
         d, p = divmod(c['n'], 100); ty = GRUNT_TY.get(slug)
         a = okmask(roll(np.full(n, d)), ATT).sum(1); b = okmask(roll(def_dice(ty, n) if ty else np.full(n, 3)), DEF).sum(1)
@@ -1220,7 +1228,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                         if o['spe']: ev = ev + o['spt'] * o['spe']
                         if o['gsd']: ev = ev + 1.0 * (gsm[ai] >= 2)   # +2 dice for a spare Genetic Sample
                         if o['ddg']: ev = ev + 0.8 * (ddt[ai] < 3) * (1 - o['pmf'][0])   # a token: Power each round and a Devil's Due
-                        ev = ev + o.get('pl', 0) + o.get('tcp', 0) + 1.4 * o.get('tdp', 0) - o.get('sdn', 0)   # throws: collision damage; Bob's 3 to himself
+                        ev = ev + o.get('pl', 0) + o.get('tcp', 0) * (1 + 1.4 * THROWN_CHAR) + 1.4 * o.get('tdp', 0) - o.get('sdn', 0)   # throws: collision damage; Bob's 3 to himself
                         EV[:, j] = np.where(on & afford, ev - 0.01 * (o['cost'] + o['ecost']), -1e9)   # paying only when it is really better (sampling noise between equal attacks)
                     ch = EV.argmax(1)
                     for j, o in enumerate(op):
@@ -1245,7 +1253,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                                     pm = pmf_for(**kb)[0]
                                     got[mm] = rng.choice(len(pm), size=mm.sum(), p=pm)
                         if o.get('pl'): got[m] += o['pl']   # Atomic Singularity: the defender suffers 2 more after the attack
-                        if o.get('tcp'): got[m] += (rng.random(n) < o['tcp'])[m]   # the thrown defender hits terrain or a character
+                        if o.get('tcp'): got[m] += np.where(rng.random(n) < o['tcp'], thrown(n), 0)[m]   # the thrown defender hits terrain or a character (and maybe another enemy)
                         if o['hsp']: got[m] += np.where((got > 0) & (rng.random(n) < o['hsp']), 2, 0)[m]
                         if o['spe']: got[m] += np.where(rng.random(n) < o['spt'], int(o['spe']) + (rng.random(n) < o['spe'] % 1), 0)[m]
                         if o['ddg']: gg = m & (got > 0); ddt[ai[gg]] = np.minimum(ddt[ai[gg]] + 1, 3)   # Infernal Bargain: a Devil's Deal token
@@ -1342,7 +1350,9 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                                 use = ok & (rng.random(n) < pt); cc = dict(c, n=100) if c['k'] != 'xu' else dict(c, n=c['n'] // 100 * 100 + 0)
                                 if c['k'] == 'xu':
                                     ter = rng.random(n) < (c['n'] // 100) / max(pt * 100, 1e-9)
-                                    dmg = np.where(use, np.where(ter, collision(n), 1), 0)
+                                    dmg = np.where(use, np.where(ter, collision(n), thrown(n)), 0)
+                                elif c['k'] == 'xc':
+                                    dmg = np.where(use, thrown(n), 0)
                                 else:
                                     dmg = np.where(use, extra_damage(cc, n), 0)
                                 p -= np.where(use, c['cost'], 0)
