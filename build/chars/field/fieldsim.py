@@ -34,6 +34,7 @@ DEF = np.array([1, 1, 0, 0, 1, 0, 0, 0], bool)
 
 OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading the cards
  'okoye': {'b': 'rr1 bl@PE~c'},
+ 'shuri': {'b': 'bsh'},   # Super Genius: count blocks instead of hits (1 Power, when it helps; 9 Dec)
  'karnak': {'b': 'wk', 'atk': '5:0:d 7:4:flaw'},
  'black-panther': {'h': 'bl@PE', 'atk': '5:0:d 6:3:spW14 7:4:spW14 8:5:spW14 9:6:spW14'},   # Kinetic Burst's Explosive Force (8 Dec)
  'ultimate-spider-man': {'b': 'rr2f'},
@@ -41,9 +42,18 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'hulkbuster': {'h': 'dr1 pp1 hb', 'i': 'hb'},
  'maximus-the-mad': {'b': '$2er2h'},
  'king-tchalla': {'atk': '6:0:d:rr2 6:3:d:rr4 8:4'},
- 'killmonger-usurper': {'atk': '5:0:d 6:3:fury'},
+ 'killmonger-usurper': {'atk': '5:0:d 4:0:1 6:3:fury'},   # Covert Armament back in (9 Dec)
  'black-panther-chosen-of-bast': {'atk': '5:0:d 7:4:fin'},
- 'storm': {'b': '$2ab2'},
+ 'storm': {},   # Eye of the Storm ($2ab2) is already on the card line (duplicate removed 9 Dec)
+ # A-Force card check (14 Dec 2026, Matthew asked; all 23 cards read again on Jarvis Protocol, both sides)
+ # Domino: Things Tend To Go My Way (enemies roll no extra dice for criticals) and Probability Manipulation (1 Power: a failure
+ # becomes a critical) work on her attacks too; only her defence was coded. Probability Manipulation is taken as one failure an attack
+ # (the Reality Gem's code), though she may pay for more.
+ 'domino': {'b': 'dnc $1arc'},
+ 'angela': {'b': '$2xak25'},        # Angelic Assassin: after she Dazes or KOs an enemy, Advance and a free Xiphos attack (taken as 25% of activations)
+ 'valkyrie': {'b': '$2awl'},        # Warrior of Legend: a die becomes a hit for each critical or wild on her next attack
+ # Gwenpool's Retcon Powers Activate! also works on her attack rolls; left out (14 Dec): as a 2-Power option it lowered the Power she
+ # keeps for her main attack and moved her toughness and conditions more (+0.45 attacks to knock out) than her damage (+0.07)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -58,7 +68,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'war-machine': {'b': '$3hpay2'},                        # Reload: remove up to 2 damage for 3 Power, once a turn (added 7 Dec after the Longshanks check)
  'dracula': {'b': 'vamp'},                               # heals 1 and gains 1 Power per Bleeding character within Range 3
  'hela-queen-of-hel': {'h': 'xheal'},                    # Death's Embrace (Healthy side only) removes damage equal to the damage it deals
- 'killmonger': {'b': 'fok'},
+ 'killmonger': {'b': 'fok bsh'},   # bsh: Special Forces (9 Dec)
  # added in the 7 Dec card check (every card's text compared with its codes)
  'groot': {'b': '$2hpay3'},                              # Living Plant: remove up to 3 damage for 2 Power, once a turn
  'doctor-strange': {'b': '$3hpay3'},                     # Oshtur's Refuge: remove up to 3 damage for 3 Power, once a turn
@@ -283,6 +293,9 @@ def _imm():
     o = json.load(open(os.path.join(os.path.dirname(__file__), 'oppchars.json')))
     return {k: set(v.get('imm', [])) for k, v in o.items()}
 IMM = _imm()
+# Captain Marvel, Cosmic Avenger: Stagger and Stun immunity is on her Binary form only (A-Force check, 14 Dec): her Normal sides use
+# this list, her Binary sides the full one from oppchars.json
+IMM_KEY = {'captain-marvel-cosmic-avenger': {'Incinerate', 'Poison'}}
 COND_DUR = 2           # a condition lasts the enemy's next 2 activations (shaken off, or cleared when it is Dazed)
 # what a condition is worth in damage when choosing an attack: (target hasn't got it, target has it already)
 # Bleed ~1 damage for each of 2 activations; Shock ~0.4 less damage per enemy attack; Stagger half an attack; Hex ~0.15 per attack;
@@ -486,10 +499,10 @@ def def_rows(defn):
     ks, ws = DEFDIST[ty]
     return np.maximum(rng.choice(ks, size=NO, p=ws) - inc, 0)
 
-def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=False, tg=False, hw=False):
+def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False):
     if tg:   # Time Gem (8 Dec 2026): after Modify Dice both sides reroll every die; used when the result is below average
-        a1, d1, m1 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw)
-        a2, d2, m2 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw)
+        a1, d1, m1 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw, bh)
+        a2, d2, m2 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw, bh)
         u = m1 < m1.mean(); wa = max(a1.shape[1], a2.shape[1]); wd = max(d1.shape[1], d2.shape[1])
         return (np.where(u[:, None], _pad(a2, wa), _pad(a1, wa)), np.where(u[:, None], _pad(d2, wd), _pad(d1, wd)), np.where(u, m2, m1))
     a = roll_c2(np.full(NO, max(dice, 1))) if c2 else roll(np.full(NO, max(dice, 1)))
@@ -502,8 +515,12 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
     a, _ = reroll(a, tab, 99 if ra else rr)
     if hw: a = hw_conv(a)
     d = roll(def_rows(defn), nocrit=np.full(NO, dhex) if dhex else None)   # defender's dice for this attack type (Incinerated: 1 fewer); Hexed: no extra dice
-    sa = okmask(a, tab).sum(1) + ((a == 1).sum(1) if aw2 else 0)
+    if aw2 == 2:   # Warrior of Legend (Valkyrie, 14 Dec): a die becomes a hit for each critical or wild, if a die is left to change
+        okm = okmask(a, tab); sa = okm.sum(1) + np.minimum(((a == 0) | (a == 1)).sum(1), ((a >= 0) & ~okm).sum(1))
+    else: sa = okmask(a, tab).sum(1) + ((a == 1).sum(1) if aw2 else 0)
+    if bh: sa = sa + np.maximum((a == 4).sum(1) - ((a == 2) | (a == 3)).sum(1), 0)   # count blocks instead of hits when more (Shuri, Killmonger)
     sd = okmask(d, DEF).sum(1)
+    if dhex == 2: sd = sd - (d == 0).sum(1)   # Cruel Twist (Scarlet Witch): the defender's criticals don't count either (14 Dec)
     if pierce is not None: sd = np.maximum(0, sd - trig(a, pierce))
     if flaw: sa = sa + (a == 5).sum(1) + (d == 5).sum(1)
     return a, d, np.maximum(sa - sd, 0)
@@ -527,8 +544,8 @@ def cond_rows(a, dm, conds):
     return mask, other
 
 def atk_pmf(dice, rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False):
-    a, d, dm = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, tg, hw)
+            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False):
+    a, d, dm = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, tg, hw, bh)
     if xicons is not None:   # bonus attack: same attack again (or the free attack), a second target only half the time
         go = trig(a, xicons) & ((rng.random(NO) < XTGT_P[xtgt]) if xtgt in XTGT_P else True)
         _, _, dm2 = one_attack(xfree or dice, rr, ra, fs, aw2, flaw, None if xfree else pierce, False, defn, dhex)
@@ -536,7 +553,7 @@ def atk_pmf(dice, rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw
     pmf, ev, pf, pc, dm = _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn, dhex)
     if conds:
         mask, other = cond_rows(a, dm, conds)
-        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
+        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw, bh)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
     return pmf, ev, pf, pc
 
 def _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn=3, dhex=False):
@@ -567,8 +584,8 @@ def rows_for(**k):
     """Joint per-roll damage and conditions, for attacks that inflict conditions."""
     pmf_for(**k)
     kk = dict(dict(rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False), **k)
-    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw'))
+                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False), **k)
+    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw', 'bh'))
     if key not in ROWS:   # cached pmf from before: roll again for the rows
         PMF_CACHE.pop(tuple(sorted(k.items()))); pmf_for(**k)
     return ROWS[key]
@@ -643,6 +660,12 @@ for card in list(CARDS):   # Horsemen cards, after the per-card tables too
 BYKEY = {c['key']: c for c in CARDS}
 
 SPT = {}
+BHU = {}
+def bh_use(dice):   # how often blocks outnumber hits on the attack roll, so the 1 Power is spent (Super Genius, Special Forces)
+    if dice not in BHU:
+        a = roll(np.full(20000, dice)); BHU[dice] = float(((a == 4).sum(1) > ((a == 2) | (a == 3)).sum(1)).mean())
+    return BHU[dice]
+
 def sp_trig(icons, dice, hw=False):   # chance the attack roll has the icons that trigger a splash rule (1 when it needs none)
     if not icons: return 1.0
     if (icons, dice, hw) not in SPT:
@@ -665,6 +688,8 @@ def options(side, rules):
     boosts += [(c['cost'], 0, 'rc') for c in codes if c['k'] == 'arc' and c['cost'] > 0]   # Reality Gem on attack
     boosts += [(c['cost'], 0, 'tg') for c in codes if c['k'] == 'atg' and c['cost'] > 0]   # Time Gem
     boosts += [(c['cost'], 0, 'hw') for c in codes if c['k'] == 'ahw' and c['cost'] > 0]   # a hit becomes a wild (Gambit)
+    boosts += [(c['cost'], 0, 'wl') for c in codes if c['k'] == 'awl' and c['cost'] > 0]   # Warrior of Legend (Valkyrie)
+    boosts += [(c['cost'], 0, 'apr%d' % c['n']) for c in codes if c['k'] == 'apr' and c['cost'] > 0]   # paid attack rerolls (Gwenpool)
     rc_free = any(c['k'] == 'arc' and c['cost'] == 0 for c in codes); tg_free = any(c['k'] == 'atg' and c['cost'] == 0 for c in codes)
     fury = next((c['n'] for c in codes if c['k'] == 'afury'), 0)
     out = []
@@ -681,7 +706,7 @@ def options(side, rules):
                      tcp=a.get('tc', 0) if rules else 0, tdp=a.get('td', 0) if rules else 0, sdn=a.get('sdn', 0) if rules else 0,
                      hsp=a.get('hsp', 0) if rules else 0, ld=bool(a.get('ld')) and rules, gsg=bool(a.get('gsg')) and rules, gsd=bool(a.get('gsd')) and rules, gsb=sp_trig('CWH', a['dice']) if rules and a.get('gsb') else 0, spe=a.get('spe', 0) if rules else 0, spt=sp_trig(a.get('spi', ''), a['dice'], bk == 'hw') if rules and a.get('spe') else 0, ddg=bool(a.get('ddg')) and rules, ddd=bool(a.get('ddd')) and rules)
             base = dict(dice=a['dice'] + bn + (ab_free if rules else 0),
-                        rr=(a.get('rr', 0) + ar) if rules else 0,
+                        rr=(a.get('rr', 0) + ar + (int(bk[3:]) if bk and bk.startswith('apr') else 0)) if rules else 0,
                         ra=(a.get('ra', False) or ara_free or bk == 'ara') and rules,
                         fs=(a.get('fs', False) or af or bk == 'af') and rules, aw2=(aw2 or a.get('w2', False)) and rules,
                         flaw=a.get('flaw', False) and rules, fin=a.get('fin', False) and rules,
@@ -692,6 +717,9 @@ def options(side, rules):
             if rules and (rc_free or bk == 'rc'): base['rc'] = True
             if rules and (tg_free or bk == 'tg'): base['tg'] = True
             if rules and bk == 'hw': base['hw'] = True
+            if rules and bk == 'wl': base['aw2'] = 2
+            if rules and a.get('ctw'): base['dhex'] = 2   # Cruel Twist
+            if rules and any(c['k'] == 'bsh' for c in codes): base['bh'] = True; o['bhp'] = bh_use(a['dice'] + bn)
             if a['conds']: base['conds'] = a['conds']
             if rules and any(c['k'] == 'dnc' for c in codes): base['dhex'] = True   # defender adds no dice for criticals
             # second attack on the same target this activation: Spider Technique-style +3 dice, Gwenom's rerolls, Focused on the Kill
@@ -713,7 +741,7 @@ def options(side, rules):
 def _tb(base, x, ts):
     kb = dict(base, dice=max(1, base['dice'] + x))
     if ts & 2: kb['defn'] = (kb['defn'] + '-') if isinstance(kb.get('defn', 3), str) else 2       # target Incinerated: 1 fewer defence die
-    if ts & 1: kb['dhex'] = True    # target Hexed
+    if ts & 1: kb['dhex'] = max(kb.get('dhex', False), True)    # target Hexed (keeps Cruel Twist's 2)
     return kb
 
 # ---------- the duel ----------
@@ -756,7 +784,8 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
     # Injured-side rules (8 Dec 2026): extra lives used, activations on the Injured side
     xlu = np.zeros(N, bool); injacts = np.zeros(N, int)
     imm_inj = any(c['k'] == 'immall' for c in pc[1]); kor = next((c['n'] for c in pc[1] if c['k'] == 'kor'), 0)
-    myp = np.where([c in IMM.get(card['slug'], set()) for c in MYC], 0.0, MYC_P) if rules else np.zeros(len(MYC))
+    myp = np.where([c in IMM_KEY.get(card['key'], IMM.get(card['slug'], set())) for c in MYC], 0.0, MYC_P) if rules else np.zeros(len(MYC))
+    myp_f = np.where([c in IMM.get(card['slug'], set()) for c in MYC], 0.0, MYC_P) if rules else np.zeros(len(MYC))   # second Form (sides 2/3)
     csp = COND_SP.get(card['slug'], []) if rules else []
     def inflict(rows, en, mask):
         for b, ch in enumerate(DUEL_C):
@@ -999,7 +1028,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
         g_suf = np.where(mc[idx, 6] > 0, np.minimum(g_suf, 1), g_suf)   # Stunned: no more than 1 Power from one effect
         p += np.where(mc[idx, 7] > 0, 0, g_suf)                         # Judgment: no Power from damage
         if rules:   # the enemy's attack may leave a condition on it
-            draw = rng.random((len(idx), len(MYC))) < myp[None, :]
+            draw = rng.random((len(idx), len(MYC))) < np.where((sd >= 2)[:, None], myp_f[None, :], myp[None, :])
             if imm_inj: draw &= (sd % 2 != 1)[:, None]   # immall: immune to all special conditions on the Injured side
             new = draw & (mc[idx] == 0)
             mc[idx] = np.where(new, np.where(np.arange(len(MYC))[None, :] == 4, 1, COND_DUR), mc[idx])
@@ -1219,6 +1248,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                         if o['ddg']: gg = m & (got > 0); ddt[ai[gg]] = np.minimum(ddt[ai[gg]] + 1, 3)   # Infernal Bargain: a Devil's Deal token
                         if o.get('tdp'): got[m] += np.where(rng.random(n) < o['tdp'], collision(n), 0)[m]   # something thrown into it
                         if o['ld']: loaded[ai[m]] = 0
+                        if o.get('bhp'): p -= m & (p >= 1) & (rng.random(n) < o['bhp'])   # 1 Power when blocks are counted instead of hits
                         if o['gsd']: gsm[ai[m & gu]] -= 1                                    # Genetic Sample spent for +2 dice
                         if o['gsb']: gsm[ai[m]] = np.minimum(gsm[ai[m]] + (rng.random(m.sum()) < o['gsb']), 3)   # Genetic Burst
                         if o['gsg']: gsm[ai[m]] = np.minimum(gsm[ai[m]] + 1, 3)              # Genetic Splicing
@@ -1281,10 +1311,11 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
             if rules and paid:   # superpowers that buy one more attack after its actions (7 Dec card check)
                 for s in SIDES:
                     for c in pc[s]:
-                        if c['k'] not in ('xa', 'xas', 'xaa'): continue
+                        if c['k'] not in ('xa', 'xas', 'xaa', 'xak'): continue
                         p = np.minimum(p + gain, 10); gain[:] = 0
                         xo = (sd == s) & act0 & ((p >= c['cost']) if variant == 'allin' else (p - c['cost'] >= 0))
                         if c['k'] == 'xas': xo &= stam[ai] > 2   # not when the self-damage could finish it
+                        if c['k'] == 'xak': xo &= rng.random(n) < c['n'] / 100   # only after it Dazes or KOs an enemy (Angela, 14 Dec)
                         if not xo.any(): continue
                         p -= np.where(xo, c['cost'], 0)
                         strike(xo, True, None if c['k'] == 'xaa' else {'free': True})

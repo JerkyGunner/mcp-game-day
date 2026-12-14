@@ -33,3 +33,10 @@ from Claude's artifact tools, not from here.
 Stats, attack and power names, costs and the coded effects in the data files were read from Jarvis
 Protocol on 7 Dec 2026. No card rules text is stored: effects are reduced to codes and counts, so check
 the real card when in doubt. The rulebook is the authority where the two differ.
+
+## Live page newer than `combine/` (14 Dec 2026)
+
+The Rosters tab and the 14 Dec review fixes were made on the live Game Day page, not in `combine/`, so `build.py` no longer
+reproduces the published page. For a model-data change, build twice (before and after the change) and carry the difference
+into the live page with `python3 patch_gd.py A.html B.html live.html out.html`: unchanged JSON constants are swapped whole,
+changed ones are patched card by card, so the live page's own edits stay. First used for the A-Force card check (change 33).

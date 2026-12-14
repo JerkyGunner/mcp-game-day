@@ -184,7 +184,7 @@ shadowcat#3#Shadowcat#3,3,3,6|$2db2@PE|4:0:d 4:0:1 7:3#=
 shadow-king#5#Shadow King#3,4,5,8|pp1|6:0:d 7:4#3,4,5,7|pp1|6:0:d 7:4
 shadowland-daredevil#4#Shadowland Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 7:3#3,3,4,8|bl@PE|5:0:d 4:0 7:3 7:6:x-a2
 shang-chi#4#Shang-Chi#4,3,4,6|bl~c|6:0:d 5:0:1#4,3,4,6|bl~c|6:0:d 10:5
-she-hulk#6#She-Hulk#4,4,3,10|$3ab3 pp1|7:0:d 10:5#=
+she-hulk#6#She-Hulk#4,4,3,10|$3ab2 pp1|7:0:d 10:5#=
 shocker#3#Shocker#4,3,3,6|$2db2@PE ad1~c|5:0:d 7:4#=
 shuri#3#Shuri#3,3,3,6|gF|6:0:1:cap1 7:4#=
 silk#4#Silk#4,3,3,6|rr2f|5:0:d 5:0:1:x-d 7:5:x-a2#=

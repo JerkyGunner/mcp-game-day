@@ -394,8 +394,8 @@
 "I1": "pW"
 },
 "okoye": {
-"H2": "pW",
-"I2": "pW"
+"H2": "pW:xW-o-f",
+"I2": "pW:xW-o-f"
 },
 "the-black-widow": {
 "st": 1,
@@ -406,7 +406,9 @@
 "st": 1
 },
 "ultimate-spider-man": {
-"st": 1
+"st": 1,
+"H2": "spW10",
+"I2": "spW10"
 },
 "winter-soldier": {
 "H0": "xW-o",
@@ -504,5 +506,13 @@
 "captain-marvel-cosmic-avenger/binary": {
 "H1": "spCW4",
 "I1": "spCW4"
+},
+"storm": {
+"H2": "sp4",
+"I2": "sp4"
+},
+"scarlet-witch": {
+"H1": "ctw:pF",
+"I1": "ctw:pF"
 }
 }

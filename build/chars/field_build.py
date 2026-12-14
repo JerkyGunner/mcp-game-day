@@ -409,7 +409,7 @@ def jobs_traits(r):
     if dpj >= 75: t.append('Hits hard')
     if cp >= 75: t.append('Controls')
     if sp >= 2.5 or has('Support'): t.append('Supports')
-    if has('Bodyguard', 'Taunt'): t.append('Guards')
+    if has('Bodyguard', 'Taunt') or weak('Bodyguard', 'Taunt'): t.append('Guards')   # a weak guard still has the power (14 Dec, She-Hulk)
     if r['retaliate'] or 'Retaliator' in full or (r.get('gem_base') or r['slug']) in ALLY_RETAL: t.append('Retaliates')
     if r['zone'] or 'Zone Denier' in full: t.append('Zones')
     if has('Grunt Parent'): t.append('Grunts')
