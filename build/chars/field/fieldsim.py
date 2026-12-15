@@ -41,7 +41,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'omega-sentinel': {'b': 'om'},
  'hulkbuster': {'h': 'dr1 pp1 hb', 'i': 'hb'},
  'maximus-the-mad': {'b': '$2er2h'},
- 'king-tchalla': {'atk': '6:0:d:rr2 6:3:d:rr4 8:4'},
+ 'king-tchalla': {'atk': '6:0:d:rr2:rq50 6:3:d:rr4 8:4'},
  'killmonger-usurper': {'atk': '5:0:d 4:0:1 6:3:fury'},   # Covert Armament back in (9 Dec)
  'black-panther-chosen-of-bast': {'atk': '5:0:d 7:4:fin'},
  'storm': {},   # Eye of the Storm ($2ab2) is already on the card line (duplicate removed 9 Dec)
@@ -481,6 +481,7 @@ def parse_atk(a):
         elif re.fullmatch(r'ty[PEM]+', x): o['ty'] = x[2:]
         elif re.fullmatch(r'sp[CWHBFK]*\d+', x):   # splash damage (Explosive and the like, 8 Dec): icons that trigger it, expected damage in tenths
             m_ = re.fullmatch(r'sp([CWHBFK]*)(\d+)', x); o['spi'] = m_[1]; o['spe'] = int(m_[2]) / 10
+        elif re.fullmatch(r'rq\d+', x): o['rq'] = int(x[2:])   # the attack's rr/ra only p% of the time (e.g. within Range 2 only)
         elif re.fullmatch(r'hel\d+', x): o['hel'] = int(x[3:])   # Army of Hel / Rain of Hel (Hela)
         elif re.fullmatch(r'hs\d+', x): o['hsp'] = int(x[2:]) / 100   # Headshot: +2 damage p% of the attacks that deal damage
         elif x.startswith('p') and x[1:].isupper() or x == 'p': o['pierce'] = x[1:]
@@ -542,7 +543,10 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
     tab = ATT.copy()
     if fs == 2: tab[6] = tab[7] = True   # I am a GOD! (Loki, God of Mischief): blanks count as successes
     elif fs: tab[5] = True
-    a, _ = reroll(a, tab, 99 if ra else rr)
+    k = 99 if ra else rr
+    mq = re.search(r'rq(\d+):(\d+)', spec) if spec else None
+    if mq: k = np.where(rng.random(NO) < int(mq[1]) / 100, k, int(mq[2]))   # the attack's own rerolls only when their condition holds (close range only and the like)
+    a, _ = reroll(a, tab, k)
     if hw: a = hw_conv(a)
     d = roll(def_rows(defn), nocrit=np.full(NO, dhex) if dhex else None)   # defender's dice for this attack type (Incinerated: 1 fewer); Hexed: no extra dice
     if aw2 == 2:   # Warrior of Legend (Valkyrie, 14 Dec): a die becomes a hit for each critical or wild, if a die is left to change
@@ -757,7 +761,10 @@ def options(side, rules):
             if rules and a.get('hel'): base['hel'] = a['hel']
             if rules and a.get('efl'): base['flaw'] = 2
             if rules and a.get('nxd'): base['dhex'] = True
-            if rules and (a.get('dtd') or a.get('dvr')): base['spec'] = 'dtd' if a.get('dtd') else 'dvr'   # the defender adds no dice for criticals (Maximus the Mad's Neural Annihilation)   # the defender's failures add to the attack's successes (Dragon of the Moon)
+            if rules and (a.get('dtd') or a.get('dvr')): base['spec'] = 'dtd' if a.get('dtd') else 'dvr'
+            if rules and a.get('rq') and bk not in ('ara',) and not ara_free:   # conditional own rerolls (15 Dec): otherwise only the card's other rerolls apply
+                fb = base['rr'] if a.get('ra') else base['rr'] - a.get('rr', 0)
+                base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)   # the defender adds no dice for criticals (Maximus the Mad's Neural Annihilation)   # the defender's failures add to the attack's successes (Dragon of the Moon)
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
