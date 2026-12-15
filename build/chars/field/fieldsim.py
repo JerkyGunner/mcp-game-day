@@ -72,6 +72,9 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  # Cabal card check (15 Dec 2026, Matthew asked; 30 cards read again on Jarvis Protocol)
  'klaw': {'b': '$2hpay2'},                  # Reconstitute Form: remove up to 2 damage for 2 Power, once a turn
  'bullseye': {'b': '$1nm'},                 # I Never Miss: 1 damage after an attack that dealt none, for 1 Power
+ # Convocation and Criminal Syndicate card check (15 Dec 2026, Matthew asked)
+ 'wong': {'b': '$1hpay2'},                  # The Vishanti's Blessing: remove up to 2 damage for 1 Power (an Action on the card, so a ceiling)
+ 'kraven-the-hunter': {'b': '$3ab1'},       # Expert Tracker: +1 attack die against the chosen enemy this round (taken as the next attack only)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -137,7 +140,7 @@ DMG = {
  'electro': '$2znh4 $1rt1', 'cassandra-nova': '$2znw4', 'mysterio': '$3znw4', 'rocket-raccoon': '$3znw4', 'silk': '$2znw4',
  'shadow-king': '$4znw4', 'avalanche': '$3zt', 'jack-o-lantern': '$3zt', 'green-goblin': '$3zt', 'winter-soldier-operative': '$3zt',
  'iceman': 'zf1', 'heimdall-the-all-seeing': '$2zca',
- 'king-tchalla': '$2rtw4', 'thor-hero-of-midgard': '$3rtw7', 'tigra': '$2rtw4', 'black-widow': '$2rtw4', 'baron-zemo': '$2rtw4', 'taskmaster': '$2rtw4', 'sensational-she-hulk': '$2rtw5',
+ 'king-tchalla': '$2rtw4', 'thor-hero-of-midgard': '$3rtw7', 'tigra': '$2rtw4', 'black-widow': '$2rtw4', 'baron-zemo': '$2rtw4', 'taskmaster': '$2rtw5', 'sensational-she-hulk': '$2rtw5',
  'black-widow-agent-of-shield': '$2rta1', 'bullseye': '$2rta1', 'gambit': '$2rta1', 'loki-prince-of-lies': '$1rtf',
  'elektra': 'pw2', 'gamora': 'pw2', 'proxima-midnight': 'pw2', 'viper': 'pw2', 'cyclops': 'pw2', 'yondu': 'pw2',
  'killmonger-usurper': '$2ca', 'dracula': '$2ca', 'venom': '$2ca', 'sabretooth': '$2ca', 'warriors-three': '$2ca',
@@ -485,6 +488,7 @@ def parse_atk(a):
         elif re.fullmatch(r'ty[PEM]+', x): o['ty'] = x[2:]
         elif re.fullmatch(r'sp[CWHBFK]*\d+', x):   # splash damage (Explosive and the like, 8 Dec): icons that trigger it, expected damage in tenths
             m_ = re.fullmatch(r'sp([CWHBFK]*)(\d+)', x); o['spi'] = m_[1]; o['spe'] = int(m_[2]) / 10
+        elif re.fullmatch(r'bd\d+', x): o['bd'] = int(x[2:])   # +2 dice p% of the time (an allied Hand Ninjas within Range 2 of the defender)
         elif re.fullmatch(r'rq\d+', x): o['rq'] = int(x[2:])   # the attack's rr/ra only p% of the time (e.g. within Range 2 only)
         elif re.fullmatch(r'hel\d+', x): o['hel'] = int(x[3:])   # Army of Hel / Rain of Hel (Hela)
         elif re.fullmatch(r'hs\d+', x): o['hsp'] = int(x[2:]) / 100   # Headshot: +2 damage p% of the attacks that deal damage
@@ -535,7 +539,9 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
         u = m1 < m1.mean(); wa = max(a1.shape[1], a2.shape[1]); wd = max(d1.shape[1], d2.shape[1])
         return (np.where(u[:, None], _pad(a2, wa), _pad(a1, wa)), np.where(u[:, None], _pad(d2, wd), _pad(d1, wd)), np.where(u, m2, m1))
     nd = np.full(NO, max(dice, 1))
-    if hel: nd = nd + (rng.random(NO) < hel / 100)   # Army of Hel (Hela, 15 Dec): a Captured Soul spent for +1 die, taken as hel% of attacks
+    if hel: nd = nd + (rng.random(NO) < hel / 100)
+    mb = re.search(r'bd(\d+)', spec) if spec else None
+    if mb: nd = nd + 2 * (rng.random(NO) < int(mb[1]) / 100)   # +2 dice when an allied Hand Ninjas is near the defender (Shadowland Daredevil, Elektra)   # Army of Hel (Hela, 15 Dec): a Captured Soul spent for +1 die, taken as hel% of attacks
     a = roll_c2(nd) if c2 else roll(nd)
     if nh:   # Case Prep (Sensational She-Hulk): no hits in the roll -> reroll every attack die
         no = ~((a == 2) | (a == 3)).any(1); b = roll_c2(nd) if c2 else roll(nd); w = max(a.shape[1], b.shape[1])
@@ -769,6 +775,7 @@ def options(side, rules):
             if rules and a.get('rq') and bk not in ('ara',) and not ara_free:   # conditional own rerolls (15 Dec): otherwise only the card's other rerolls apply
                 fb = base['rr'] if a.get('ra') else base['rr'] - a.get('rr', 0)
                 base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)
+            if rules and a.get('bd'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'bd%d' % a['bd']
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
@@ -1213,9 +1220,11 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                 for s in SIDES:
                     on = (sd == s) & ~reb
                     for c in pc[s]:
-                        if c['k'] == 'gA':
+                        if c['k'] in ('gA', 'gAx'):
                             use = on if variant == 'allin' else on & (p < main[s]) & (p + c['n'] >= main[s])
                             p += np.where(use, c['n'], 0)
+                            if c['k'] == 'gAx':   # Descendant of the Faltine / Cosmic Cube: roll 5 dice, 2 damage to itself on any failure
+                                hurt = np.where(use & (rng.random(n) < 1 - (7 / 8) ** 5), np.minimum(2, stam[ai]), 0); stam[ai] -= hurt; dmg_on[ai] += hurt
                         if c['k'] == 'bf' and c['cost']:
                             buy = on & ((p >= c['cost']) if variant == 'allin' else (p - c['cost'] >= main[s]))
                             p -= np.where(buy, c['cost'], 0); binary[ai[buy]] = True

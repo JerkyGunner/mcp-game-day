@@ -16,7 +16,9 @@
 },
 "ancient-one": {
 "H0": "pW",
-"I0": "pW"
+"I0": "pW",
+"H2": "ctw",
+"I2": "ctw"
 },
 "black-panther-chosen-of-bast": {
 "st": 1,
@@ -104,7 +106,9 @@
 "elektra": {
 "st": 1,
 "H0": "pW",
-"I0": "pW"
+"I0": "pW",
+"H1": "ctw",
+"I1": "ctw"
 },
 "dormammu": {
 "H1": "xCWHF-d",
@@ -556,5 +560,9 @@
 "emma-frost": {
 "H1": "spW10",
 "I1": "spW10"
+},
+"echo": {
+"H2": "ctw",
+"I2": "ctw"
 }
 }

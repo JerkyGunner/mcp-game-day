@@ -41,7 +41,7 @@ captain-marvel-cosmic-avenger#5#Captain Marvel, Cosmic Avenger#4,4,4,7|wc@EM gD|
 captain-marvel-cosmic-avenger/binary#5#Captain Marvel, Cosmic Avenger#4,4,4,7|wc@EM|6:1 8:3#4,4,4,8|wc@EM|6:1 8:3
 carnage#4#Carnage#5,1,1,8|$2ab2|5:0:d 7:5:x-a2#5,1,1,7|$2ab2|5:0:d 7:5:x-a2
 cassandra-nova#5#Cassandra Nova#2,3,4,8|pp1|5:0:d 6:1 8:3#2,3,4,7|pp1|5:0:d 6:1 8:3
-clea#3#Clea#2,3,4,7|gA3 $3ab2|4:0:1 6:3#2,3,4,6|gA3 $3ab2|4:0:1 6:3
+clea#3#Clea#2,3,4,7|gAx3 $3ab2|4:0:1 6:3#2,3,4,6|gAx3 $3ab2|4:0:1 6:3
 colossus#4#Colossus#4,3,3,7|$2db2@PE dr1|5:0:d 7:3#4,3,3,7|bl@PE dr1|5:0:d 7:3
 corvus-glaive#4#Corvus Glaive#3,3,3,7|dr1|5:0:d 4:0:1 7:4#3,3,3,6|dr1|5:0:d 4:0:1 7:4
 cosmic-ghost-rider#6#Cosmic Ghost Rider#4,4,4,9|pp2 fs af|6:0:1 12:8#4,4,4,7|pp2 fs af|6:0:1 12:8
@@ -63,9 +63,9 @@ dormammu#8#Dormammu#4,4,5,10|af|6:0 8:5#4,4,5,12|af|6:0 8:5
 dracula#5#Dracula#4,3,4,7||7:0:d 6:1:hd 8:4:ra#=
 drax-the-destroyer#3#Drax the Destroyer#3,3,2,6|dr1|5:0:d 4:2 3:3:fury#=
 ebony-maw#5#Ebony Maw#2,4,6,8|myst pp2|6:0:1 8:4#2,4,6,7|myst pp2|6:0:1 8:4
-echo#3#Echo#3,3,3,5|echo|4:0:1:s3 4:0:1 6:3#3,3,3,6|echo|4:0:1:s3 4:0:1 6:3
-electro#4#Electro#3,4,3,7||5:0:d 6:4#=
-elektra#4#Elektra#4,3,3,7|$2f5~c gO|5:0:1 8:5#=
+echo#3#Echo#3,3,3,5|echo|4:0:1:s3:rr1:rq35 4:0:1:rr1:rq35 6:3:rr1:rq35#3,3,3,6|echo|4:0:1:s3:rr1:rq35 4:0:1:rr1:rq35 6:3:rr1:rq35
+electro#4#Electro#3,4,3,7||5:0:d 6:4:bd70#=
+elektra#4#Elektra#4,3,3,7|$2f5~c gO|5:0:1 8:5:bd50#=
 elsa-bloodstone#4#Elsa Bloodstone#4,3,4,7|$2rr99f@PM|5:0:d 6:1 7:2 8:3 9:4#=
 emma-frost#4#Emma Frost#2,3,5,7||5:0:d 8:4#=
 emma-frost/diamond#4#Emma Frost#5,5,4,7|bl@M|5:0:d 7:5#=
@@ -163,7 +163,7 @@ quasar#4#Quasar#3,4,4,7|$2db2@PE $1heal1|5:0:d 8:5:x-d#3,4,4,6|$2db2@PE $1heal1|
 quicksilver#3#Quicksilver#3,3,3,6|rr2@PE|4:0:d 6:2#=
 red-guardian#3#Red Guardian#3,3,4,6|$2bl@PE gD|5:0:1 4:0:1 5:2#=
 red-hulk#5#Red Hulk#4,4,3,8|wc@E pp1|6:0:d 7:4:x-a2#=
-red-skull#4#Red Skull#4,3,3,7|gA3|5:0:d 5:0 7:4#=
+red-skull#4#Red Skull#4,3,3,7|gAx3|5:0:d 5:0 7:4#=
 red-skull-master-of-hydra#5#Red Skull, Master of Hydra#4,2,2,7|gA1 db3@E|6:0:1 9:5#4,2,2,6|gA1 db3@E|6:0:1 9:5
 red-skull-master-of-the-world#4#Red Skull, Master of the World#4,3,3,7||5:0:d 7:4#4,3,3,6||5:0:d 7:4
 rescue#3#Rescue#4,3,3,5|$2db2@PE dr1|5:0:1:cap1 7:4:x-d#4,3,3,6|$2db2@PE dr1|5:0:1:cap1 7:4:x-d
@@ -174,7 +174,7 @@ ronan-the-accuser#4#Ronan the Accuser#3,4,4,7||5:0:d 5:0 8:4#3,4,4,8||5:0:d 5:0 
 ronin#4#Ronin#4,3,3,6|bl@PE~c|5:0:d 4:0:1 6:4:x-d#4,3,3,7|bl@PE~c|5:0:d 4:0:1 6:4:x-d
 sabretooth#4#Sabretooth#3,3,3,7|$3ab2|5:0:d 7:4#=
 sabretooth-apex-predator#4#Sabretooth, Apex Predator#4,3,4,7|$4ab3|5:0:d 6:2#=
-sandman#4#Sandman#4,4,3,7||5:0:d 5:0:x-d 8:4#4,4,3,8||5:0:d 5:0:x-d 8:4
+sandman#4#Sandman#4,4,3,7||5:0:d 5:0:x-d 8:4:bd50#4,4,3,8||5:0:d 5:0:x-d 8:4:bd50
 scarlet-spider#4#Scarlet Spider#4,3,3,7|rr2@PE|5:0:d 4:0:1 8:5#4,3,3,6|rr2@PE|5:0:d 4:0:1 8:5
 scarlet-witch#5#Scarlet Witch#3,4,4,7|fs af|6:0:d 8:6#=
 sensational-she-hulk#4#Sensational She-Hulk#4,4,3,7|rrnb pp1|6:0:1 8:4#=
@@ -182,7 +182,7 @@ sentinel-mk4#4#Sentinel MK4#4,4,3,8|gE2 w2@M|5:0:d 6:1:d 7:2:d 8:3#4,4,3,6|gE1 w
 sentinel-prime-mk4#5#Sentinel Prime MK4#4,4,3,9|pr3 gE2 w2@M|6:0:d 7:1:d 8:2:d 8:3#4,4,3,7|pr3 pp2 w2@M spd49|6:0:d 7:1:d 8:2:d 8:3
 shadowcat#3#Shadowcat#3,3,3,6|$2db2@PE|4:0:d 4:0:1 7:3#=
 shadow-king#5#Shadow King#3,4,5,8|pp1|6:0:d 7:4#3,4,5,7|pp1|6:0:d 7:4
-shadowland-daredevil#4#Shadowland Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 7:3#3,3,4,8|bl@PE|5:0:d 4:0 7:3 7:6:x-a2
+shadowland-daredevil#4#Shadowland Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 7:3:bd50#3,3,4,8|bl@PE|5:0:d 4:0 7:3:bd50 7:6:x-a2:bd50
 shang-chi#4#Shang-Chi#4,3,4,6|bl~c|6:0:d 5:0:1#4,3,4,6|bl~c|6:0:d 10:5
 she-hulk#6#She-Hulk#4,4,3,10|$3ab2 pp1|7:0:d 10:5#=
 shocker#3#Shocker#4,3,3,6|$2db2@PE ad1~c|5:0:d 7:4#=

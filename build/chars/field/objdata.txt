@@ -42,7 +42,7 @@ blackheart-son-of-mephisto,M,0.8,3,3,3,,stealth
 black-widow-agent-of-shield,M,0,2,3,3,,extraVP+stealth
 blade,M,0.98,2,4,4,,
 cable,S,0.8,2,5,5,,
-clea,M,0,2,4,4,,
+clea,M,0.4,2,4,4,,
 captain-america-sam-wilson,L,0.6,2,4,4,,flight
 captain-marvel-cosmic-avenger,M,0.85,2,4,4,,flight
 bob-agent-of-hydra,M,0.8,2,4,4,,
@@ -66,7 +66,7 @@ elektra,M,1,2,3,3,,stealth
 dormammu,M,0.8,5,4,4,,flight
 doc-ock-sinister-scientist,M,0,2,4,4,,wallCrawler
 enchantress,M,0,2,3,3,,stealToken+flight
-doctor-strange-sorcerer-supreme,M,0,2,3,5,,flight
+doctor-strange-sorcerer-supreme,M,0.5,2,3,5,,flight
 daredevil,L,0.3,2,4,4,,magnet+wallCrawler
 domino,M,0,2,3,4,,
 ebony-maw,M,0.3,2,4,4,,flight
@@ -97,7 +97,7 @@ gwenpool,M,1.2,2,4,4,,
 iron-man,M,0,2,4,5,,flight
 gambit,M,0.4,2,3,4,,
 klaw,M,0,2,3,5,,sabotage
-green-goblin,M,0,3,4,4,,sabotage+flight
+green-goblin,M,0.6,3,4,4,,sabotage+flight
 iceman,M,0,2,3,3,,
 kingpin,S,0,3,3,3,,giveToken+doubleContest
 hulkbuster,M,0,4,3,3,,flight
@@ -236,7 +236,7 @@ warlock,M,0,3,4,4,,sabotage
 the-black-widow,L,0.9,2,4,4,,stealth
 wasp,L,0.5,2,3,3,,flight+stealth
 valkyrie-and-elendil,M,0.95,4,3,3,,flight
-vulture,M,0,2,2,3,,flight
+vulture,M,0.6,2,2,3,,flight
 ultimate-spider-man,L,1.35,2,4,4,,stealth+wallCrawler
 winter-soldier,M,0.4,2,5,5,,
 warriors-three,S,0.3,2,3,3,,
