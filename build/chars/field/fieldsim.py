@@ -62,9 +62,11 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'ronin': {'b': '$2awl'},                   # Specter of Death: a die becomes a hit for each critical or wild (2 Power), as Valkyrie's Warrior of Legend
  'sensational-she-hulk': {'b': 'anh'},      # Case Prep on attack too: reroll every attack die when the roll has no hits
  'vision': {'b': '$2db3@E'},                # Phasing: +3 dice against Physical (chosen in the Power Phase); Rapid Phase (2 Power) switches to Energy when targeted
- 'doctor-voodoo': {'b': 'gF'},
+ 'doctor-voodoo': {'b': 'gF'},              # Spirit of Brother Daniel's second paragraph: 1 Power after any roll with a failure
  # Black Order card check (15 Dec 2026, Matthew asked; 9 cards read again on Jarvis Protocol)
- 'corvus-glaive': {'b': '$3abl'},           # Glaive's Edge (3 Power, an action): Place, then Strike or Death Blow with blanks counting as successes              # Spirit of Brother Daniel's second paragraph: 1 Power after any roll with a failure
+ 'corvus-glaive': {'b': '$3abl'},           # Glaive's Edge (3 Power, an action): Place, then Strike or Death Blow with blanks counting as successes
+ # Uncanny X-Men card check (15 Dec 2026, Matthew asked; 20 cards read again on Jarvis Protocol)
+ 'x-23': {'b': '$2xak25'},                  # Frenzy: after she Dazes or KOs an enemy, Advance and a free Adamantium Slash (25% of activations, as Angela)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an

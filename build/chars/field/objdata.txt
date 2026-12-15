@@ -122,7 +122,7 @@ luke-cage,M,0,2,2,3,,
 lizard,M,0,3,3,3,,wallCrawler
 malekith-the-accursed,M,0.15,4,4,4,,flight
 loki-prince-of-lies,L,0.75,2,3,3,,
-magik,M,0,2,4,4,,
+magik,M,1.2,2,4,4,,
 mbaku,M,0.38,3,3,3,,
 man-thing,S,0,3,3,3,,
 iron-monger,S,0.4,4,3,3,,stealToken+flight
@@ -157,7 +157,7 @@ omega-sentinel,L,0,2,3,3,,stealth+freeInteracts+flight
 prowler,L,0.9,2,4,4,,stealth+wallCrawler
 phoenix,M,0,2,3,3,,flight+sabotage
 pyro,M,0,2,4,4,,
-multiple-man,M,0,2,2,3,,interactsReroll+stealToken
+multiple-man,M,0.8,2,2,3,,interactsReroll+stealToken
 proxima-midnight,L,0.15,2,3,4,,batonPass
 onslaught,M,2,5,2,4,,flight
 quicksilver,L,2.05,2,3,3,,wallCrawler

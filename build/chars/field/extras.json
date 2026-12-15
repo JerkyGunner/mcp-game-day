@@ -207,7 +207,9 @@
 },
 "magik": {
 "H0": "pW",
-"I0": "pW"
+"I0": "pW",
+"H2": "flaw",
+"I2": "flaw"
 },
 "man-thing": {
 "Hhf": 2,
@@ -321,7 +323,11 @@
 "Ihf": 1
 },
 "shadowcat": {
-"st": 1
+"st": 1,
+"H0": "ctw",
+"H2": "ctw",
+"I0": "ctw",
+"I2": "ctw"
 },
 "ronin": {
 "st": 1,
@@ -544,5 +550,9 @@
 "supergiant": {
 "H1": "dvr",
 "I1": "dvr"
+},
+"emma-frost": {
+"H1": "spW10",
+"I1": "spW10"
 }
 }

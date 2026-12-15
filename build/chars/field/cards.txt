@@ -150,7 +150,7 @@ okoye#2#Okoye#3,3,3,4||4:0:d 4:0 5:4#=
 omega-red#4#Omega Red#3,3,4,7|dr1|5:0:d 7:4:1:pW#3,3,4,6|dr1|5:0:d 7:4:1:pW
 omega-sentinel#4#Omega Sentinel#3,3,3,7||5:0:d 7:4#3,3,3,6||5:0:d 7:4
 onslaught#8#Onslaught#3,3,4,8|dr1z pp2|7:0:d 8:1 8:6:pl2#3,3,4,9|dr1z pp2|7:0:d 8:1 8:6:pl2
-phoenix#6#Phoenix#4,4,5,8|pp1|6:0:d 6:6:x-a3#4,5,3,13|rr3 ar3 kor3|6:0 8:6:x-d
+phoenix#6#Phoenix#4,4,5,8|pp1|6:0:d 6:6:x-a3#4,5,3,13|rr3 ar3 kor3|8:0 8:6:x-d
 prime-sentinel-1#3#Prime Sentinel#3,3,3,6||5:0:d 7:3#=
 prime-sentinel-2#3#Prime Sentinel#3,3,3,6||5:0:d 7:3#=
 professor-x#4#Professor X#2,2,6,7|myst|5:0:d 6:1 7:3#=
