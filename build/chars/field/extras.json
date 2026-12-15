@@ -262,7 +262,9 @@
 },
 "moondragon": {
 "H0": "xW-o",
-"I0": "xW-o"
+"I0": "xW-o",
+"H1": "efl",
+"I1": "efl"
 },
 "nimrod": {
 "Hhf": 2,
@@ -427,7 +429,9 @@
 "I1": "xWW-o"
 },
 "winter-soldier-operative": {
-"st": 1
+"st": 1,
+"H2": "spWH8",
+"I2": "spWH8"
 },
 "yondu": {
 "H1": "pW:xWH-d",
@@ -514,5 +518,13 @@
 "scarlet-witch": {
 "H1": "ctw:pF",
 "I1": "ctw:pF"
+},
+"vision": {
+"H1": "ctw",
+"I1": "ctw"
+},
+"doctor-voodoo": {
+"H1": "w2",
+"I1": "w2"
 }
 }

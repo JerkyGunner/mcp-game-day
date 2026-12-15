@@ -89,6 +89,8 @@ blade,f,,0,5,0,/0/B/a
 blade,f,,1,4,0,W/0/B/a
 blade,b,,0,5,0,/0/B/a
 blade,b,,1,4,0,W/0/B/a
+blade,f,,2,7,4,/0/B/a
+blade,b,,2,7,4,/0/B/a
 cable,f,,0,5,0,W/0/I/a
 cable,b,,0,5,0,W/0/I/a
 clea,f,,0,4,0,W/0/B/a
@@ -212,6 +214,8 @@ iron-lad,f,,0,5,0,W/0/LT/e
 iron-lad,b,,0,5,0,W/0/LT/e
 iron-fist,f,,0,5,0,W/0/T/a
 iron-fist,b,,0,5,0,W/0/T/a
+iron-fist,f,,2,9,8,/0/G/a/0.5
+iron-fist,b,,2,9,8,/0/G/a/0.5
 jubilee,f,,0,4,0,WH/0/T/a
 jubilee,b,,0,4,0,WH/0/T/a
 killmonger,f,,1,7,3,W/0/G/a
