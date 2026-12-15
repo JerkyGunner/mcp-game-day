@@ -17,7 +17,7 @@ baron-strucker#3#Baron Strucker#4,3,3,6|$1af $1rr1|5:0:d 7:4#=
 baron-zemo#3#Baron Zemo#3,3,4,6|$3rr99@P~c $1rr1|5:0:d 6:2#3,3,4,5|$3rr99@P~c $1rr1|5:0:d 6:2
 bastion#4#Bastion#4,4,3,7|pp1 dr1|5:0:d 8:5:x-d#4,4,3,6|pp1 dr1|5:0:d 8:5:x-d
 beast#3#Beast#4,2,3,6|pr3 gF|5:0:d 6:4#4,2,3,5|pr3 gF|5:0:d 6:4
-beta-ray-bill#4#Beta Ray Bill#4,4,3,6|$1dr1z pp1|5:0:d 6:2:rr2 7:3#=
+beta-ray-bill#4#Beta Ray Bill#4,4,3,6|$1dr1z pp1|5:0:d 6:2:rr1 7:3#=
 bishop#4#Bishop#3,4,3,7|wc|5:0:d 7:5:x-a2 8:6:x-a2 9:7:x-a2 10:8:x-a2#3,4,3,6|wc|5:0:d 7:5:x-a2 8:6:x-a2 9:7:x-a2 10:8:x-a2
 black-bolt#5#Black Bolt#4,4,3,6|$2db2 pp1 rr1 ar1|6:0:d 7:3#4,4,3,9|$2db2 pp1 rr1 ar1|6:0:d 7:3 10:6:x-d
 black-cat#3#Black Cat#3,3,3,5|nc|4:0:d 6:2:cap1#=

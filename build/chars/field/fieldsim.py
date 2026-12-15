@@ -55,6 +55,9 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  # Gwenpool's Retcon Powers Activate! works on her attack rolls too (14 Dec): 2 Power, reroll 2 attack dice. Marked as an extra
  # (not her main spender), so the Power she keeps back for This End Toward Target doesn't change
  'gwenpool': {'b': '$2apr2'},
+ # Asgard card check (15 Dec 2026, Matthew asked; 12 cards read again on Jarvis Protocol, both sides)
+ 'lady-sif': {'b': '$2ara'},                # Master Swordswoman also works on her attacks (reroll any attack dice, 2 Power)
+ 'loki-god-of-mischief': {'b': '$2abl'},    # I am a GOD! on attack too: blanks count as successes (2 Power); was defence only
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -467,6 +470,7 @@ def parse_atk(a):
         elif re.fullmatch(r'ty[PEM]+', x): o['ty'] = x[2:]
         elif re.fullmatch(r'sp[CWHBFK]*\d+', x):   # splash damage (Explosive and the like, 8 Dec): icons that trigger it, expected damage in tenths
             m_ = re.fullmatch(r'sp([CWHBFK]*)(\d+)', x); o['spi'] = m_[1]; o['spe'] = int(m_[2]) / 10
+        elif re.fullmatch(r'hel\d+', x): o['hel'] = int(x[3:])   # Army of Hel / Rain of Hel (Hela)
         elif re.fullmatch(r'hs\d+', x): o['hsp'] = int(x[2:]) / 100   # Headshot: +2 damage p% of the attacks that deal damage
         elif x.startswith('p') and x[1:].isupper() or x == 'p': o['pierce'] = x[1:]
         elif x.startswith('x') and '-' in x:
@@ -508,19 +512,22 @@ def def_rows(defn):
     ks, ws = DEFDIST[ty]
     return np.maximum(rng.choice(ks, size=NO, p=ws) - inc, 0)
 
-def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False):
+def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, hel=0):
     if tg:   # Time Gem (8 Dec 2026): after Modify Dice both sides reroll every die; used when the result is below average
         a1, d1, m1 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw, bh)
         a2, d2, m2 = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, False, hw, bh)
         u = m1 < m1.mean(); wa = max(a1.shape[1], a2.shape[1]); wd = max(d1.shape[1], d2.shape[1])
         return (np.where(u[:, None], _pad(a2, wa), _pad(a1, wa)), np.where(u[:, None], _pad(d2, wd), _pad(d1, wd)), np.where(u, m2, m1))
-    a = roll_c2(np.full(NO, max(dice, 1))) if c2 else roll(np.full(NO, max(dice, 1)))
+    nd = np.full(NO, max(dice, 1))
+    if hel: nd = nd + (rng.random(NO) < hel / 100)   # Army of Hel (Hela, 15 Dec): a Captured Soul spent for +1 die, taken as hel% of attacks
+    a = roll_c2(nd) if c2 else roll(nd)
     if rc:   # Reality Gem (8 Dec 2026): one failure counts as a critical before criticals resolve, so it adds a die too
         fl = a == 5; has = fl.any(1); first = fl.argmax(1)
         a[np.where(has)[0], first[has]] = 0
         a = np.concatenate([a, np.where(has, rng.integers(0, 8, size=NO), -1)[:, None]], 1)
     tab = ATT.copy()
-    if fs: tab[5] = True
+    if fs == 2: tab[6] = tab[7] = True   # I am a GOD! (Loki, God of Mischief): blanks count as successes
+    elif fs: tab[5] = True
     a, _ = reroll(a, tab, 99 if ra else rr)
     if hw: a = hw_conv(a)
     d = roll(def_rows(defn), nocrit=np.full(NO, dhex) if dhex else None)   # defender's dice for this attack type (Incinerated: 1 fewer); Hexed: no extra dice
@@ -529,6 +536,7 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
     else: sa = okmask(a, tab).sum(1) + ((a == 1).sum(1) if aw2 else 0)
     if bh: sa = sa + np.maximum((a == 4).sum(1) - ((a == 2) | (a == 3)).sum(1), 0)   # count blocks instead of hits when more (Shuri, Killmonger)
     sd = okmask(d, DEF).sum(1)
+    if hel: sd = sd - np.where(rng.random(NO) < hel / 100, (d == 1).sum(1), 0)   # Rain of Hel: a Bleeding defender's wilds don't count (taken as hel%)
     if dhex == 2: sd = sd - (d == 0).sum(1)   # Cruel Twist (Scarlet Witch): the defender's criticals don't count either (14 Dec)
     if pierce is not None: sd = np.maximum(0, sd - trig(a, pierce))
     if flaw: sa = sa + (a == 5).sum(1) + (d == 5).sum(1)
@@ -553,8 +561,8 @@ def cond_rows(a, dm, conds):
     return mask, other
 
 def atk_pmf(dice, rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False):
-    a, d, dm = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, tg, hw, bh)
+            conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False, hel=0):
+    a, d, dm = one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn, dhex, rc, tg, hw, bh, hel)
     if xicons is not None:   # bonus attack: same attack again (or the free attack), a second target only half the time
         go = trig(a, xicons) & ((rng.random(NO) < XTGT_P[xtgt]) if xtgt in XTGT_P else True)
         _, _, dm2 = one_attack(xfree or dice, rr, ra or xra, fs, aw2, flaw, None if xfree else pierce, False, defn, dhex)
@@ -562,7 +570,7 @@ def atk_pmf(dice, rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw
     pmf, ev, pf, pc, dm = _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn, dhex)
     if conds:
         mask, other = cond_rows(a, dm, conds)
-        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw, bh, xra)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
+        ROWS[(dice, rr, ra, fs, aw2, flaw, fin, tw, cap, pierce, xicons, xtgt, xfree, c2, conds, defn, dhex, rc, tg, hw, bh, xra, hel)] = (dm.astype(np.int16), mask.astype(np.int8), other.astype(np.int8))
     return pmf, ev, pf, pc
 
 def _atk_tail(a, d, dm, dice, rr, fin, tw, cap, defn=3, dhex=False):
@@ -593,8 +601,8 @@ def rows_for(**k):
     """Joint per-roll damage and conditions, for attacks that inflict conditions."""
     pmf_for(**k)
     kk = dict(dict(rr=0, ra=False, fs=False, aw2=False, flaw=False, fin=False, tw=0, cap=False, pierce=None, xicons=None, xtgt='o', xfree=0, c2=False,
-                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False), **k)
-    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw', 'bh', 'xra'))
+                   conds=(), defn=3, dhex=False, rc=False, tg=False, hw=False, bh=False, xra=False, hel=0), **k)
+    key = tuple(kk[x] for x in ('dice', 'rr', 'ra', 'fs', 'aw2', 'flaw', 'fin', 'tw', 'cap', 'pierce', 'xicons', 'xtgt', 'xfree', 'c2', 'conds', 'defn', 'dhex', 'rc', 'tg', 'hw', 'bh', 'xra', 'hel'))
     if key not in ROWS:   # cached pmf from before: roll again for the rows
         PMF_CACHE.pop(tuple(sorted(k.items()))); pmf_for(**k)
     return ROWS[key]
@@ -697,6 +705,7 @@ def options(side, rules):
     boosts += [(c['cost'], 0, 'rc') for c in codes if c['k'] == 'arc' and c['cost'] > 0]   # Reality Gem on attack
     boosts += [(c['cost'], 0, 'tg') for c in codes if c['k'] == 'atg' and c['cost'] > 0]   # Time Gem
     boosts += [(c['cost'], 0, 'hw') for c in codes if c['k'] == 'ahw' and c['cost'] > 0]   # a hit becomes a wild (Gambit)
+    boosts += [(c['cost'], 0, 'abl') for c in codes if c['k'] == 'abl' and c['cost'] > 0]   # blanks count as successes (Loki, God of Mischief)
     boosts += [(c['cost'], 0, 'wl') for c in codes if c['k'] == 'awl' and c['cost'] > 0]   # Warrior of Legend (Valkyrie)
     boosts += [(c['cost'], 0, 'apr%d' % c['n']) for c in codes if c['k'] == 'apr' and c['cost'] > 0]   # paid attack rerolls (Gwenpool): not a main spender
     rc_free = any(c['k'] == 'arc' and c['cost'] == 0 for c in codes); tg_free = any(c['k'] == 'atg' and c['cost'] == 0 for c in codes)
@@ -727,6 +736,8 @@ def options(side, rules):
             if rules and (tg_free or bk == 'tg'): base['tg'] = True
             if rules and bk == 'hw': base['hw'] = True
             if rules and bk == 'wl': base['aw2'] = 2
+            if rules and bk == 'abl': base['fs'] = 2
+            if rules and a.get('hel'): base['hel'] = a['hel']
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
             if rules and a.get('ctw'): base['dhex'] = 2   # Cruel Twist

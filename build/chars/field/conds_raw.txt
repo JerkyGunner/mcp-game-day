@@ -180,6 +180,8 @@ hulk,f,,2,8,4,W/0/G/a
 hulk,b,,2,8,4,W/0/G/a
 hela-queen-of-hel,f,,0,5,0,W/0/B/a
 hela-queen-of-hel,b,,0,5,0,W/0/B/a
+hela-queen-of-hel,f,,2,7,3,/0/B/a/0.5
+hela-queen-of-hel,b,,2,7,3,/0/B/a/0.5
 ghost-rider,f,,0,6,0,W/0/X/a
 ghost-rider,f,,1,5,2,/1/I/a
 ghost-rider,b,,0,6,0,W/0/X/a

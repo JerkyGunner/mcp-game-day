@@ -82,7 +82,7 @@ doctor-voodoo,M,0,2,3,3,,forceDrop+flight
 exodus,M,0.8,2,4,4,,flight
 doctor-strange,M,0,2,4,4,,flight
 hawkeye,M,1.2,2,5,5,,
-heimdall-the-all-seeing,M,0,2,2,2,,
+heimdall-the-all-seeing,M,0.8,2,2,2,,
 king-black-bolt,M,0.9,2,4,4,,flight
 ghost-spider,L,1.2,2,4,4,,magnet+wallCrawler
 gorgon,M,0,2,3,3,,
