@@ -51,7 +51,7 @@ crimson-dynamo,S,0.8,3,4,5,,flight
 corvus-glaive,M,1.05,2,4,4,,batonPass
 darkstar,M,0,2,4,4,,flight
 doctor-octopus,M,0,2,3,4,,wallCrawler
-cosmic-ghost-rider,M,0,3,4,4,,magnet+noExtract+noSecure+flight
+cosmic-ghost-rider,M,1.5,3,4,4,,magnet+noExtract+noSecure+flight
 crossbones,M,0.75,2,2,3,,
 crystal,L,0,2,4,4,,flight
 captain-america,M,0,2,4,4,,
