@@ -60,7 +60,7 @@ doctor-strange-sorcerer-supreme#5#Doctor Strange, Sorcerer Supreme#3,3,5,7|pp2 r
 doctor-voodoo#4#Doctor Voodoo#2,2,4,6|db2|5:0:d 7:3#=
 domino#3#Domino#3,3,3,5|ppm nc|4:0:1 4:1 6:3#3,3,3,6|ppm nc|4:0:1 4:1 6:3
 dormammu#8#Dormammu#4,4,5,10|af|6:0 8:5#4,4,5,12|af|6:0 8:5
-dracula#5#Dracula#4,3,4,7||7:0:d 6:1:hd 8:4:ra:rq70#=
+dracula#5#Dracula#4,3,4,7||7:0:d 6:1:hd 8:4:ra#=
 drax-the-destroyer#3#Drax the Destroyer#3,3,2,6|dr1|5:0:d 4:2 3:3:fury#=
 ebony-maw#5#Ebony Maw#2,4,6,8|myst pp2|6:0:1 8:4#2,4,6,7|myst pp2|6:0:1 8:4
 echo#3#Echo#3,3,3,5|echo|4:0:1:s3 4:0:1 6:3#3,3,3,6|echo|4:0:1:s3 4:0:1 6:3
@@ -227,7 +227,7 @@ ursa-major#4#Ursa Major#4,3,4,8||5:0:d 7:3#=
 valkyrie#3#Valkyrie#3,3,3,6|pp1|5:0:d 7:3#=
 valkyrie-and-elendil#4#Valkyrie and Elendil#4,3,3,7|pp1|5:0:d 7:0:1 9:4#=
 venom#4#Venom#4,2,3,8||5:0:d 7:3#4,2,3,7||5:0:d 7:3
-viper#3#Viper#3,3,3,6|$2f5~c|5:0:d 4:0:1 6:3:rr2:rq70#=
+viper#3#Viper#3,3,3,6|$2f5~c|5:0:d 4:0:1 6:3:rr2#=
 vision#4#Vision#2,2,4,7|gA2 db3@P|5:0:1:x-d 7:4#=
 vulture#3#Vulture#3,3,3,6|gC|5:0:d 8:4#=
 warlock#3#Warlock#3,3,4,6|db1@PE~f|5:0:d 5:0:1 7:4:rr2:rq80#=
