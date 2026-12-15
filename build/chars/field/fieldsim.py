@@ -69,6 +69,9 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'x-23': {'b': '$2xak25'},                  # Frenzy: after she Dazes or KOs an enemy, Advance and a free Adamantium Slash (25% of activations, as Angela)
  # Brotherhood of Mutants card check (15 Dec 2026, Matthew asked; 12 cards read again on Jarvis Protocol)
  'shadow-king': {'b': '$3hpay3'},           # Immortal Essence: remove up to 3 damage for 3 Power, once a turn
+ # Cabal card check (15 Dec 2026, Matthew asked; 30 cards read again on Jarvis Protocol)
+ 'klaw': {'b': '$2hpay2'},                  # Reconstitute Form: remove up to 2 damage for 2 Power, once a turn
+ 'bullseye': {'b': '$1nm'},                 # I Never Miss: 1 damage after an attack that dealt none, for 1 Power
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -81,7 +84,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'dormammu': {'b': 'gone'},                              # gains 1 Power when damaged, not Power equal to the damage
  'frankensteins-monster': {'b': '$2hpay2'},              # Replacement Parts: remove 2 damage for 2 Power, once a turn
  'war-machine': {'b': '$3hpay2'},                        # Reload: remove up to 2 damage for 3 Power, once a turn (added 7 Dec after the Longshanks check)
- 'dracula': {'b': 'vamp'},                               # heals 1 and gains 1 Power per Bleeding character within Range 3
+ 'dracula': {'b': 'vamp $1hmv2'},                   # heals 1 and gains 1 Power per Bleeding character within Range 3; Shapeshifting (Mist) heals up to 2 when it moves (15 Dec)
  'hela-queen-of-hel': {'h': 'xheal'},                    # Death's Embrace (Healthy side only) removes damage equal to the damage it deals
  'killmonger': {'b': 'fok bsh'},   # bsh: Special Forces (9 Dec)
  # added in the 7 Dec card check (every card's text compared with its codes)
@@ -348,7 +351,7 @@ CHARGE = {k: {'cost': 2} for k in ('baron-zemo', 'archangel', 'black-swan', 'cap
 CHARGE.update({'captain-marvel-cosmic-avenger/binary': {'cost': 0}, 'gladiator': {'cost': 3, 'free': True},
                'malekith-the-accursed': {'cost': 3, 'free': True}, 'mighty-thor': {'cost': 3, 'rr': 2},
                'namor-the-submariner': {'cost': 3, 'free': True, 'G': True}, 'thor-prince-of-asgard': {'cost': 3, 'free': True, 'G': True},
-               'shang-chi': {'cost': 2, 'free': True}, 'wolverine': {'cost': 2, 'w2': True}, 'sunspot': {'cost': 2}})
+               'shang-chi': {'cost': 2, 'free': True}, 'ulik': {'cost': 3, 'free': True}, 'wolverine': {'cost': 2, 'w2': True}, 'sunspot': {'cost': 2}})
 # Reach (7 Dec 2026): how often it is already in range for two attack actions, from its mobility and its free attack's
 # range (objdata.txt): 0.5 at the field's median reach, +-0.25 per Short-tool unit, kept between 0.25 and 0.75
 def _reach():
@@ -370,6 +373,7 @@ COND_SP = {
  'electro': [('rt', 0, 'S', 1.0)], 'dormammu': [('ret', 2, 'X', 1.0)],
  'man-thing': [('retd', 0, 'I', 0.5), ('atkd', 0, 'I', 0.5)],
  'elektra': [('gr', 0, 'B', 0.04)], 'shadowland-daredevil': [('gr', 0, 'B', 0.04)], 'multiple-man': [('gr', 0, 'L', 0.25)],
+ 'baron-strucker': [('pre', 2, 'P', 0.5)], 'cassandra-nova': [('pre', 3, 'RL', 0.5)], 'omega-red': [('pre', 0, 'P', 0.5)],   # Cabal check (15 Dec): Deathspore Virus, Biokinesis, Death Spores
  'cosmic-ghost-rider': [('pre', 2, 'I', 1.0)], 'jack-o-lantern': [('pre', 3, 'I', 0.5)], 'red-hulk': [('pre', 3, 'I', 0.5)],
 }
 # Transform (8 Dec 2026, rulebook Appendix D; both forms read on Jarvis Protocol). The base card fights as one character that
@@ -759,12 +763,12 @@ def options(side, rules):
             if rules and bk == 'wl': base['aw2'] = 2
             if rules and bk == 'abl': base['fs'] = 2
             if rules and a.get('hel'): base['hel'] = a['hel']
-            if rules and a.get('efl'): base['flaw'] = 2
-            if rules and a.get('nxd'): base['dhex'] = True
+            if rules and a.get('efl'): base['flaw'] = 2   # the defender's failures add to the attack's successes (Dragon of the Moon)
+            if rules and a.get('nxd'): base['dhex'] = True   # the defender adds no dice for criticals (Maximus the Mad's Neural Annihilation)
             if rules and (a.get('dtd') or a.get('dvr')): base['spec'] = 'dtd' if a.get('dtd') else 'dvr'
             if rules and a.get('rq') and bk not in ('ara',) and not ara_free:   # conditional own rerolls (15 Dec): otherwise only the card's other rerolls apply
                 fb = base['rr'] if a.get('ra') else base['rr'] - a.get('rr', 0)
-                base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)   # the defender adds no dice for criticals (Maximus the Mad's Neural Annihilation)   # the defender's failures add to the attack's successes (Dragon of the Moon)
+                base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
@@ -1193,6 +1197,10 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                         if c['k'] == 'gS': p += np.where(on, c['n'], 0)
                         if c['k'] == 'hact' and not noheal:
                             h = on & (dmg_on[ai] > 0); stam[ai] += h; dmg_on[ai] -= h
+                        if c['k'] == 'hmv' and paid and not noheal:   # Dracula's Mist: when it starts a move action (taken as half its activations), remove up to n damage
+                            use = on & (dmg_on[ai] >= 1) & (rng.random(n) < .5) & ((p >= c['cost']) if variant == 'allin' else (p - c['cost'] >= main[s]))
+                            h = np.where(use, np.minimum(c['n'], dmg_on[ai]), 0); p -= np.where(use, c['cost'], 0)
+                            stam[ai] += h; dmg_on[ai] -= h
                         if c['k'] == 'hpay' and paid and not noheal:
                             use = on & (dmg_on[ai] >= 2) & ((p >= c['cost']) if variant == 'allin' else (p - c['cost'] >= main[s]))
                             h = np.where(use, np.minimum(c['n'], dmg_on[ai]), 0); p -= np.where(use, c['cost'], 0)
@@ -1215,7 +1223,8 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
             for kind, cost, letters, chance in csp:
                 if kind == 'pre' and variant == 'real':
                     use = ~reb & (p - cost >= np.array(main)[sd]) & (rng.random(n) < chance)
-                    p -= np.where(use, cost, 0); inflict(ai, tgt, np.where(use, sum(1 << DUEL_C.index(x) for x in letters), 0))
+                    bits = sum(1 << DUEL_C.index(x) for x in letters if x in DUEL_C)
+                    if bits: p -= np.where(use, cost, 0); inflict(ai, tgt, np.where(use, bits, 0))   # conditions the duel doesn't track: counted only, no Power spent
                     out_cond[ai] += use * len(letters)
                 if kind == 'gr':   # its Grunt's attack: Hand Ninjas' Bleed, Duplicates' Slow (counted only)
                     use = ~reb & (rng.random(n) < chance); bits = sum(1 << DUEL_C.index(x) for x in letters if x in DUEL_C)
@@ -1315,6 +1324,8 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                             stam[ai] -= hurt; dmg_on[ai] += hurt
                         if rules:
                             for c in pc[s]:
+                                if c['k'] == 'nm' and paid:   # I Never Miss (Bullseye): the defender suffers 1 after an attack that dealt no damage
+                                    nm = m & (got == 0) & (p - o['cost'] >= c['cost']); got[nm] += 1; p[nm] -= c['cost']
                                 if c['k'] == 'gO': gain[m] += got[m] > 0
                                 if c['k'] == 'gF': gain[m] += rng.random(m.sum()) < o['pfail']
                                 if c['k'] == 'gC': gain[m] += rng.random(m.sum()) < o['pcrit']
@@ -1465,7 +1476,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
 def needs_close(card):
     return card.get('stealth') or any(('~c' in c or '~f' in c) for s in (card['H'], card['I']) for c in s['codes'])
 
-HEALING = ('hf', 'hact', 'hb', 'hpay', 'vamp', 'xheal', 'bs')
+HEALING = ('hf', 'hact', 'hb', 'hpay', 'hmv', 'vamp', 'xheal', 'bs')
 def heals(card):
     return (any(parse_code(c) and parse_code(c)['k'] in HEALING for s in (card['H'], card['I']) for c in s['codes'])
             or any(':h1' in a or ':hd' in a for s in (card['H'], card['I']) for a in s['atks']))

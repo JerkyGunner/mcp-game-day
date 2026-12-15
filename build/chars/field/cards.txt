@@ -13,7 +13,7 @@ arnim-zola#3#Arnim Zola#2,3,4,7|$3ab2 pr3 gC|4:0:1 6:2#2,3,4,6|$3ab2 pr3 gC|4:0:
 avalanche#3#Avalanche#4,3,3,6||4:0:1:x-d 5:3:x-a2#=
 baron-helmut-zemo#4#Baron Helmut Zemo#4,3,4,6|rr1 ar1|5:0:d:s2 5:0 7:3#4,3,4,7|rr1 ar1|5:0:d:s2 5:0 7:3
 baron-mordo#3#Baron Mordo#2,4,4,6|gA2|4:0:d 4:0:1 7:4#=
-baron-strucker#3#Baron Strucker#4,3,3,6|$1af $1rr1|5:0:d 7:4#=
+baron-strucker#3#Baron Strucker#4,3,3,6|$1af $1rr1|5:0:d 7:4:hd#=
 baron-zemo#3#Baron Zemo#3,3,4,6|$3rr99@P~c $1rr1|5:0:d 6:2#3,3,4,5|$3rr99@P~c $1rr1|5:0:d 6:2
 bastion#4#Bastion#4,4,3,7|pp1 dr1|5:0:d 8:5:x-d#4,4,3,6|pp1 dr1|5:0:d 8:5:x-d
 beast#3#Beast#4,2,3,6|pr3 gF|5:0:d 6:4#4,2,3,5|pr3 gF|5:0:d 6:4
@@ -60,7 +60,7 @@ doctor-strange-sorcerer-supreme#5#Doctor Strange, Sorcerer Supreme#3,3,5,7|pp2 r
 doctor-voodoo#4#Doctor Voodoo#2,2,4,6|db2|5:0:d 7:3#=
 domino#3#Domino#3,3,3,5|ppm nc|4:0:1 4:1 6:3#3,3,3,6|ppm nc|4:0:1 4:1 6:3
 dormammu#8#Dormammu#4,4,5,10|af|6:0 8:5#4,4,5,12|af|6:0 8:5
-dracula#5#Dracula#4,3,4,7||7:0:d 6:1 8:4:ra#=
+dracula#5#Dracula#4,3,4,7||7:0:d 6:1:hd 8:4:ra:rq70#=
 drax-the-destroyer#3#Drax the Destroyer#3,3,2,6|dr1|5:0:d 4:2 3:3:fury#=
 ebony-maw#5#Ebony Maw#2,4,6,8|myst pp2|6:0:1 8:4#2,4,6,7|myst pp2|6:0:1 8:4
 echo#3#Echo#3,3,3,5|echo|4:0:1:s3 4:0:1 6:3#3,3,3,6|echo|4:0:1:s3 4:0:1 6:3
@@ -129,7 +129,7 @@ medusa#4#Medusa#3,3,3,7|rr1 ar1|5:0:d 7:6:x-a2#=
 mephisto-lord-of-temptation#5#Mephisto, Lord of Temptation#3,4,4,7||6:0:1 6:0:cap1 6:5:x-d#=
 mirage#3#Mirage#3,3,4,6||5:0:d 7:3#=
 mister-sinister#4#Mister Sinister#3,3,4,7|gC|5:0:1:x-d 6:5:x-a2#=
-modok#5#M.O.D.O.K.#2,3,3,10|pr5 wb|6:0:d 7:3#2,3,3,5|pr5|6:0:d 7:3
+modok#5#M.O.D.O.K.#2,3,3,10|pr5 wb|6:0:d 7:3#2,3,3,5|pr5 wb|6:0:d 7:3
 modok-scientist-supreme#4#M.O.D.O.K. Scientist Supreme#3,3,5,8|bl@M $2av50|5:0:d 7:4#3,3,5,6|bl@M av50|5:0:d 7:4
 moondragon#3#Moondragon#3,3,4,6|$1er1h bl~c|4:0:1 7:3#=
 moon-knight#3#Moon Knight#3,3,3,6|$2db2@M|4:0:d:ra 4:0:1 7:4#=
@@ -147,7 +147,7 @@ nimrod#5#Nimrod, the Hunter#4,4,4,7|$2db2 pp1|6:0:d 6:3:x-a2 8:4#=
 nkantu-the-living-mummy#3#N‘Kantu, the Living Mummy#4,2,4,5|dr1|5:0:d 6:2#=
 nova#5#Nova#4,4,4,7|pr3 gS2 ab3|5:0:1 6:0:1 7:5:x-d#4,4,4,8|pr3 gS2 ab3|5:0:1 6:0:1 7:5:x-d
 okoye#2#Okoye#3,3,3,4||4:0:d 4:0 5:4#=
-omega-red#4#Omega Red#3,3,4,7|dr1|5:0:d 7:4:1:pW#3,3,4,6|dr1|5:0:d 7:4:1:pW
+omega-red#4#Omega Red#3,3,4,7|dr1|5:0:d:h1 7:4:1:pW#3,3,4,6|dr1|5:0:d:h1 7:4:1:pW
 omega-sentinel#4#Omega Sentinel#3,3,3,7||5:0:d 7:4#3,3,3,6||5:0:d 7:4
 onslaught#8#Onslaught#3,3,4,8|dr1z pp2|7:0:d 8:1 8:6:pl2#3,3,4,9|dr1z pp2|7:0:d 8:1 8:6:pl2
 phoenix#6#Phoenix#4,4,5,8|pp1|6:0:d 6:6:x-a3#4,5,3,13|rr3 ar3 kor3|8:0 8:6:x-d
@@ -221,13 +221,13 @@ tigra#4#Tigra#4,3,4,7||5:0:d 7:3#=
 toad#2#Toad#3,3,3,4||4:0:d 5:2#=
 ulik#5#Ulik#4,3,4,7|pp1 dr1|6:0:d 9:5#=
 ultimate-spider-man#4#Ultimate Spider-Man#4,4,3,7|$2ab2|5:0:d 4:0:1 8:4#4,4,3,6|$2ab2|5:0:d 4:0:1 8:4
-ultron#4#Ultron#4,3,4,7|w2@M|6:0:1 5:0:d 7:3#=
+ultron#4#Ultron#4,3,4,7|w2@M|6:0:1:rr1:rq35 5:0:d:rr1:rq35 7:3:rr1:rq35#=
 ultron-metal-tyrant#5#Ultron, Metal Tyrant#4,4,5,8|w2@M|6:0:d 8:4#4,4,5,7|w2@M|6:0:d 8:4
 ursa-major#4#Ursa Major#4,3,4,8||5:0:d 7:3#=
 valkyrie#3#Valkyrie#3,3,3,6|pp1|5:0:d 7:3#=
 valkyrie-and-elendil#4#Valkyrie and Elendil#4,3,3,7|pp1|5:0:d 7:0:1 9:4#=
 venom#4#Venom#4,2,3,8||5:0:d 7:3#4,2,3,7||5:0:d 7:3
-viper#3#Viper#3,3,3,6|$2f5~c|5:0:d 4:0:1 6:3:rr2#=
+viper#3#Viper#3,3,3,6|$2f5~c|5:0:d 4:0:1 6:3:rr2:rq70#=
 vision#4#Vision#2,2,4,7|gA2 db3@P|5:0:1:x-d 7:4#=
 vulture#3#Vulture#3,3,3,6|gC|5:0:d 8:4#=
 warlock#3#Warlock#3,3,4,6|db1@PE~f|5:0:d 5:0:1 7:4:rr2:rq80#=
