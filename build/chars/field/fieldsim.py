@@ -746,7 +746,8 @@ def options(side, rules):
             if rules and bk == 'wl': base['aw2'] = 2
             if rules and bk == 'abl': base['fs'] = 2
             if rules and a.get('hel'): base['hel'] = a['hel']
-            if rules and a.get('efl'): base['flaw'] = 2   # the defender's failures add to the attack's successes (Dragon of the Moon)
+            if rules and a.get('efl'): base['flaw'] = 2
+            if rules and a.get('nxd'): base['dhex'] = True   # the defender adds no dice for criticals (Maximus the Mad's Neural Annihilation)   # the defender's failures add to the attack's successes (Dragon of the Moon)
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)

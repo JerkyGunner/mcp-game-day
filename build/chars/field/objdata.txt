@@ -112,7 +112,7 @@ killmonger-usurper,M,0.8,2,4,4,,
 logan-the-wolverine,M,0.38,2,3,3,,
 jack-o-lantern,M,1.5,2,3,3,,sabotage+flight
 juggernaut,S,0.8,4,2,2,,
-lockjaw,S,0,3,2,2,,
+lockjaw,S,1.2,3,2,2,,
 loki-god-of-mischief,M,0.65,2,3,4,,
 kraven-the-hunter,M,1.05,2,3,3,,
 karnak,M,0,2,2,3,,
