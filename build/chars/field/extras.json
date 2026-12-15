@@ -137,7 +137,9 @@
 },
 "exodus": {
 "Hhf": 1,
-"Ihf": 1
+"Ihf": 1,
+"H0": "h1",
+"I0": "h1"
 },
 "doctor-strange": {
 "H0": "pB",
@@ -307,10 +309,10 @@
 "sabretooth": {
 "Hhf": 1,
 "H0": "pW",
-"H1": "xWH-o-f",
+"H1": "xWH-o-f:xra",
 "Ihf": 1,
 "I0": "pW",
-"I1": "xWH-o-f"
+"I1": "xWH-o-f:xra"
 },
 "quasar": {
 "H0": "pW",

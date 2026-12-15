@@ -67,6 +67,8 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'corvus-glaive': {'b': '$3abl'},           # Glaive's Edge (3 Power, an action): Place, then Strike or Death Blow with blanks counting as successes
  # Uncanny X-Men card check (15 Dec 2026, Matthew asked; 20 cards read again on Jarvis Protocol)
  'x-23': {'b': '$2xak25'},                  # Frenzy: after she Dazes or KOs an enemy, Advance and a free Adamantium Slash (25% of activations, as Angela)
+ # Brotherhood of Mutants card check (15 Dec 2026, Matthew asked; 12 cards read again on Jarvis Protocol)
+ 'shadow-king': {'b': '$3hpay3'},           # Immortal Essence: remove up to 3 damage for 3 Power, once a turn
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
