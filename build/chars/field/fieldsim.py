@@ -117,8 +117,11 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  # Engineered Perfection (cleanse) are in control and left out of the duel.
  'mister-sinister': {'b': 'mreg', 'atk': '5:0:1:x-d:gsg 6:5:x-a2:spCWH15:gsd:gsb'},
  'gambit': {'b': '$1ahw', 'atk': '4:0:1 4:0:d:spW4 5:3:x-d'},
- # Nightcrawler: Brimstone Blitz adds a die per Place this turn; Puff of Smoke Places him after every attack, so his second attack gets +1 (s1)
- 'nightcrawler': {'atk': '5:0:d 5:1:xCH-o-f:s1'},
+ # Nightcrawler: Brimstone Blitz adds a die per Place this turn; Puff of Smoke Places him after every attack, and BAMF! (his move, a Place)
+ # on most turns: his second attack gets +2 (s2; change 56, 16 Dec, Matthew approved; was +1). Flurry of Blows' bonus attack is
+ # Brimstone Blitz again (paid from Teleporting Strike's Power), not the free Teleporting Strike (was -f). Judgment: BAMF before
+ # every attack would be 5.2 damage, too generous.
+ 'nightcrawler': {'atk': '5:0:d 5:1:xCH-o:s2'},
  # Silver Sable: Headshot +2 damage when the target is beyond Range 3 and not in Cover (40%, judgment call; hs40); Want My Help? Pay Up.
  # (Healthy): 1 Power when an ally within Range 4 attacks and pays 2 (taken as 40% of rounds, pq40)
  'silver-sable': {'h': 'pq40', 'atk': '5:0:1 6:3:hs40'},
