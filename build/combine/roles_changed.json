@@ -2,7 +2,7 @@
 [
 "Abomination",
 "Brawler",
-"Brawler, Control"
+"Brawler (weak), Control"
 ],
 [
 "Adam Warlock",
@@ -82,7 +82,7 @@
 [
 "Blackheart, Son of Mephisto",
 "Brawler, Control",
-"Brawler (weak), Control"
+"Brawler, Control (weak), Sustainer"
 ],
 [
 "Black Panther",
@@ -138,11 +138,6 @@
 "Colossus",
 "Taunt, Tank, Secure Specialist",
 "Taunt, Tank, Secure Specialist, Control"
-],
-[
-"Corvus Glaive",
-"Damage Dealer",
-"Damage Dealer (weak)"
 ],
 [
 "Crossbones",
@@ -208,11 +203,6 @@
 "Ebony Maw",
 "Damage Dealer, Backpoint Sitter, Control",
 "Damage Dealer (weak), Backpoint Sitter, Control"
-],
-[
-"Echo",
-"Extract Runner, Damage Dealer (weak)",
-"Extract Runner, Damage Dealer (weak), Durable"
 ],
 [
 "Electro",
@@ -307,12 +297,7 @@
 [
 "Heimdall, The All-Seeing",
 "Support, Control",
-"Support, Control, Zone Denier"
-],
-[
-"Hela, Queen of Hel",
-"Damage Dealer",
-"Damage Dealer (weak)"
+"Support, Control, Extract Runner, Zone Denier"
 ],
 [
 "Honey Badger",
@@ -325,14 +310,19 @@
 "Damage Dealer, Support, Durable"
 ],
 [
-"Hulk",
-"Brawler, Control",
-"Brawler, Control, Damage Dealer"
-],
-[
 "Iceman",
 "Support, Control",
 "Support, Control, Zone Denier"
+],
+[
+"Iron Fist",
+"Brawler, Control",
+"Brawler (weak), Control"
+],
+[
+"Iron Lad",
+"Control, Damage Dealer (weak)",
+"Control, Damage Dealer (weak), Sustainer"
 ],
 [
 "Iron Man",
@@ -377,12 +367,22 @@
 [
 "Klaw",
 "Brawler, Control",
-"Brawler (weak), Control"
+"Brawler, Control, Sustainer"
+],
+[
+"Lady Sif",
+"Brawler, Control",
+"Brawler, Control, Tank"
 ],
 [
 "Lizard",
 "Extract Runner, Tank, Secure Specialist",
 "Extract Runner (weak), Tank, Secure Specialist, Control"
+],
+[
+"Lockjaw",
+"Support",
+"Support, Extract Runner"
 ],
 [
 "Logan, the Wolverine",
@@ -397,17 +397,12 @@
 [
 "Magik",
 "Damage Dealer",
-"Damage Dealer (weak)"
+"Damage Dealer, Extract Runner"
 ],
 [
 "Magneto",
 "Brawler",
 "Brawler (weak)"
-],
-[
-"Malekith The Accursed",
-"Brawler",
-"Brawler, Damage Dealer"
 ],
 [
 "Man-Thing",
@@ -432,7 +427,7 @@
 [
 "M.O.D.O.K.",
 "Damage Dealer, Control",
-"Damage Dealer (weak), Control"
+"Damage Dealer (weak), Control, Tank"
 ],
 [
 "M.O.D.O.K. Scientist Supreme",
@@ -457,7 +452,7 @@
 [
 "Multiple Man",
 "Grunt Parent, Secure Specialist",
-"Grunt Parent, Secure Specialist (weak), Pay to Flip Specialist"
+"Grunt Parent, Secure Specialist, Extract Runner, Sustainer"
 ],
 [
 "Mysterio",
@@ -502,12 +497,12 @@
 [
 "N’Kantu, the Living Mummy",
 "Tank, Backpoint Sitter",
-"Tank, Backpoint Sitter (weak)"
+"Tank, Backpoint Sitter (weak), Sustainer"
 ],
 [
 "Nova",
 "Brawler, Control, Secure Specialist",
-"Brawler, Control, Secure Specialist, Damage Dealer"
+"Brawler, Control, Secure Specialist (weak), Damage Dealer"
 ],
 [
 "Okoye",
@@ -515,9 +510,19 @@
 "Bodyguard, Tank"
 ],
 [
+"Omega Red",
+"Secure Specialist, Brawler",
+"Secure Specialist, Brawler, Sustainer"
+],
+[
 "Omega Sentinel",
 "Extract Runner, Secure Specialist, Pay to Flip Specialist",
 "Extract Runner, Secure Specialist (weak), Pay to Flip Specialist"
+],
+[
+"Phoenix",
+"Damage Dealer, Support, Control",
+"Damage Dealer, Support, Control, Sustainer"
 ],
 [
 "Prowler",
@@ -567,7 +572,7 @@
 [
 "Rhino",
 "Tank, Brawler, Extract Runner (weak)",
-"Brawler, Extract Runner (weak)"
+"Brawler (weak), Extract Runner (weak)"
 ],
 [
 "Rocket Raccoon",
@@ -607,7 +612,7 @@
 [
 "Shadow King",
 "Control, Brawler",
-"Control (weak), Brawler (weak), Zone Denier"
+"Control, Brawler (weak), Zone Denier"
 ],
 [
 "Shang-Chi",
@@ -617,7 +622,7 @@
 [
 "She-Hulk",
 "Brawler, Bodyguard, Control",
-"Brawler, Bodyguard (weak), Control"
+"Brawler (weak), Bodyguard (weak), Control"
 ],
 [
 "Shocker",
@@ -665,29 +670,14 @@
 "Extract Runner, Extract Stealer, Secure Specialist"
 ],
 [
-"Star-Lord",
-"Damage Dealer, Backpoint Sitter (weak)",
-"Damage Dealer (weak), Backpoint Sitter (weak)"
-],
-[
 "Steve Rogers, Captain America",
 "Brawler (weak)",
 "Brawler (weak), Extract Runner"
 ],
 [
-"Storm",
-"Backpoint Sitter, Control",
-"Backpoint Sitter, Control, Damage Dealer"
-],
-[
-"Sunspot",
-"Damage Dealer, Control",
-"Damage Dealer (weak), Control"
-],
-[
 "Supergiant",
 "Control",
-"Control, Tank, Pay to Flip Specialist"
+"Control (weak), Tank, Pay to Flip Specialist"
 ],
 [
 "Taskmaster",
@@ -710,9 +700,19 @@
 "Brawler, Control, Tank"
 ],
 [
+"The Orb",
+"Damage Dealer, Control (weak)",
+"Damage Dealer (weak), Control (weak)"
+],
+[
 "The Original Human Torch",
 "Extract Stealer, Control",
-"Extract Stealer, Control (weak), Damage Dealer"
+"Extract Stealer, Control (weak)"
+],
+[
+"The Wrecking Crew",
+"Damage Dealer",
+"Damage Dealer (weak)"
 ],
 [
 "Thor, Hero of Midgard",
@@ -722,7 +722,7 @@
 [
 "Tigra",
 "Extract Runner, Brawler, Support (weak)",
-"Extract Runner, Brawler, Support (weak), Retaliator"
+"Extract Runner, Brawler (weak), Support (weak), Retaliator"
 ],
 [
 "Ultimate Spider-Man",
@@ -732,7 +732,7 @@
 [
 "Venom",
 "Brawler, Secure Specialist, Control",
-"Brawler, Control, Damage Dealer, Retaliator"
+"Brawler, Secure Specialist, Control, Retaliator"
 ],
 [
 "Viper",
@@ -743,6 +743,11 @@
 "Vulture",
 "Secure Specialist, Control",
 "Secure Specialist (weak), Control"
+],
+[
+"Warlock",
+"Backpoint Sitter",
+"Backpoint Sitter, Sustainer"
 ],
 [
 "Warriors Three",
@@ -767,7 +772,7 @@
 [
 "Winter Soldier, Operative",
 "Backpoint Sitter, Damage Dealer",
-"Backpoint Sitter, Damage Dealer, Zone Denier"
+"Backpoint Sitter, Damage Dealer (weak), Zone Denier"
 ],
 [
 "Wolverine",
@@ -777,11 +782,11 @@
 [
 "Wong",
 "Backpoint Sitter, Support",
-"Support"
+"Support, Sustainer"
 ],
 [
 "Yondu",
 "Backpoint Sitter, Damage Dealer, Extract Stealer",
-"Backpoint Sitter (weak), Damage Dealer (weak), Extract Stealer, Retaliator"
+"Backpoint Sitter, Damage Dealer, Extract Stealer, Retaliator"
 ]
 ]

@@ -386,8 +386,8 @@ def jobs_traits(r):
     if ok('Extract Runner') and not r.get('no_extract'): cand['Runner'] = lo('Extract Runner') * (r['obj_extract_pct'] if r['obj_extract_pct'] is not None else 50)
     # the data alone also makes a runner: Extract 80th+ for its Threat and able to carry (any Threat; the old flag stopped at 4).
     # Scored like a weak fit, so a community-rated runner still wins a tie (8 Dec 2026, after Ghost Rider: Extract 96th, no job for it)
-    elif (r.get('gem_base') or hk) not in HAND and not r.get('no_extract') and (r['obj_extract_pct'] or 0) >= 80 and not (ok('Secure Specialist') or ok('Backpoint Sitter')):
-        cand['Runner'] = 0.8 * r['obj_extract_pct']   # only where the community gave it no point-holding job, and not for the 28 hand-reviewed cards (their roles were read by hand)
+    elif not r.get('no_extract') and (r['obj_extract_pct'] or 0) >= 80 and not (ok('Secure Specialist') or ok('Backpoint Sitter')):
+        cand['Runner'] = 0.8 * r['obj_extract_pct']   # only where the roles give it no point-holding job; applies to the 28 hand-reviewed cards too (16 Dec 2026: hand roles had hidden Lockjaw, King T'Challa and Killmonger, Usurper as runners)
     if ok('Secure Specialist') and not r.get('no_secure'): cand['Holder'] = lo('Secure Specialist') * (r['obj_secure_pct'] if r['obj_secure_pct'] is not None else 50)
     if ok('Backpoint Sitter'): cand['Backline'] = lo('Backpoint Sitter') * (dpj + (r['obj_secure_pct'] or 0)) / 2
     # Thief is about tokens it takes rather than how it plays, so it sits beside the best other objective job (Namor: Runner, Thief)
