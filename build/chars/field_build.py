@@ -355,7 +355,7 @@ for x in rows: auto_roles(x)
 # objective job (Thief, Runner, Holder, Backline) where it has one. Traits = how it does things, as many as apply.
 # Built on the roles above (SG Protocol's community roles, adjusted from the cards and the numbers), so expert
 # judgement carries over, with the numbers deciding between jobs.
-FIGHT = ('Frontline', 'Striker', 'Enabler')
+FIGHT = ('Frontline', 'Striker', 'Enabler', 'Controller')   # Enabler split 16 Dec 2026: Enabler helps allies, Controller hinders enemies
 # the 28 characters read card by card (build_data.py FOCUS): their hand-judged roles stand in for the community roles
 def _hand_roles():
     src = open('build_data.py', encoding='utf-8').read(); i = src.index('FOCUS = {'); j = src.index('\n}\n', i)
@@ -395,13 +395,13 @@ def jobs_traits(r):
     objs = (['Thief'] if 'Thief' in cand else []) + ([max(rest, key=rest.get)] if rest else [])
     objs = [o for o in ('Runner', 'Holder', 'Backline', 'Thief') if o in objs]
     obj = objs[0] if objs else None
-    # fight job: the strongest of standing in front, killing things and helping/hindering, each lifted when the card's
+    # fight job: the strongest of standing in front, killing things, helping allies (Enabler) and hindering enemies (Controller), each lifted when the card's
     # community roles say so (+25, +12 for a weak fit); standing in front needs front-line presence (as for Tank)
     front = has('Brawler', 'Bodyguard', 'Taunt', 'Secure Specialist', 'Tank') or r['size'] >= 3 or r['stamina_pct'] >= 60
     sup = min(100, 40 + 15 * sp) if sp > 0 else 0
     sc = {'Frontline': bp * (1 if front else 0.6) + 25 * has('Tank', 'Bodyguard', 'Taunt', 'Brawler') + 12 * weak('Tank', 'Bodyguard', 'Taunt', 'Brawler'),
           'Striker': dpj + 25 * has('Damage Dealer', 'Glass Cannon') + 12 * weak('Damage Dealer') + 10 * has('Brawler'),
-          'Enabler': max(sup + 25 * has('Support') + 10 * weak('Support'), 0.8 * cp + 15 * has('Control') + 8 * weak('Control'))}
+          'Enabler': sup + 25 * has('Support') + 10 * weak('Support'), 'Controller': 0.8 * cp + 15 * has('Control') + 8 * weak('Control')}
     fight = max(FIGHT, key=lambda k: (sc[k], -FIGHT.index(k)))
     if obj and sc[fight] < 70: fight = None   # a pure objective piece: no fight job forced on it
     r['job'] = ', '.join(objs + ([fight] if fight else []))
@@ -420,7 +420,7 @@ def jobs_traits(r):
     ow = {'Thief': lambda: 'steals tokens or makes interacting cheap', 'Runner': lambda: f"Extract {ordn(r['obj_extract_pct'])} percentile" + ('' if ok('Extract Runner') else ' (from the data; no community runner role)'),
           'Holder': lambda: f"Secure {ordn(r['obj_secure_pct'])} percentile" if r['obj_secure_pct'] is not None else 'Secure Specialist', 'Backline': lambda: f"Range 4+ attacks, damage {ordn(dpj)} percentile"}
     r['job_why'] = ''.join(f"{o}: " + ow[o]() + '. ' for o in objs) \
-        + (f"{fight}: " if fight else 'No fight job: ') + f"front {round(sc['Frontline'])}, strike {round(sc['Striker'])}, enable {round(sc['Enabler'])} (percentile score, +25 when its community roles say so; control counts at 0.8, +15 for a Control role; 70 needed beside an objective job)."
+        + (f"{fight}: " if fight else 'No fight job: ') + f"front {round(sc['Frontline'])}, strike {round(sc['Striker'])}, enable {round(sc['Enabler'])}, control {round(sc['Controller'])} (percentile score, +25 when its community roles say so; control counts at 0.8, +15 for a Control role; 70 needed beside an objective job)."
 for x in rows: jobs_traits(x)
 
 gem_rows = [x for x in rows if x.get('is_gem')]; rows = [x for x in rows if not x.get('is_gem')]
