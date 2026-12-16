@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Characters</title>
+<meta name="description" content="Stats, toughness, damage, objective and play scores for every Marvel Crisis Protocol character.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f2f7;--surface:#fff;--ink:#1d1b2e;--muted:#5f5b75;--line:#dbd8e5;--accent:#7d5900;--accent-soft:#f5ebd2;--accent-ink:#5c4100;--dot:#b9b5c9;--mark:#257de0;--bar:#257de0}
+@media (prefers-color-scheme:dark){:root{--bg:#14121d;--surface:#1e1b2b;--ink:#ecebf4;--muted:#a6a2bd;--line:#35314a;--accent:#e0b350;--accent-soft:#3a2f17;--accent-ink:#f1d18a;--dot:#4a4560;--mark:#338ced;--bar:#338ced}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
+#homeLink{display:none;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:14px}
+#homeLink:hover{color:var(--accent-ink)}
+h1{font:700 clamp(2rem,5vw,2.8rem)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:6px 0 8px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:52em}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.filters label{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:150px}
+input[type=search]{min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{font:700 1.3rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+svg text{fill:var(--muted);font:12px 'IBM Plex Sans',sans-serif}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.18);display:none;z-index:5;max-width:260px}
+.tablewrap{overflow:auto;max-height:640px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);cursor:pointer;user-select:none;font-weight:600;color:var(--muted);z-index:1}
+th[aria-sort] {color:var(--ink)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--accent-soft)}
+tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pb{display:inline-flex;align-items:center;gap:6px}
+.pb i{display:inline-block;height:6px;border-radius:0 3px 3px 0;background:var(--bar)}
+.pb span{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.job{font-weight:500}
+.traits{color:var(--muted)}
+.detail .stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px;font-size:.9rem}
+.detail .stats b{font-weight:600}
+.meter{display:grid;grid-template-columns:9.5em 1fr 3.2em;gap:8px;align-items:center;margin:5px 0;font-size:.88rem}
+.meter .track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.meter .fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.meter .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.kv{margin:10px 0 0;font-size:.9rem}
+.kv dt{font-weight:600;margin-top:8px}
+.kv dd{margin:2px 0 0;color:var(--ink)}
+.note{color:var(--muted);font-size:.82rem;margin-top:14px}
+footer{color:var(--muted);font-size:.85rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a id="homeLink" href="/">&larr; Tools</a>
+<h1>MCP Characters</h1>
+<p class="lede">Every character and form: toughness and damage from a duel model that plays each card's rules and Power, objective scores (Mobility, Secure, Extract), play scores (Control, Support), and the job and traits judged from them. Bars are percentiles among characters of the same Threat. Pick an affiliation or search, then pick a character.</p>
+
+<div class="filters" role="search">
+  <label>Affiliation<select id="fAff"><option value="">All characters</option></select></label>
+  <label>Threat<select id="fThreat"><option value="">Any</option></select></label>
+  <label>Job<select id="fJob"><option value="">Any</option></select></label>
+  <label>Search<input id="fSearch" type="search" placeholder="Name"></label>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <h2>Toughness vs damage</h2>
+    <p class="sub">Percentile among the same Threat. <span style="color:var(--mark)">&#9679;</span> characters matching the filters, <span style="color:var(--dot)">&#9679;</span> the rest. Hover for names, click to pick.</p>
+    <svg id="plot" viewBox="0 0 520 400" width="100%" role="img" aria-label="Scatter of toughness percentile against damage percentile"></svg>
+  </section>
+  <section class="panel detail" id="detail" aria-live="polite"></section>
+</div>
+
+<section class="panel tablewrap">
+  <table id="tbl"><thead><tr></tr></thead><tbody></tbody></table>
+</section>
+<p class="note">Toughness: enemy attacks needed to knock the character out from full, spending Power the way a player would. Burst: the same without healing. Damage: damage an activation. Numbers come from a simulated duel against a plain attacker; Leaderships, Team Tactics, allies and positioning are not in them. Card text from Jarvis Protocol.</p>
+<footer>A mirror of the characters page from my Claude project; it updates with MCP Game Day.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D = /*DATA*/null;
+if (location.hostname.endsWith('.github.io')) document.getElementById('homeLink').style.display = 'inline-block';
+const R = D.rows, FOCUS = D.focus;
+const num = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+const affs = r => (r.affiliations || '').split(',').map(s => s.trim()).filter(Boolean);
+const COLS = [
+  ['name', 'Name'], ['threat', 'Threat', 1], ['job', 'Job'],
+  ['tough_real_pct', 'Tough', 2], ['tough_burst_pct', 'Burst', 2], ['damage_real_pct', 'Damage', 2],
+  ['mobility_pct', 'Mobility', 2], ['obj_secure_pct', 'Secure', 2], ['obj_extract_pct', 'Extract', 2],
+  ['control_pct', 'Control', 2], ['support_pct', 'Support', 2]];
+const METERS = [['tough_real_pct', 'Toughness', 'tough_real', ' attacks'], ['tough_burst_pct', 'Burst toughness', 'tough_burst', ' attacks'],
+  ['damage_real_pct', 'Damage', 'damage_real', ' a turn'], ['conds_real_pct', 'Conditions'], ['mobility_pct', 'Mobility', 'mobility'],
+  ['obj_secure_pct', 'Secure'], ['obj_extract_pct', 'Extract'], ['control_pct', 'Control'], ['support_pct', 'Support']];
+let sortKey = 'name', sortDir = 1, sel = null;
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); Object.assign(e, props); for (const k of [].concat(kids)) if (k != null) e.append(k); return e; };
+
+// filters
+const allAff = [...new Set(R.flatMap(affs))].sort();
+allAff.forEach(a => $('fAff').append(el('option', { value: a, textContent: a })));
+[...new Set(R.map(r => +r.threat))].sort((a, b) => a - b).forEach(t => $('fThreat').append(el('option', { value: t, textContent: t })));
+[...new Set(R.flatMap(r => (r.job || '').split(',').map(s => s.trim()).filter(Boolean)))].sort().forEach(j => $('fJob').append(el('option', { value: j, textContent: j })));
+const params = new URLSearchParams(location.hash.slice(1));
+if (params.get('aff')) $('fAff').value = params.get('aff');
+['fAff', 'fThreat', 'fJob', 'fSearch'].forEach(id => $(id).addEventListener('input', render));
+
+function filtered() {
+  const a = $('fAff').value, t = $('fThreat').value, j = $('fJob').value, q = $('fSearch').value.trim().toLowerCase();
+  return R.filter(r => (!a || affs(r).includes(a)) && (!t || +r.threat === +t) && (!j || (r.job || '').split(',').map(s => s.trim()).includes(j)) && (!q || r.name.toLowerCase().includes(q)));
+}
+
+// table
+const thr = $('tbl').tHead.rows[0];
+COLS.forEach(([k, lab, kind]) => {
+  const th = el('th', { textContent: lab, scope: 'col' }); th.dataset.k = k;
+  if (kind) th.style.textAlign = 'right';
+  th.addEventListener('click', () => { if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = kind ? -1 : 1; } render(); });
+  thr.append(th);
+});
+function cell(r, [k, , kind]) {
+  const td = el('td');
+  if (kind === 2) {
+    const v = num(r[k]); td.className = 'num';
+    if (v == null) { td.textContent = '–'; return td; }
+    const w = Math.max(2, Math.round(v * 0.6));
+    td.append(el('span', { className: 'pb' }, [el('i', { style: `width:${w}px` }), el('span', { textContent: Math.round(v) })]));
+  } else if (kind === 1) { td.className = 'num'; td.textContent = r[k]; }
+  else if (k === 'job') { td.append(el('span', { className: 'job', textContent: r.job })); }
+  else td.textContent = r[k];
+  return td;
+}
+
+// scatter
+const W = 520, H = 400, M = { l: 44, r: 12, t: 12, b: 40 };
+const sx = v => M.l + v / 100 * (W - M.l - M.r), sy = v => H - M.b - v / 100 * (H - M.t - M.b);
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+const plot = $('plot');
+function axes() {
+  plot.replaceChildren();
+  for (const v of [0, 25, 50, 75, 100]) {
+    plot.append(sv('line', { x1: sx(0), x2: sx(100), y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-width': 1 }));
+    plot.append(sv('line', { x1: sx(v), x2: sx(v), y1: sy(0), y2: sy(100), stroke: 'var(--line)', 'stroke-width': 1 }));
+    const t1 = sv('text', { x: sx(v), y: H - M.b + 16, 'text-anchor': 'middle' }); t1.textContent = v; plot.append(t1);
+    const t2 = sv('text', { x: M.l - 8, y: sy(v) + 4, 'text-anchor': 'end' }); t2.textContent = v; plot.append(t2);
+  }
+  const xl = sv('text', { x: (M.l + W - M.r) / 2, y: H - 6, 'text-anchor': 'middle' }); xl.textContent = 'Damage percentile →'; plot.append(xl);
+  const yl = sv('text', { x: 12, y: (M.t + H - M.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(M.t + H - M.b) / 2})` }); yl.textContent = 'Toughness percentile →'; plot.append(yl);
+}
+const tip = $('tip');
+function showTip(e, r) {
+  tip.replaceChildren(el('b', { textContent: r.name }), el('br'), `Threat ${r.threat} · ${r.job}`, el('br'), `Tough ${Math.round(num(r.tough_real_pct))} · Damage ${Math.round(num(r.damage_real_pct))}`);
+  tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+}
+function drawPlot(match) {
+  axes();
+  const on = new Set(match.map(r => r.slug));
+  const order = [...R].sort((a, b) => on.has(a.slug) - on.has(b.slug));
+  for (const r of order) {
+    const x = num(r.damage_real_pct), y = num(r.tough_real_pct); if (x == null || y == null) continue;
+    const hit = on.has(r.slug), isSel = sel && sel.slug === r.slug;
+    const c = sv('circle', { cx: sx(x), cy: sy(y), r: isSel ? 7 : 5, fill: hit ? 'var(--mark)' : 'var(--dot)', stroke: isSel ? 'var(--accent)' : 'var(--surface)', 'stroke-width': isSel ? 3 : 2 });
+    c.style.cursor = 'pointer';
+    c.addEventListener('mousemove', e => showTip(e, r)); c.addEventListener('mouseleave', () => tip.style.display = 'none');
+    c.addEventListener('click', () => pick(r));
+    plot.append(c);
+  }
+  if (sel) {
+    const x = num(sel.damage_real_pct), y = num(sel.tough_real_pct);
+    if (x != null && y != null) { const t = sv('text', { x: sx(x) + (x > 70 ? -10 : 10), y: sy(y) - 10, 'text-anchor': x > 70 ? 'end' : 'start' }); t.style.fill = 'var(--ink)'; t.style.fontWeight = 600; t.textContent = sel.name; plot.append(t); }
+  }
+}
+
+// detail
+function pick(r) { sel = r; history.replaceState(null, '', '#c=' + r.slug); render(); }
+function detail() {
+  const d = $('detail'); d.replaceChildren();
+  if (!sel) { d.append(el('h2', { textContent: 'Pick a character' }), el('p', { className: 'sub', textContent: 'Click a dot or a row to see its numbers.' })); return; }
+  const r = sel, f = FOCUS[r.slug] || {};
+  d.append(el('h2', { textContent: r.name }), el('p', { className: 'sub', textContent: `Threat ${r.threat} · ${r.affiliations || 'No affiliation'}${r.leads ? ' · Leads ' + r.leads : ''}` }));
+  const st = el('div', { className: 'stats' });
+  const s = (k, v) => st.append(el('span', {}, [el('b', { textContent: k + ' ' }), String(v)]));
+  s('Defence P/E/M', `${r.physical}/${r.energy}/${r.mystic}`); s('Stamina', `${r.stamina_healthy} / ${r.stamina_injured}`);
+  s('Speed', r.speed); s('Size', r.size);
+  s('Free attack', `${r.free_dice} dice, ${r.free_reach}`); if (r.spender_dice && r.spender_dice !== 'None') s('Spender', `${r.spender_dice} dice for ${r.spender_cost} Power`);
+  d.append(st);
+  d.append(el('p', {}, [el('span', { className: 'job', textContent: r.job }), r.traits ? el('span', { className: 'traits', textContent: ' · ' + r.traits }) : null]));
+  for (const [k, lab, raw, unit] of METERS) {
+    const v = num(r[k]); if (v == null) continue;
+    const rv = raw && num(r[raw]) != null ? ` (${r[raw]}${unit || ''})` : '';
+    d.append(el('div', { className: 'meter', title: `${lab}${rv}: ${Math.round(v)}th percentile of ${r.peers} same-Threat characters` }, [
+      el('span', { textContent: lab }), el('div', { className: 'track' }, el('div', { className: 'fill', style: `width:${Math.max(1, v)}%` })), el('span', { className: 'v', textContent: Math.round(v) })]));
+  }
+  const kv = el('dl', { className: 'kv' });
+  const add = (k, v) => { if (v && v !== 'None' && v !== 'False') kv.append(el('dt', { textContent: k }), el('dd', { textContent: v })); };
+  add('Why this job', r.job_why); add('Community roles', r.roles); add('Weakest defence', r.weakest_to); add('Inflicts', r.inflicts);
+  add('Objective tricks', r.obj_tricks); if (r.no_extract === 'True') add('Objectives', "Can't hold Extract objectives"); if (r.no_secure === 'True') add('Objectives', "Can't hold Secure objectives");
+  add('Power rule', f.power_rule); add('Always-on rule', f.always_on_rule); add('Strengths', f.strengths); add('Weaknesses', f.weaknesses); add('Verdict', f.verdict);
+  d.append(kv);
+}
+
+function render() {
+  const m = filtered();
+  const key = sortKey, kind = (COLS.find(c => c[0] === key) || [])[2];
+  m.sort((a, b) => { const x = kind ? num(a[key]) ?? -1 : String(a[key]), y = kind ? num(b[key]) ?? -1 : String(b[key]); return (x > y ? 1 : x < y ? -1 : 0) * sortDir || a.name.localeCompare(b.name); });
+  [...thr.cells].forEach(th => th.dataset.k === key ? th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
+  [...thr.cells].forEach(th => th.textContent = COLS.find(c => c[0] === th.dataset.k)[1] + (th.dataset.k === key ? (sortDir > 0 ? ' ▲' : ' ▼') : ''));
+  const tb = $('tbl').tBodies[0]; tb.replaceChildren();
+  for (const r of m) { const tr = el('tr', { className: sel && sel.slug === r.slug ? 'sel' : '' }); COLS.forEach(c => tr.append(cell(r, c))); tr.addEventListener('click', () => pick(r)); tb.append(tr); }
+  $('count').textContent = `${m.length} of ${R.length}`;
+  drawPlot(m); detail();
+}
+const hc = params.get('c'); if (hc) sel = R.find(r => r.slug === hc) || null;
+render();
+</script>
+</body>
+</html>
