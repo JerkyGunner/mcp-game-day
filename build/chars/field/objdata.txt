@@ -49,7 +49,7 @@ bob-agent-of-hydra,M,0.8,2,4,4,,
 blue-marvel,M,0,2,4,4,,flight
 crimson-dynamo,S,0.8,3,4,5,,flight
 corvus-glaive,M,1.05,2,4,4,,batonPass
-darkstar,M,0,2,4,4,,flight
+darkstar,M,0.5,2,4,4,,flight
 doctor-octopus,M,0,2,3,4,,wallCrawler
 cosmic-ghost-rider,M,1.5,3,4,4,,magnet+noExtract+noSecure+flight
 crossbones,M,0.75,2,2,3,,
@@ -139,7 +139,7 @@ nick-fury-and-the-howling-commandos,M,0.55,2,4,4,,stealth
 mysterio,M,0.6,2,3,3,,stealth+flight
 moon-knight,M,0.15,2,4,4,,stealth+wallCrawler
 mystique,L,0,2,3,3,,freeInteracts+sabotage+stealth
-maverick,M,0,2,3,3,,
+maverick,M,0.6,2,3,3,,
 nebula,L,0.3,2,3,3,,noExtract+noSecure
 nova,L,0.3,2,4,5,,flight
 nick-fury,M,0.6,2,3,3,,extraVP

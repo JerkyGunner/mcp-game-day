@@ -76,7 +76,7 @@ gambit#3#Gambit#3,3,3,5|w2 aw2|4:0:1 4:0:d 5:3:x-d#3,3,3,6|w2 aw2|4:0:1 4:0:d 5:
 gamora#4#Gamora#3,3,3,7|$2f5~c aw2|6:0:d 6:4#=
 ghost-rider#5#Ghost Rider#3,4,4,8||6:0:d 5:2:x-d 7:5#3,4,4,7||6:0:d 5:2:x-d 7:5
 ghost-spider#3#Ghost-Spider#3,3,3,6||4:0:d:s3 4:0:1 6:3#3,3,3,5||4:0:d:s3 4:0:1 6:3
-gladiator#6#Gladiator#4,5,4,9|pp1|6:0:d 5:2:x-d 10:5#=
+gladiator#6#Gladiator#4,5,4,9|pp1|6:0:d:bd30 5:2:x-d:bd30 10:5:bd30#=
 gorgon#3#Gorgon#4,3,3,6|rr1 ar1|5:0:d 4:0:x-d 8:4#4,3,3,5|rr1 ar1|5:0:d 4:0:x-d 8:4
 green-goblin#4#Green Goblin#4,3,3,8||5:0:d 7:4#3,3,5,6||6:0:d 7:3
 groot#3#Groot#4,2,3,7||5:0:d 8:5#=
@@ -196,7 +196,7 @@ spectrum#4#Spectrum#3,4,4,6|wc|6:0:1 4:0:1:rr2:x-d 8:4#3,4,4,7|wc|6:0:1 4:0:1:rr
 spider-ham#2#Spider-Ham#2,2,2,3|dr1 rr2@PE|4:0:1 4:0 6:4#=
 spider-man-miles-morales#3#Spider-Man#3,3,3,5|$2ab2 rr2@PE|4:0:d 7:3#=
 spider-man#4#Spider-Man#3,3,3,7|rr2@PE|5:0:d 4:0:1 6:2#3,3,3,6|rr2@PE|5:0:d 4:0:1 6:2
-spider-man-2099#5#Spider-Man 2099#4,4,3,7|$3rr99f gC|6:0:d 5:0:1 8:4#=
+spider-man-2099#5#Spider-Man 2099#4,4,3,7|$3rr99f gC|6:0:d:h1 5:0:1 8:4#=
 spider-man-noir#3#Spider-Man Noir#3,3,3,5|$1dr1z rr2@PE|4:0:d:s3 5:3:x-d#=
 spider-woman#4#Spider-Woman#4,3,3,7|bl@PE~c|5:0:d 7:3#=
 squirrel-girl#4#Squirrel Girl#3,3,3,7|rr2 ar2|5:0:d 6:2#3,3,3,6|rr2 ar2 xl1|5:0:d 6:2
@@ -235,7 +235,7 @@ war-machine#3#War Machine#4,3,3,5|dr1|5:0:d:x-d 4:0:x-d 8:4:c2:sd2c#4,3,3,6|dr1|
 warriors-three#3#Warriors Three#3,3,3,5|pp1|5:0:d 4:0:1 8:4#3,3,3,6|pp1|5:0:d 4:0:1 8:4
 wasp#3#Wasp#3,2,3,6||5:0:d#=
 wasp/tiny#3#Wasp#3,2,3,6|rr99|5:0:d 6:2#=
-weapon-x#3#Weapon X#3,2,3,5||5:0:1 7:4#=
+weapon-x#3#Weapon X#3,2,3,5||5:0:1:s1 7:4#=
 werewolf-by-night#5#Werewolf by Night#4,4,2,7||6:0:d 7:3#4,4,2,8||6:0:d 7:3
 winter-soldier#3#Winter Soldier#3,3,2,6|rr1~c ar1|4:0:d 7:4:sp12#=
 winter-soldier-operative#4#Winter Soldier, Operative#4,3,4,7|rr1~c ar1|5:0:d 5:1 7:3#=

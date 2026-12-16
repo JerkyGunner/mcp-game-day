@@ -80,6 +80,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'spectrum': {'b': '$2ab2'},                # Energy Boost: +2 attack dice for 2 Power, once a turn (works on herself too)
  'mirage': {'b': '$2er2h'},                 # Telepathic Emotion Manifestation: reroll 2 of the attacker's dice (within Range 1 or Neural Connection: half the time)
  'warlock': {'b': '$2hpay2'},               # Techno-Organic Absorption: destroy terrain, remove damage up to its Size (taken as 2)
+ 'iron-lad': {'b': '$1hpay1'},              # Neurokinetic Armor: remove 1 damage for 1 Power, once a turn (16 Dec)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
