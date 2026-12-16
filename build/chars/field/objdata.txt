@@ -202,7 +202,7 @@ taskmaster,M,0,2,4,4,,
 sin,M,0.6,2,3,3,,forceDrop+batonPass+stealth
 thor-prince-of-asgard,M,0,2,2,5,,flight
 silk,L,0.9,2,3,3,,magnet+wallCrawler
-star-lord,M,0,2,4,4,,flight
+star-lord,M,0.6,2,4,4,,flight
 steve-rogers-captain-america,M,1.2,2,3,3,,
 the-wrecking-crew,S,0,2,4,4,,sabotage
 storm,M,0,2,4,4,,stealth+flight
@@ -243,6 +243,6 @@ warriors-three,S,0.3,2,3,3,,
 weapon-x,M,0,2,2,2,,noExtract
 winter-soldier-operative,M,0,2,5,5,,sabotage+stealth
 kang-the-conqueror,M,0.4,2,3,3,,flight
-yondu,M,0,2,5,5,,stealToken
+yondu,M,0.6,2,5,5,,stealToken
 shang-chi,M,0.15,2,3,3,,
 wolverine,M,0.15,2,2,3,,noExtract+noSecure

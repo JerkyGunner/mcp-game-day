@@ -376,6 +376,7 @@ COND_SP = {
  'electro': [('rt', 0, 'S', 1.0)], 'dormammu': [('ret', 2, 'X', 1.0)],
  'man-thing': [('retd', 0, 'I', 0.5), ('atkd', 0, 'I', 0.5)],
  'elektra': [('gr', 0, 'B', 0.04)], 'shadowland-daredevil': [('gr', 0, 'B', 0.04)], 'multiple-man': [('gr', 0, 'L', 0.25)],
+ 'groot': [('pre', 2, 'R', 0.5)],   # Tangling Vines (16 Dec): Root, counted only
  'baron-strucker': [('pre', 2, 'P', 0.5)], 'cassandra-nova': [('pre', 3, 'RL', 0.5)], 'omega-red': [('pre', 0, 'P', 0.5)],   # Cabal check (15 Dec): Deathspore Virus, Biokinesis, Death Spores
  'cosmic-ghost-rider': [('pre', 2, 'I', 1.0)], 'jack-o-lantern': [('pre', 3, 'I', 0.5)], 'red-hulk': [('pre', 3, 'I', 0.5)],
 }
@@ -488,6 +489,7 @@ def parse_atk(a):
         elif re.fullmatch(r'ty[PEM]+', x): o['ty'] = x[2:]
         elif re.fullmatch(r'sp[CWHBFK]*\d+', x):   # splash damage (Explosive and the like, 8 Dec): icons that trigger it, expected damage in tenths
             m_ = re.fullmatch(r'sp([CWHBFK]*)(\d+)', x); o['spi'] = m_[1]; o['spe'] = int(m_[2]) / 10
+        elif re.fullmatch(r'bv\d+', x): o['bv'] = int(x[2:])   # +3 dice p% of the time (Drax's Driven by Vengeance)
         elif re.fullmatch(r'bd\d+', x): o['bd'] = int(x[2:])   # +2 dice p% of the time (an allied Hand Ninjas within Range 2 of the defender)
         elif re.fullmatch(r'rq\d+', x): o['rq'] = int(x[2:])   # the attack's rr/ra only p% of the time (e.g. within Range 2 only)
         elif re.fullmatch(r'hel\d+', x): o['hel'] = int(x[3:])   # Army of Hel / Rain of Hel (Hela)
@@ -541,7 +543,9 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
     nd = np.full(NO, max(dice, 1))
     if hel: nd = nd + (rng.random(NO) < hel / 100)
     mb = re.search(r'bd(\d+)', spec) if spec else None
-    if mb: nd = nd + 2 * (rng.random(NO) < int(mb[1]) / 100)   # +2 dice when an allied Hand Ninjas is near the defender (Shadowland Daredevil, Elektra)   # Army of Hel (Hela, 15 Dec): a Captured Soul spent for +1 die, taken as hel% of attacks
+    if mb: nd = nd + 2 * (rng.random(NO) < int(mb[1]) / 100)
+    mv = re.search(r'bv(\d+)', spec) if spec else None
+    if mv: nd = nd + 3 * (rng.random(NO) < int(mv[1]) / 100)   # +3 dice against the enemy holding Drax's Vengeance token   # +2 dice when an allied Hand Ninjas is near the defender (Shadowland Daredevil, Elektra)   # Army of Hel (Hela, 15 Dec): a Captured Soul spent for +1 die, taken as hel% of attacks
     a = roll_c2(nd) if c2 else roll(nd)
     if nh:   # Case Prep (Sensational She-Hulk): no hits in the roll -> reroll every attack die
         no = ~((a == 2) | (a == 3)).any(1); b = roll_c2(nd) if c2 else roll(nd); w = max(a.shape[1], b.shape[1])
@@ -776,6 +780,7 @@ def options(side, rules):
                 fb = base['rr'] if a.get('ra') else base['rr'] - a.get('rr', 0)
                 base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)
             if rules and a.get('bd'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'bd%d' % a['bd']
+            if rules and a.get('bv'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'bv%d' % a['bv']
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
             if rules and a.get('xra'): base['xra'] = True   # the bonus attack may reroll any of its dice (The Black Widow's Finisher)
