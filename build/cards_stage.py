@@ -1,7 +1,7 @@
 # ---------- Game Day: Characters tab, one card per character (8 Dec 2026) ----------
 # Runs after roles_stage.py (build.py execs it). Sources:
 #   /home/claude/chars/field_rows.json   model numbers, job, traits (every character and form)
-#   /home/claude/chars/focus.json        the 28 hand-reviewed cards: strengths, weaknesses, Power rule, verdict
+#   /home/claude/chars/focus.json        the hand-written cards (Inhumans, Wakanda, splashes, Uncanny X-Men): strengths, weaknesses, Power rule, verdict
 #   /home/claude/chars/field/jarvis_cards.txt  attacks and superpowers from Jarvis Protocol (read 8 Dec 2026)
 # The other characters' strengths and weaknesses are generated from the numbers, and say so on the card.
 import json, re

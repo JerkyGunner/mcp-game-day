@@ -40,3 +40,12 @@ The Rosters tab and the 14 Dec review fixes were made on the live Game Day page,
 reproduces the published page. For a model-data change, build twice (before and after the change) and carry the difference
 into the live page with `python3 patch_gd.py A.html B.html live.html out.html`: unchanged JSON constants are swapped whole,
 changed ones are patched card by card, so the live page's own edits stay. First used for the A-Force card check (change 33).
+
+## Hand-written summaries (16 Dec 2026)
+
+Matthew asked for hand-written strengths, weaknesses, In short and Power notes for every character, one affiliation at a time.
+They live in `chars/build_data.py` (`FOCUS`, `POWER`, group lists) and come out in `chars/focus.json`, which Game Day's
+Characters tab reads. The characters page takes `chars/focus_page.json` instead (only the Inhumans, Wakanda and splash rows,
+since that page is built around his rosters). Done: Inhumans, Wakanda, splashes (7 Dec), Uncanny X-Men (16 Dec, 24 cards).
+For Game Day, carry the change into the live page by setting `hand`, `st`, `wk`, `pr` and `vd` on those slugs in `CH_CARDS`
+(`patch_gd.py` can't patch a list into a string), and update the count in the Characters tab's note.
