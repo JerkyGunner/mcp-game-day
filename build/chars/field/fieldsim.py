@@ -76,6 +76,10 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'wong': {'b': '$1hpay2'},                  # The Vishanti's Blessing: remove up to 2 damage for 1 Power (an Action on the card, so a ceiling)
  'blackheart-son-of-mephisto': {'b': '$2af $3hpay2'},   # Feed on Despair on attack too (failures succeed, 2 Power); Formed of Darkness heals up to 2 (16 Dec)
  'kraven-the-hunter': {'b': '$3ab1'},       # Expert Tracker: +1 attack die against the chosen enemy this round (taken as the next attack only)
+ # Midnight Sons / Mighty Avengers / New Mutants / Onslaught's Grip card check (16 Dec 2026, Matthew asked)
+ 'spectrum': {'b': '$2ab2'},                # Energy Boost: +2 attack dice for 2 Power, once a turn (works on herself too)
+ 'mirage': {'b': '$2er2h'},                 # Telepathic Emotion Manifestation: reroll 2 of the attacker's dice (within Range 1 or Neural Connection: half the time)
+ 'warlock': {'b': '$2hpay2'},               # Techno-Organic Absorption: destroy terrain, remove damage up to its Size (taken as 2)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
  # which Dazes him Healthy; Injured, But HOW!? keeps him in the game (no Activated token yet). Make it Spicy, Bob! (8 Power and an
@@ -377,6 +381,7 @@ COND_SP = {
  'electro': [('rt', 0, 'S', 1.0)], 'dormammu': [('ret', 2, 'X', 1.0)],
  'man-thing': [('retd', 0, 'I', 0.5), ('atkd', 0, 'I', 0.5)],
  'elektra': [('gr', 0, 'B', 0.04)], 'shadowland-daredevil': [('gr', 0, 'B', 0.04)], 'multiple-man': [('gr', 0, 'L', 0.25)],
+ 'werewolf-by-night': [('pre', 2, 'L', 0.4)],   # Unearthly Howl: Slow or Root per failure, counted only
  'groot': [('pre', 2, 'R', 0.5)],   # Tangling Vines (16 Dec): Root, counted only
  'baron-strucker': [('pre', 2, 'P', 0.5)], 'cassandra-nova': [('pre', 3, 'RL', 0.5)], 'omega-red': [('pre', 0, 'P', 0.5)],   # Cabal check (15 Dec): Deathspore Virus, Biokinesis, Death Spores
  'cosmic-ghost-rider': [('pre', 2, 'I', 1.0)], 'jack-o-lantern': [('pre', 3, 'I', 0.5)], 'red-hulk': [('pre', 3, 'I', 0.5)],

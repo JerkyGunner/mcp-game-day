@@ -224,7 +224,7 @@ the-immortal-hulk,S,0.8,4,2,3,,
 venom,S,0,3,3,3,,magnet+wallCrawler
 vision,M,0,2,4,4,,flight
 war-machine,M,0,2,4,4,,flight
-werewolf-by-night,M,0.08,3,3,3,,
+werewolf-by-night,M,0.5,3,3,3,,
 the-orb,M,0.9,3,3,4,,wallCrawler
 thanos-the-mad-titan,M,0,3,3,3,,extraVP
 the-leader,M,0.9,3,4,4,,
