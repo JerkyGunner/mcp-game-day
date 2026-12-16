@@ -131,7 +131,7 @@ for line in open('field/objdata.txt', encoding='utf-8'):
     sl, spd, extra, size, fr, mr, _, tags = line.rstrip('\n').split(',')
     OBJ[sl] = dict(speed=spd, extra=float(extra), size=int(size), free_rng=int(fr), max_rng=int(mr), tags=set(tags.split('+')) - {''})
 MOVE_FIX = {'quicksilver': 1.1, 'electro': 0.0, 'gwenpool': 0.0}   # these movement powers make it drop objective tokens
-CARRY_RISK = {'spider-ham', 'supergiant', 'green-goblin', 'wolverine'}   # drop objective tokens when damaged (Green Goblin's Unstable Psyche and
+CARRY_RISK = {'spider-ham', 'supergiant', 'green-goblin', 'wolverine', 'jubilee'}   # drop objective tokens when damaged (Green Goblin's Unstable Psyche and
 #   Wolverine's Wild Rage: Injured, they can't interact with or hold objective tokens; Jarvis Protocol, read 8 Dec 2026)
 NOT_STEALER = {'toad', 'multiple-man', 'sin', 'spider-man'}   # Jarvis tags them, but they only move tokens from allies (or not at all)
 TRICKS = {'stealToken': 'steals tokens', 'forceDrop': 'makes enemies drop tokens', 'freeInteracts': 'free interacts',
@@ -360,7 +360,10 @@ FIGHT = ('Frontline', 'Striker', 'Enabler')
 def _hand_roles():
     src = open('build_data.py', encoding='utf-8').read(); i = src.index('FOCUS = {'); j = src.index('\n}\n', i)
     ns = {}; exec(src[i:j + 3], {}, ns)
-    return {k: v[0] for k, v in ns['FOCUS'].items()}
+    # only the 28 whose roles were judged by hand (7-8 Dec); later hand-written summaries (Uncanny X-Men, 16 Dec) keep the community roles and the numbers' jobs
+    import re as _re
+    later = set(_re.findall(r"'([a-z0-9-]+)'", _re.search(r"^UXM = \[(.*?)\]", src, _re.M).group(1)))
+    return {k: v[0] for k, v in ns['FOCUS'].items() if k not in later}
 HAND = _hand_roles()
 # hit back when a nearby ALLY is attacked (card text, Jarvis Protocol, read 8 Dec 2026): Wicked's Judgement, Pick on Someone Your Own Size
 ALLY_RETAL = {'ghost-rider', 'gwenom'}

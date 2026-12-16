@@ -67,6 +67,9 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'corvus-glaive': {'b': '$3abl'},           # Glaive's Edge (3 Power, an action): Place, then Strike or Death Blow with blanks counting as successes
  # Uncanny X-Men card check (15 Dec 2026, Matthew asked; 20 cards read again on Jarvis Protocol)
  'x-23': {'b': '$2xak25'},                  # Frenzy: after she Dazes or KOs an enemy, Advance and a free Adamantium Slash (25% of activations, as Angela)
+ # Found while writing the hand-written Uncanny X-Men summaries (16 Dec 2026, Matthew asked to add them)
+ 'multiple-man': {'b': '$2hpay3~h'},       # Duplicate Reabsorption: KO an allied Duplicate within Range 3, remove up to 3 damage (2 Power); a Duplicate there 60% of the time, as his Grunt rate
+ 'phoenix': {'h': '$2hpay2'},              # Rejuvenating Flames on herself (allied character within Range 3: she is one, as change 52 read Firestorm): remove up to 2 damage, 2 Power
  # Brotherhood of Mutants card check (15 Dec 2026, Matthew asked; 12 cards read again on Jarvis Protocol)
  'shadow-king': {'b': '$3hpay3'},           # Immortal Essence: remove up to 3 damage for 3 Power, once a turn
  # Cabal card check (15 Dec 2026, Matthew asked; 30 cards read again on Jarvis Protocol)
@@ -1231,6 +1234,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                             stam[ai] += h; dmg_on[ai] -= h
                         if c['k'] == 'hpay' and paid and not noheal:
                             use = on & (dmg_on[ai] >= 2) & ((p >= c['cost']) if variant == 'allin' else (p - c['cost'] >= main[s]))
+                            if c['C'] == 'h': use &= rng.random(n) < .6   # needs an ally piece in place (Multiple Man's Duplicate, 60%)
                             h = np.where(use, np.minimum(c['n'], dmg_on[ai]), 0); p -= np.where(use, c['cost'], 0)
                             stam[ai] += h; dmg_on[ai] -= h
             reb = np.zeros(n, bool)
