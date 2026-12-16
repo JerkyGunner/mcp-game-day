@@ -74,6 +74,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'bullseye': {'b': '$1nm'},                 # I Never Miss: 1 damage after an attack that dealt none, for 1 Power
  # Convocation and Criminal Syndicate card check (15 Dec 2026, Matthew asked)
  'wong': {'b': '$1hpay2'},                  # The Vishanti's Blessing: remove up to 2 damage for 1 Power (an Action on the card, so a ceiling)
+ 'blackheart-son-of-mephisto': {'b': '$2af $3hpay2'},   # Feed on Despair on attack too (failures succeed, 2 Power); Formed of Darkness heals up to 2 (16 Dec)
  'kraven-the-hunter': {'b': '$3ab1'},       # Expert Tracker: +1 attack die against the chosen enemy this round (taken as the next attack only)
  # Bob (8 Dec, Matthew asked): Muy Caliente starts him with a Loaded token, so Excessive Violence is there once a game (ld): 9 dice,
  # 2 damage to every other character within Range 2 of the defender (enemies only counted: 0.8, sp8), then he suffers 3 (sd3),
