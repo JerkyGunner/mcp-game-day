@@ -122,7 +122,8 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  'magneto': {'b': 'pp2'},                                # Master of Magnetism: +1 Power per Metal Construct, placing up to 2
  'green-goblin': {'i': 'pp2'},                           # Unstable Psyche (injured): 5 dice in the Power Phase, 1 Power per critical, wild or hit
  'blade': {'b': 'vamp'},                                 # Vampiric Immortality: 1 Power and 1 damage removed per Bleeding character within Range 2
- 'kang-the-conqueror': {'b': '$4rrall'},                 # Temporal Rewind: both sides reroll every die
+ 'kang-the-conqueror': {'b': '$4rrall ps75'},          # Temporal Rewind: both sides reroll every die; Neurokinetic Chronal Armor: 1 Power the first time each turn he rerolls (75% of rounds, 16 Dec)
+ 'moon-knight': {'b': 'ps38'},                           # Multiple Personalities: 1 Power on a block or blank (3/8 of activations, 16 Dec)
  'adam-warlock': {'b': '$4rrall'},                       # Chronokinesis: both sides reroll every die
  'rhino': {'b': '$3ab2'},                                # Stampede: +2 dice on the next Gore this turn
  'prime-sentinel-1': {'b': '$0er2h'}, 'prime-sentinel-2': {'b': '$0er2h'},   # Sentinel Nanotech Corruption: reroll 2 of a Rooted attacker's dice
@@ -493,6 +494,8 @@ def parse_atk(a):
         elif re.fullmatch(r'tc\d+', x): o['tc'] = int(x[2:]) / 100
         elif re.fullmatch(r'td\d+', x): o['td'] = int(x[2:]) / 100
         elif re.fullmatch(r'sd\d', x): o['sdn'] = int(x[2:])
+        elif re.fullmatch(r'sx\d', x): o['sx'] = int(x[2:])   # suffers n damage if the roll has a failure (or a wild: same chance) (16 Dec)
+        elif re.fullmatch(r'hx\d+', x): o['hx'] = int(x[2:])   # one more damage removed p% of the time (a second enemy hit, Cable's Askani'Son)
         elif re.fullmatch(r'ty[PEM]+', x): o['ty'] = x[2:]
         elif re.fullmatch(r'sp[CWHBFK]*\d+', x):   # splash damage (Explosive and the like, 8 Dec): icons that trigger it, expected damage in tenths
             m_ = re.fullmatch(r'sp([CWHBFK]*)(\d+)', x); o['spi'] = m_[1]; o['spe'] = int(m_[2]) / 10
@@ -564,6 +567,9 @@ def one_attack(dice, rr, ra, fs, aw2, flaw, pierce, c2, defn=3, dhex=False, rc=F
     tab = ATT.copy()
     if fs == 2: tab[6] = tab[7] = True   # I am a GOD! (Loki, God of Mischief): blanks count as successes
     elif fs: tab[5] = True
+    if 'ral' in spec:   # reroll every attack die when the roll is below average (16 Dec)
+        s0 = okmask(a, tab).sum(1); b = roll_c2(nd) if c2 else roll(nd); w = max(a.shape[1], b.shape[1])
+        a = np.where((s0 < s0.mean())[:, None], _pad(b, w), _pad(a, w))
     k = 99 if ra else rr
     mq = re.search(r'rq(\d+):(\d+)', spec) if spec else None
     if mq: k = np.where(rng.random(NO) < int(mq[1]) / 100, k, int(mq[2]))   # the attack's own rerolls only when their condition holds (close range only and the like)
@@ -761,7 +767,7 @@ def options(side, rules):
     for a in atks:
         for bc, bn, bk in [(0, 0, None)] + (boosts if rules else []):
             o = dict(cost=a['cost'] + (0 if bk == 'evo' else bc), ecost=bc if bk == 'evo' else 0, gain=a.get('gain', 0) if rules else 0, fury_tok=a.get('fury', False), fury=fury,
-                     h1=bool(a.get('h1')) and rules, sd2c=bool(a.get('sd2c')) and rules, dice0=a['dice'],
+                     h1=bool(a.get('h1')) and rules, sx=a.get('sx', 0) if rules else 0, hx=a.get('hx', 0) if rules else 0, hal=bool(a.get('hal')) and rules, gm=bool(a.get('gm')) and rules, sd2c=bool(a.get('sd2c')) and rules, dice0=a['dice'],
                      hd=bool(a.get('hd')) and rules, pl=2 if (a.get('pl2') and rules) else 0,
                      tcp=a.get('tc', 0) if rules else 0, tdp=a.get('td', 0) if rules else 0, sdn=a.get('sdn', 0) if rules else 0,
                      hsp=a.get('hsp', 0) if rules else 0, ld=bool(a.get('ld')) and rules, gsg=bool(a.get('gsg')) and rules, gsd=bool(a.get('gsd')) and rules, gsb=sp_trig('CWH', a['dice']) if rules and a.get('gsb') else 0, spe=a.get('spe', 0) if rules else 0, spt=sp_trig(a.get('spi', ''), a['dice'], bk == 'hw') if rules and a.get('spe') else 0, ddg=bool(a.get('ddg')) and rules, ddd=bool(a.get('ddd')) and rules)
@@ -787,6 +793,7 @@ def options(side, rules):
                 fb = base['rr'] if a.get('ra') else base['rr'] - a.get('rr', 0)
                 base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'rq%d:%d' % (a['rq'], fb)
             if rules and a.get('bd'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'bd%d' % a['bd']
+            if rules and a.get('ral'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'ral'   # may reroll all its attack dice (Darkstar, Spectrum)
             if rules and a.get('bv'): base['spec'] = (base.get('spec', '') + ',' if base.get('spec') else '') + 'bv%d' % a['bv']
             if rules and any(c['k'] == 'anh' for c in codes): base['nh'] = True
             if bk and bk.startswith('apr'): o['aux'] = True
@@ -972,6 +979,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                 elif k == 'myst' and t != 'M':
                     base = np.where(on & (rng.random(n) < .5), np.maximum(base, mval), base)
                 elif k == 'ad': attn -= np.where(on, c['n'], 0)
+                elif k == 'dw': bonus -= np.where(on & (rng.random(n) < c['n'] / 100), 1, 0)   # Savagery Protocols: 1 die fewer near a Secure objective (p%)
                 elif k == 'dbs' and cont: bonus += np.where(on, c['n'], 0)   # Intuitive Pattern Recognition
         if binary.any(): bonus += np.where(binary[idx], 2, 0)
         # pre-roll paid
@@ -981,7 +989,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                 for c in pc[s]:
                     if not c['cost'] or not applies(c, t, close): continue
                     k = c['k']
-                    if k in ('db', 'bl', 'f', 'mbl') or (k == 'rr' and c['n'] == 99 and False):
+                    if k in ('db', 'dba', 'bl', 'f', 'mbl') or (k == 'rr' and c['n'] == 99 and False):
                         if k == 'f' and c['n'] == 5:
                             want = on & (5 > base + bonus)
                         else:
@@ -989,6 +997,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                         ok = want & (p - c['cost'] >= res)
                         p -= np.where(ok, c['cost'], 0)
                         if k == 'db': bonus += np.where(ok, c['n'], 0)
+                        elif k == 'dba': bonus += np.where(ok, c['n'] + (0 if before else 1 + cont), 0)   # Adaptation Protocol: +1 die per earlier use this round (taken as used on each earlier attack)
                         elif k == 'bl': tabs_bl |= ok
                         elif k == 'f': f5 |= ok
                         elif k == 'mbl': base = np.where(ok, mval, base); tabs_bl |= ok
@@ -1292,6 +1301,7 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                                 ev[mm] = pmf_for(**_tb(bb(o), int(x), ts))[1]
                         if 'cp' in o:   # a condition the target doesn't have yet is worth about this much damage (see COND_VALUE)
                             ev = ev + sum(o['cp'][b] * np.where(ec[ai, tgt, b] > 0, COND_VALUE[cl][1], COND_VALUE[cl][0]) for b, cl in enumerate(DUEL_C))
+                        if o.get('sx'): ev = ev - o['sx'] * (1 - (7 / 8) ** o['dice0'])
                         if o.get('sd2c'): ev = ev - 2 * (1 - (7 / 8) ** o['dice0'])   # expected self-damage counts against it
                         if o['hsp']: ev = ev + 2 * o['hsp'] * (1 - o['pmf'][0])
                         if o['spe']: ev = ev + o['spt'] * o['spe']
@@ -1338,6 +1348,14 @@ def duel(card, t, variant, close=False, N=NG, noheal=False):
                         gain[m] += np.where(me_stun[m], np.minimum(got[m], 1), got[m]) if g == 'dmg' else g
                         if o.get('h1') and not noheal:   # removes 1 damage from itself if the attack dealt damage
                             hh = m & (got > 0) & (dmg_on[ai] > 0); stam[ai] += hh; dmg_on[ai] -= hh
+                        if o.get('hx') and not noheal:   # Askani'Son: heals again when the second enemy is damaged too
+                            hh = m & (rng.random(n) < o['hx'] / 100) & (dmg_on[ai] > 0); stam[ai] += hh; dmg_on[ai] -= hh
+                        if o.get('hal') and not noheal:   # Firestorm: allies in range (she is one) remove 1 damage
+                            hh = m & (dmg_on[ai] > 0); stam[ai] += hh; dmg_on[ai] -= hh
+                        if o.get('gm'): gain[m] += got[m] == 0   # 1 Power if the attack dealt no damage (Hulkbuster, Invincible Iron Man)
+                        if o.get('sx'):   # Sadistic Glee, Plasma Leak: suffers n damage on a failure / wild
+                            sxm = m & (rng.random(n) < 1 - (7 / 8) ** o['dice0']); hurt = np.minimum(o['sx'] * sxm, stam[ai])
+                            stam[ai] -= hurt; dmg_on[ai] += hurt
                         if o.get('hd') and not noheal:   # Maximum Gwenom: removes damage equal to the damage dealt
                             hh = np.where(m, np.minimum(got, dmg_on[ai]), 0).astype(int); stam[ai] += hh; dmg_on[ai] -= hh
                         if o.get('sd2c'):   # suffers 2 damage if the roll had a critical
@@ -1500,7 +1518,7 @@ def needs_close(card):
 HEALING = ('hf', 'hact', 'hb', 'hpay', 'hmv', 'vamp', 'xheal', 'bs')
 def heals(card):
     return (any(parse_code(c) and parse_code(c)['k'] in HEALING for s in (card['H'], card['I']) for c in s['codes'])
-            or any(':h1' in a or ':hd' in a for s in (card['H'], card['I']) for a in s['atks']))
+            or any(':h1' in a or ':hd' in a or ':hal' in a for s in (card['H'], card['I']) for a in s['atks']))
 
 def burst_main(only=()):
     out = {}
