@@ -21,7 +21,7 @@ bishop,M,0,2,4,4,,
 baron-helmut-zemo,M,1.5,2,4,4,,
 black-panther,L,0.8,2,2,2,,
 black-bolt,M,0.15,2,4,4,,sabotage+flight
-bastion,M,0,2,4,4,,flight
+bastion,M,0.8,2,4,4,,flight
 apocalypse,M,0,4,3,3,,
 ancient-one,M,0.8,2,3,3,,magnet
 black-panther-chosen-of-bast,M,0.8,2,2,2,,interactsReroll+stealth+wallCrawler
@@ -207,7 +207,7 @@ steve-rogers-captain-america,M,1.2,2,3,3,,
 the-wrecking-crew,S,0,2,4,4,,sabotage
 storm,M,0,2,4,4,,stealth+flight
 ulik,M,0.3,3,2,2,,
-the-original-human-torch,M,0,2,3,3,,forceDrop+flight
+the-original-human-torch,M,0.6,2,3,3,,forceDrop+flight
 spider-man-2099,M,0.48,2,4,4,,wallCrawler
 toad,M,1.1,2,3,3,,stealToken+longArm+wallCrawler
 supergiant,M,0,2,3,3,,longArm+freeInteracts
