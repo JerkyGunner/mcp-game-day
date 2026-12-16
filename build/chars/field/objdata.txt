@@ -61,7 +61,7 @@ carnage,M,0,2,3,3,,wallCrawler
 gladiator,M,0,2,3,4,,flight
 cyclops,M,0,2,4,5,,
 deadpool,M,0.8,2,4,4,,
-elsa-bloodstone,M,0,2,4,4,,
+elsa-bloodstone,M,0.6,2,4,4,,
 elektra,M,1,2,3,3,,stealth
 dormammu,M,0.8,5,4,4,,flight
 doc-ock-sinister-scientist,M,0,2,4,4,,wallCrawler
@@ -124,7 +124,7 @@ malekith-the-accursed,M,0.15,4,4,4,,flight
 loki-prince-of-lies,L,0.75,2,3,3,,
 magik,M,1.2,2,4,4,,
 mbaku,M,0.38,3,3,3,,
-man-thing,S,0,3,3,3,,
+man-thing,S,0.5,3,3,3,,
 iron-monger,S,0.4,4,3,3,,stealToken+flight
 mighty-thor,M,0,2,3,4,,flight
 mephisto-lord-of-temptation,M,0.4,3,3,4,,

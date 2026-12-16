@@ -50,7 +50,7 @@ crossbones#3#Crossbones#4,2,2,6|$4ab3 $1dr1z|5:0:d 5:2#4,2,2,5|$4ab3 $1dr1z|5:0:
 crossbones-merciless-merc#3#Crossbones, Merciless Merc#4,2,2,6|dr1|5:0:1:x-d 8:4#4,2,2,5|dr1|5:0:1:x-d 8:4
 crystal#3#Crystal#3,3,3,6|rr1 ar1|5:0:1:x-a1 4:0:1 4:0:1 4:0:1:x-d#=
 cyclops#4#Cyclops#4,3,3,7|$2f5~f|5:0:d 7:4:x-d#=
-daredevil#4#Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 6:5:x-a2#4,3,3,7|bl@PE|5:0:d 4:0 6:5:x-a2
+daredevil#4#Daredevil#4,3,3,6|bl@PE|5:0:d 4:0 7:5:x-a2#4,3,3,7|bl@PE|5:0:d 4:0 7:5:x-a2
 darkstar#3#Darkstar#3,3,4,6|$3db2@PE|5:0:1:rr2 8:3#=
 deadpool#3#Deadpool#3,3,4,5|rr1 ar1|5:0:d 4:0:1 6:3#3,3,4,6|rr1 ar1|5:0:d 4:0:1 7:4:1
 doc-ock-sinister-scientist#4#Doc Ock, Sinister Scientist#4,4,3,7|gC|5:0:d:w2 4:0:x-d 7:4#=
@@ -132,7 +132,7 @@ mister-sinister#4#Mister Sinister#3,3,4,7|gC|5:0:1:x-d 6:5:x-a2#=
 modok#5#M.O.D.O.K.#2,3,3,10|pr5 wb|6:0:d 7:3#2,3,3,5|pr5 wb|6:0:d 7:3
 modok-scientist-supreme#4#M.O.D.O.K. Scientist Supreme#3,3,5,8|bl@M $2av50|5:0:d 7:4#3,3,5,6|bl@M av50|5:0:d 7:4
 moondragon#3#Moondragon#3,3,4,6|$1er1h bl~c|4:0:1 7:3#=
-moon-knight#3#Moon Knight#3,3,3,6|$2db2@M|4:0:d:ra 4:0:1 7:4#=
+moon-knight#3#Moon Knight#3,3,3,6|$2db2@M|4:0:d:ra:bd19 4:0:1:bd19 7:4:bd19#=
 ms-marvel#3#Ms. Marvel#3,4,3,6|rr1 ar1|4:0:1#=
 ms-marvel/embiggened#3#Ms. Marvel#3,4,3,6|rr1 ar1 ar2|5:0:d#=
 multiple-man#4#Multiple Man#4,3,3,6||5:0:d:rr2:rq50 7:3#4,3,3,7||5:0:d:rr2:rq50 7:3

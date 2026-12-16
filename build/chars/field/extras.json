@@ -111,8 +111,10 @@
 "I1": "ctw"
 },
 "dormammu": {
-"H1": "xCWHF-d",
-"I1": "xCWHF-d"
+"H1": "xCWHF-d:efl",
+"I1": "xCWHF-d:efl",
+"H0": "efl",
+"I0": "efl"
 },
 "doctor-strange-sorcerer-supreme": {
 "H0": "pW",
