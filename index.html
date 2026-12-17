@@ -2978,15 +2978,17 @@ function depSpeed(name){
 function depJobFit(name, j){
   const ro = ocRole(name), J = new Set(ro && ro.jobs || []), h = (...x) => x.some(y => J.has(y));
   const ptf = j.targets && j.targets[0] && PTF.has(j.targets[0].k);
+  if(j.kind === 'run' && j.src){ const z = j.targets && j.targets[0] && j.targets[0].zone;
+    return h('Runner', 'Thief', 'Holder') ? 2 : h('Backline') ? (z === 'near' ? 2 : z === 'far' ? -1 : 1) : h('Frontline') ? 1 : 0; }
   if(j.kind === 'run') return h('Runner', 'Thief') ? 2 : 0;
   if(j.kind === 'hold' || j.kind === 'contest'){
     let v = j.kind === 'hold' ? (h('Holder', 'Backline') ? 2 : h('Frontline') ? 1 : 0) : (h('Holder', 'Frontline') ? 2 : h('Backline', 'Striker') ? 1 : 0);
     if(ptf && h('Thief')) v = Math.max(v, 1);  // Thieves interact cheaply: useful on pay-to-flip points
-    return j.grab && h('Runner', 'Thief') ? Math.max(v, 1) : v; }
+    return j.grab && !(j.pair && j.pair.tight) && h('Runner', 'Thief') ? Math.max(v, 1) : v; }
   if(j.kind === 'pressure') return h('Backline') ? -1 : h('Striker') ? 2 : (j.targets && j.targets.length && h('Holder')) ? 2 : h('Holder', 'Frontline') ? 1 : 0;
   if(j.kind === 'fight') return h('Striker', 'Frontline') ? 2 : h('Controller') ? 1 : 0;
   if(j.kind === 'support') return h('Enabler', 'Controller') ? 2 : h('Backline') ? 1 : 0;
-  if(j.kind === 'backline') return h('Backline') ? 2 : 0;
+  if(j.kind === 'backline') return h('Backline') ? 1 : 0;
   return 1;
 }
 function depPairs(objs){
@@ -2997,10 +2999,14 @@ function depPairs(objs){
     if(!need) return;
     const ce = COMBO_EXT[t.k] || {}, edgeIn = COMBO_IN.R5 + COMBO_IN.base;
     const offEdge = Math.min(o.X, 36 - o.X, o.D, 36 - o.D) > edgeIn;
-    const block = !!ce.block || (ce.edge && !offEdge) || o.k === 'dl' || PTF.has(o.k);
+    // Change 68: on a source crisis, a point and a source this close can both be contested from one spot (within Range 1 of
+    // each), so one character holds the point and takes a new token from the source every round for 1 Power and no moves.
+    // That also keeps a Prisoner on Jailbreak (it is only dropped away from a Cell).
+    const tight = !!ce.src && dist <= COMBO_IN.R1 + (o.k === 'ld' ? COMBO_IN.R2 : COMBO_IN.R1) + 2 * COMBO_IN.base;
+    const block = !!ce.block || (ce.edge && !offEdge && !tight) || o.k === 'dl' || PTF.has(o.k);
     // Round 1: can it reach the token with its first move from your deployment zone (within Range 3 of your edge)?
     const r1 = t.D <= 6 + COMBO_IN[need] + COMBO_IN.R1 + 2 * COMBO_IN.base;
-    out.push({t, o, dist, need, block, r1, src: !!ce.src});
+    out.push({t, o, dist, need, block, r1, src: !!ce.src, tight});
   }));
   return out.sort((a, b) => a.dist - b.dist);
 }
@@ -3026,8 +3032,12 @@ function deployPlan(d){
     const t = ext.filter(o => o.k === k);
     if(ONE_EACH.has(k)){
       // One token per character: every token needs its own carrier. Nearest first; past half the squad they rank below the points.
-      const zw = {near: 8.5, mid: 8.3, far: 3};
-      [...t].sort((a, b) => a.D - b.D).forEach((o, i) => jobs.push({kind: 'run', one: true, lane: o.lane, w: zw[o.zone] - i * .05 - (i >= cap ? 5 : 0), targets: [o]}));
+      // Change 68: on source crises (Jailbreak, Evidence, Sentinel Schematics, Surprise Assault) the tokens leave the game every
+      // Cleanup, so a carrier has to be at a source every round: sources on your side and in the middle are worth a character
+      // each; one on their side means living on their side all game, so it ranks low.
+      const srcK = !!(COMBO_EXT[k] && COMBO_EXT[k].src);
+      const zw = srcK ? {near: 8.6, mid: 8.2, far: 2} : {near: 8.5, mid: 8.3, far: 3};
+      [...t].sort((a, b) => a.D - b.D).forEach((o, i) => jobs.push({kind: 'run', one: true, src: srcK, lane: o.lane, w: zw[o.zone] - i * .05 - (i >= cap ? 5 : 0), targets: [o]}));
     } else [0, 1, 2].forEach(l => { const tl = t.filter(o => o.lane === l); if(!tl.length) return;
       jobs.push({kind: 'run', lane: l, w: 5 + tl.reduce((s, o) => s + (o.zone === 'near' ? 2 : o.zone === 'mid' ? 1.5 : .5), 0), targets: tl}); });
   });
@@ -3048,8 +3058,8 @@ function deployPlan(d){
     const nObj = d.squad.filter(k => k === d.leader || objJob(k)).length;
     let spare = need - nObj;
     const usedT = new Set(), usedO = new Set();
-    pairs.filter(p => !p.block).forEach(p => {
-      if(spare <= 0 || usedT.has(p.t) || usedO.has(p.o)) return;
+    [...pairs.filter(p => !p.block && p.tight), ...pairs.filter(p => !p.block && !p.tight)].forEach(p => {
+      if((spare <= 0 && !p.tight) || usedT.has(p.t) || usedO.has(p.o)) return;
       const pj = jobs.find(j => (j.kind === 'hold' || j.kind === 'contest') && j.targets[0] === p.o);
       const rj = jobs.find(j => j.kind === 'run' && j.targets.includes(p.t));
       if(!pj || !rj || pj.grab) return;
@@ -3063,7 +3073,7 @@ function deployPlan(d){
   // Roles first; the character analysis's objective scores (same-Threat percentiles) nudge it: +1 at the 75th or above,
   // -1 below the 25th, and a card that can't carry tokens or contest points is never picked for that job.
   const score = (k, kind) => { const ro = ocRole(A.chars[k].n);
-    let s = 2 * depJobFit(A.chars[k].n, {kind, targets: [{}]}) + (ro ? Math.max(0, ...ro.list.map(r => DEP_SCORE[kind][r] || 0)) : 0) / 5;
+    let s = 2 * depJobFit(A.chars[k].n, {kind, targets: [{}]}) + (ro ? Math.max(0, ...ro.list.map(r => (DEP_SCORE[kind] || {})[r] || 0)) : 0) / 5;
     const n = typeof charNums === 'function' ? charNums(A.chars[k].n) : null;
     const v = !n ? undefined : kind === 'run' ? n.ex : (kind === 'hold' || kind === 'contest') ? n.se : undefined;
     if(n && v === null && (kind === 'run' || kind === 'hold' || kind === 'contest')) return -5;
@@ -3244,6 +3254,7 @@ function deployPlan(d){
     let best = null; foes.forEach(f => { const m = mu(p.k, f), v = m.s - .5 * Math.max(0, bo(f) - m.s) + .3 * f.pri - (drawnBy.has(f.r[0]) ? 1 : 0);
       if(!best || v > best.v) best = {v, f, m}; });
     if(best) p.job = {...p.job, shoot: best.f.r[0], shootWhy: best.m.why[0] || ''}; });
+  plan.forEach(p => { if(p.job.kind === 'backline' && !isBack(p.k)) p.job = {kind: 'support', lane: 1, w: 1, targets: [], self: p.k === lead}; });
   plan.forEach(p => { p.fit = p.job.kind === 'backline' ? 1 : jobFit(p.k, p.job); });
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
   // Who a guard covers (change 62): the most exposed character that stays put (on a point, staying back or supporting), since a
@@ -3290,13 +3301,15 @@ function depJobText0(j, leaderName){
   }
   if(j.kind === 'run') return j.targets.length === 1 ? `Run the ${esc(s)} token, ${L}` : `Run the ${j.targets.length} ${esc(s)} tokens, ${L}`;
   const g = j.grab, gk = g && EXT_TOK[g.k];
-  const grab = !g ? '' : `, picking up ${gk ? (gk[0] === 'Evidence' ? 'an Evidence token' : gk[0] === 'Supplies' ? 'the Supplies' : 'a ' + gk[0]) : 'a ' + esc(CRISES[g.k].s) + ' token'} ${depPos(g.X)} on the way (move, pay 1 Power, move onto the point${j.need === 'Short' ? '' : `; ${j.need} speed${j.need === 'Long' ? '' : ' or faster'}`}${COMBO_EXT[g.k] && COMBO_EXT[g.k].src ? '; the token leaves the game each Cleanup, so this repeats every round' : ''}${j.pair && !j.pair.r1 ? '; out of reach in round 1, so from round 2' : ''})`;
+  const srcName = g && gk && gk[2] ? gk[2] : 'source';
+  const grab = !g ? '' : j.pair && j.pair.tight ? `, standing between it and the ${esc(srcName)} ${depPos(g.X)} so it contests both; take a new ${gk ? esc(gk[0] === 'Evidence' ? 'Evidence token' : gk[0]) : 'token'} from the ${esc(srcName)} each round (1 Power, no move needed)` : `, picking up ${gk ? (gk[0] === 'Evidence' ? 'an Evidence token' : gk[0] === 'Supplies' ? 'the Supplies' : 'a ' + gk[0]) : 'a ' + esc(CRISES[g.k].s) + ' token'} ${depPos(g.X)} on the way (move, pay 1 Power, move onto the point${j.need === 'Short' ? '' : `; ${j.need} speed${j.need === 'Long' ? '' : ' or faster'}`}${COMBO_EXT[g.k] && COMBO_EXT[g.k].src ? '; the token leaves the game each Cleanup, so this repeats every round' : ''}${j.pair && !j.pair.r1 ? '; out of reach in round 1, so from round 2' : ''})`;
   if(j.kind === 'hold') return `Hold the ${esc(s)} point on your side, ${L}${grab}`;
   if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}${grab}`;
   if(j.kind === 'pressure') return t ? `Pressure their ${esc(s)} point, ${L}` : `Damage, ${LANES[j.lane]}, where most objectives are contested`;
   if(j.kind === 'backline') return `Stay back on your side, ${LANES[j.lane]}, and attack from Range 4 or more; ready to take over a point or token if its holder falls`;
   if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
   if(j.kind === 'fight') return `Fight ${j.lane === 1 ? 'in the centre' : 'on the ' + LANES[j.lane]}: go for ${esc(j.foe)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}${t ? (j.point === 'run' ? `, picking up ${tk ? 'a ' + esc(tk[0]) : 'a ' + esc(s) + ' token'} there when it’s free` : `, ${j.point === 'contest' ? 'taking the middle' : 'pressuring their'} ${esc(s)} point there on the way`) : ''}${j.edge < 0 ? ' <span class="note">(no good matchup on their side; this is the least bad)</span>' : ''}`;
+  if(j.self) return `Support from the centre, where your Leadership reaches the most allies; ready to take over a point or token if its holder falls`;
   return `Support from the centre, near ${esc(leaderName)}`;
 }
 function leadDeployHtml(d){
