@@ -2890,7 +2890,7 @@ const EXT_NOTE = {
   fg: 'Hammers stack: one character can carry several.',
   cube: 'Fragments stack, but each one deals 1 damage to its holder every Cleanup.'
 };
-const DEP_ORDER = {hold: 1, contest: 2, support: 3, guard: 3, run: 4, pressure: 5, fight: 5};
+const DEP_ORDER = {hold: 1, contest: 2, support: 3, guard: 3, backline: 3, run: 4, pressure: 5, fight: 5};
 /* Main strength, from the character's jobs: objective jobs only (Runner, Thief, Holder, Backline) = scenario; fight jobs only
    (Striker, Frontline) = fight; Enabler or Controller only = support. With both kinds, the character analysis decides: the objective
    percentile (Extract for Runner/Thief, Secure for Holder/Backline) against the fight one (damage for a Striker, the better of
@@ -3024,7 +3024,7 @@ function deployPlan(d){
   // Only pairs no crisis rule spoils (see COMBO_EXT, COMBO_SEC, PTF); the closest first, each token and point once.
   const pairs = depPairs(objs), merged = [];
   { const nFight = d.squad.filter(k => k !== d.leader && depFocus(A.chars[k].n) === 'fight').length;
-    const nGuard = Math.min(d.squad.filter(k => { const ro = ocRole(A.chars[k].n); return k !== d.leader && ro && ro.has('Bodyguard', 'Taunt'); }).length, d.squad.length >= 6 ? 2 : 1);
+    const nGuard = Math.min(d.squad.filter(k => { const ro = ocRole(A.chars[k].n); return k !== d.leader && depFocus(A.chars[k].n) !== 'fight' && ro && ro.has('Bodyguard', 'Taunt'); }).length, d.squad.length >= 6 ? 2 : 1);
     const need = jobs.filter(j => j.kind === 'hold' || j.kind === 'contest' || (j.kind === 'run' && (!j.one || j.w >= 8))).length;
     let spare = need - Math.max(0, d.squad.length - nFight - nGuard);
     const usedT = new Set(), usedO = new Set();
@@ -3049,6 +3049,9 @@ function deployPlan(d){
     if(n && v === null && (kind === 'run' || kind === 'hold' || kind === 'contest')) return -5;
     if(v != null) s += v >= 75 ? 1 : v < 25 ? -1 : 0;
     return s; };
+  // Backline (change 58): holds a point at the back and attacks from Range 4 or more, so it is never sent onto their side.
+  const isBack = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.includes('Backline')); };
+  const backJob = lane => ({kind: 'backline', lane, w: 1, targets: []});
   const isGuard = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.has('Bodyguard', 'Taunt')); };
   const plan = [], open = [...jobs];
   const restored = [];
@@ -3058,7 +3061,7 @@ function deployPlan(d){
       const rj = j.rj; j.grab = null; merged.splice(merged.indexOf(j), 1);
       if(open.includes(rj)) rj.targets = j.rjTargets; else { rj.targets = j.rjTargets; open.push(rj); open.sort((a, b) => b.w - a.w); restored.push(rj); }
     }
-    plan.push({k, job: j, fit: j.kind === 'guard' ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
+    plan.push({k, job: j, fit: (j.kind === 'guard' || j.kind === 'backline') ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
   let left = [...d.squad];
   // 1. The leader takes a near or middle job, never the far point or a run on their own.
   const lead = left.includes(d.leader) ? d.leader : null;
@@ -3082,6 +3085,7 @@ function deployPlan(d){
     let best = null;
     left.filter(k => isSec(k) || isRun(k)).forEach(k => open.forEach(j => {
       if(!((isSec(k) && secJob(j)) || (isRun(k) && j.kind === 'run'))) return;
+      if(j.kind === 'pressure' && isBack(k)) return;
       if(j.kind === 'pressure'){ const others = left.length - 1, need = open.filter(o => o !== j && (o.kind === 'hold' || o.kind === 'contest')).length; if(need > others) return; }
       const v = score(k, j.kind) * 10 + j.w + (focus(k) === 'both' ? 4 * laneMatch(k, j.lane) : 0); if(!best || v > best.v) best = {v, k, j};
     }));
@@ -3126,7 +3130,7 @@ function deployPlan(d){
       if(!best) return;
       drawn.set(best.f.r[0], (drawn.get(best.f.r[0]) || 0) + 1);
       const runJ = open.find(j => j.kind === 'run' && j.lane === best.f.lane && j.targets.length);
-      const ptJ = open.find(j => (j.kind === 'pressure' || j.kind === 'contest') && j.lane === best.f.lane && j.targets.length);
+      const ptJ = open.find(j => (j.kind === 'contest' || (j.kind === 'pressure' && !isBack(k))) && j.lane === best.f.lane && j.targets.length);
       const pj = needRuns && runJ ? runJ : ptJ || runJ;
       if(pj && pj === runJ && needRuns) needRuns--;
       if(pj) open.splice(open.indexOf(pj), 1);
@@ -3147,7 +3151,8 @@ function deployPlan(d){
     let best = null;
     left.forEach(k => { const v = score(k, j.kind) * 10 - .5 * Math.max(0, ...rest.map(r => score(k, r.kind) * 10)); if(!best || v > best.v) best = {v, k}; });
     const fit = score(best.k, j.kind);
-    take(best.k, j.kind === 'pressure' && !fit ? {kind: 'support', lane: 1, w: 1, targets: []} : j);
+    take(best.k, j.kind === 'pressure' && isBack(best.k) ? backJob(j.lane) : j.kind === 'pressure' && !fit ? {kind: 'support', lane: 1, w: 1, targets: []} : j);
+    if(j.kind === 'pressure' && isBack(best.k) && j.targets.length) open.push(j);
     left.splice(left.indexOf(best.k), 1);
   }
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
@@ -3173,6 +3178,7 @@ function depJobText(j, leaderName){
   if(j.kind === 'hold') return `Hold the ${esc(s)} point on your side, ${L}${grab}`;
   if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}${grab}`;
   if(j.kind === 'pressure') return t ? `Pressure their ${esc(s)} point, ${L}` : `Damage, ${LANES[j.lane]}, where most objectives are contested`;
+  if(j.kind === 'backline') return `Stay back on your side, ${LANES[j.lane]}, and attack from Range 4 or more; ready to take over a point or token if its holder falls`;
   if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
   if(j.kind === 'fight') return `Fight ${j.lane === 1 ? 'in the centre' : 'on the ' + LANES[j.lane]}: go for ${esc(j.foe)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}${t ? (j.point === 'run' ? `, picking up ${tk ? 'a ' + esc(tk[0]) : 'a ' + esc(s) + ' token'} there when it’s free` : `, ${j.point === 'contest' ? 'taking the middle' : 'pressuring their'} ${esc(s)} point there on the way`) : ''}${j.edge < 0 ? ' <span class="note">(no good matchup on their side; this is the least bad)</span>' : ''}`;
   return `Support from the centre, near ${esc(leaderName)}`;
