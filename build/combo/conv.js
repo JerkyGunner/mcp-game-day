@@ -1,0 +1,13 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+const f=process.argv[2]||'new8';
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const p=await b.newPage();
+await p.goto('file:///home/user/gd/'+f+'.html');await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{const out=[];A=DATA.wakanda;st.prio=true;
+ st.oppChars=['Doctor Strange, Sorcerer Supreme','Doctor Voodoo','Ancient One','Clea'];
+ const ids=['as','sk'];const lead=Object.keys(A.chars).find(k=>A.chars[k].n==='Black Panther');const squad=recSquad(16,lead,'as','sk').squad;
+ const d={ids,squad,leader:lead};const P=deployPlan(d);
+ P.plan.forEach(x=>out.push(A.chars[x.k].n+' ['+(ocRole(A.chars[x.k].n)||{jobs:[]}).jobs+'] '+x.job.kind+' '+depJobText(x.job,'L').replace(/<[^>]+>/g,'').slice(0,260)));
+ out.push('foes '+P.foes.map(f=>f.r[0]+'@'+f.lane+' pri'+f.pri.toFixed(1)).join(' | '));
+ squad.forEach(k=>{const n=A.chars[k].n;out.push(n.padEnd(22)+P.foes.map(f=>{const m=muPair(n,OC.get(OC_NORM(n)),f.r);return f.r[0].slice(0,14)+' '+m.s.toFixed(1)+' ('+(m.why[0]||'')+')';}).join(' | '));});
+ st.oppChars=[];return out;});
+console.log(r.join('\n'));await b.close();})();
