@@ -3050,13 +3050,13 @@ function deployPlan(d){
   // job on your side or in the middle takes a token within one activation's reach as well, and that token's run is dropped.
   // Only pairs no crisis rule spoils (see COMBO_EXT, COMBO_SEC, PTF); the closest first, each token and point once.
   const pairs = depPairs(objs), merged = [];
-  { const nFight = d.squad.filter(k => k !== d.leader && depFocus(A.chars[k].n) === 'fight').length;
-    const nGuard = Math.min(d.squad.filter(k => { const ro = ocRole(A.chars[k].n); return k !== d.leader && depFocus(A.chars[k].n) !== 'fight' && ro && ro.has('Bodyguard', 'Taunt'); }).length, d.squad.length >= 6 ? 2 : 1);
+  { const nFight = d.squad.filter(k => depFocus(A.chars[k].n) === 'fight').length;
+    const nGuard = Math.min(d.squad.filter(k => { const ro = ocRole(A.chars[k].n); return depFocus(A.chars[k].n) !== 'fight' && ro && ro.has('Bodyguard', 'Taunt'); }).length, d.squad.length >= 6 ? 2 : 1);
     const need = jobs.filter(j => j.kind === 'hold' || j.kind === 'contest' || (j.kind === 'run' && (!j.one || j.w >= 8))).length;
     // Change 64: who is free for objectives is decided by jobs, like the rest of the planner: the leader and anyone with an
     // objective job (Runner, Thief, Holder, Backline) who isn't kept back as a guard.
     const objJob = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.some(j => ['Runner', 'Thief', 'Holder', 'Backline'].includes(j))); };
-    const nObj = d.squad.filter(k => k === d.leader || objJob(k)).length;
+    const nObj = d.squad.filter(k => objJob(k)).length;
     let spare = need - nObj;
     const usedT = new Set(), usedO = new Set();
     [...pairs.filter(p => !p.block && p.tight), ...pairs.filter(p => !p.block && !p.tight)].forEach(p => {
@@ -3094,14 +3094,9 @@ function deployPlan(d){
     }
     plan.push({k, job: j, fit: (j.kind === 'guard' || j.kind === 'backline') ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
   let left = [...d.squad];
-  // 1. The leader takes a near or middle job, never the far point or a run on their own.
+  // 1. (Change 71: no leader step any more; a Leadership works at any range, rulebook p. 7.)
   const lead = left.includes(d.leader) ? d.leader : null;
-  if(lead){
-    const opts = open.filter(j => j.kind === 'contest' || j.kind === 'hold');
-    const lm = j => focus(lead) === 'fight' ? 6 * laneMatch(lead, j.lane) : 0;
-    const j = opts.sort((a, b) => (score(lead, b.kind) * 10 + b.w + lm(b)) - (score(lead, a.kind) * 10 + a.w + lm(a)))[0] || {kind: 'support', lane: 1, w: 1, targets: []};
-    take(lead, j); left = left.filter(k => k !== lead);
-  }
+  // Change 71: the leader has no special step; they take the job their roles fit, like everyone else.
   // 2. Guards (Bodyguard or Taunt) stay with someone, the leader first: dedicated guards before damage pieces, one guard (two in a squad of six).
   const busyRole = k => { const ro = ocRole(A.chars[k].n); return ro && ro.jobs && ro.jobs.some(j => ['Striker', 'Runner', 'Thief', 'Holder', 'Backline'].includes(j)) ? 1 : 0; };
   const guards = left.filter(isGuard).sort((a, b) => busyRole(a) - busyRole(b)).slice(0, d.squad.length >= 6 ? 2 : 1);
@@ -3199,7 +3194,6 @@ function deployPlan(d){
   const canDo = (k, j) => { const n = charNums(A.chars[k].n);
     if(j.kind === 'run' && n && n.ex === null) return false;
     if((j.kind === 'hold' || j.kind === 'contest') && n && n.se === null) return false;
-    if(k === lead && (j.kind === 'pressure' || (j.kind === 'run' && j.targets.some(t => t.zone === 'far')))) return false;
     return !j.grab || canGrab(k, j); };
   const filler = j => j.kind === 'backline' || (j.kind === 'support' && !j.targets.length) || (j.kind === 'pressure' && j.flex);
   for(let pass = 0, again = true; again && pass < 30; pass++){ again = false;
@@ -3255,19 +3249,12 @@ function deployPlan(d){
     let best = null; foes.forEach(f => { const m = mu(p.k, f), v = m.s - .5 * Math.max(0, bo(f) - m.s) + .3 * f.pri - (drawnBy.has(f.r[0]) ? 1 : 0);
       if(!best || v > best.v) best = {v, f, m}; });
     if(best) p.job = {...p.job, shoot: best.f.r[0], shootWhy: best.m.why[0] || ''}; });
-  plan.forEach(p => { if(p.job.kind === 'backline' && !isBack(p.k)) p.job = {kind: 'support', lane: 1, w: 1, targets: [], self: p.k === lead}; });
-  // Change 70 (Matthew: Black Panther doesn't need the centre, his Leadership has no range). Rulebook p. 7: a Leadership works
-  // for the whole squad while its character is on the battlefield, at any distance. So a leader with no objective of their own
-  // stays in reserve behind the ally whose job is most likely to need taking over (a carrier first, then a point on your side),
-  // out of the fight, rather than in the centre.
-  plan.forEach(p => { if(p.job.kind !== 'support' || !p.job.self) return;
-    const zr = {far: 3, mid: 2, near: 1};
-    const cand = plan.filter(q => q !== p && q.job.targets && q.job.targets.length && ['run', 'hold', 'contest'].includes(q.job.kind))
-      .map(q => ({q, v: (q.job.kind === 'run' ? 2 : 0) + Math.max(...q.job.targets.map(t => zr[t.zone] || 1)) + A.chars[q.k].t * .01}))
-      .sort((a, b) => b.v - a.v);
-    if(!cand.length) return;
-    const q = cand[0].q, t = [...q.job.targets].sort((a, b) => a.D - b.D)[0];
-    p.job = {...p.job, reserve: true, behind: A.chars[q.k].n, atX: t.X, lane: t.X < 12 ? 0 : t.X > 24 ? 2 : 1}; });
+  // A non-Backliner left on "stay back" after the swaps (it gave its point to a Backliner) takes an open pressure job if it is
+  // built for one (a Striker), otherwise supports.
+  plan.forEach(p => { if(p.job.kind !== 'backline' || isBack(p.k)) return;
+    const pj = open.filter(o => o.kind === 'pressure' && o.targets.length && canDo(p.k, o)).sort((a, b) => b.w - a.w)[0];
+    if(pj && jobFit(p.k, pj) >= 2){ p.job = pj; open.splice(open.indexOf(pj), 1); }
+    else p.job = {kind: 'support', lane: 1, w: 1, targets: []}; });
   plan.forEach(p => { p.fit = p.job.kind === 'backline' || p.job.reserve ? 1 : jobFit(p.k, p.job); });
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
   // Who a guard covers (change 62): the most exposed character that stays put (on a point, staying back or supporting), since a
@@ -3432,7 +3419,7 @@ function deployHtml(d){
     ${comboHtml(d, P)}
     ${P.foes.length ? `<p class="note"><b>Where they’re expected</b> (a guess from their jobs): ${[0, 1, 2].map(l => [l, P.foes.filter(f => f.lane === l).map(f => f.r[0])]).filter(x => x[1].length).map(([l, n]) => `${LANES[l]}: ${esc(n.join(', '))}`).join(' · ')}. Fight-focused characters are aimed at the opponent they match best there; deployment alternates, so place them late and move them to face their target wherever it actually goes.</p>`
       : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}
-    ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side, and the leader never pressures their side or runs a far token, because a Leadership only works while its character is on the battlefield (rulebook p. 7). It has no range, so a leader with nothing else to do waits in reserve behind the ally most likely to need replacing, not in the centre. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}
+    ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side,. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}
     ${leadDeployHtml(d)}
     ${(() => { const O = depOrder(d, P), late = O.out.filter(i => O.ex[i]);
       return `<div class="advice"><b>Deployment order:</b> ${O.out.map(i => nm(P.plan[i].k)).join(' → ')}.${late.length ? ` <b>Hold back</b> ${late.map(i => { const e = O.ex[i]; return e.fragile ? `${nm(P.plan[i].k)} (Fragile)` : `${nm(P.plan[i].k)} (${esc(e.by)}’s ${e.dice}-dice ${e.ty} attack is ${e.edge} dice over its ${e.ty} defence)`; }).join(', ')}: place ${late.length === 1 ? 'it' : 'them'} last, once ${P.foes.length ? (late.length === 1 ? 'that character is' : 'the character threatening each is') : 'their hitters are'} on the table, out of its reach or behind cover, so they can’t counter-deploy onto ${late.length === 1 ? 'it' : 'them'}.` : ''} ${P.prio
