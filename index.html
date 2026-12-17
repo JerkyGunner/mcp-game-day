@@ -3256,7 +3256,19 @@ function deployPlan(d){
       if(!best || v > best.v) best = {v, f, m}; });
     if(best) p.job = {...p.job, shoot: best.f.r[0], shootWhy: best.m.why[0] || ''}; });
   plan.forEach(p => { if(p.job.kind === 'backline' && !isBack(p.k)) p.job = {kind: 'support', lane: 1, w: 1, targets: [], self: p.k === lead}; });
-  plan.forEach(p => { p.fit = p.job.kind === 'backline' ? 1 : jobFit(p.k, p.job); });
+  // Change 70 (Matthew: Black Panther doesn't need the centre, his Leadership has no range). Rulebook p. 7: a Leadership works
+  // for the whole squad while its character is on the battlefield, at any distance. So a leader with no objective of their own
+  // stays in reserve behind the ally whose job is most likely to need taking over (a carrier first, then a point on your side),
+  // out of the fight, rather than in the centre.
+  plan.forEach(p => { if(p.job.kind !== 'support' || !p.job.self) return;
+    const zr = {far: 3, mid: 2, near: 1};
+    const cand = plan.filter(q => q !== p && q.job.targets && q.job.targets.length && ['run', 'hold', 'contest'].includes(q.job.kind))
+      .map(q => ({q, v: (q.job.kind === 'run' ? 2 : 0) + Math.max(...q.job.targets.map(t => zr[t.zone] || 1)) + A.chars[q.k].t * .01}))
+      .sort((a, b) => b.v - a.v);
+    if(!cand.length) return;
+    const q = cand[0].q, t = [...q.job.targets].sort((a, b) => a.D - b.D)[0];
+    p.job = {...p.job, reserve: true, behind: A.chars[q.k].n, atX: t.X, lane: t.X < 12 ? 0 : t.X > 24 ? 2 : 1}; });
+  plan.forEach(p => { p.fit = p.job.kind === 'backline' || p.job.reserve ? 1 : jobFit(p.k, p.job); });
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
   // Who a guard covers (change 62): the most exposed character that stays put (on a point, staying back or supporting), since a
   // guard can't keep up with a runner. Exposed = their best attack beats its matching defence by the most dice (their
@@ -3310,8 +3322,9 @@ function depJobText0(j, leaderName){
   if(j.kind === 'backline') return `Stay back on your side, ${LANES[j.lane]}, and attack from Range 4 or more; ready to take over a point or token if its holder falls`;
   if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
   if(j.kind === 'fight') return `Fight ${j.lane === 1 ? 'in the centre' : 'on the ' + LANES[j.lane]}: go for ${esc(j.foe)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}${t ? (j.point === 'run' ? `, picking up ${tk ? 'a ' + esc(tk[0]) : 'a ' + esc(s) + ' token'} there when it’s free` : `, ${j.point === 'contest' ? 'taking the middle' : 'pressuring their'} ${esc(s)} point there on the way`) : ''}${j.edge < 0 ? ' <span class="note">(no good matchup on their side; this is the least bad)</span>' : ''}`;
-  if(j.self) return `Support from the centre, where your Leadership reaches the most allies; ready to take over a point or token if its holder falls`;
-  return `Support from the centre, near ${esc(leaderName)}`;
+  if(j.reserve) return `No objective of your own: stay in reserve ${depPos(j.atX)}, in cover behind ${esc(j.behind)}, and take over their job if they fall. Your Leadership works at any range but only while you're on the battlefield (rulebook p. 7), so stay out of fights you don't need`;
+  if(j.self) return `No objective of your own: stay in reserve on your side, ready to take over a point or token if its holder falls. Your Leadership works at any range but only while you're on the battlefield (rulebook p. 7), so stay out of fights you don't need`;
+  return `Support from the centre, close to the allies on objectives; ready to take over a point or token if its holder falls`;
 }
 function leadDeployHtml(d){
   const out = [], mn = myLeaderNote(d.leader);
@@ -3374,7 +3387,7 @@ function deployHtml(d){
   const P = deployPlan(d), Y = D => 36 - D;
   // Each marker sits straight below what it's heading for, so the lines run up and don't cross. A multi-token run
   // aims at its nearest token; supports sit in their lane; a guard sits beside the character it guards.
-  const want = P.plan.map(p => { const t = [...p.job.targets].sort((a, b) => a.D - b.D)[0]; return t ? t.X : LANE_X[p.job.lane]; });
+  const want = P.plan.map(p => { const t = [...p.job.targets].sort((a, b) => a.D - b.D)[0]; return t ? t.X : p.job.atX != null ? p.job.atX : LANE_X[p.job.lane]; });
   P.plan.forEach((p, i) => { if(p.job.kind === 'guard'){ const o = P.plan.findIndex(q => q.k === p.job.of); if(o >= 0) want[i] = want[o] + .01; } });
   // Markers that would touch merge into a group, spaced evenly and centred on what its members aim at.
   const GAP = 3, order = P.plan.map((_, i) => i).sort((a, b) => want[a] - want[b] || a - b), xs = [];
@@ -3419,7 +3432,7 @@ function deployHtml(d){
     ${comboHtml(d, P)}
     ${P.foes.length ? `<p class="note"><b>Where they’re expected</b> (a guess from their jobs): ${[0, 1, 2].map(l => [l, P.foes.filter(f => f.lane === l).map(f => f.r[0])]).filter(x => x[1].length).map(([l, n]) => `${LANES[l]}: ${esc(n.join(', '))}`).join(' · ')}. Fight-focused characters are aimed at the opponent they match best there; deployment alternates, so place them late and move them to face their target wherever it actually goes.</p>`
       : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}
-    ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side, and the leader never pressures their side or runs a far token. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}
+    ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side, and the leader never pressures their side or runs a far token, because a Leadership only works while its character is on the battlefield (rulebook p. 7). It has no range, so a leader with nothing else to do waits in reserve behind the ally most likely to need replacing, not in the centre. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}
     ${leadDeployHtml(d)}
     ${(() => { const O = depOrder(d, P), late = O.out.filter(i => O.ex[i]);
       return `<div class="advice"><b>Deployment order:</b> ${O.out.map(i => nm(P.plan[i].k)).join(' → ')}.${late.length ? ` <b>Hold back</b> ${late.map(i => { const e = O.ex[i]; return e.fragile ? `${nm(P.plan[i].k)} (Fragile)` : `${nm(P.plan[i].k)} (${esc(e.by)}’s ${e.dice}-dice ${e.ty} attack is ${e.edge} dice over its ${e.ty} defence)`; }).join(', ')}: place ${late.length === 1 ? 'it' : 'them'} last, once ${P.foes.length ? (late.length === 1 ? 'that character is' : 'the character threatening each is') : 'their hitters are'} on the table, out of its reach or behind cover, so they can’t counter-deploy onto ${late.length === 1 ? 'it' : 'them'}.` : ''} ${P.prio
