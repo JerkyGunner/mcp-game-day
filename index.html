@@ -3191,11 +3191,24 @@ function deployPlan(d){
   }
   plan.forEach(p => { if(p.job.grab) p.fit = Math.max(p.fit, score(p.k, 'run')); });
   plan.sort((a, b) => DEP_ORDER[a.job.kind] - DEP_ORDER[b.job.kind] || a.job.lane - b.job.lane);
+  // Who a guard covers (change 62): the most exposed character that stays put (on a point, staying back or supporting), since a
+  // guard can't keep up with a runner. Exposed = their best attack beats its matching defence by the most dice (their
+  // characters entered), Fragile counting as 1 more. With nobody clearly exposed (under 3 dice) or no opponents entered: the
+  // leader if it stays put, otherwise the most expensive character that does. Only if nobody stays put: the leader, then Threat.
+  const stays = p => ['hold', 'contest', 'backline', 'support'].includes(p.job.kind);
+  const expo = k => { let w = null; foes.forEach(f => { const m = mu(k, f); if(m.worst && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
+    const ro = ocRole(A.chars[k].n); if(w && ro && ro.traits && ro.traits.includes('Fragile')) w.edge += 1; return w; };
+  const covered = new Set();
   guards.forEach((g, gi) => {
-    const cover = gi === 0 && lead ? plan.find(p => p.k === lead)
-      : [...plan].filter(p => p.job.kind !== 'guard' && p.k !== lead).sort((a, b) => A.chars[b.k].t - A.chars[a.k].t)[0];
+    const pool = plan.filter(p => p.job.kind !== 'guard' && !covered.has(p.k));
+    const still = pool.filter(stays);
+    const ex = still.map(p => ({p, e: expo(p.k)})).filter(x => x.e && x.e.edge >= 3).sort((a, b) => b.e.edge - a.e.edge || (b.p.k === lead) - (a.p.k === lead) || A.chars[b.p.k].t - A.chars[a.p.k].t)[0];
+    const byRank = list => [...list].sort((a, b) => (b.k === lead) - (a.k === lead) || A.chars[b.k].t - A.chars[a.k].t)[0];
+    const cover = ex ? ex.p : byRank(still) || byRank(pool);
+    const why = ex ? `${ex.e.by}’s ${ex.e.dice}-dice ${ex.e.ty} attack is ${ex.e.edge} dice over its ${ex.e.ty} defence` : '';
+    if(cover) covered.add(cover.k);
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
-    plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job}, fit: 1});
+    plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
   return {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length};
 }
@@ -3214,7 +3227,7 @@ function depJobText(j, leaderName){
   if(j.kind === 'contest') return `Take and hold the middle ${esc(s)} point, ${L}${grab}`;
   if(j.kind === 'pressure') return t ? `Pressure their ${esc(s)} point, ${L}` : `Damage, ${LANES[j.lane]}, where most objectives are contested`;
   if(j.kind === 'backline') return `Stay back on your side, ${LANES[j.lane]}, and attack from Range 4 or more; ready to take over a point or token if its holder falls`;
-  if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
+  if(j.kind === 'guard') return `Guard ${esc(A.chars[j.of].n)}${j.why ? ` <span class="note">(most exposed: ${esc(j.why)})</span>` : ''}: deploy beside them and go where they go, close enough for the guard ability to cover them`;
   if(j.kind === 'fight') return `Fight ${j.lane === 1 ? 'in the centre' : 'on the ' + LANES[j.lane]}: go for ${esc(j.foe)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}${t ? (j.point === 'run' ? `, picking up ${tk ? 'a ' + esc(tk[0]) : 'a ' + esc(s) + ' token'} there when it’s free` : `, ${j.point === 'contest' ? 'taking the middle' : 'pressuring their'} ${esc(s)} point there on the way`) : ''}${j.edge < 0 ? ' <span class="note">(no good matchup on their side; this is the least bad)</span>' : ''}`;
   return `Support from the centre, near ${esc(leaderName)}`;
 }
