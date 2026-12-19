@@ -362,7 +362,7 @@ def _hand_roles():
     ns = {}; exec(src[i:j + 3], {}, ns)
     # only the 28 whose roles were judged by hand (7-8 Dec); later hand-written summaries (Uncanny X-Men, 16 Dec) keep the community roles and the numbers' jobs
     import re as _re
-    later = {s for name in ('UXM', 'AVG', 'ONS') for s in _re.findall(r"'([a-z0-9-]+)'", _re.search(r"^%s = \[(.*?)\]" % name, src, _re.M).group(1))} | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^NEAR = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CAB = \{(.*?)\}", src, _re.M).group(1)))
+    later = {s for name in ('UXM', 'AVG', 'ONS') for s in _re.findall(r"'([a-z0-9-]+)'", _re.search(r"^%s = \[(.*?)\]" % name, src, _re.M).group(1))} | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^NEAR = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CAB = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^DEF = \{(.*?)\}", src, _re.M).group(1)))
     return {k: v[0] for k, v in ns['FOCUS'].items() if k not in later}
 HAND = _hand_roles()
 # hit back when a nearby ALLY is attacked (card text, Jarvis Protocol, read 8 Dec 2026): Wicked's Judgement, Pick on Someone Your Own Size
