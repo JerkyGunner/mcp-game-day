@@ -2705,7 +2705,7 @@ function genRec(threat, leader, mine, theirs){
   return out;
 }
 
-const DEFAULT = {aff:'inhumans', casual:false, prio:false, opp:'avengers', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppTraits:{}, theirType:'S', a:'ld', b:'xm', theirPick:null, mine:'si', threat:null, leader:null, squad:null, rolled:null};
+const DEFAULT = {aff:'inhumans', casual:false, prio:false, opp:'avengers', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppTraits:{}, theirType:'S', a:'ld', b:'xm', theirPick:null, mine:'si', threat:null, leader:null, squad:null, rolled:null, preset:null};
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('mcp-gameday')||'{}')); } catch(e){ st = {...DEFAULT}; }
 if(!DATA[st.aff]) st = {...DEFAULT};
@@ -2830,8 +2830,30 @@ function tactics(squad, leader, ids, threat){
 
 /* A mission sent from the Crisis Roller tab: both crises and the Threat are fixed. */
 function rolledOk(){ const r = st.rolled; return r && CRISES[r.s] && CRISES[r.e] && CRISES[r.s].type==='S' && CRISES[r.e].type==='E' && Number.isInteger(r.t) && r.t>=15 && r.t<=20 ? r : null; }
+/* Change 73: pre-set crises (no crisis decks; the game or event names both cards). Threat comes
+   from the two cards as usual, unless the game sets it too. */
+function presetOk(){ const p = st.preset; if(!p) return null;
+  const so = optionsOfType('S'), eo = optionsOfType('E');
+  if(!so.includes(p.s)) p.s = so[0];
+  if(!eo.includes(p.e)) p.e = eo[0];
+  if(!(Number.isInteger(p.t) && p.t>=15 && p.t<=20)) p.t = null;
+  return p; }
 function derive(){
   const R = rolledOk();
+  const P = R ? null : presetOk();
+  if(P){
+    const mine = P.s, theirs = P.e, ids = [mine, theirs];
+    const cands = P.t ? [P.t] : threatCands(mine, theirs);
+    const youChoose = !st.prio;
+    const tRec = youChoose ? [...cands].sort((x,y)=>prefIdx(x)-prefIdx(y))[0] : null;
+    const worst = [...cands].sort((x,y)=>prefIdx(y)-prefIdx(x))[0];
+    const threat = cands.includes(st.threat) ? st.threat : (youChoose ? tRec : worst);
+    const sig = leaderSignals(threat, ids);
+    const leader = leaderIds().includes(st.leader) ? st.leader : sig.rec;
+    const rs = recSquad(threat, leader, mine, theirs);
+    const squad = sortSq(st.squad || rs.squad);
+    return {theirsRec:theirs, theirs, mine, ids, cands, youChoose, tRec, threat, sig, leader, rs, squad, custom:!!st.squad, preset:P};
+  }
   if(R){
     const mine = R.s, theirs = R.e, ids = [mine, theirs], threat = R.t;
     const sig = leaderSignals(threat, ids);
@@ -3483,7 +3505,9 @@ function render(){
     <h2><span class="num">1</span>Setup</h2>
     <div class="field"><span class="label">Game type</span>${seg('casual',[['false','League or tournament'],['true','Casual']],st.casual)}
       <p class="note">${st.casual ? `All ${Object.keys(CRISES).length} crises legal in standard play can turn up, including the ${Object.values(CRISES).filter(c=>c.casual).length} rotated out of the organised-play pool.` : `The ${Object.values(CRISES).filter(c=>!c.casual).length} crises in the organised-play pool.`}</p></div>
-    ${st.casual && !d.rolled ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
+    ${d.rolled ? '' : `<div class="field"><span class="label">Crisis cards</span>${seg('crMode',[['decks','Drawn from crisis decks'],['preset','Pre-set for this game']], st.preset ? 'preset' : 'decks')}
+      <p class="note">${st.preset ? 'No crisis decks: pick both cards in step 2.' : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
+    ${st.casual && !d.rolled && !d.preset ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
     <div class="field"><span class="label">Do you have priority?</span>${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
     <div class="advice">${st.prio ? A.prioAdvice : A.noPrioAdvice}</div>
     <div class="field"><label class="label" for="opp">Opponent’s affiliation</label>
@@ -3537,6 +3561,23 @@ function render(){
       <h2><span class="num">3</span>The two crises</h2>
       <div class="opts">${[r.s, r.e].map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
         <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span><span>${verdPill(k)}</span></div>`; }).join('')}</div>`;
+  } else if(d.preset){
+    const p = d.preset;
+    const psel = (id, type, cur) => { const o = optionsOfType(type), pool = o.filter(k=>!CRISES[k].casual), cas = o.filter(k=>CRISES[k].casual);
+      return `<select id="${id}" data-act="${id}">${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
+    const tOpt = [['', `From the two cards (${threatCands(p.s, p.e).join(' or ')})`], ...[15,16,17,18,19,20].map(t=>[String(t), `Set at ${t}`])];
+    document.getElementById('s2').innerHTML = `
+      <h2><span class="num">2</span>Pre-set crises</h2>
+      <p class="note">For games without crisis decks, where both cards are chosen in advance.</p>
+      <div class="cols"><div class="field"><label class="label" for="presetS">Secure</label>${psel('presetS','S',p.s)}</div>
+        <div class="field"><label class="label" for="presetE">Extraction</label>${psel('presetE','E',p.e)}</div></div>
+      <div class="field"><label class="label" for="presetT">Threat</label><select id="presetT" data-act="presetT">${tOpt.map(([v,l])=>`<option value="${v}"${v===String(p.t||'')?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+      <div class="row"><button type="button" class="linkbtn" data-act="crMode" data-v="decks">Go back to drawing crises</button></div>`;
+    document.getElementById('s3').innerHTML = `
+      <h2><span class="num">3</span>The two crises</h2>
+      <div class="opts">${[p.s, p.e].map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
+        <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span><span>${verdPill(k)}</span></div>`; }).join('')}</div>
+      ${[p.s, p.e].some(k=>!A.deck.includes(k)) ? `<p class="note">${[p.s, p.e].filter(k=>!A.deck.includes(k)).map(k=>esc(CRISES[k].n)).join(' and ')} ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'aren’t':'isn’t'} in this roster’s crisis deck, so the guide has less to say about ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'them':'it'}.</p>` : ''}`;
   } else {
     document.getElementById('s2').innerHTML = st.prio ? mineHtml : theirsHtml;
     document.getElementById('s3').innerHTML = st.prio ? theirsHtml : mineHtml;
@@ -3546,7 +3587,7 @@ function render(){
   const forcedExtra = d.cands.map(t=>(A.threatForcedAdvice||{})[t]||'').join('');
   document.getElementById('s4').innerHTML = `
     <h2><span class="num">4</span>Threat</h2>
-    <div class="advice">${d.rolled ? `Rolled at Threat ${d.threat}, so there’s no choice.` : d.cands.length===1 ? `Both cards are ${d.threat}, so there’s no choice.` : d.youChoose
+    <div class="advice">${d.rolled ? `Rolled at Threat ${d.threat}, so there’s no choice.` : d.preset && d.preset.t ? `Set at Threat ${d.threat} for this game, so there’s no choice.` : d.cands.length===1 ? `Both cards are ${d.threat}, so there’s no choice.` : d.youChoose
       ? A.threatChooseAdvice : `<b>They choose.</b> Tap the Threat they picked.${forcedExtra}`}</div>
     <div class="opts">${d.cands.map(t=>{ const r=A.threat[t]; return `<button type="button" class="opt" data-act="threat" data-v="${t}" aria-pressed="${t===d.threat}">
       <span class="top"><span class="name">Threat ${t}</span>${t===d.tRec&&d.cands.length>1&&A.threatPref.length?'<span class="pill rec">Choose</span>':''}</span>
@@ -3590,7 +3631,7 @@ function render(){
   document.getElementById('s8d').innerHTML = deployHtml(d);
 
   // 9 Notes
-  const cn = k => { const c=cd(k); return `<div class="crisis-note"><h3>${esc(c.n)}</h3><p class="note">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)} · ${d.rolled?'rolled mission':k===d.mine?'your card':'their card'}</p><p>${esc(c.note)}</p></div>`; };
+  const cn = k => { const c=cd(k); return `<div class="crisis-note"><h3>${esc(c.n)}</h3><p class="note">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)} · ${d.rolled?'rolled mission':d.preset?'pre-set':k===d.mine?'your card':'their card'}</p><p>${esc(c.note)}</p></div>`; };
   document.getElementById('s8').innerHTML = `
     <h2><span class="num">9</span>Crisis and matchup notes</h2>
     ${cn(d.mine)}${d.theirs!==d.mine?cn(d.theirs):''}
@@ -3674,6 +3715,11 @@ document.addEventListener('click', e=>{
   else if(act==='openRR'){ showTab('rr'); return; }
   else if(act==='openCR'){ showTab('cr'); return; }
   else if(act==='unroll'){ st.rolled=null; clearFrom(1); }
+  else if(act==='crMode'){ const on = v==='preset';
+    if(on && !st.preset){ const so=optionsOfType('S'), eo=optionsOfType('E'), m=st.mine, t=st.theirPick||st.a;
+      st.preset = {s: [m,t].find(k=>so.includes(k)) || so[0], e: [m,t].find(k=>eo.includes(k)) || eo[0], t:null}; }
+    else if(!on) st.preset = null;
+    clearFrom(1); }
   else if(act==='unlock'){ lockClear(); }
   else if(act==='oppLead'){ st.oppLead = v || null; }
   else if(act==='newgame'){ st = {...DEFAULT, aff:st.aff, oppLeaders:[]}; window.scrollTo(0,0); }
@@ -3682,9 +3728,11 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('change', e=>{
   const s = e.target; const act = s.dataset && s.dataset.act; if(!act) return;
-  if(act==='aff'){ st = {...DEFAULT, aff:s.value, oppLeaders:[], rolled:st.rolled, casual:st.casual}; }
+  if(act==='aff'){ st = {...DEFAULT, aff:s.value, oppLeaders:[], rolled:st.rolled, preset:st.preset, casual:st.casual}; }
   else if(act==='opp'){ st.opp=s.value; st.oppLeaders=[]; st.oppLead=null; st.oppChars=[]; st.ocAuto=[]; ocMiss=''; clearFrom(5); }
   else if(act==='a'||act==='b'){ st[act]=s.value; clearFrom(2); }
+  else if(st.preset && (act==='presetS'||act==='presetE')){ st.preset = {...st.preset, [act==='presetS'?'s':'e']: s.value}; clearFrom(1); }
+  else if(st.preset && act==='presetT'){ st.preset = {...st.preset, t: s.value ? +s.value : null}; clearFrom(1); }
   render();
 });
 document.addEventListener('keydown', e=>{
@@ -4008,7 +4056,7 @@ function lockApply(p, fromUser){
   DATA.locked = g; GEN_MEMO.clear();
   try { localStorage.setItem(LOCK_KEY, JSON.stringify(p)); } catch(e){}
   if(fromUser){
-    st = {...DEFAULT, aff: 'locked', opp: st.opp, casual: st.casual, prio: st.prio, rolled: st.rolled};
+    st = {...DEFAULT, aff: 'locked', opp: st.opp, casual: st.casual, prio: st.prio, rolled: st.rolled, preset: st.preset};
     lockSave(p);
     showTab('gd');
   }
