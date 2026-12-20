@@ -378,6 +378,30 @@ def _hand_roles():
 HAND = _hand_roles()
 # hit back when a nearby ALLY is attacked (card text, Jarvis Protocol, read 8 Dec 2026): Wicked's Judgement, Pick on Someone Your Own Size
 ALLY_RETAL = {'ghost-rider', 'gwenom'}
+# share of a card's damage that comes from Range 3+ attacks (every attack on Jarvis, free and spender; the duel's free/spender split,
+# each split across its attacks by dice). Settles cards that qualify for both Backline and Frontline (change 68, 20 Dec 2026, Matthew)
+def _atk_list():
+    import re as _re
+    out = {}
+    for l in open('field/jarvis_cards.txt', encoding='utf-8'):
+        s, rest = l.rstrip('\n').split('|', 1); at = []
+        for x in rest.split('#')[0].split(';'):
+            p = x.split('/')
+            if len(p) >= 5: at.append((int(_re.sub(r'\D', '', p[2]) or 0), int(p[3]), int(p[4] or 0)))
+        out[s] = at
+    return out
+ATKS = _atk_list()
+def far_share(r):
+    at = ATKS.get(r.get('gem_base') or r.get('base_slug') or r['slug'], [])
+    fr = [a for a in at if a[2] == 0]; sp = [a for a in at if a[2] > 0]
+    ss = (r.get('spender_share') or 0) / 100
+    if not sp: ss = 0
+    if not fr: ss = 1
+    tot = far = 0
+    for grp, w in ((fr, 1 - ss), (sp, ss)):
+        D = sum(a[1] for a in grp)
+        for a in grp: f = w * a[1] / D; tot += f; far += f * (a[0] >= 3)
+    return far / tot if tot else None
 def jobs_traits(r):
     f = r.pop('_flags')
     hk = r['slug']   # hand roles were judged at the card's own Threat, so a gem loadout (new Threat) uses the numbers
@@ -415,6 +439,20 @@ def jobs_traits(r):
           'Enabler': sup + 25 * has('Support') + 10 * weak('Support'), 'Controller': 0.8 * cp + 15 * has('Control') + 8 * weak('Control')}
     fight = max(FIGHT, key=lambda k: (sc[k], -FIGHT.index(k)))
     if obj and sc[fight] < 70: fight = None   # a pure objective piece: no fight job forced on it
+    # Backline and Frontline pull a card two ways: where it qualifies for both, its attack ranges decide (change 68). At least half its
+    # damage from Range 3+ keeps Backline and takes the next best fight job; otherwise it keeps Frontline and loses Backline.
+    if 'Backline' in objs and fight == 'Frontline':
+        fs = far_share(r)
+        if fs is not None and fs >= 0.5:
+            fight = max([k for k in FIGHT if k != 'Frontline'], key=lambda k: (sc[k], -FIGHT.index(k)))
+            why.append(f"Range: {round(100 * fs)}% of its damage from Range 3+, so Backline rather than Frontline.")
+        else:
+            rest.pop('Backline', None)
+            objs = (['Thief'] if 'Thief' in cand else []) + ([max(rest, key=rest.get)] if rest else [])
+            objs = [o for o in ('Runner', 'Holder', 'Backline', 'Thief') if o in objs]
+            obj = objs[0] if objs else None
+            why.append(f"Range: only {round(100 * (fs or 0))}% of its damage from Range 3+, so Frontline rather than Backline.")
+    if obj and fight and sc[fight] < 70: fight = None
     r['job'] = ', '.join(objs + ([fight] if fight else []))
     t = []
     if bp >= 75 or has('Tank', 'Durable'): t.append('Tough')
@@ -431,7 +469,7 @@ def jobs_traits(r):
     ow = {'Thief': lambda: 'steals tokens or makes interacting cheap', 'Runner': lambda: f"Extract {ordn(r['obj_extract_pct'])} percentile" + ('' if ok('Extract Runner') else ' (from the data; no community runner role)'),
           'Holder': lambda: f"Secure {ordn(r['obj_secure_pct'])} percentile" if r['obj_secure_pct'] is not None else 'Secure Specialist', 'Backline': lambda: f"Range 4+ attacks, damage {ordn(dpj)} percentile"}
     r['job_why'] = ''.join(f"{o}: " + ow[o]() + '. ' for o in objs) \
-        + (f"{fight}: " if fight else 'No fight job: ') + f"front {round(sc['Frontline'])}, strike {round(sc['Striker'])}, enable {round(sc['Enabler'])}, control {round(sc['Controller'])} (percentile score, +25 when its community roles say so; control counts at 0.8, +15 for a Control role; 70 needed beside an objective job)."
+        + (f"{fight}: " if fight else 'No fight job: ') + f"front {round(sc['Frontline'])}, strike {round(sc['Striker'])}, enable {round(sc['Enabler'])}, control {round(sc['Controller'])} (percentile score, +25 when its community roles say so; control counts at 0.8, +15 for a Control role; 70 needed beside an objective job)." + ''.join(' ' + w for w in why)
 for x in rows: jobs_traits(x)
 
 gem_rows = [x for x in rows if x.get('is_gem')]; rows = [x for x in rows if not x.get('is_gem')]
