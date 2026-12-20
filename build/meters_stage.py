@@ -38,7 +38,7 @@ function apMeter(a, d, dPre, grp){
        + `<span class="m" title="${df}" aria-label="${df}"><b>Defence</b>${bar(solid, d)}<span class="pc">${Math.round(d)}</span></span></span>`;
 }
 function apLegend(){
-  return `<p class="note">Attack and Defence bars: how a character compares with others of the same Threat (a full bar is the best at its Threat; the tick marks the middle). Attack is damage an activation; Defence is how many attacks it takes to knock out; for self-healers the paler end of the bar is the part that depends on healing, which a focused round can deny. Colours run red (bottom fifth) through amber to green (top fifth). Hover or tap a bar for its number.</p>`;
+  return `<p class="note">Attack and Defence bars: how a character compares with others of the same Threat (a full bar is the best at its Threat; the tick marks the middle). Threats 2, 6, 7 and 8 have too few characters for that, so they are judged against a value-for-Threat curve fitted across the whole field (still soft at 7 and 8). Attack is damage an activation; Defence is how many attacks it takes to knock out; for self-healers the paler end of the bar is the part that depends on healing, which a focused round can deny. Colours run red (bottom fifth) through amber to green (top fifth). Hover or tap a bar for its number.</p>`;
 }
 '''
 
@@ -193,7 +193,7 @@ assert rr.count('${rrGemSelects(i, s)}</td>') == 1
 rr = rr.replace('${rrGemSelects(i, s)}</td>', '${rrAp(c.name)}${rrGemSelects(i, s)}</td>')
 # a one-line key under the roster table
 t = rr.index('</table>', rr.index('<th>Character</th><th>Threat</th>'))
-rr = rr[:t + len('</table>')] + '<p class="hint" style="margin:6px 0 0">Attack and Defence bars: each character against others of the same Threat (full bar = best at its Threat, the tick marks the middle; red bottom fifth to green top fifth). Hover or tap a bar for its number.</p>' + rr[t + len('</table>'):]
+rr = rr[:t + len('</table>')] + '<p class="hint" style="margin:6px 0 0">Attack and Defence bars: each character against others of the same Threat (Threats 2 and 6–8: against a value-for-Threat curve; full bar = best at its Threat, the tick marks the middle; red bottom fifth to green top fifth). Hover or tap a bar for its number.</p>' + rr[t + len('</table>'):]
 k = gd.index('const RR_SRC = '); e = gd.index('\n', k)
 gd = gd[:k] + 'const RR_SRC = ' + _json.dumps(rr).replace('<', '\\u003c') + ';' + gd[e:]
 open('/home/claude/combine/index.html', 'w', encoding='utf-8').write(gd)

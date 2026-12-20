@@ -358,7 +358,7 @@ def auto_roles(r):
     r['roles_auto'] = ', '.join(out.values()) or '—'
     r['role_change_auto'] = 'Change' if notes and rated else ('Check' if not rated else 'Fits')
     lead = ('Change: ' + '; '.join(notes) + '.') if notes and rated else ('Not rated in Game Day' + (': ' + '; '.join(notes) if notes else '') + '.') if not rated else 'Fits.'
-    r['verdict_auto'] = lead + f" Toughness {ordn(tp)}" + (f" (burst {ordn(bp)})" if r['heals'] else '') + f" and damage {ordn(dp)} percentile of Threat {r['threat']}, with rules and Power."
+    r['verdict_auto'] = lead + f" Toughness {ordn(tp)}" + (f" (burst {ordn(bp)})" if r['heals'] else '') + f" and damage {ordn(dp)} percentile " + (f"for a Threat {r['threat']} (value curve)" if r.get('rank_method') == 'curve' else f"of Threat {r['threat']}") + ", with rules and Power."
 for x in rows: auto_roles(x)
 
 # ---------- Jobs and traits (8 Dec 2026) ----------

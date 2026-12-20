@@ -7,7 +7,7 @@
 [
 "Adam Warlock",
 "Tank, Damage Dealer, Support",
-"Tank (weak), Damage Dealer (weak), Support"
+"Damage Dealer (weak), Support"
 ],
 [
 "Agent Venom",
@@ -185,11 +185,6 @@
 "Damage Dealer (weak), Durable"
 ],
 [
-"Dormammu",
-"Brawler, Control",
-"Brawler, Control, Tank"
-],
-[
 "Dracula",
 "Brawler",
 "Brawler, Damage Dealer, Retaliator"
@@ -258,6 +253,11 @@
 "Ghost-Spider",
 "Backpoint Sitter, Control, Support",
 "Backpoint Sitter (weak), Control, Support, Extract Runner"
+],
+[
+"Gladiator",
+"Brawler",
+"Brawler (weak)"
 ],
 [
 "Gorgon",
@@ -348,11 +348,6 @@
 "Killmonger, Usurper",
 "Brawler",
 "Brawler, Damage Dealer, Extract Runner, Retaliator"
-],
-[
-"King Black Bolt",
-"Brawler, Support (weak)",
-"Brawler, Support (weak), Damage Dealer"
 ],
 [
 "Kingpin",
@@ -520,6 +515,11 @@
 "Extract Runner, Secure Specialist (weak), Pay to Flip Specialist"
 ],
 [
+"Onslaught",
+"Brawler, Damage Dealer, Control",
+"Brawler, Damage Dealer (weak), Control"
+],
+[
 "Phoenix",
 "Damage Dealer, Support, Control",
 "Damage Dealer, Support, Control, Sustainer"
@@ -577,7 +577,7 @@
 [
 "Rocket Raccoon",
 "Backpoint Sitter, Damage Dealer",
-"Backpoint Sitter (weak), Damage Dealer, Control, Zone Denier"
+"Backpoint Sitter (weak), Damage Dealer, Zone Denier"
 ],
 [
 "Ronan the Accuser",
