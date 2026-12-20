@@ -233,8 +233,8 @@ gd = R(gd, "function ocRole(name){\n  const v = ROLE_MAP.get(OC_NORM(name)); ret
 gd = R(gd, '<p class="note ocrole"><b>${esc(ro.text)}</b>', '<p class="note ocrole"><b>${jtHtml(ro)}</b>')
 gd = R(gd, "${ro ? esc(ro.text + src(ro)) : 'no role yet'}", "${ro ? jtHtml(ro) + esc(src(ro)) : 'no role yet'}")
 gd = R(gd, "<span class=\"note\">${ro ? esc(ro.text) : 'no role yet'}</span><br>${depJobText(", "<span class=\"note\">${ro ? jtHtml(ro) : 'no role yet'}</span><br>${depJobText(")
-gd = R(gd, "with characters at the same Threat: Tough and Fragile on toughness before healing, Hits hard on damage, Controls on pushes, throws and conditions; Heals, Supports, Guards, Retaliates and Zones come from the card.</p>",
-          "with characters at the same Threat: Tough and Fragile on toughness before healing, Hits hard on damage, Controls on pushes, throws and conditions; Heals, Supports, Guards, Retaliates and Zones come from the card.</p>${jtLegend(false)}")
+gd = R(gd, "with characters at the same Threat (for Threats 2 and 6–8, which have few characters, against a value-for-Threat curve fitted across the whole field): Tough and Fragile on toughness before healing, Hits hard on damage, Controls on pushes, throws and conditions; Heals, Supports, Guards, Retaliates and Zones come from the card.</p>",
+          "with characters at the same Threat (for Threats 2 and 6–8, which have few characters, against a value-for-Threat curve fitted across the whole field): Tough and Fragile on toughness before healing, Hits hard on damage, Controls on pushes, throws and conditions; Heals, Supports, Guards, Retaliates and Zones come from the card.</p>${jtLegend(false)}")
 gd = R(gd, "<details class=\"ocbox\" open><summary>Their characters, card by card</summary><div class=\"ocgrid\">",
           "<details class=\"ocbox\" open><summary>Their characters, card by card</summary>${jtLegend(false)}<div class=\"ocgrid\">")
 gd = R(gd, "Roles are SG Protocol’s battlefield roles (May 2025, community opinion); “adjusted” marks ones we changed after checking current cards (Dec 2026); “our read” fills characters it didn’t rate.</p>",
