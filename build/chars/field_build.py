@@ -118,11 +118,23 @@ def peers_for(t, gem=False):
     p = by_t.get(t, [])
     if len(p) < 5: p = [y for y in base_rows if abs(y['threat'] - t) <= 1]
     return p
+# Thin Threat bands (fewer than 20 cards: now Threats 2, 6, 7, 8 and gem loadouts above 8) are ranked against a
+# value-for-Threat curve instead of their few peers (20 Dec 2026, change 66 in character-model.md; method in curve.py).
+from curve import Curve
+CURVE = Curve(base_rows, lambda r, m: r['stamina_healthy'] + r['stamina_injured'] if m == 'stamina' else r.get(m))
+ON_CURVE = lambda x: CURVE.thin(x['threat']) and not x.get('is_gem')   # gem loadouts keep their pools (Threat 9 is past every card)
+def rank(x, m, peers, v=None, pool=None):
+    if ON_CURVE(x): return CURVE.pct(m, x, v)
+    v = x[m] if v is None else v
+    if v is None: return None
+    vals = [y[m] for y in peers if y[m] is not None] if pool is None else pool
+    return pct(vals, v)
 for x in rows:
+    x['rank_method'] = 'curve' if ON_CURVE(x) else 'threat'
     peers = peers_for(x['threat'], x.get('is_gem'))
     x['peers'] = len(peers)
     for m in ('conds_real', 'tough_stats', 'tough_rules', 'tough_real', 'tough_burst', 'tough_allin', 'damage_free', 'damage_real', 'weakest_real'):
-        x[m + '_pct'] = pct([y[m] for y in peers], x[m])
+        x[m + '_pct'] = rank(x, m, peers)
 
 # ---------- objective play (7 Dec 2026): field/objdata.txt, read from every card ----------
 OBJ = {}
@@ -165,7 +177,7 @@ for x in rows:
     x['mobility_pct'] = pct(mob_all, x['mobility']); x['carry_pct'] = pct(car_all, x['mobility_carry'])
     same = [y['stamina_healthy'] + y['stamina_injured'] for y in rows if not y['is_form'] and not y.get('is_gem') and y['threat'] == x['threat']] \
         or [y['stamina_healthy'] + y['stamina_injured'] for y in peers_for(x['threat'], x.get('is_gem'))]
-    x['stamina_pct'] = pct(same, x['stamina_healthy'] + x['stamina_injured'])
+    x['stamina_pct'] = rank(x, 'stamina', None, x['stamina_healthy'] + x['stamina_injured'], same)
 # Objective scores (7 Dec 2026, after the Longshanks check): how well it scores, judged against same-Threat characters.
 # Extract: mobility while carrying (standardised) + 1 for stealing tokens or making enemies drop them, + 0.7 for free or
 #   rerolled interacts or interacting from range, + 0.3 for passing tokens, - 0.5 if it drops tokens when hurt.
@@ -195,8 +207,7 @@ for x in rows:
 for x in rows:
     peers = peers_for(x['threat'], x.get('is_gem'))
     for m in ('obj_extract', 'obj_secure'):
-        vals = [y[m] for y in peers if y[m] is not None]
-        x[m + '_pct'] = pct(vals, x[m]) if x[m] is not None else None
+        x[m + '_pct'] = rank(x, m, peers)
 # Control and Support scores (7 Dec 2026), from Jarvis Protocol's card tags (field/jarvistags.txt), percentiles within Threat.
 # Control: push 1, throw an enemy 1 (+0.5 if it can throw Size 4+), place an enemy 1, pull (magnet) 0.5, move an enemy
 #   (forcedMove) 1, collide 0.3; skip an activation 1, drain Power 0.7, cut Power gain 0.5, force rerolls or blunt
@@ -237,7 +248,7 @@ for x in rows:
     x['guard'] = 'Bodyguard' if 'bodyguardMinder' in t else 'Taunt' if 'bodyguardTaunt' in t else ''
 for x in rows:
     peers = peers_for(x['threat'], x.get('is_gem'))
-    x['control_pct'] = pct([y['control'] for y in peers], x['control']); x['support_pct'] = pct([y['support'] for y in peers], x['support'])
+    x['control_pct'] = rank(x, 'control', peers); x['support_pct'] = rank(x, 'support', peers)
 # a character with two forms is judged for damage on its better form
 FORM_D = {}
 for y in rows:
