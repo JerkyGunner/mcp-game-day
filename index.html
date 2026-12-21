@@ -3102,8 +3102,16 @@ function deployPlan(d, opt){
   // 0.5, Support 0.25, Scenario 0). Only used once their models start going down; jobs still come first (it only picks
   // between lanes for characters who fit a job equally), so every point and token the plan would cover is still covered.
   const FV = {fight: 1, both: .5, support: .25, scenario: 0};
-  const myF = d.squad.reduce((t, k) => t + FV[depFocus(A.chars[k].n)], 0) / d.squad.length;
-  const thF = foes.length ? foes.reduce((t, f) => t + FV[depFocus(f.r[0])], 0) / foes.length : 0;
+  // Change 75 (Matthew: the Leadership decides a lot about a squad's strengths): each side's Leadership counts half, from its
+  // usual game-plan type (1 pure scenario = 0, 2 = 1/3, 3 = 2/3, 4 pure attrition = 1; a range like 3-4 is averaged). Theirs:
+  // the declared leader, else the average of the possible ones you ticked. With no type known, characters only.
+  const ltF = n => { const t = leaderType(n), x = t ? (t.t.match(/[1-4]/g) || []).map(Number) : []; return x.length ? (x.reduce((a, b) => a + b, 0) / x.length - 1) / 3 : null; };
+  const myCF = d.squad.reduce((t, k) => t + FV[depFocus(A.chars[k].n)], 0) / d.squad.length;
+  const thCF = foes.length ? foes.reduce((t, f) => t + FV[depFocus(f.r[0])], 0) / foes.length : 0;
+  const myLT = d.leader ? ltF(myLeaderNote(d.leader)) : null;
+  const thLs = (st.oppLead ? [st.oppLead] : st.oppLeaders || []).map(l => ltF(oppLeadNote(l))).filter(v => v != null);
+  const thLT = thLs.length ? thLs.reduce((a, b) => a + b, 0) / thLs.length : null;
+  const myF = myLT == null ? myCF : (myCF + myLT) / 2, thF = thLT == null ? thCF : (thCF + thLT) / 2;
   const lean = foes.length ? Math.max(0, Math.min(1, .5 + (myF - thF))) : 0;
   const LW = anyPlaced && !(opt && opt.noLean) ? 2 + 6 * lean : 0;
   const focus = k => depFocus(A.chars[k].n);
@@ -3391,7 +3399,7 @@ function deployPlan(d, opt){
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
-  const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, anyPlaced};
+  const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced};
   // Change 74: the lean toward matchups never costs an objective. If the plan without it covers more points and tokens
   // (weighted as the jobs are), that one is used, with the lean's numbers kept for the note.
   if(LW){ const cov = Q => { const seen = new Set(); let w = 0;
@@ -3488,7 +3496,9 @@ function liveHtml(d, P){
     const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
     next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack is ${danger.w.edge} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
   else if(thLeft) next = `<b>Their turn:</b> tap the lane their model goes down in.${nextI != null ? ` Then yours is ${esc(A.chars[P.plan[nextI].k].n)} (as things stand).` : ''}`;
-  const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
+  const pc = v => Math.round(v * 100);
+  const lt = (v, who) => v == null ? `${who} Leadership has no game-plan type yet, so characters only` : `${who} Leadership ${pc(v)}`;
+  const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)} (characters ${pc(P.myCF)}, ${lt(P.myLT, 'your')}), theirs ${pc(P.thF)} (characters ${pc(P.thCF)}, ${lt(P.thLT, st.oppLead ? 'their' : 'their possible')}). Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
   const foeRows = rows.map(r => `<div class="lrow"><span class="nm">${esc(r[0])}${L.foe[r[0]] == null ? (() => { const f = foes.find(f => f.r[0] === r[0]); return f ? ` <span class="note">(guess: ${LANES[f.lane]})</span>` : ''; })() : ''}</span>${segs('liveFoe', r[0], L.foe[r[0]] ?? null, null)}</div>`).join('');
   const myRows = P.plan.map(p => `<div class="lrow"><span class="nm">${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}</div>`).join('');
   return `<div class="live"><b>Live deployment</b> <span class="note">Tap the lane each model goes down in, theirs and yours (tap again to undo). The plan updates with every tap; yours keep the job they were put down for. A dashed lane is the plan’s suggestion.</span>
