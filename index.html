@@ -172,6 +172,14 @@ footer{font-size:12.5px;color:var(--muted)}
 .dkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}.dkey span{display:inline-flex;align-items:center;gap:5px}
 .dk{width:14px;height:14px}
 .dplan{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}
+/* change 76: long notes fold to their first sentence */
+details.lfold{margin:6px 0}
+details.lfold>summary{cursor:pointer;font-size:13.5px;color:var(--muted,#666);list-style:none}
+details.lfold>summary::-webkit-details-marker{display:none}
+details.lfold>summary .fmore,details.lfold>summary .fless{font-weight:600;color:var(--accent);white-space:nowrap}
+details.lfold>summary .fless,details.lfold[open]>summary .fsum,details.lfold[open]>summary .fmore{display:none}
+details.lfold[open]>summary .fless{display:inline}
+details.lfold>p.note{margin-top:4px}
 /* change 74: live deployment */
 .live{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0;background:var(--bg)}
 .live .lnext{margin:6px 0;font-size:14px}
@@ -3757,8 +3765,22 @@ function render(){
     <button type="button" class="linkbtn" data-act="newgame">Start a new game</button>`;
   document.getElementById('fignote').textContent = 'Mission building in table order. ' + (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
   document.getElementById('foot').textContent = `Source: ${A.source} Card text is not reproduced; check the card when in doubt.`;
+  foldLong();
   stepToggles();
   save();
+}
+/* Change 76 (21 Dec 2026; Matthew: blurbs minimised by default): any note paragraph over about 280 characters folds to its
+   first sentence; tap it for the rest. Open or closed is remembered while you change the setup (same as dnote). */
+function foldLong(){
+  document.querySelectorAll('#gdView .step p.note').forEach(p => {
+    if(p.closest('details.dnote') || p.textContent.length < 280) return;
+    const t = p.textContent.trim(), m = /^(.{20,170}?[.:;])\s/.exec(t), first = m ? m[1] : t.slice(0, 120).replace(/\s+\S*$/, '') + '…';
+    const sec = p.closest('.step'), key = 'fold:' + (sec ? sec.id : '') + ':' + t.slice(0, 40);
+    const d = document.createElement('details'); d.className = 'dnote lfold'; d.dataset.dn = key; if(DN_OPEN.has(key)) d.open = true;
+    const su = document.createElement('summary'); su.innerHTML = `<span class="fsum"></span> <span class="fmore">More</span><span class="fless">Less</span>`;
+    su.querySelector('.fsum').textContent = first;
+    p.replaceWith(d); d.append(su, p);
+  });
 }
 
 /* ---------- Minimising steps: which ones are closed is remembered in this browser ---------- */
