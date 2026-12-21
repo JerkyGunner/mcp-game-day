@@ -172,6 +172,17 @@ footer{font-size:12.5px;color:var(--muted)}
 .dkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}.dkey span{display:inline-flex;align-items:center;gap:5px}
 .dk{width:14px;height:14px}
 .dplan{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;font-size:14px}
+/* change 74: live deployment */
+.live{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0;background:var(--bg)}
+.live .lnext{margin:6px 0;font-size:14px}
+.live .lcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:4px 18px;margin-top:4px}
+.live .lrow{display:flex;align-items:center;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
+.live .lrow .nm{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.live .lseg{display:flex;gap:4px;flex:none}
+.live .lseg .chip{min-width:40px;min-height:36px;padding:4px 0;text-align:center}
+.live .lseg .chip.sug{border-style:dashed;border-color:var(--accent)}
+.dFoe{fill:#b3261e;stroke:var(--surface,#fff);stroke-width:.25}
+.dMark.placed{stroke:var(--ink,#000);stroke-width:.45}
 .dplan li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
 .dfoc{font-size:11px;padding:0 7px;vertical-align:1px}.dfoc.scenario{background:var(--info-soft);color:var(--ink);border-color:transparent}.dfoc.fight{background:var(--bad-soft);color:var(--bad,#b3261e);border-color:transparent}
 .step h2 .stog{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font:600 13px var(--body);padding:0 10px;cursor:pointer}
@@ -2960,12 +2971,23 @@ function depFocus(name){
 /* Where their characters are likely to start, by lane, from their jobs: runners and thieves toward the Extract tokens nearest
    their edge, holders toward the Secure points on their side, enablers in the centre, strikers and frontline where most
    objectives are fought over. A guess: deployment alternates, so check it against where they actually put them. */
-function depTheirs(objs){
+/* Live deployment (change 74, 21 Dec 2026; Matthew asked): during deployment, tap the lane each model actually goes down in,
+   theirs and yours. Their placed models replace the guess below; yours keep the job they were placed for (or, put down in
+   another lane, the best job in that lane). Kept per squad, mission and priority, so a new squad or mission starts clean. */
+function liveKey(d){ return [st.aff, d.ids.join('+'), st.prio ? 1 : 0, [...d.squad].sort().join(' ')].join('#'); }
+function liveSt(d){ const k = liveKey(d), L = st.live; return L && L.key === k ? L : {key: k, foe: {}, mine: {}}; }
+const depJobLane = j => j.targets && j.targets.length ? j.targets[0].lane : j.lane;
+function depSig(j, objs){ const ix = o => objs.indexOf(o);
+  return {kind: j.kind, lane: depJobLane(j), t: (j.targets || []).map(ix), g: j.grab ? ix(j.grab) : -1, foe: j.foe || null, of: j.of || null}; }
+function depTheirs(objs, live){
   const rows = ocRows(); if(!rows.length) return [];
+  const LF = live && live.foe || {};
   const ext = objs.filter(o => o.type === 'E').sort((a, b) => b.D - a.D), sec = objs.filter(o => o.type === 'S').sort((a, b) => b.D - a.D);
   const busy = [0, 1, 2].map(l => objs.filter(o => o.lane === l && o.zone !== 'near').length);
   const load = [0, 0, 0]; let ri = 0, hi = 0;
+  rows.forEach(r => { if(LF[r[0]] != null) load[LF[r[0]]]++; });
   return rows.map(r => { const ro = ocRole(r[0]), has = (...x) => !!(ro && ro.has(...x));
+    if(LF[r[0]] != null) return {r, lane: LF[r[0]], pri: ocScore(r).s, placed: true};
     let lane;
     if(has('Runner', 'Thief') && ext.length) lane = ext[ri++ % ext.length].lane;
     else if(has('Holder', 'Backline') && sec.length) lane = sec[hi++ % sec.length].lane;
@@ -3058,7 +3080,7 @@ function depPairs(objs){
   }));
   return out.sort((a, b) => a.dist - b.dist);
 }
-function deployPlan(d){
+function deployPlan(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
   const view = ([x, y]) => prio ? {X: x, D: 36 - y} : {X: 36 - x, D: y};
@@ -3066,11 +3088,24 @@ function deployPlan(d){
   d.ids.forEach(k => depTokens(k).forEach(p => objs.push({k, type: CRISES[k].type, ...view(p)})));
   objs.forEach((o, i) => { if(objs.slice(0, i).some(q => Math.abs(q.X - o.X) < .8 && Math.abs(q.D - o.D) < .8)) o.X += 1.4; });
   objs.forEach(o => { o.lane = o.X <= 12 ? 0 : o.X >= 24 ? 2 : 1; o.zone = o.D <= 14 ? 'near' : o.D >= 22 ? 'far' : 'mid'; });
-  const foes = depTheirs(objs), MU = new Map();
+  const live = liveSt(d), foes = depTheirs(objs, live), MU = new Map();
   const mu = (k, f) => { const key = k + '|' + f.r[0]; if(!MU.has(key)){ const n = A.chars[k].n; MU.set(key, muPair(n, OC.get(OC_NORM(n)), f.r)); } return MU.get(key); };
+  // Change 74: once any of their models is down, the placed ones count in full and the rest (still a guess) at 0.6, and a
+  // placed one whose best attack beats this character's matching defence by 4+ dice counts against that lane.
+  const anyPlaced = foes.some(f => f.placed);
   // How well a character matches the opponents expected in a lane, about -1 to +1.
   const laneMatch = (k, lane) => { const fl = foes.filter(f => f.lane === lane); if(!fl.length) return 0;
-    return Math.max(-1, Math.min(1, Math.max(...fl.map(f => mu(k, f).s)) / 4)); };
+    const good = Math.max(...fl.map(f => mu(k, f).s * (!anyPlaced || f.placed ? 1 : .6)));
+    const bad = anyPlaced && fl.some(f => f.placed && mu(k, f).worst && mu(k, f).worst.edge >= 4) ? .5 : 0;
+    return Math.max(-1, Math.min(1, good / 4 - bad)); };
+  // Change 74: how much the plan leans toward matchups, from how fight-focused your squad is next to theirs (Fight 1, Both
+  // 0.5, Support 0.25, Scenario 0). Only used once their models start going down; jobs still come first (it only picks
+  // between lanes for characters who fit a job equally), so every point and token the plan would cover is still covered.
+  const FV = {fight: 1, both: .5, support: .25, scenario: 0};
+  const myF = d.squad.reduce((t, k) => t + FV[depFocus(A.chars[k].n)], 0) / d.squad.length;
+  const thF = foes.length ? foes.reduce((t, f) => t + FV[depFocus(f.r[0])], 0) / foes.length : 0;
+  const lean = foes.length ? Math.max(0, Math.min(1, .5 + (myF - thF))) : 0;
+  const LW = anyPlaced && !(opt && opt.noLean) ? 2 + 6 * lean : 0;
   const focus = k => depFocus(A.chars[k].n);
 
   const jobs = [];
@@ -3141,12 +3176,36 @@ function deployPlan(d){
     }
     plan.push({k, job: j, fit: (j.kind === 'guard' || j.kind === 'backline') ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
   let left = [...d.squad];
+  // Change 74: your characters already on the table keep the job they were put down for. One put down in another lane than
+  // planned takes the best job in that lane (a point or token there, a fight against one of theirs there, else support there).
+  const pinned = new Set(), LM = live.mine || {};
+  const sameT = (j, sg) => j.targets.length === sg.t.length && j.targets.every((o, i) => objs.indexOf(o) === sg.t[i]);
+  const fightJob = (k, lane) => { const fl = foes.filter(f => f.lane === lane); if(!fl.length) return null;
+    const f = fl.map(f => ({f, m: mu(k, f)})).sort((a, b) => b.m.s - a.m.s)[0];
+    return {kind: 'fight', lane, w: 3, targets: [], foe: f.f.r[0], edge: f.m.s, why: f.m.why[0] || '', point: ''}; };
+  const laneJob = (k, lane) => {
+    const c = open.filter(j => depJobLane(j) === lane && j.targets.length && !(j.kind === 'pressure' && isBack(k)) && score(k, j.kind) > -5)
+      .map(j => ({j, v: score(k, j.kind) * 10 + j.w})).sort((a, b) => b.v - a.v)[0];
+    const fj = focus(k) === 'fight' && !isBack(k) ? fightJob(k, lane) : null;
+    if(fj && (!c || score(k, c.j.kind) < 2 * 2)) return fj;
+    if(c && score(k, c.j.kind) >= 2) return c.j;
+    return fj || {kind: 'support', lane, w: 1, targets: [], laneOnly: true}; };
+  Object.keys(LM).filter(k => left.includes(k)).forEach(k => { const sg = LM[k].sig; if(!sg || sg.kind === 'guard') return;
+    let j = open.find(o => o.kind === sg.kind && sameT(o, sg));
+    if(!j && sg.kind === 'fight'){ const f = foes.find(f => f.r[0] === sg.foe); j = f ? {...fightJob(k, f.lane), lane: sg.lane, foe: f.r[0], edge: mu(k, f).s, why: mu(k, f).why[0] || ''} : fightJob(k, sg.lane);
+      const pj = j && sg.t.length ? open.find(o => o.targets.length && objs.indexOf(o.targets[0]) === sg.t[0]) : null;
+      if(pj){ open.splice(open.indexOf(pj), 1); j = {...j, targets: pj.targets.slice(0, 1), point: pj.kind}; } }
+    if(!j && (sg.kind === 'support' || sg.kind === 'backline')) j = {kind: sg.kind, lane: sg.lane, w: 1, targets: [], laneOnly: sg.kind === 'support' && sg.lane !== 1};
+    if(!j) j = laneJob(k, sg.lane);
+    take(k, j); pinned.add(k); left.splice(left.indexOf(k), 1); });
+  Object.keys(LM).filter(k => left.includes(k) && !LM[k].sig && !isGuard(k)).forEach(k => {
+    take(k, laneJob(k, LM[k].lane)); pinned.add(k); left.splice(left.indexOf(k), 1); });
   // 1. (Change 71: no leader step any more; a Leadership works at any range, rulebook p. 7.)
   const lead = left.includes(d.leader) ? d.leader : null;
   // Change 71: the leader has no special step; they take the job their roles fit, like everyone else.
   // 2. Guards (Bodyguard or Taunt) stay with someone, the leader first: dedicated guards before damage pieces, one guard (two in a squad of six).
   const busyRole = k => { const ro = ocRole(A.chars[k].n); return ro && ro.jobs && ro.jobs.some(j => ['Striker', 'Runner', 'Thief', 'Holder', 'Backline'].includes(j)) ? 1 : 0; };
-  const guards = left.filter(isGuard).sort((a, b) => busyRole(a) - busyRole(b)).slice(0, d.squad.length >= 6 ? 2 : 1);
+  const guards = left.filter(isGuard).sort((a, b) => (LM[b] ? 1 : 0) - (LM[a] ? 1 : 0) || busyRole(a) - busyRole(b)).slice(0, d.squad.length >= 6 ? 2 : 1);
   left = left.filter(k => !guards.includes(k));
   // 3. Specialists do their speciality: Secure Specialists and Backpoint Sitters take points (pressuring theirs included),
   //    Extract Runners and Stealers take tokens. A specialist only heads for a far point if the others can still cover
@@ -3160,7 +3219,7 @@ function deployPlan(d){
       if(!((isSec(k) && secJob(j)) || (isRun(k) && j.kind === 'run'))) return;
       if(j.kind === 'pressure' && isBack(k)) return;
       if(j.kind === 'pressure'){ const others = left.length - 1, need = open.filter(o => o !== j && (o.kind === 'hold' || o.kind === 'contest')).length; if(need > others) return; }
-      const v = score(k, j.kind) * 10 + j.w + (focus(k) === 'both' ? 4 * laneMatch(k, j.lane) : 0); if(!best || v > best.v) best = {v, k, j};
+      const v = score(k, j.kind) * 10 + j.w + (focus(k) === 'both' ? 4 * laneMatch(k, j.lane) : 0) + LW * laneMatch(k, j.lane); if(!best || v > best.v) best = {v, k, j};
     }));
     if(!best) break;
     take(best.k, best.j); left.splice(left.indexOf(best.k), 1);
@@ -3185,7 +3244,7 @@ function deployPlan(d){
     }
     let best = null;
     pool.forEach(k => { const f = fighters.includes(k);
-      const v = score(k, j.kind) * 10 + (f && j.kind === 'contest' ? 6 * laneMatch(k, j.lane) : 0); if(!best || v > best.v) best = {v, k}; });
+      const v = score(k, j.kind) * 10 + (f && j.kind === 'contest' ? 6 * laneMatch(k, j.lane) : 0) + LW * laneMatch(k, j.lane); if(!best || v > best.v) best = {v, k}; });
     if(!best) return;
     take(best.k, j); left.splice(left.indexOf(best.k), 1); fighters = fighters.filter(k => k !== best.k);
   });
@@ -3226,7 +3285,7 @@ function deployPlan(d){
     if(restored.length){ top.push(...restored.splice(0).filter(r => open.includes(r) && !top.includes(r))); top.sort((a, b) => b.w - a.w); }
     const j = top.shift(), rest = top;
     let best = null;
-    left.forEach(k => { const v = score(k, j.kind) * 10 - .5 * Math.max(0, ...rest.map(r => score(k, r.kind) * 10)); if(!best || v > best.v) best = {v, k}; });
+    left.forEach(k => { const v = score(k, j.kind) * 10 - .5 * Math.max(0, ...rest.map(r => score(k, r.kind) * 10)) + (j.targets.length ? LW * laneMatch(k, j.lane) : 0); if(!best || v > best.v) best = {v, k}; });
     const fit = score(best.k, j.kind);
     take(best.k, j.kind === 'pressure' && isBack(best.k) ? backJob(j.lane) : j.kind === 'pressure' && !fit ? {kind: 'support', lane: 1, w: 1, targets: []} : j);
     if(j.kind === 'pressure' && isBack(best.k) && j.targets.length) open.push(j);
@@ -3244,7 +3303,7 @@ function deployPlan(d){
     return !j.grab || canGrab(k, j); };
   const filler = j => j.kind === 'backline' || (j.kind === 'support' && !j.targets.length) || (j.kind === 'pressure' && j.flex);
   for(let pass = 0, again = true; again && pass < 30; pass++){ again = false;
-    const sw = plan.filter(p => !['guard', 'fight'].includes(p.job.kind));
+    const sw = plan.filter(p => !['guard', 'fight'].includes(p.job.kind) && !pinned.has(p.k));
     const left = open.filter(o => ['run', 'hold', 'contest'].includes(o.kind) && o.targets.length);
     sw.filter(a => filler(a.job)).forEach(a => { if(again) return; sw.forEach(b => { if(again || b === a || filler(b.job)) return; left.forEach(o => { if(again) return;
       const now = jobFit(a.k, a.job) + jobFit(b.k, b.job), alt = jobFit(a.k, b.job) + jobFit(b.k, o);
@@ -3273,9 +3332,9 @@ function deployPlan(d){
     const gap = (e, list) => Math.min(99, ...list.filter(q => q !== e).map(q => Math.abs(jx(q.job) - jx(e.job))));
     for(let pass = 0; pass < 6; pass++){
       let best = null;
-      plan.filter(e => isEn(e.k) && !['guard', 'fight'].includes(e.job.kind)).forEach(e => {
+      plan.filter(e => isEn(e.k) && !['guard', 'fight'].includes(e.job.kind) && !pinned.has(e.k)).forEach(e => {
         const g0 = gap(e, plan); if(g0 <= 4) return;
-        plan.filter(b => b !== e && !['guard', 'fight'].includes(b.job.kind)).forEach(b => {
+        plan.filter(b => b !== e && !['guard', 'fight'].includes(b.job.kind) && !pinned.has(b.k)).forEach(b => {
           if(jobFit(e.k, b.job) < jobFit(e.k, e.job) || jobFit(b.k, e.job) < jobFit(b.k, b.job)) return;
           if(!canDo(e.k, b.job) || !canDo(b.k, e.job)) return;
           const t = e.job; e.job = b.job; b.job = t; const g1 = gap(e, plan); b.job = e.job; e.job = t;
@@ -3298,7 +3357,7 @@ function deployPlan(d){
     if(best) p.job = {...p.job, shoot: best.f.r[0], shootWhy: best.m.why[0] || ''}; });
   // A non-Backliner left on "stay back" after the swaps (it gave its point to a Backliner) takes an open pressure job if it is
   // built for one (a Striker), otherwise supports.
-  plan.forEach(p => { if(p.job.kind !== 'backline' || isBack(p.k)) return;
+  plan.forEach(p => { if(p.job.kind !== 'backline' || isBack(p.k) || pinned.has(p.k)) return;
     const pj = open.filter(o => o.kind === 'pressure' && o.targets.length && canDo(p.k, o)).sort((a, b) => b.w - a.w)[0];
     if(pj && jobFit(p.k, pj) >= 2){ p.job = pj; open.splice(open.indexOf(pj), 1); }
     else p.job = {kind: 'support', lane: 1, w: 1, targets: []}; });
@@ -3324,14 +3383,22 @@ function deployPlan(d){
     const pool = plan.filter(p => p.job.kind !== 'guard' && !covered.has(p.k)), gb = band(g);
     const rate = p => { const e = expo(p.k), ex = e && e.edge >= 4 ? e.edge : 0, same = band(p.k) === gb;
       return {p, e: ex ? e : null, same, v: ex + (same ? 3 : -3) + (fighter(p.k) && gb === 'close' ? 2 : 0) + (stays(p) ? 1 : 0) + (p.k === lead ? 1 : 0) + A.chars[p.k].t * .01}; };
-    const best = pool.map(rate).sort((a, b) => b.v - a.v)[0];
+    const gs = LM[g] && LM[g].sig && LM[g].sig.kind === 'guard' ? LM[g].sig : null, keep = gs && pool.find(p => p.k === gs.of);
+    const best = keep ? rate(keep) : pool.map(rate).sort((a, b) => b.v - a.v)[0];
     const cover = best && best.p;
     const why = best ? [best.e ? `most exposed: ${best.e.by}’s ${best.e.dice}-dice ${best.e.ty} attack is ${best.e.edge} dice over its ${best.e.ty} defence` : '', best.same ? (gb === 'close' ? 'both fight up close' : 'both fight at range') : ''].filter(Boolean).join('; ') : '';
     if(cover) covered.add(cover.k);
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
-  return {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length};
+  const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, anyPlaced};
+  // Change 74: the lean toward matchups never costs an objective. If the plan without it covers more points and tokens
+  // (weighted as the jobs are), that one is used, with the lean's numbers kept for the note.
+  if(LW){ const cov = Q => { const seen = new Set(); let w = 0;
+      Q.plan.forEach(p => [...(p.job.targets || []), ...(p.job.grab ? [p.job.grab] : [])].forEach(o => { if(!seen.has(o)){ seen.add(o); w += o.type === 'S' ? (o.zone === 'far' ? 3 : 8) : o.zone === 'far' ? 2 : 8; } })); return w; };
+    const base = deployPlan(d, {noLean: true});
+    if(cov(base) > cov(out)) return {...base, lean, leanHeld: true}; }
+  return out;
 }
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
@@ -3358,6 +3425,7 @@ function depJobText0(j, leaderName){
   if(j.kind === 'fight') return `Fight ${j.lane === 1 ? 'in the centre' : 'on the ' + LANES[j.lane]}: go for ${esc(j.foe)}${j.why ? ` <span class="note">(${esc(j.why)})</span>` : ''}${t ? (j.point === 'run' ? `, picking up ${tk ? 'a ' + esc(tk[0]) : 'a ' + esc(s) + ' token'} there when it’s free` : `, ${j.point === 'contest' ? 'taking the middle' : 'pressuring their'} ${esc(s)} point there on the way`) : ''}${j.edge < 0 ? ' <span class="note">(no good matchup on their side; this is the least bad)</span>' : ''}`;
   if(j.reserve) return `No objective of your own: stay in reserve ${depPos(j.atX)}, in cover behind ${esc(j.behind)}, and take over their job if they fall. Your Leadership works at any range but only while you're on the battlefield (rulebook p. 7), so stay out of fights you don't need`;
   if(j.self) return `No objective of your own: stay in reserve on your side, ready to take over a point or token if its holder falls. Your Leadership works at any range but only while you're on the battlefield (rulebook p. 7), so stay out of fights you don't need`;
+  if(j.laneOnly) return `Support on the ${LANES[j.lane]}, close to the allies there; ready to take over a point or token if its holder falls`;
   return `Support from the centre, close to the allies on objectives; ready to take over a point or token if its holder falls`;
 }
 function leadDeployHtml(d){
@@ -3401,9 +3469,32 @@ function comboHtml(d, P){
 function depExposure(d, P){
   return P.plan.map(p => { const n = A.chars[p.k].n;
     if(P.foes.length){ let w = null;
-      P.foes.forEach(f => { const m = muPair(n, OC.get(OC_NORM(n)), f.r); if(m.worst && m.worst.edge >= 4 && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
+      P.foes.filter(f => !f.placed).forEach(f => { const m = muPair(n, OC.get(OC_NORM(n)), f.r); if(m.worst && m.worst.edge >= 4 && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
       return w; }
     const ro = ocRole(n); return ro && ro.traits && ro.traits.includes('Fragile') ? {edge: 4, fragile: true} : null; });
+}
+function liveHtml(d, P){
+  const L = P.live, foes = P.foes, rows = ocRows();
+  const nMine = d.squad.filter(k => L.mine[k]).length, nTh = rows.filter(r => L.foe[r[0]] != null).length;
+  const segs = (act, id, cur, sug) => `<span class="lseg">${['L', 'C', 'R'].map((t, l) => `<button type="button" class="chip${sug === l && cur == null ? ' sug' : ''}" data-act="${act}" data-v="${esc(id)}|${l}" aria-pressed="${cur === l}" aria-label="${['Left', 'Centre', 'Right'][l]}">${t}</button>`).join('')}</span>`;
+  const lane = p => depJobLane(p.job);
+  // Whose turn: alternate from whoever has priority; once one side is out, the other places the rest.
+  const youFirst = P.prio, mineLeft = d.squad.length - nMine, thLeft = rows.length ? rows.length - nTh : 0;
+  const yourTurn = !rows.length ? mineLeft > 0 : !thLeft ? mineLeft > 0 : !mineLeft ? false : youFirst ? nMine <= nTh : nMine < nTh;
+  const O = depOrder(d, P), nextI = O.out.find(i => !L.mine[P.plan[i].k]);
+  let next = '';
+  if(!mineLeft && (!rows.length || !thLeft)) next = `<b>Everyone is down.</b> Clear the taps after the game, or start a new one in step 10.`;
+  else if(yourTurn && nextI != null){ const p = P.plan[nextI], n = A.chars[p.k].n;
+    const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
+    next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack is ${danger.w.edge} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
+  else if(thLeft) next = `<b>Their turn:</b> tap the lane their model goes down in.${nextI != null ? ` Then yours is ${esc(A.chars[P.plan[nextI].k].n)} (as things stand).` : ''}`;
+  const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
+  const foeRows = rows.map(r => `<div class="lrow"><span class="nm">${esc(r[0])}${L.foe[r[0]] == null ? (() => { const f = foes.find(f => f.r[0] === r[0]); return f ? ` <span class="note">(guess: ${LANES[f.lane]})</span>` : ''; })() : ''}</span>${segs('liveFoe', r[0], L.foe[r[0]] ?? null, null)}</div>`).join('');
+  const myRows = P.plan.map(p => `<div class="lrow"><span class="nm">${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}</div>`).join('');
+  return `<div class="live"><b>Live deployment</b> <span class="note">Tap the lane each model goes down in, theirs and yours (tap again to undo). The plan updates with every tap; yours keep the job they were put down for. A dashed lane is the plan’s suggestion.</span>
+    <p class="lnext">${next}</p>${lean ? `<p class="note">${lean}</p>` : ''}
+    <div class="lcols">${rows.length ? `<div><span class="label">Theirs</span>${foeRows}</div>` : `<div><p class="note">Add their characters in step 1 to tap theirs in as they go down.</p></div>`}<div><span class="label">Yours</span>${myRows}</div></div>
+    ${nMine || nTh ? `<button type="button" class="linkbtn" data-act="liveClear">Clear the taps</button>` : ''}</div>`;
 }
 function depOrder(d, P){
   const ex = depExposure(d, P), tier = {hold: 1, contest: 1, support: 2, backline: 2, run: 3, pressure: 4, fight: 4};
@@ -3436,7 +3527,10 @@ function deployHtml(d){
     : `<circle cx="${o.X.toFixed(2)}" cy="${Y(o.D).toFixed(2)}" r=".9" class="dtE"/>`;
   const pairs = P.plan.map((p, i) => p.job.kind === 'guard' ? (() => { const o = P.plan.findIndex(q => q.k === p.job.of); return o < 0 ? '' : `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${mark[o].x.toFixed(2)}" y2="${mark[o].y}" class="dPair"/>`; })() : '').join('');
   const lines = P.plan.map((p, i) => p.job.kind === 'guard' ? '' : [...p.job.targets, ...(p.job.grab ? [p.job.grab] : [])].map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
-  const marks = P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${i + 1}</text></g>`).join('');
+  const fx = [0, 1, 2].map(l => P.foes.filter(f => f.placed && f.lane === l));
+  const foeMarks = fx.map((fl, l) => fl.map((f, n) => { const x = Math.min(34.6, Math.max(1.4, LANE_X[l] + (n - (fl.length - 1) / 2) * 3)), ab = f.r[0].replace(/[^A-Za-z]/g, '').slice(0, 2);
+    return `<g><title>${esc(f.r[0])}</title><circle cx="${x.toFixed(2)}" cy="3" r="1.35" class="dFoe"/><text x="${x.toFixed(2)}" y="3.5" class="dNum">${esc(ab)}</text></g>`; }).join('')).join('');
+  const marks = foeMarks + P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}${P.live.mine[p.k] ? ' placed' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${i + 1}</text></g>`).join('');
   const svg = `<svg viewBox="-1 -2.6 38 41.2" class="dmap" role="img" aria-label="Map of both crises' tokens with your edge at the bottom">
     <rect x="0" y="0" width="36" height="36" class="dBoard"/>
     <rect x="0" y="0" width="36" height="6" class="dTheirs"/><rect x="0" y="30" width="36" height="6" class="dYours"/>
@@ -3460,7 +3554,8 @@ function deployHtml(d){
   return `<h2><span class="num">8</span>Deployment</h2>
     <p class="note">${P.prio ? 'You have priority: you deploy from the blue edge of the crisis maps and place first.' : 'They have priority: you deploy from the red edge and they place first.'} Change it in Setup. The map is turned so your edge is at the bottom.</p>
     <div class="dwrap">${svg}
-      <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span></div></div>
+      <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}</div></div>
+    ${liveHtml(d, P)}
     <p class="note">${crit}. Secure points: ${sides.map(([z, c]) => `${c} ${z === 'near' ? 'on your side' : z === 'mid' ? 'in the middle' : 'on their side'}`).join(', ')}. Extract tokens: ${extN}.${extNote}</p>
     <ol class="dplan">${rows}</ol>
     ${comboHtml(d, P)}
@@ -3719,6 +3814,15 @@ document.addEventListener('click', e=>{
     clearFrom(1); }
   else if(act==='unlock'){ lockClear(); }
   else if(act==='oppLead'){ st.oppLead = v || null; }
+  else if(act==='liveFoe' || act==='liveMine' || act==='liveClear'){ const d = derive(), L = liveSt(d);
+    const nl = {key: L.key, foe: {...L.foe}, mine: {...L.mine}};
+    if(act==='liveClear'){ nl.foe = {}; nl.mine = {}; }
+    else { const i = v.lastIndexOf('|'), id = v.slice(0, i), lane = +v.slice(i + 1);
+      if(act==='liveFoe'){ if(nl.foe[id] === lane) delete nl.foe[id]; else nl.foe[id] = lane; }
+      else if(nl.mine[id] && nl.mine[id].lane === lane) delete nl.mine[id];
+      else { const P = deployPlan(d), p = P.plan.find(q => q.k === id);
+        nl.mine[id] = {lane, sig: p && depJobLane(p.job) === lane ? depSig(p.job, P.objs) : null}; } }
+    st.live = nl; }
   else if(act==='newgame'){ st = {...DEFAULT, aff:st.aff, oppLeaders:[]}; window.scrollTo(0,0); }
   else return;
   render();
