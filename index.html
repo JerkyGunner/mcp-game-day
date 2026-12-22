@@ -59,6 +59,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 select{width:100%;font:inherit;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .advice{background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:10px 12px;font-size:14px}
 .advice b{color:var(--accent-ink)}
+.redbox{margin:10px 0}.redbox h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--muted)}.redbox .advice{margin-top:8px}
 .opts{display:grid;gap:8px}
 .opt{display:grid;gap:4px;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 .opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
@@ -1879,7 +1880,7 @@ function ocRoleMix(rows){
   const zr = bits.find(b => b[0] === 'Zone and retaliation'); if(zr) tips.push(`${zr[1].join(', ')} punish${zr[1].length > 1 ? '' : 'es'} moving near or attacking from close: end moves outside Range 3 and attack from Range 4 where you can`);
   return `<p class="note"><b>Their roles:</b> ${bits.map(([l, n]) => `${esc(l)} ${n.length} (${esc(n.join(', '))})`).join(' · ')}${tips.length ? `. ${esc(tips[0][0].toUpperCase() + tips.join('; ').slice(1))}.` : '.'}</p>`;
 }
-const OC_FLAG = {dr:'Takes 1 less damage per hit', bg:'Takes hits for allies', st:'Stealth: target only from Range 3', dd:'Extra defence dice', rr:'Rerolls defence', cx:'Cancels your hits', nm:'You can’t modify your attack dice', bl:'Blanks count on defence', hl:'Heals itself', fl:'Flight', df:'Damage-blocking power', fs:'Failures count as successes', ca:'Counter-attacks'};
+const OC_FLAG = {dr:'Reduces damage', bg:'Takes hits for allies', st:'Stealth: target only from Range 3', dd:'Extra defence dice', rr:'Rerolls defence', cx:'Cancels your hits', nm:'You can’t modify your attack dice', bl:'Blanks count on defence', hl:'Heals itself', fl:'Flight', df:'Damage-blocking power', fs:'Failures count as successes', ca:'Counter-attacks'};
 const OC_DEF = ['Physical','Energy','Mystic'];
 const OC_TY = {P:'Physical', E:'Energy', M:'Mystic'};
 let ocMiss = '', ocFocus = false;
@@ -1945,7 +1946,7 @@ function ocScore(r){
   else if(i.stam === 6){ s += 1; why.push('6 stamina'); }
   else if(i.stam >= 9){ s -= 2; why.push(`${i.stam} stamina`); }
   if(i.min <= 2 && i.weak.length < 3){ s += 2; why.push(`${i.weak.map(k => OC_DEF[k]).join('/')} defence ${i.min}`); }
-  if(i.flags.includes('dr')){ s -= 2; why.push('takes less damage'); }
+  if(i.flags.includes('dr')){ s -= 2; const rd = redOf(r); why.push(rd ? redWhat(rd) + (rd.cap ? '' : ': save your biggest attacks for it') : 'takes less damage'); }
   if(i.flags.includes('cx') || i.flags.includes('nm')){ s -= 1; why.push('blunts your attacks'); }
   if(i.flags.includes('bg')){ why.push('guards allies within Range 2'); }
   const nn = charNums(r[0]);
@@ -2067,19 +2068,118 @@ function depFar(name){
     v = !!(m && +m[1] > 3); }
   FAR_MEMO.set(k, v); return v;
 }
+/* ---------- Change 83 (22 Dec 2026; Matthew, after Onslaught shrugged off lots of small attacks): damage reduction.
+   n = how much each hit is cut by, z = can cut a hit to 0 (otherwise never below 1), pay = Power it costs them each time,
+   ty = only against these types, cap = most damage a hit can do. From the character model's card codes (Jarvis Protocol, Dec 2026).
+   Omega Sentinel carries the site's tag but adds defence dice instead, so she isn't here. ---------- */
+const RED = new Map(Object.entries({
+  ...Object.fromEntries(['Abomination','Bastion','Black Dwarf','Colossus','Corvus Glaive','Crimson Dynamo','Crossbones, Merciless Merc','Drax the Destroyer','Gwenpool',
+    'Hulkbuster','Iron Man','Iron Monger','King Black Bolt','Lady Sif','Lizard','Luke Cage','N’Kantu, the Living Mummy','Omega Red','Proxima Midnight','Rescue','Rhino',
+    'Rogue','Spider-Ham','Ulik','War Machine'].map(n => [n, {n:1}])),
+  'Onslaught':{n:1,z:1}, 'Adam Warlock':{n:1,z:1}, 'Thanos, The Mad Titan':{n:1,z:1},
+  'Crossbones':{n:1,z:1,pay:1}, 'Juggernaut':{n:1,z:1,pay:1}, 'Invincible Iron Man':{n:1,z:1,pay:1}, 'Kingpin':{n:1,z:1,pay:1}, 'Beta Ray Bill':{n:1,z:1,pay:1},
+  'Spider-Man Noir':{n:1,z:1,pay:1}, 'The Blob':{n:1,pay:1},
+  'Hood':{n:2,ty:'PE',when:'once he’s Possessed'}, 'Supergiant':{cap:1,ty:'P'}, 'Mister Sinister':{n:1,z:1,pay:'a Genetic Sample'}
+}).map(([k, v]) => [OC_NORM(k), v]));
+function redOf(r, ty){ const d = RED.get(OC_NORM(r[0])); return d && (!ty || !d.ty || d.ty.includes(ty)) ? d : null; }
+/* Successes from n dice: attack 4 faces in 8, defence 3 in 8; each critical (1 in 8) adds one die, once. */
+const PMF_MEMO = new Map();
+function redPmf(n, p){
+  const key = n + '|' + p; if(PMF_MEMO.has(key)) return PMF_MEMO.get(key);
+  const F = [1]; for(let i = 1; i <= n; i++) F[i] = F[i - 1] * i;
+  const C = (a, b) => F[a] / F[b] / F[a - b], out = Array(2 * n + 1).fill(0);
+  for(let c = 0; c <= n; c++) for(let o = 0; o <= n - c; o++){
+    const pr = C(n, c) * C(n - c, o) * Math.pow(1 / 8, c) * Math.pow(p - 1 / 8, o) * Math.pow(1 - p, n - c - o);
+    for(let x = 0; x <= c; x++) out[c + o + x] += pr * C(c, x) * Math.pow(p, x) * Math.pow(1 - p, c - x); }
+  PMF_MEMO.set(key, out); return out;
+}
+/* Average damage of one attack before and after the reduction, no rerolls. */
+function redDmg(dice, def, d){
+  const a = redPmf(Math.min(Math.max(dice, 1), 20), 1 / 2), b = redPmf(def, 3 / 8); let raw = 0, net = 0;
+  a.forEach((pa, i) => b.forEach((pb, j) => { const m = i - j; if(m <= 0) return; const q = pa * pb; raw += q * m;
+    net += q * (!d ? m : d.cap ? Math.min(m, d.cap) : Math.max(d.z ? 0 : 1, m - d.n)); }));
+  return {raw, net, lost: raw ? 1 - net / raw : 0};
+}
+/* Usurp the Throne: original Killmonger pays 3 Power for 2 extra dice into the highest-Threat enemy this round. */
+function redUsurp(name, r){ return A.name === 'Wakanda' && !A.generic && OC_NORM(name) === 'killmonger' && ocRows().every(x => x[1] <= r[1]) && !(st.oppTraits || {}).brawler; }
+/* The attack that does the most to it after the reduction. */
+function redBest(name, r){
+  const def = r[4].split('/').map(Number), us = redUsurp(name, r) ? 2 : 0; let best = null;
+  muMyAtks(name, r[1]).filter(a => a.dice).forEach(a => { const dice = a.dice + us, v = {...a, dice, us, ...redDmg(dice, def[MU_TI[a.ty]], redOf(r, a.ty))};
+    if(!best || v.net > best.net + 1e-9) best = v; });
+  return best;
+}
+const RED_OK = 1.75, d1 = x => x.toFixed(1);
+function redWhat(d){
+  if(d.cap) return `takes at most ${d.cap} damage from a ${[...d.ty].map(t => OC_TY[t]).join(' or ')} hit`;
+  return `takes ${d.n} less from every ${d.ty ? [...d.ty].map(t => OC_TY[t]).join(' or ') + ' ' : ''}hit${d.when ? ' ' + d.when : ''}${d.pay ? ` (for ${typeof d.pay === 'number' ? d.pay + ' Power' : d.pay} each time)` : ''}${d.z ? ', so 1 damage becomes none' : ', but never less than 1'}`;
+}
+/* Their listed characters that reduce damage, biggest first. Onslaught is in every Onslaught's Grip squad. */
+function redFoes(){
+  const rows = ocRows(), o = OPP[st.opp];
+  if(o && OC_NORM(o.n) === 'onslaughtsgrip' && !rows.some(r => OC_NORM(r[0]) === 'onslaught')) rows.push(OC.get('onslaught'));
+  return rows.filter(r => redOf(r)).sort((a, b) => b[1] - a[1]);
+}
+function redNames(list){ return list.map(x => `${esc(x.name)} (${x.b.dice}-dice ${OC_TY[x.b.ty]}, ${d1(x.b.net)} a hit${x.b.cost || x.b.us ? `, ${x.b.us ? `${x.b.cost + 3} Power with Usurp the Throne` : x.b.cost + ' Power'}` : ''})`).join('; '); }
+function redHtml(d){
+  const foes = redFoes(); if(!foes.length || !d.squad.length) return '';
+  const top = foes.slice(0, 3), rest = foes.slice(3);
+  const items = top.map(r => {
+    const all = A.order.map(k => ({k, name: A.chars[k].n, b: redBest(A.chars[k].n, r)})).filter(x => x.b).sort((x, y) => y.b.net - x.b.net);
+    const mine = all.filter(x => d.squad.includes(x.k)), hard = mine.filter(x => x.b.net >= RED_OK), soft = mine.filter(x => x.b.net < RED_OK);
+    const bench = all.filter(x => !d.squad.includes(x.k) && x.b.net >= RED_OK), red = redOf(r);
+    const shuri = d.squad.some(k => A.chars[k].n === 'Shuri') && red.z && !red.pay;
+    return `<li class="${hard.length >= 2 ? 'info' : 'warn'}"><b>${esc(r[0])}</b> ${redWhat(red)}.
+      <br><b>Hit hard enough:</b> ${hard.length ? redNames(hard) : 'nobody in this squad'}.
+      ${soft.length ? `<br><b>Too small, better used elsewhere:</b> ${soft.map(x => `${esc(x.name)} (${d1(x.b.net)})`).join(', ')}.` : ''}
+      ${hard.length < 3 && bench.length ? `<br><b>On your roster, not in this squad:</b> ${redNames(bench)}.` : ''}
+      ${shuri ? '<br>Shuri’s Panther Gauntlets are capped at 1 damage, so they do nothing here.' : ''}</li>`; }).join('');
+  return `<div class="redbox"><h3>They reduce damage</h3><ul class="checks">${items}</ul>
+    ${rest.length ? `<p class="note">Also listed and reducing damage: ${rest.map(r => esc(r[0])).join(', ')}.</p>` : ''}
+    ${redUsurpHtml(d, foes)}
+    ${dnote('red', '<b>How this is worked out</b>', `<p class="note">Average damage from one attack after the reduction, against their matching defence, using each character’s best attack without rerolls or other bonus dice. “Hard enough” is ${RED_OK} or more. Dice sums from the cards, not game results. It doesn’t change the suggested squad by itself.</p>`)}</div>`;
+}
+/* Wakanda, one big reducer that is their highest Threat: the best legal full-Threat squad with original Killmonger (Usurp the Throne). */
+function redUsurpHtml(d, foes){
+  if(A.name !== 'Wakanda' || A.generic || !A.chars.KM) return '';
+  const f = foes[0]; if(f[1] < 5 || ocRows().some(r => r !== f && r[1] >= f[1])) return '';
+  const vp = Math.max(...d.ids.map(k => CRISES[k].vp || 0)), hi = vp >= 4 ? ` These crises score up to ${vp} VP a round, so don’t chase it at the cost of points.` : '';
+  if(d.squad.includes('KM')) return redUsurp('Killmonger', f) ? `<div class="advice">Killmonger is in: take <b>Usurp the Throne</b>. It gives him 2 extra dice into ${esc(f[0])} for a round, and 2 VP if he Dazes or KOs them. His second attack on the same target in a turn gets another 2.${hi}</div>` : '';
+  let best = null, push = null;   // push: the best one with a character who can push it, when the first pick has nobody who can
+  const canPush = s => s.some(k => (OC_PUSH.get(OC_NORM(A.chars[k].n)) || 0) >= f[2]);
+  for(let m = 0; m < 1 << A.order.length; m++){
+    const s = A.order.filter((k, i) => m >> i & 1);
+    if(!s.includes('KM') || !s.includes('BP') || sum(s) !== d.threat) continue;
+    const c = checks(s, d.threat, 'BP', d.ids); if(c.some(x => x[0] === 'bad')) continue;
+    const v = s.filter(k => { const b = redBest(A.chars[k].n, f); return b && b.net >= RED_OK; }).length * 2 + s.filter(k => d.squad.includes(k)).length + (s.includes('SHURI') ? 2 : 0) - 2 * problemCount(c);
+    if(!best || v > best.v) best = {s, v, c};
+    if(canPush(s) && (!push || v > push.v)) push = {s, v, c};
+  }
+  if(!best) return '';
+  if(push && canPush(best.s)) push = null;
+  const w = best.c.filter(x => x[0] === 'warn').map(x => x[1]);
+  return `<div class="advice"><b>Worth considering: original Killmonger with Usurp the Throne.</b> ${esc(f[0])} is their one big target, so he gets 2 extra dice into them for a round, and 2 VP if he Dazes or KOs them. His second attack on the same target in a turn gets another 2.${hi}
+    <div style="margin-top:8px"><button type="button" class="linkbtn" data-act="redLoad" data-v="${best.s.join(' ')}">Use this squad</button>: ${best.s.map(k => esc(A.chars[k].n)).join(', ')}</div>
+    ${push ? `<div style="margin-top:8px"><button type="button" class="linkbtn" data-act="redLoad" data-v="${push.s.join(' ')}">Or this one, which can push ${esc(f[0])} off a point</button>: ${push.s.map(k => esc(A.chars[k].n)).join(', ')}</div>` : ''}
+    <p class="note" style="margin:8px 0 0">${push ? 'Each uses' : 'It uses'} the full ${d.threat} Threat and Black Panther leads. You give up the option of Killmonger, Usurper’s Leadership.${w.length ? ` Watch: ${esc(w.join(' '))}` : ''} A reasoned suggestion, not a measured result.</p></div>`;
+}
 function muPair(mineName, mineRow, r){
   const tDef = r[4].split('/').map(Number), mDef = mineRow ? mineRow[4].split('/').map(Number) : [3,3,3];
   const tFlags = ocFlags(r), sz = +r[2] || 2;
   let best = null;
   /* A spender (3+ Power) counts 1 less than a free attack with the same edge, since it can't be used every turn. */
-  muMyAtks(mineName, r[1]).forEach(a => { const edge = a.dice - tDef[MU_TI[a.ty]], eff = edge - (a.cost >= 3 ? 1 : 0); if(!best || eff > best.eff || (eff === best.eff && a.cost < best.cost)) best = {...a, edge, eff}; });
+  /* Change 83: into a character that reduces damage, take off 6 times the share of the attack's damage that is lost (half if they
+     have to pay for it): about 3 for a 4-dice attack, 1.5 for an 8-dice one. Replaces a flat 1 for attacks under 7 dice. */
+  const us = redOf(r) && redUsurp(mineName, r) ? 2 : 0;
+  muMyAtks(mineName, r[1]).map(a => ({...a, dice: a.dice + (a.dice ? us : 0), us})).forEach(a => { const edge = a.dice - tDef[MU_TI[a.ty]], rd = redOf(r, a.ty); if(rd) a.rd = redDmg(a.dice, tDef[MU_TI[a.ty]], rd);
+    const eff = edge - (a.cost >= 3 ? 1 : 0) - (rd ? a.rd.lost * (rd.pay ? 3 : 6) : 0); if(!best || eff > best.eff || (eff === best.eff && a.cost < best.cost)) best = {...a, edge, eff}; });
   let worst = null;
   ocAtks(r).filter(a => a.dice).forEach(a => { const edge = a.dice - mDef[MU_TI[a.ty]]; if(!worst || edge > worst.edge) worst = {...a, edge}; });
   const why = []; let s = 0;
   if(best){
     s += best.eff;
-    why.push(`${best.angela ? 'Heven’s Wrath, ' : ''}${best.dice}-dice ${OC_TY[best.ty]} into ${OC_TY[best.ty]} ${tDef[MU_TI[best.ty]]}${best.cost ? ` (${best.cost} Power)` : ''}`);
-    if(tFlags.includes('dr') && best.dice < 7){ s -= 1; }
+    why.push(`${best.angela ? 'Heven’s Wrath, ' : ''}${best.dice}-dice ${OC_TY[best.ty]} into ${OC_TY[best.ty]} ${tDef[MU_TI[best.ty]]}${best.us ? ` (${best.cost + 3} Power with Usurp the Throne)` : best.cost ? ` (${best.cost} Power)` : ''}`);
+    if(best.rd) why.push(`about ${d1(best.rd.net)} damage a hit after its damage reduction${redOf(r).pay ? ' if they pay' : ''} (${d1(best.rd.raw)} without)${best.rd.net < RED_OK ? ': too small to rely on' : ''}`);
     if(tFlags.includes('bl') && best.rg <= 2){ s -= 1; why.push('close range, where its blanks count'); }
   }
   if(tFlags.includes('cx')) s -= 1;
@@ -2129,7 +2229,7 @@ function ocMatchups(squad, order){
   }).join('');
   return `<details class="ocbox" open><summary>Matchups: who in your squad takes them on</summary>
     <ol class="ocorder mulist">${items}</ol>
-    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your best attack against their matching defence (spenders count slightly less than free attacks), their best attack against yours, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p></details>`;
+    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your best attack against their matching defence (spenders count slightly less than free attacks, and attacks into a character that reduces damage are marked down by the share they lose), their best attack against yours, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p></details>`;
 }
 
 function ocDetails(squad){
@@ -3877,6 +3977,7 @@ function render(){
     ${!d.custom && d.rs.split ? `<div class="advice">${d.rs.generic ? 'Built from your locked roster: full Threat, the affiliation rule and no shared Alter Egos first, then the squad covering the most battlefield roles (an extract runner, a point holder, damage), with five or six bodies when a crisis scores 4+ VP a round.' : `${d.rs.leaderAlt ? 'The guide gives more than one squad for this Leadership at this Threat.' : 'The two crises give different squads.'} This one is picked for ${esc(d.rs.why)}. As a rule, 4–6 VP a round wants five or six bodies, 2–3 wants the taller squad.`}
       ${d.rs.alts.map(a=>`<div style="margin-top:8px"><button type="button" class="linkbtn" data-act="load" data-v="${a.squad.join(' ')}">Use the ${esc(a.label)}</button>: ${a.squad.map(k=>esc(A.chars[k].n)).join(', ')}</div>`).join('')}</div>` : ''}
     <ul class="checks">${chk.map(c=>`<li class="${c[0]}">${esc(c[1])}</li>`).join('')}</ul>
+    ${redHtml(d)}
     ${squadRolesHtml(d.squad)}
     <div class="field"><span class="label">Adjust (tap to add or remove; dashed = splash)</span>
       <div class="chips">${A.order.map(k=>`<button type="button" class="chip${A.chars[k].aff?'':' splash'}" data-act="toggle" data-v="${k}" aria-pressed="${d.squad.includes(k)}">${esc(A.chars[k].n)}<span class="t">${charT(k)}</span></button>`).join('')}</div></div>
@@ -4072,6 +4173,7 @@ document.addEventListener('click', e=>{
   else if(act==='leader'){ const d0 = derive().leader; if(st.pin && st.pin.s) st.squad=null; st.pin=null; st.leader=v; if(st.squad && !st.squad.includes(v)){ setAside(`doesn’t include ${A.chars[v].n}`, true); st.aside.leader = d0; } }
   else if(act==='toggle'){ const cur = derive().squad; st.pin=null; st.aside=null; st.squad = cur.includes(v) ? cur.filter(k=>k!==v) : [...cur, v]; }
   else if(act==='load'){ st.pin=null; st.squad = v.split(' '); }
+  else if(act==='redLoad'){ st.pin=null; st.aside=null; st.squad = v.split(' '); if(!st.squad.includes(derive().leader)) st.leader = 'BP'; }
   else if(act==='reset'){ st.pin=null; st.squad=null; st.aside=null; }
   else if(act==='aside'){ const s = st.aside; if(s){ st.pin=null; st.squad=s.squad; if(s.leader) st.leader=s.leader; } st.aside=null; }
   else if(act==='newgameAsk'){ NG_ASK=true; }
