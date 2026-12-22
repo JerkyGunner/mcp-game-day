@@ -201,6 +201,7 @@ details.lfold>p.note{margin-top:4px}
 .step.min h2{font-size:19px;color:var(--muted)}
 /* change 79: four screens */
 .step[hidden],#gdHead[hidden],#stepTools[hidden]{display:none}
+.tabmore,.tabmenu{display:none}
 body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(--tabsH,44px)}
 .phases{max-width:600px;margin:8px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .phases button{font:600 14px var(--body);min-height:40px;padding:4px 2px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
@@ -257,6 +258,11 @@ body.chpop-open{overflow:hidden}
 .apm .bar i.heal{opacity:.4}
 .apm .bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--surface);opacity:.9}
 .apm .pc{font-variant-numeric:tabular-nums;min-width:2.2em}
+.field[hidden]{display:none}
+.sqroles li+li{margin-top:8px}.sqroles .apm{gap:4px 12px}.ocbox .dnote>summary{font-size:13px;font-weight:400}.ocbox .dnote ul{margin:4px 0;padding-left:18px}
+@media (max-width:600px){.sqroles .apm{gap:4px 10px;flex-wrap:nowrap}.sqroles .apm .bar{width:clamp(28px,14vw,60px)}.sqroles .apm .m b{min-width:0}.sqroles .apm .pc{min-width:1.6em}}
+.deptop{margin:0;padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:15px}.deptop .note{color:inherit}
+.pend{color:var(--muted)}
 .sqroles .apm,.ocrole + .apm{margin:2px 0}
 
 .chrand{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--accent);cursor:pointer;align-self:end;margin-bottom:4px;min-height:36px}
@@ -359,7 +365,14 @@ body.chpop-open{overflow:hidden}
 @media (max-width:600px){
   .tlg{display:none}
   .apptabs{flex-wrap:wrap;gap:3px;padding:6px 6px 0;overflow:visible}
-  .apptab{flex:1 1 auto;padding:8px 6px;font-size:13px;text-align:center}
+  .apptab,.tabmore{flex:1 1 auto;padding:8px 6px;font-size:14px;text-align:center;min-height:40px}
+  .apptabs{position:relative;z-index:6;flex-wrap:nowrap}
+  .apptab[data-tab="rr"],.apptab[data-tab="cr"],.apptab[data-tab="ti"]{display:none}
+  .tabmore{display:block;font-family:inherit;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+  .tabmore::after{content:" ▾"}
+  .tabmore.on{background:var(--surface);color:var(--ink)}
+  .tabmenu:not([hidden]){display:grid;position:absolute;right:6px;top:100%;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:0 8px 20px rgba(0,0,0,.2);overflow:hidden}
+  .tabmenu button{font:600 15px var(--body);text-align:left;padding:12px 14px;min-height:46px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
   .homelink{margin:0 0 4px}
   .summary{padding:6px 12px 8px}.summary-inner{gap:0 8px;font-size:13px}.phases{margin-top:6px}
   .wrap{padding:14px 10px 48px}
@@ -410,7 +423,7 @@ body.chpop-open{overflow:hidden}
 </style>
 </head>
 <body>
-<nav class="apptabs" aria-label="App"><a class="homelink" id="homeLink" href="/" hidden>&larr; Tools</a><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false"><span class="tlg">Roster </span>Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis<span class="tlg"> Roller</span></button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button><button type="button" class="apptab" data-tab="ti" aria-selected="false">Tiers</button></nav>
+<nav class="apptabs" aria-label="App"><a class="homelink" id="homeLink" href="/" hidden>&larr; Tools</a><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false"><span class="tlg">Roster </span>Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis<span class="tlg"> Roller</span></button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button><button type="button" class="apptab" data-tab="ti" aria-selected="false">Tiers</button><button type="button" class="tabmore" id="tabMore" aria-expanded="false" aria-controls="tabMenu">More</button><div class="tabmenu" id="tabMenu" hidden><button type="button" data-more="rr">Roster Roulette</button><button type="button" data-more="cr">Crisis Roller</button><button type="button" data-more="ti">Affiliation tiers</button></div></nav>
 <script>/* Back link to the Tools homepage: only on the GitHub Pages copy. */ if(/\.github\.io$/.test(location.hostname)) document.getElementById('homeLink').hidden = false;</script>
 <script>/* change 72: keep the Roulette and Roller frames one screen tall under the tab bar, however many rows the tabs take. */(function(){var n=document.querySelector('.apptabs');function f(){document.documentElement.style.setProperty('--tabsH',n.offsetHeight+'px')}f();addEventListener('resize',f);})();</script>
 <div id="gdView">
@@ -421,7 +434,6 @@ body.chpop-open{overflow:hidden}
     <h1>MCP Game Day</h1>
     <div class="field"><label class="label" for="aff">Playing as</label><select id="aff" data-act="aff"></select></div>
     <div id="lockNote"></div>
-    <p id="fignote"></p>
     <div class="newgame" data-newgame></div>
   </header>
   <div class="steptools" id="stepTools"><button type="button" class="linkbtn" id="minAll">Minimise these steps</button><button type="button" class="linkbtn" id="maxAll">Show these steps</button></div>
@@ -566,6 +578,7 @@ const AFFILIATIONS = [
   ['young-avengers','Young Avengers',['Kate Bishop, Hawkeye','Patriot'],[]]
 ];
 const OPP = Object.fromEntries(AFFILIATIONS.map(([id,n,l,tl])=>[id,{n,leaders:l,tactic:tl||[]}]));
+OPP[''] = {n: 'your opponent', leaders: [], tactic: []};   // not chosen yet (change 80)
 
 /* ---------- Leader notes: what each Leadership does, how a squad plays it, how to play against it.
    Card text read on Jarvis Protocol, 5 Dec 2026, paraphrased. The playing/facing lines are reasoning from the cards, not measured results.
@@ -2808,10 +2821,13 @@ function genRec(threat, leader, mine, theirs){
   return out;
 }
 
-const DEFAULT = {aff:'inhumans', casual:false, prio:false, opp:'avengers', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppTraits:{}, theirType:'S', a:'ld', b:'xm', theirPick:null, mine:'si', threat:null, leader:null, squad:null, rolled:null, preset:null};
+const DEFAULT = {aff:'inhumans', casual:false, prio:null, opp:'', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppTraits:{}, theirType:'S', a:null, b:null, theirPick:null, mine:null, threat:null, leader:null, squad:null, rolled:null, preset:null};
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('mcp-gameday')||'{}')); } catch(e){ st = {...DEFAULT}; }
 if(!DATA[st.aff]) st = {...DEFAULT};
+/* Before change 80 a new game opened with Avengers and two crises filled in: if nobody touched those, start blank. */
+if(st.opp === 'avengers' && st.a === 'ld' && st.b === 'xm' && st.mine === 'si' && st.prio === false && !st.casual && !st.rolled && !st.preset && !st.squad && !st.leader && !st.theirPick && !st.threat
+  && !(st.oppLeaders || []).length && !(st.oppChars || []).length && !Object.values(st.oppTraits || {}).some(Boolean)) st = {...DEFAULT, aff: st.aff, kept: st.kept};
 if(!OPP[st.opp]) st.opp = DEFAULT.opp;
 function save(){ try{ localStorage.setItem('mcp-gameday', JSON.stringify(st)); }catch(e){} }
 
@@ -2937,16 +2953,18 @@ function rolledOk(){ const r = st.rolled; return r && CRISES[r.s] && CRISES[r.e]
    from the two cards as usual, unless the game sets it too. */
 function presetOk(){ const p = st.preset; if(!p) return null;
   const so = optionsOfType('S'), eo = optionsOfType('E');
-  if(!so.includes(p.s)) p.s = so[0];
-  if(!eo.includes(p.e)) p.e = eo[0];
+  if(!so.includes(p.s)) p.s = null;
+  if(!eo.includes(p.e)) p.e = null;
   if(!(Number.isInteger(p.t) && p.t>=15 && p.t<=20)) p.t = null;
   return p; }
 function isCustom(rs){ return !!st.squad && [...st.squad].sort().join(' ') !== [...rs.squad].sort().join(' '); }
-function derive(){
+function missionReady(){ const R = rolledOk(), P = R ? null : presetOk(); return st.prio != null && !!(R || (P ? P.s && P.e : (st.a || st.b) && st.mine)); }
+function derive(){ const d = deriveAny(); d.ready = missionReady(); return d; }
+function deriveAny(){
   const R = rolledOk();
   const P = R ? null : presetOk();
   if(P){
-    const mine = P.s, theirs = P.e, ids = [mine, theirs];
+    const mine = P.s || optionsOfType('S')[0], theirs = P.e || optionsOfType('E')[0], ids = [mine, theirs];
     const cands = P.t ? [P.t] : threatCands(mine, theirs);
     const youChoose = !st.prio;
     const tRec = youChoose ? [...cands].sort((x,y)=>prefIdx(x)-prefIdx(y))[0] : null;
@@ -2966,10 +2984,11 @@ function derive(){
     const squad = sortSq(st.squad || rs.squad);
     return {theirsRec:theirs, theirs, mine, ids, cands:[threat], youChoose:false, tRec:null, threat, sig, leader, rs, squad, custom:isCustom(rs), rolled:R};
   }
-  const theirsRec = recTheirs(st.a, st.b);
-  const theirs = (st.theirPick===st.a || st.theirPick===st.b) ? st.theirPick : theirsRec;
-  if(!st.mine || CRISES[st.mine].type!==myType() || !A.deck.includes(st.mine)) st.mine = A.deck.find(k=>CRISES[k].type===myType());
-  const mine = st.mine, ids=[mine,theirs];
+  const c1 = st.a || st.b || optionsOfType(st.theirType)[0], c2 = st.b || c1;
+  const theirsRec = recTheirs(c1, c2);
+  const theirs = st.theirPick && (st.theirPick===st.a || st.theirPick===st.b) ? st.theirPick : theirsRec;
+  if(!st.mine || CRISES[st.mine].type!==myType() || !A.deck.includes(st.mine)) st.mine = null;
+  const mine = st.mine || A.deck.find(k=>CRISES[k].type===myType()), ids=[mine,theirs];
   const cands = threatCands(mine, theirs);
   const youChoose = !st.prio;
   const tRec = youChoose ? [...cands].sort((x,y)=>prefIdx(x)-prefIdx(y))[0] : null;
@@ -2998,7 +3017,7 @@ function squadRolesHtml(s){
   const src = ro => ro.src === 'j' ? '' : ro.src === 'o' ? ' (our read)' : ro.src === 'm' ? ' (adjusted)' : ro.src === 'c' ? ' (character analysis)' : '';
   const rows = s.map(k => { const c = A.chars[k], ro = ocRole(c.n);
     const n = charNums(c.n);
-    return `<li><b>${esc(c.n)}</b> <button type="button" class="cardlink" data-chcard="${esc(c.n)}">Card</button> <span class="note">${ro ? jtHtml(ro) + esc(src(ro)) : 'no role yet'}${n ? ` · for Threat ${n.t}: Extract ${n.ex != null ? ordn(n.ex) : '—'}, Secure ${n.se != null ? ordn(n.se) : '—'}${n.tricks ? ` (${n.tricks})` : ''} · toughness ${ordn(n.tp)}, damage ${ordn(n.dp)}` : ''}</span>${n ? `<br>${apMeter(n.dp, n.tp, n.heals ? n.bp : null, gemLoFor(c.n) && n.t >= 7 ? 'Threat 6+ cards' : 'Threat ' + n.t + 's')}` : ''}</li>`; }).join('');
+    return `<li><b>${esc(c.n)}</b> <button type="button" class="cardlink" data-chcard="${esc(c.n)}">Card</button> <span class="note">${ro ? jtHtml(ro) + esc(src(ro)) : 'no role yet'}</span>${n ? `<br>${apMeter(n.dp, n.tp, n.heals ? n.bp : null, gemLoFor(c.n) && n.t >= 7 ? 'Threat 6+ cards' : 'Threat ' + n.t + 's')}` : ''}</li>`; }).join('');
   const groups = [['Runners and thieves', ['Runner','Thief']], ['Point holders', ['Holder','Backline']], ['Frontline', ['Frontline']], ['Strikers', ['Striker']],
     ['Enablers', ['Enabler']], ['Controllers', ['Controller']], ['Tough', ['Tough']], ['Hits hard', ['Hits hard']], ['Zone and retaliation', ['Zones','Retaliates']]];
   const cnt = groups.map(([l, rs]) => [l, s.filter(k => { const ro = ocRole(A.chars[k].n); return ro && ro.has(...rs); }).length]);
@@ -3009,6 +3028,7 @@ function squadRolesHtml(s){
   const dmgN = s.filter(k => { const ro = ocRole(A.chars[k].n); return ro && ro.has('Striker','Hits hard'); }).length;
   if(dmgN < 2) warn.push(dmgN ? 'only one Striker or hard hitter' : 'no Striker or hard hitter');
   return `<details class="ocbox" open style="margin:10px 0"><summary>Your squad’s jobs and traits</summary><ul class="sqroles">${rows}</ul>
+    ${dnote('sqn', '<b>The numbers</b> (percentiles among characters of the same Threat)', `<ul>${s.map(k => { const c = A.chars[k], n = charNums(c.n); return n ? `<li><b>${esc(c.n)}</b> (${n.t}): Extract ${n.ex != null ? ordn(n.ex) : '—'}, Secure ${n.se != null ? ordn(n.se) : '—'}${n.tricks ? ` (${n.tricks})` : ''}, toughness ${ordn(n.tp)}, damage ${ordn(n.dp)}</li>` : ''; }).join('')}</ul>`)}
     <p class="note"><b>Covers:</b> ${cnt.map(([l, n]) => `${esc(l)} ${n}`).join(' · ')}.${warn.length ? ` <span class="sqwarn">Gaps: ${esc(warn.join('; '))}.</span>` : ''}</p>
     <p class="note">Each character has a job and traits (Dec 2026 character analysis, built on SG Protocol's community roles and every card's rules). Jobs: Runner, Thief (steals tokens or flips cheaply), Holder, Backline (holds from range) for objectives; Frontline, Striker, Enabler (helps allies), Controller (hinders enemies) for the fight. Traits are compared with characters at the same Threat (for Threats 2 and 6–8, which have few characters, against a value-for-Threat curve fitted across the whole field): Tough and Fragile on toughness before healing, Hits hard on damage, Controls on pushes, throws and conditions; Heals, Supports, Guards, Retaliates and Zones come from the card.</p>${jtLegend(false)}</details>`;
 }
@@ -3577,7 +3597,7 @@ function depExposure(d, P){
       return w; }
     const ro = ocRole(n); return ro && ro.traits && ro.traits.includes('Fragile') ? {edge: 4, fragile: true} : null; });
 }
-function liveHtml(d, P){
+function liveHtml(d, P, topOnly){
   const L = P.live, foes = P.foes, rows = ocRows();
   const nMine = d.squad.filter(k => L.mine[k]).length, nTh = rows.filter(r => L.foe[r[0]] != null).length;
   const segs = (act, id, cur, sug) => `<span class="lseg">${['L', 'C', 'R'].map((t, l) => `<button type="button" class="chip${sug === l && cur == null ? ' sug' : ''}" data-act="${act}" data-v="${esc(id)}|${l}" aria-pressed="${cur === l}" aria-label="${['Left', 'Centre', 'Right'][l]}">${t}</button>`).join('')}</span>`;
@@ -3592,6 +3612,7 @@ function liveHtml(d, P){
     const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
     next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack is ${danger.w.edge} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
   else if(thLeft) next = `<b>Their turn:</b> tap the lane their model goes down in.${nextI != null ? ` Then yours is ${esc(A.chars[P.plan[nextI].k].n)} (as things stand).` : ''}`;
+  if(topOnly) return `<p class="deptop">${next}</p>`;
   const pc = v => Math.round(v * 100);
   const lt = (v, who) => v == null ? `${who} Leadership has no game-plan type yet, so characters only` : `${who} Leadership ${pc(v)}`;
   const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)} (characters ${pc(P.myCF)}, ${lt(P.myLT, 'your')}), theirs ${pc(P.thF)} (characters ${pc(P.thCF)}, ${lt(P.thLT, st.oppLead ? 'their' : 'their possible')}). Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
@@ -3683,10 +3704,11 @@ function deployHtml(d){
     ? ` <b>${esc(EXT_TOK[ek] ? EXT_TOK[ek][1] : CRISES[ek].s + ' tokens')} are one per character</b>, so each needs its own carrier: this plan sends ${carriers} for ${extN}.${EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : ''}`
     : (EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : '');
   return `<h2><span class="num">8</span>Deployment</h2>
-    <p class="note">${P.prio ? 'You have priority: you deploy from the blue edge of the crisis maps and place first.' : 'They have priority: you deploy from the red edge and they place first.'} Change it in step 1. The map is turned so your edge is at the bottom.</p>
+    ${liveHtml(d, P, true)}
     <div class="dwrap">${svg}
       <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}</div></div>
     ${liveHtml(d, P)}
+    <p class="note">${P.prio ? 'You have priority: you deploy from the blue edge of the crisis maps and place first.' : 'They have priority: you deploy from the red edge and they place first.'} Change it in step 1. The map is turned so your edge is at the bottom.</p>
     <p class="note">${crit}. Secure points: ${sides.map(([z, c]) => `${c} ${z === 'near' ? 'on your side' : z === 'mid' ? 'in the middle' : 'on their side'}`).join(', ')}. Extract tokens: ${extN}.${extNote}</p>
     <ol class="dplan">${rows}</ol>
     ${comboHtml(d, P)}
@@ -3701,6 +3723,17 @@ function deployHtml(d){
     <p class="note"><b>Round 1:</b> priority is rolled again after deployment, so they may move first. ${glass.length ? `Keep ${esc(glass.join(' and '))} back from the front of your zone or behind cover.` : 'Keep fragile pieces behind cover or back from the front of your zone.'} Lanes, not exact spots: terrain decides the rest.</p>`;
 }
 
+const CHOOSE = '<option value="" disabled selected>Choose…</option>';
+/* Until priority and both crises are in, these steps say what they're waiting for instead of showing advice for a made-up game. */
+const PENDING = {s4: [4, 'Threat'], s5: [5, 'Leadership'], s6: [6, 'Squad'], s7: [7, 'Five tactics'], s8d: [8, 'Deployment'], s8p: [9, 'Your squad’s jobs'], s8: [10, 'Crisis and matchup notes']};
+function pendingHtml(){
+  const R = rolledOk(), P = R ? null : presetOk(), need = [];
+  if(st.prio == null) need.push('whether you have priority (step 1)');
+  if(P){ if(!P.s || !P.e) need.push('both crises (step 2)'); }
+  else if(!R){ const t = st.prio ? 3 : 2; if(!(st.a || st.b)) need.push(`their two cards (step ${t})`); if(!st.mine) need.push(`your crisis in play (step ${5 - t})`); }
+  const txt = need.length > 1 ? need.slice(0, -1).join(', ') + ' and ' + need[need.length - 1] : need[0];
+  Object.entries(PENDING).forEach(([id, [n, t]]) => { document.getElementById(id).innerHTML = `<h2><span class="num">${n}</span>${t}</h2><p class="note pend">Still needed: ${txt}.</p>`; });
+}
 function render(){
   A = DATA[st.aff];
   { const ln = document.getElementById('lockNote'), L = DATA.locked;
@@ -3714,6 +3747,8 @@ function render(){
   const ok = sum(d.squad)===d.threat && affN(d.squad)*2>d.squad.length;
   document.getElementById('summary').innerHTML =
     `<b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span class="sep">·</span><span>Threat ${d.threat}</span><span class="sep">·</span><span>${esc(A.chars[d.leader].n)} leads${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` (type ${esc(t.t)})` : ''; })()}</span><span class="sep">·</span><span>${sum(d.squad)}/${d.threat} Threat ${ok?'✓':'✗'}</span>`;
+
+  if(!d.ready) document.getElementById('summary').innerHTML = `<b>New game</b><span class="sep">·</span><span>${st.opp ? 'into ' + esc(OPP[st.opp].n) : 'opponent not chosen'}</span><span class="sep">·</span><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span>`;
 
   // 1 Setup
   const opp = OPP[st.opp], m = A.matchups[st.opp];
@@ -3732,11 +3767,11 @@ function render(){
       <p class="note">${st.preset ? 'No crisis decks: pick both cards in step 2.' : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
     ${st.casual && !d.rolled && !d.preset ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
     <div class="field"><span class="label">Do you have priority?</span>${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
-    <div class="advice">${st.prio ? A.prioAdvice : A.noPrioAdvice}</div>
+    ${st.prio == null ? '<p class="note">It decides who draws first, who sets the Threat and who deploys first.</p>' : `<div class="advice">${st.prio ? A.prioAdvice : A.noPrioAdvice}</div>`}
     <div class="field"><label class="label" for="opp">Opponent’s affiliation</label>
-      <select id="opp" data-act="opp">${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
-      <div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div></div>
-    <div class="field"><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
+      <select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
+      ${st.opp ? `<div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div>` : ''}</div>
+    <div class="field"${st.opp ? '' : ' hidden'}><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
       return `${ts.length ? `<p class="note"><b>Usual game plan:</b> ${ts.map(([l, t]) => `${esc(l)}: type ${esc(t.t)}, ${esc(t.label)} (${esc(t.src)})`).join('; ')}.</p>` : ''}${st.oppLeaders.length >= 2 ? `<p class="note">${st.oppLead ? `Confirmed: ${esc(st.oppLead)} leads.` : 'Once they declare their leader after deployment, confirm it in step 11.'}</p>` : ''}`; })()}</div>
     ${ocField()}
     ${A.oppTraits && A.oppTraits.length ? `<div class="field"><span class="label">Optional: what their squad does</span>
@@ -3747,7 +3782,7 @@ function render(){
   const tOpts = optionsOfType(st.theirType);
   const optList = (ks,cur) => ks.map(k=>`<option value="${k}"${k===cur?' selected':''}>${esc(CRISES[k].n)} (${CRISES[k].t})</option>`).join('');
   const sel = (id,cur) => { const pool=tOpts.filter(k=>!CRISES[k].casual), cas=tOpts.filter(k=>CRISES[k].casual);
-    return `<select id="${id}" data-act="${id}">${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
+    return `<select id="${id}" data-act="${id}">${cur ? '' : CHOOSE}${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
   const card = k => { const c=cd(k); return `<button type="button" class="opt" data-act="theirPick" data-v="${k}" aria-pressed="${k===d.theirs}">
       <span class="top"><span class="name">${esc(c.n)}</span>${k===d.theirsRec?'<span class="pill rec">Take</span>':''}</span>
       <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span>
@@ -3761,8 +3796,8 @@ function render(){
       : `<div class="field"><span class="label">They drew from their</span>${seg('theirType',[['S','Secure deck'],['E','Extraction deck']],st.theirType)}</div>`}
     <div class="cols"><div class="field"><label class="label" for="a">Card one</label>${sel('a',st.a)}</div>
       <div class="field"><label class="label" for="b">Card two</label>${sel('b',st.b)}</div></div>
-    <div class="opts">${[...new Set([st.a,st.b])].map(card).join('')}</div>
-    <p class="note">Ranked by verdict, then average win rate. Tap a card to override.</p>`;
+    <div class="opts">${[...new Set([st.a,st.b])].filter(Boolean).map(card).join('')}</div>
+    <p class="note">${st.a || st.b ? 'Ranked by verdict, then average win rate. Tap a card to override.' : 'Enter the two cards they drew to see which to take.'}</p>`;
 
   // 3 Your crisis
   const mOpts = A.deck.filter(k=>CRISES[k].type===myType());
@@ -3770,7 +3805,7 @@ function render(){
     <h2><span class="num">${nMine}</span>Your ${myType()==='S'?'Secure':'Extraction'} in play</h2>
     ${st.prio ? `<div class="field"><span class="label">Deck you offer${esc(offer)}</span>${seg('myDeck',[['S','Secure deck'],['E','Extraction deck']],myType())}</div>` : ''}
     <p class="note">You draw two from your ${myType()==='S'?'Secure':'Extraction'} deck; tap the one they picked.</p>
-    <div class="opts">${mOpts.map(k=>{ const c=cd(k); return `<button type="button" class="opt" data-act="mine" data-v="${k}" aria-pressed="${k===d.mine}">
+    <div class="opts">${mOpts.map(k=>{ const c=cd(k); return `<button type="button" class="opt" data-act="mine" data-v="${k}" aria-pressed="${k===st.mine}">
       <span class="top"><span class="name">${esc(c.n)}</span><span class="meta">Threat ${c.t}</span></span>
       <span class="meta">${rec2(c)}</span></button>`; }).join('')}</div>`;
   if(ocFocus){ ocFocus=false; const el=document.getElementById('ocIn'); if(el) el.focus(); }
@@ -3787,8 +3822,8 @@ function render(){
   } else if(d.preset){
     const p = d.preset;
     const psel = (id, type, cur) => { const o = optionsOfType(type), pool = o.filter(k=>!CRISES[k].casual), cas = o.filter(k=>CRISES[k].casual);
-      return `<select id="${id}" data-act="${id}">${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
-    const tOpt = [['', `From the two cards (${threatCands(p.s, p.e).join(' or ')})`], ...[15,16,17,18,19,20].map(t=>[String(t), `Set at ${t}`])];
+      return `<select id="${id}" data-act="${id}">${cur ? '' : CHOOSE}${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
+    const tOpt = [['', p.s && p.e ? `From the two cards (${threatCands(p.s, p.e).join(' or ')})` : 'From the two cards'], ...[15,16,17,18,19,20].map(t=>[String(t), `Set at ${t}`])];
     document.getElementById('s2').innerHTML = `
       <h2><span class="num">2</span>Pre-set crises</h2>
       <p class="note">For games without crisis decks, where both cards are chosen in advance.</p>
@@ -3798,12 +3833,13 @@ function render(){
       <div class="row"><button type="button" class="linkbtn" data-act="crMode" data-v="decks">Go back to drawing crises</button></div>`;
     document.getElementById('s3').innerHTML = `
       <h2><span class="num">3</span>The two crises</h2>
-      <div class="opts">${[p.s, p.e].map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
+      ${p.s && p.e ? '' : '<p class="note">Choose both in step 2.</p>'}<div class="opts">${[p.s, p.e].filter(Boolean).map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
         <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span><span>${verdPill(k)}</span></div>`; }).join('')}</div>
-      ${[p.s, p.e].some(k=>!A.deck.includes(k)) ? `<p class="note">${[p.s, p.e].filter(k=>!A.deck.includes(k)).map(k=>esc(CRISES[k].n)).join(' and ')} ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'aren’t':'isn’t'} in this roster’s crisis deck, so the guide has less to say about ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'them':'it'}.</p>` : ''}`;
+      ${p.s && p.e && [p.s, p.e].some(k=>!A.deck.includes(k)) ? `<p class="note">${[p.s, p.e].filter(k=>!A.deck.includes(k)).map(k=>esc(CRISES[k].n)).join(' and ')} ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'aren’t':'isn’t'} in this roster’s crisis deck, so the guide has less to say about ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'them':'it'}.</p>` : ''}`;
   } else {
-    document.getElementById('s2').innerHTML = st.prio ? mineHtml : theirsHtml;
-    document.getElementById('s3').innerHTML = st.prio ? theirsHtml : mineHtml;
+    const wait = (n, t) => `<h2><span class="num">${n}</span>${t}</h2><p class="note pend">Say in step 1 whether you have priority: it decides whose card comes first.</p>`;
+    document.getElementById('s2').innerHTML = st.prio == null ? wait(2, 'First crisis card') : st.prio ? mineHtml : theirsHtml;
+    document.getElementById('s3').innerHTML = st.prio == null ? wait(3, 'Second crisis card') : st.prio ? theirsHtml : mineHtml;
   }
 
   // 4 Threat
@@ -3862,7 +3898,7 @@ function render(){
   document.getElementById('s8').innerHTML = `
     <h2><span class="num">10</span>Crisis and matchup notes</h2>
     ${cn(d.mine)}${d.theirs!==d.mine?cn(d.theirs):''}
-    <div class="crisis-note"><h3>Into ${esc(opp.n)}</h3>${m ? `<p class="note"><span class="pill ${m.cls}">${m.rec?esc(m.rec):'No overall record'}</span></p>` : ''}<p>${esc(m ? m.note : `No matchup notes for ${A.name} into ${opp.n} yet.`)}</p></div>`;
+    <div class="crisis-note"><h3>Into ${esc(opp.n)}</h3>${!st.opp ? '' : m ? `<p class="note"><span class="pill ${m.cls}">${m.rec?esc(m.rec):'No overall record'}</span></p>` : ''}<p>${!st.opp ? 'Choose their affiliation in step 1 for matchup notes.' : esc(m ? m.note : `No matchup notes for ${A.name} into ${opp.n} yet.`)}</p></div>`;
   // 9 Their leaders and characters
   const lhead = l => { const n=leaderNote(opp.n,l); return `${esc(l)}${n?` <span class="ld">· ${esc(n.ld)}</span>`:''}`; };
   const lbody = l => { const n=leaderNote(opp.n,l), fig=(A.oppLeaderNotes||{})[l];
@@ -3873,15 +3909,16 @@ function render(){
     : `<div class="lnote"><h3>${st.oppLead ? '<span class="tagl">Their leader</span> ' : ''}${lhead(l)}</h3>${lbody(l)}</div>`).join('');
   const lconfirm = st.oppLeaders.length >= 2 ? `<div class="field"><span class="label">Their declared leader</span><div class="chips">${st.oppLeaders.map(l => `<button type="button" class="chip" data-act="oppLead" data-v="${esc(l)}" aria-pressed="${st.oppLead === l}">${esc(l)}</button>`).join('')}<button type="button" class="chip" data-act="oppLead" data-v="" aria-pressed="${!st.oppLead}">Not declared yet</button></div>
     <p class="note">Leaderships are declared after both squads deploy. Pick theirs to put its notes first and update the target order.</p></div>` : '';
-  const det = ocDetails(d.squad);
+  const det = ocDetails(d.ready ? d.squad : []);
   document.getElementById('s9').innerHTML = `
     <h2><span class="num">11</span>Their leaders and characters</h2>
     ${lconfirm}
     ${lcards ? `<div class="lnotes">${lcards}</div>` : `<p class="note">Tick their possible leaders in step 1 to see how each Leadership plays and how to face it.</p>`}
     ${det || `<p class="note">Add their characters in step 1 for a target order and card-by-card notes.</p>`}
     <div class="newgame" data-newgame></div>`;
-  document.getElementById('fignote').textContent = 'Mission building in table order. ' + (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
-  document.getElementById('foot').textContent = `Source: ${A.source} Card text is not reproduced; check the card when in doubt.`;
+  const figs = (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
+  document.getElementById('foot').innerHTML = dnote('foot', 'About the figures and sources', `<p>${esc(figs)}</p><p>${esc(`Source: ${A.source} Card text is not reproduced; check the card when in doubt.`)}</p>`);
+  if(!d.ready) pendingHtml();
   foldLong();
   linkSteps();
   newGameHtml();
@@ -3989,15 +4026,15 @@ function clearFrom(level){
 }
 /* Before a change: note the mission. After it: an edited squad stays unless the Threat changed and it no longer adds up (or your
    new leader isn't in it); then the suggestion takes over and step 6 offers yours back. */
-function missionNow(){ const d = derive(); return {aff: st.aff, threat: d.threat, key: [...d.ids, d.threat, st.prio].join('+')}; }
+function missionNow(){ const d = derive(); return {aff: st.aff, threat: d.ready ? d.threat : null, key: [...d.ids, d.threat, st.prio].join('+')}; }
 function swapDeck(t){ st.cards = {...(st.cards || {}), [st.theirType]: {a: st.a, b: st.b, mine: st.mine}};
   st.theirType = t; const o = optionsOfType(t), c = st.cards[t] || {};
-  st.a = o.includes(c.a) ? c.a : o[0]; st.b = o.includes(c.b) ? c.b : o[1]; st.mine = c.mine || null; }
+  st.a = o.includes(c.a) ? c.a : null; st.b = o.includes(c.b) ? c.b : null; st.mine = c.mine || null; }
 function unpin(){ if(!st.pin) return; if(st.pin.s) st.squad = null; if(st.pin.l) st.leader = null; st.pin = null; }
 function setAside(why, byLeader){ st.aside = {squad: st.squad, leader: st.leader, why, t: !byLeader}; st.squad = null; }
 function keepChoices(was){
   if(st.aff !== was.aff) return;
-  let now = missionNow();
+  let now = missionNow(); if(now.threat == null) return;
   if(now.key !== was.key && st.pin){ unpin(); now = missionNow(); }
   if(st.squad && now.threat !== was.threat && sum(st.squad) !== now.threat) setAside(`doesn’t add up to Threat ${now.threat}`);
   else if(!st.squad && st.aside && st.aside.t && sum(st.aside.squad) === now.threat){ st.squad = st.aside.squad; st.aside = null; }   // back to a Threat it fits
@@ -4012,7 +4049,7 @@ function switchAff(aff, keepOld){
   const o = {}; ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppKept', 'casual', 'prio', 'rolled', 'preset', 'theirType', 'a', 'b', 'theirPick'].forEach(k => { if(st[k] !== undefined) o[k] = st[k]; });
   st = {...DEFAULT, ...o, aff, kept, ...(kept[aff] || {})};
   A = DATA[aff];
-  if(st.squad){ const t = derive().threat; if(sum(st.squad) !== t) setAside(`doesn’t add up to Threat ${t}`); }
+  if(st.squad && missionReady()){ const t = derive().threat; if(sum(st.squad) !== t) setAside(`doesn’t add up to Threat ${t}`); }
 }
 document.addEventListener('click', e=>{
   const b = e.target.closest('[data-act]'); if(!b || b.tagName==='SELECT') return;
@@ -4023,7 +4060,7 @@ document.addEventListener('click', e=>{
   if(act==='prio'){ st.prio = v==='true';
     if(st.prio && A.offerDeck){ const t = A.offerDeck==='S'?'E':'S'; if(st.theirType!==t){ swapDeck(t); clearFrom(1);} }
     clearFrom(4); }
-  else if(act==='casual'){ st.casual = v==='true'; const o=optionsOfType(st.theirType); if(!o.includes(st.a)) st.a=o[0]; if(!o.includes(st.b)) st.b=o[1]; clearFrom(1); }
+  else if(act==='casual'){ st.casual = v==='true'; const o=optionsOfType(st.theirType); if(!o.includes(st.a)) st.a=null; if(!o.includes(st.b)) st.b=null; clearFrom(1); }
   else if(act==='oppTrait'){ st.oppTraits = {...(st.oppTraits||{}), [v]:!(st.oppTraits||{})[v]}; clearFrom(5); }
   else if(act==='oppLeader'){ const on=!st.oppLeaders.includes(v); st.oppLeaders = on ? [...st.oppLeaders, v] : st.oppLeaders.filter(x=>x!==v); ocLeaderSync(v, on); clearFrom(5); }
   else if(act==='myDeck'){ const t = v==='S'?'E':'S'; if(st.theirType!==t){ swapDeck(t); clearFrom(1);} }
@@ -4047,7 +4084,7 @@ document.addEventListener('click', e=>{
   else if(act==='unroll'){ st.rolled=null; clearFrom(1); }
   else if(act==='crMode'){ const on = v==='preset';
     if(on && !st.preset){ const so=optionsOfType('S'), eo=optionsOfType('E'), m=st.mine, t=st.theirPick||st.a;
-      st.preset = {s: [m,t].find(k=>so.includes(k)) || so[0], e: [m,t].find(k=>eo.includes(k)) || eo[0], t:null}; }
+      st.preset = {s: [m,t].find(k=>so.includes(k)) || null, e: [m,t].find(k=>eo.includes(k)) || null, t:null}; }
     else if(!on) st.preset = null;
     clearFrom(1); }
   else if(act==='unlock'){ lockClear(); }
@@ -4445,6 +4482,7 @@ function showTab(t){
   if(t === 'ro') roBuild();
   if(t === 'ch') chBuild();
   document.querySelectorAll('.apptab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  { const m = document.getElementById('tabMore'), n = {rr: 'Roulette', cr: 'Crisis', ti: 'Tiers'}[t]; m.textContent = n || 'More'; m.classList.toggle('on', !!n); }
   if(t === 'rr'){ const fr = document.getElementById('rrFrame'); if(!fr.getAttribute('srcdoc')) fr.setAttribute('srcdoc', RR_SRC); }
   if(t === 'cr'){ const fr = document.getElementById('crFrame'); if(!fr.getAttribute('srcdoc')) fr.setAttribute('srcdoc', CR_SRC); }
   if(t === 'gd') phaseShow();
@@ -4452,6 +4490,12 @@ function showTab(t){
   window.scrollTo(0, back);
 }
 document.querySelectorAll('.apptab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+/* Phones: Roulette, Roller and Tiers sit under "More", which takes the name of the one that's open. */
+function moreMenu(open){ document.getElementById('tabMenu').hidden = !open; document.getElementById('tabMore').setAttribute('aria-expanded', String(open)); }
+document.addEventListener('click', e => { const m = e.target.closest('[data-more]');
+  if(m){ moreMenu(false); showTab(m.dataset.more); }
+  else moreMenu(!!e.target.closest('#tabMore') && document.getElementById('tabMenu').hidden); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !document.getElementById('tabMenu').hidden){ moreMenu(false); document.getElementById('tabMore').focus(); } });
 
 /* The tabs used to need a scroll to the very top, which also lost your place. Scrolling up a little brings them back. */
 { let last = 0, up = 0; const set = on => document.body.classList.toggle('navup', on);
