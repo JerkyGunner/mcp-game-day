@@ -3391,6 +3391,79 @@ function depPairs(objs){
   }));
   return out.sort((a, b) => a.dist - b.dist);
 }
+/* ---------- The shape of the deployment (change 87): group up and press one lane, or spread out and score. Judgement from the cards, not measured.
+   win  = who takes the other out faster if both squads just fight: damage an activation into the other side's defences over the other side's
+          stamina, yours against theirs, on a log scale (+1 = twice as fast, -1 = half as fast).
+   lean = how fight-focused each squad is (characters and Leadership, 0 to 1), yours minus theirs.
+   Needs their whole squad. Objectives on your side and in the middle come first. */
+const DS_CUT = .2;
+function dsWin(squad, T){
+  const rows = ocRows(); if(!rows.length || rows.reduce((t, r) => t + roT(r[0], st.oppGems), 0) < T - 1) return null;
+  const V = fxView(squad), my = V.mine; if(!my.length) return null;
+  const hp = l => l.reduce((t, r) => t + (+r[5] || parseInt(r[5]) || 6), 0);
+  const turn = my.map(m => ({k: m.k, d: rows.reduce((t, r) => { const h = fxHit(m.n, r); return t + (h ? h.pm.mean : 0); }, 0) / rows.length * fxPunch(m.n)}));
+  const a = turn.reduce((t, x) => t + x.d, 0) / hp(rows), b = V.hit.reduce((t, x) => t + x.m * fxPunch(x.n), 0) / hp(my.map(m => m.r));
+  return a && b ? {win: Math.max(-1, Math.min(1, Math.log2(a / b))), turn: new Map(turn.map(x => [x.k, x.d])), risk: new Map(my.map(m => [m.k, m.two.p]))} : null;
+}
+function dsShape(d, myF, thF){
+  const w = dsWin(d.squad, d.threat); if(!w) return null;
+  const s = w.win + .6 * (myF - thF);
+  return {...w, s, lean: myF - thF, kind: s >= DS_CUT ? 'press' : s <= -DS_CUT ? 'spread' : 'even'};
+}
+/* The lane to press: where your plan already has people and objectives worth fighting over, not one they've loaded. */
+function dsLane(plan, objs, foes, pinned){
+  const placed = foes.filter(f => f.placed), tot = placed.reduce((t, f) => t + f.r[1], 0);
+  const v = [0, 1, 2].map(l => plan.filter(p => depJobLane(p.job) === l).reduce((t, p) => t + (pinned.has(p.k) ? 2 : 1), 0) + .6 * objs.filter(o => o.lane === l && o.zone !== 'near').length
+    + (tot ? (x => !x ? -.5 : placed.length >= 3 && x >= tot * .55 ? -2 : .5)(placed.filter(f => f.lane === l).reduce((t, f) => t + f.r[1], 0)) : 0) + (l === 1 ? .1 : 0));
+  return v.indexOf(Math.max(...v));
+}
+function dsApply(S, c){
+  const {plan, objs, foes, pinned, open, jobFit, canDo, isBack, focus, fightJob, mu} = c;
+  const idle = p => !pinned.has(p.k) && p.job.kind !== 'guard' && !p.job.targets.length;
+  const body = p => ['run', 'hold', 'contest'].includes(p.job.kind) && p.job.targets.length && !pinned.has(p.k);
+  const isEn = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.includes('Enabler')); };
+  const swap = gain => { for(let n = 0; n < 6; n++){ const f = plan.filter(p => body(p) && !isBack(p.k) && !isEn(p.k)); let best = null;
+    f.forEach((a, i) => f.slice(i + 1).forEach(b => { if(!canDo(a.k, b.job) || !canDo(b.k, a.job)) return;
+      const x = jobFit(a.k, b.job), y = jobFit(b.k, a.job); if(Math.min(x, y) < 0 || x + y < jobFit(a.k, a.job) + jobFit(b.k, b.job)) return;
+      const g = gain(a, b); if(g > 0 && (!best || g > best.g)) best = {a, b, g}; }));
+    if(!best) return; const t = best.a.job; best.a.job = best.b.job; best.b.job = t; } };
+  if(S.kind === 'press'){
+    const L = S.lane = dsLane(plan, objs, foes, pinned), there = foes.some(f => f.lane === L);
+    /* nobody goes to their side alone: whoever was sent to an objective there in another lane is free to join */
+    const alone = p => !pinned.has(p.k) && ['run', 'pressure', 'fight'].includes(p.job.kind) && p.job.targets.length && p.job.targets.every(o => o.zone === 'far');
+    /* anyone without an objective joins the pressed lane: fighters go for someone there, the rest support */
+    plan.filter(p => (idle(p) || alone(p)) && !isBack(p.k) && depJobLane(p.job) !== L).forEach(p => {
+      if(focus(p.k) === 'fight' && there){ const j = fightJob(p.k, L); if(p.job.kind !== 'fight' || p.job.targets.length || j.edge >= p.job.edge - 1.5) p.job = j; }
+      else p.job = {kind: 'support', lane: L, w: 1, targets: [], laneOnly: true}; });
+    /* the better hitter takes the objective in the pressed lane */
+    swap((a, b) => { const la = depJobLane(a.job) === L, lb = depJobLane(b.job) === L; if(la === lb) return 0; const [i, o] = la ? [a, b] : [b, a]; return (S.turn.get(o.k) || 0) - (S.turn.get(i.k) || 0) - .4; });
+  } else if(S.kind === 'spread'){
+    /* anyone without an objective takes one that's still open, else backs up the objective lane with the fewest of yours */
+    plan.filter(p => idle(p) && !isBack(p.k)).forEach(p => {
+      const o = open.filter(j => ['run', 'hold', 'contest'].includes(j.kind) && j.targets.length && j.targets[0].zone !== 'far' && canDo(p.k, j) && jobFit(p.k, j) >= 0).sort((x, y) => jobFit(p.k, y) - jobFit(p.k, x) || y.w - x.w)[0];
+      if(o){ open.splice(open.indexOf(o), 1); p.job = o; return; }
+      const n = l => plan.filter(q => q !== p && depJobLane(q.job) === l).length, v = l => objs.filter(x => x.lane === l && x.zone !== 'far').length / (1 + n(l));
+      const L = [0, 1, 2].sort((a, b) => v(b) - v(a))[0];
+      if(v(L) > v(depJobLane(p.job)) + .2) p.job = {kind: 'support', lane: L, w: 1, targets: [], laneOnly: true}; });
+    /* whoever they take out most easily gets an objective on your side, the tougher one goes to the middle */
+    const front = p => p.job.targets[0].zone === 'near' ? 0 : 1;
+    swap((a, b) => (front(a) - front(b)) * ((S.risk.get(a.k) || 0) - (S.risk.get(b.k) || 0)) - .05);
+  }
+}
+function dsHtml(d, P){
+  const S = P.shape; if(!S) return '';
+  const pc = v => Math.round(100 * v), x = Math.pow(2, Math.abs(S.win)), V = fxView(d.squad), join = l => esc(fxJoin(l));
+  const race = Math.abs(S.win) < .15 ? 'A straight fight is about even' : `In a straight fight ${S.win > 0 ? 'you take them out' : 'they take you out'} about ${S.win > 0 || S.win < 0 ? (Math.abs(S.win) >= 1 ? 'twice as fast or better' : `${x.toFixed(1)} times as fast`) : ''}`;
+  const foc = S.lean > .1 ? 'your squad is the more fight-focused' : S.lean < -.1 ? 'theirs is the more fight-focused' : 'both squads are about as fight-focused';
+  const agree = S.win * S.lean < 0 && Math.abs(S.win) >= .15 && Math.abs(S.lean) > .1 ? ', but ' : ', and ';
+  const L = S.lane, inL = S.kind === 'press' ? P.plan.filter(p => depJobLane(p.job) === L).map(p => A.chars[p.k].n) : [], first = V.them[0], H = V.hard[0];
+  const title = {press: `Group up and press the ${LANES[L]}${L === 1 ? '' : ' lane'}`, spread: 'Spread out and score', even: 'Cover the objectives and pick your fights'}[S.kind];
+  const how = S.kind === 'press' ? `${inL.length >= 2 ? `${join(inL)} work together there` : 'The objectives are too far apart to start together, so close in from round 2'}. Take out one character at a time${first ? `, ${esc(first.n)} first if it comes within reach` : ''}. The rest score with as few characters as they can.`
+    : S.kind === 'spread' ? `One character to each objective where you can. Make them chase you, and don’t send a second character into a fight you’re losing${H ? `. Stay out of ${esc(H.n)}’s reach until it has activated` : ''}.`
+    : 'Neither shape has a clear edge, so the plan goes by jobs. Fight where two of yours can reach one of theirs.';
+  return `<div class="advice" data-shape="${S.kind}"><p><b>${title}.</b> ${race}${agree}${foc}.</p><p>${how}</p>
+    ${dnote('shape', '<b>How the shape is chosen</b>', `<p>Who wins the fight: each side’s damage an activation into the other’s defences, over the other’s stamina. How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)}, theirs ${pc(P.thF)}. The fight counts most. Objectives on your side and in the middle always come first: the plan never leaves more of them open because of the shape. When you press, nobody goes to their side alone in another lane, and a point-holder may take a nearby token too, to free someone. Two characters trade objectives only when both suit the swap.${S.held ? ' Here the shape would have left a point or token uncovered, so the plan keeps everyone on their jobs.' : ''} Reasoned from the cards, not measured in games; healing, terrain and team tactics aren’t counted.</p>`)}</div>`;
+}
 function deployPlan(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
@@ -3426,6 +3499,7 @@ function deployPlan(d, opt){
   const lean = foes.length ? Math.max(0, Math.min(1, .5 + (myF - thF))) : 0;
   const LW = anyPlaced && !(opt && opt.noLean) ? 2 + 6 * lean : 0;
   const focus = k => depFocus(A.chars[k].n);
+  const shape = dsShape(d, myF, thF);   /* Change 87 */
 
   const jobs = [];
   const ext = objs.filter(o => o.type === 'E');
@@ -3459,6 +3533,7 @@ function deployPlan(d, opt){
     const objJob = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.some(j => ['Runner', 'Thief', 'Holder', 'Backline'].includes(j))); };
     const nObj = d.squad.filter(k => objJob(k)).length;
     let spare = need - nObj;
+    if(shape && shape.kind === 'press' && !(opt && opt.noShape)) spare = Math.max(spare, 1);   /* Change 87: pressing a lane, a point-holder takes a nearby token too, which frees a body */
     const usedT = new Set(), usedO = new Set();
     [...pairs.filter(p => !p.block && p.tight), ...pairs.filter(p => !p.block && !p.tight)].forEach(p => {
       if((spare <= 0 && !p.tight) || usedT.has(p.t) || usedO.has(p.o)) return;
@@ -3666,6 +3741,8 @@ function deployPlan(d, opt){
       const nb = plan.filter(q => q !== e).sort((a, b) => Math.abs(jx(a.job) - jx(e.job)) - Math.abs(jx(b.job) - jx(e.job)))[0];
       if(nb) e.job = {...e.job, near: A.chars[nb.k].n}; });
   }
+  // Change 87: the shape of the deployment, before the harm swaps so those have the last word.
+  if(shape && !(opt && opt.noShape)) dsApply(shape, {plan, objs, foes, pinned, open, jobFit, canDo, isBack, focus, fightJob, mu});
   // 4c''. Change 84: keep the ones their placed characters hurt most out of those lanes, when somebody else suits the job as well.
   fxSwap(plan, foes, pinned, jobFit, canDo);
   // 4d. Change 65: with their characters entered, each Backliner gets a target to shoot at from where it stands: the opponent
@@ -3712,12 +3789,16 @@ function deployPlan(d, opt){
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
-  const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced};
+  const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced, shape};
+  /* cover counted with the objectives on their side, or without (a squad that groups up leaves those for later) */
+  const cov = (Q, mine) => { const seen = new Set(); let w = 0;
+    Q.plan.forEach(p => [...(p.job.targets || []), ...(p.job.grab ? [p.job.grab] : [])].forEach(o => { const i = o.type + o.k + o.X + '|' + o.D; if(mine && o.zone === 'far') return; if(!seen.has(i)){ seen.add(i); w += o.type === 'S' ? (o.zone === 'far' ? 3 : 8) : o.zone === 'far' ? 2 : 8; } })); return w; };
+  if(shape && shape.kind !== 'even' && !(opt && opt.noShape)){ const base = deployPlan(d, {...opt, noShape: true});
+    if(cov(base, true) > cov(out, true) || (shape.kind === 'spread' && cov(base) > cov(out))) return {...base, shape: {...shape, held: true}}; }
   // Change 74: the lean toward matchups never costs an objective. If the plan without it covers more points and tokens
   // (weighted as the jobs are), that one is used, with the lean's numbers kept for the note.
-  if(LW){ const cov = Q => { const seen = new Set(); let w = 0;
-      Q.plan.forEach(p => [...(p.job.targets || []), ...(p.job.grab ? [p.job.grab] : [])].forEach(o => { if(!seen.has(o)){ seen.add(o); w += o.type === 'S' ? (o.zone === 'far' ? 3 : 8) : o.zone === 'far' ? 2 : 8; } })); return w; };
-    const base = deployPlan(d, {noLean: true});
+  if(LW){
+    const base = deployPlan(d, {...opt, noLean: true});
     if(cov(base) > cov(out)) return {...base, lean, leanHeld: true}; }
   return out;
 }
@@ -3902,6 +3983,7 @@ function deployHtml(d){
     : (EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : '');
   return `<h2><span class="num">8</span>Deployment</h2>
     ${liveHtml(d, P, true)}
+    ${dsHtml(d, P)}
     <div class="dwrap">${svg}
       <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}${fxLineKey()}</div></div>
     ${liveHtml(d, P)}
@@ -4289,8 +4371,8 @@ function fxSquadHtml(d){
   const nm = l => esc(fxJoin(l)), bar = p => `<span class="fxb"><i style="width:${Math.round(100 * p)}%"></i></span>`;
   const mr = V.mine.map(m => `<li><div class="fxl"><b>${esc(m.n)}</b><span>${pct(m.two.p)}</span></div>${bar(m.two.p)}<span class="note">${nm(m.two.by)}${m.mov.length ? `. Moved off points by ${nm(m.mov)}` : ''}</span></li>`).join('');
   const tr = V.them.map(t => `<li><div class="fxl"><b>${esc(t.n)}</b><span>${pct(t.two.p)}</span></div>${bar(t.two.p)}<span class="note">${nm(t.two.by)}</span></li>`).join('');
-  const w = V.mine[0], e = V.them[0], df = V.kill - V.risk, few = V.rows.reduce((t, r) => t + r[1], 0) < d.threat - 1;
-  const race = few ? '' : Math.abs(df) < .05 ? 'The two squads take each other out about equally fast.' : df > 0 ? 'You take their characters out faster than they take yours, so fighting early suits you.' : 'They take your characters out faster than you take theirs, so trade points for time: score, spread out and pick your fights.';
+  const w = V.mine[0], e = V.them[0], W = dsWin(d.squad, d.threat), df = W ? W.win : 0, few = !W;
+  const race = few ? '' : Math.abs(df) < .15 ? 'The two squads take each other out about equally fast.' : df > 0 ? 'You take their characters out faster than they take yours, so fighting early suits you.' : 'They take your characters out faster than you take theirs, so trade points for time: score, spread out and pick your fights.';
   const tough = V.them.filter(t => t.two.p < .1).map(t => t.n);
   return ppFold('fxsq', 'Their squad against yours', `Protect ${esc(w.n)}${e.two.p >= .1 ? `, go for ${esc(e.n)}` : ''}`, `<div class="advice">${race ? `<p>${race}</p>` : ''}
     <p>${w.two.p >= .25 ? `<b>${esc(w.n)}</b> is the one to protect: ${nm(w.two.by)} can take it out with one attack each.` : 'None of yours is likely to go down to two attacks.'} ${e.two.p >= .1 ? `Their easiest target is <b>${esc(e.n)}</b>, with ${nm(e.two.by)}.` : ''}${tough.length ? ` Don’t plan on taking out ${nm(tough)} in one go; score around ${tough.length > 1 ? 'them' : 'it'}.` : ''}</p></div>
@@ -4382,9 +4464,9 @@ function fxDeployHtml(d, P){
   const T = [0, 1, 2].map(l => placed.filter(f => f.lane === l).reduce((t, f) => t + f.r[1], 0)), tot = T.reduce((a, b) => a + b, 0), pts = l => P.objs.filter(o => o.lane === l).length;
   if(placed.length >= 3 && placed.length * 2 >= F.length){ const top = T.indexOf(Math.max(...T)), empty = [0, 1, 2].filter(l => !T[l] && pts(l));
     if(T[top] >= tot * .55) out.push(`<b>They’ve loaded the ${LANES[top]} lane</b> (${T[top]} of ${tot} Threat down so far). ${[0, 1, 2].some(l => l !== top && pts(l)) ? 'Don’t match it: hold there with one sturdy character and win the rest.' : 'Every objective is there too, so meet it with your sturdiest and pick off the edges.'}`);
-    else out.push(`<b>They’re spread out</b> (${T.map((t, l) => `${LANES[l]} ${t}`).join(', ')} Threat). Bring two or three of yours against one of theirs, starting with ${esc(V.them.find(t => placed.some(f => f.r[0] === t.n)).n)}.`);
+    else out.push(`<b>They’re spread out</b> (${T.map((t, l) => `${LANES[l]} ${t}`).join(', ')} Threat). ${P.shape && P.shape.kind === 'spread' ? 'So can you: match each lane with one character and score, instead of chasing them.' : `Bring two or three of yours against one of theirs, starting with ${esc(V.them.find(t => placed.some(f => f.r[0] === t.n)).n)}.`}`);
     if(empty.length) out.push(`<b>Nothing of theirs is in the ${fxJoin(empty.map(l => LANES[l]))} lane${empty.length > 1 ? 's' : ''}${all ? '' : ' yet'}.</b> One character can take ${empty.reduce((t, l) => t + pts(l), 0) > 1 ? 'what’s there' : 'the objective there'} without a fight, best one who can still get back.`);
-  } else out.push(`<b>If they load one lane,</b> don’t match it: leave one sturdy character there${V.mine.length ? ` (${esc(V.mine[V.mine.length - 1].n)} is hardest to take out)` : ''} and win the rest. <b>If they spread out,</b> bring two or three against ${esc(V.them[0].n)} first.`);
+  } else out.push(`<b>If they load one lane,</b> don’t match it: leave one sturdy character there${V.mine.length ? ` (${esc(V.mine[V.mine.length - 1].n)} is hardest to take out)` : ''} and win the rest. <b>If they spread out,</b> ${P.shape && P.shape.kind === 'spread' ? 'do the same and score' : `bring two or three against ${esc(V.them[0].n)} first`}.`);
   // 4 who moves you off points
   const hold = P.plan.filter(p => p.job.kind === 'hold' || p.job.kind === 'contest').map(p => V.mine.find(m => m.k === p.k)).filter(m => m && m.mov.length);
   if(hold.length) out.push(`<b>Pushes and throws:</b> ${nm([...new Set(hold.flatMap(m => m.mov))])} can move ${nm(hold.map(m => m.n))} off a point. Activate ${hold.length > 1 ? 'them' : 'it'} late, or keep a second character near the point.`);
