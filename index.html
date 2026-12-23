@@ -574,7 +574,6 @@ body.chpop-open{overflow:hidden}
     <label>Affiliation<select id="chAff"></select></label>
     <label>Threat<select id="chT"><option value="">Any</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
     <label>Job or trait<select id="chJob"></select></label>
-    <label class="chk"><input id="chHand" type="checkbox"> Hand-written summaries only</label>
     <button type="button" class="chrand" id="chRand" title="Show one random character from those matching your filters">Random character</button>
   </div>
   <p class="note" id="chCount" aria-live="polite"></p>
@@ -5704,7 +5703,7 @@ function chList(){
   const q = CH.q.trim().toLowerCase();
   return CH_CARDS.filter(c =>
     (!q || chText(c).includes(q)) && (!CH.aff || c.af.split(', ').includes(CH.aff)) && (!CH.t || String(c.t) === CH.t)
-    && (!CH.job || jtParse(c.j, true).jobs.concat(jtParse(c.j, true).traits).includes(CH.job)) && (!CH.hand || c.hand));
+    && (!CH.job || jtParse(c.j, true).jobs.concat(jtParse(c.j, true).traits).includes(CH.job)));
 }
 function chRender(){
   const all = chList(), pick = CH.only ? all.find(c => c.s === CH.only) : null, list = pick ? [pick] : all;
@@ -5736,7 +5735,6 @@ function chBuild(){
   on('chAff', 'change', e => { CH.only = null; CH.aff = e.target.value; chRender(); });
   on('chT', 'change', e => { CH.only = null; CH.t = e.target.value; chRender(); });
   on('chJob', 'change', e => { CH.only = null; CH.job = e.target.value; chRender(); });
-  on('chHand', 'change', e => { CH.only = null; CH.hand = e.target.checked; chRender(); });
   chRender();
 }
 /* "Card" links in Game Day: show the character's card in a pop-up over the page, without switching tab.
@@ -5766,8 +5764,8 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && CH_POP) chP
 function chOpen(name){
   const k = OC_NORM(name), c = CH_CARDS.find(x => OC_NORM(x.n) === k);
   showTab('ch'); if(!c) return;
-  CH.q = ''; CH.aff = ''; CH.t = ''; CH.job = ''; CH.hand = false; CH.only = null;
-  ['chQ', 'chAff', 'chT', 'chJob'].forEach(id => document.getElementById(id).value = ''); document.getElementById('chHand').checked = false;
+  CH.q = ''; CH.aff = ''; CH.t = ''; CH.job = ''; CH.only = null;
+  ['chQ', 'chAff', 'chT', 'chJob'].forEach(id => document.getElementById(id).value = '');
   chRender();
   const el = document.getElementById('ch-' + c.s);
   if(el){ el.scrollIntoView({block: 'start'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
