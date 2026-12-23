@@ -2017,10 +2017,72 @@ function ocCard(r){
     ${r[9] ? `<p class="note">Can inflict: ${esc(r[9].split(',').join(', '))}</p>` : ''}
     <p class="note">${esc(moved)}</p></div>`;
 }
+/* ---------- Roll a random opponent (change 85), for testing: an affiliation, one of its leaders and a legal squad at the mission's Threat.
+   Characters are drawn at random, not from event data; about three picks in four come from the affiliation. */
+const RO_AE = {"spectacularspiderman":"peterparker","spidermanpeterparker":"peterparker","amazingspiderman":"peterparker","archangel":"warrenworthingtoniii","angel":"warrenworthingtoniii","baronzemo":"helmutzemo","baronhelmutzemo":"helmutzemo","blackbolt":"blackagarboltagon","kingblackbolt":"blackagarboltagon","blackpanther":"tchalla","blackpantherchosenofbast":"tchalla","kingtchalla":"tchalla","blackwidow":"natasharomanoff","blackwidowagentofshield":"natasharomanoff","theblackwidow":"natasharomanoff","captainamericasteverogers":"steverogers","steverogerscaptainamerica":"steverogers","captainamericafirstavenger":"steverogers","captainmarvel":"caroldanvers","captainmarvelcosmicavenger":"caroldanvers","punisher":"frankcastle","cosmicghostrider":"frankcastle","crossbonesmercilessmerc":"brockrumlow","crossbones":"brockrumlow","daredevil":"mattmurdock","shadowlanddaredevil":"mattmurdock","dococksinisterscientist":"ottooctavius","doctoroctopus":"ottooctavius","doctorstrange":"stephenvincentstrange","doctorstrangesorcerersupreme":"stephenvincentstrange","ghostspider":"gwenstacy","gwenom":"gwenstacy","hawkeye":"clintonbarton","ronin":"clintonbarton","hulk":"brucebanner","theimmortalhulk":"brucebanner","invincibleironman":"tonystark","ironman":"tonystark","hulkbuster":"tonystark","kangtheconqueror":"nathanielrichards","ironlad":"nathanielrichards","phoenix":"jeangrey","jeangrey":"jeangrey","killmonger":"njadaka","killmongerusurper":"njadaka","loganthewolverine":"jamesloganhowlett","weaponx":"jamesloganhowlett","wolverine":"jamesloganhowlett","lokigodofmischief":"lokilaufeyson","lokiprinceoflies":"lokilaufeyson","modokscientistsupreme":"georgetarleton","modok":"georgetarleton","redskullmasterofhydra":"johannschmidt","redskullmasteroftheworld":"johannschmidt","redskull":"johannschmidt","sabretooth":"victorcreed","sabretoothapexpredator":"victorcreed","shehulk":"jenniferwalters","sensationalshehulk":"jenniferwalters","ultimatespiderman":"milesmorales","spidermanmilesmorales":"milesmorales","thorprinceofasgard":"thorodinson","thorheroofmidgard":"thorodinson","ultronmetaltyrant":"ultron","ultron":"ultron","wintersoldier":"jamesbarnes","wintersoldieroperative":"jamesbarnes"}, RO_OFF = new Set(["blackheartsonofmephisto","jackolantern","theorb"]);
+/* With this leader the squad is that affiliation whoever else is in it. */
+const RO_SOLO = {darkdimension: 'Dormammu', onslaughtsgrip: 'Onslaught', thrallsofdracula: 'Dracula', legionofthelost: 'Mephisto, Lord of Temptation'};
+let RO_WAS = null, RO_SIG = '', RO_T = 0;
+const roPick = a => a[Math.floor(Math.random() * a.length)];
+const roT = (n, gems) => OC.get(OC_NORM(n))[1] + gemCost((gems || {})[OC_NORM(n)]);
+const roSig = () => [st.opp, st.oppLead, ...(st.oppChars || [])].join('|');
+const roEgo = n => RO_AE[OC_NORM(n)] || OC_NORM(n);
+function roPool(){ return CH_CARDS.filter(c => OC.has(OC_NORM(c.n)) && !RO_OFF.has(OC_NORM(c.n))).map(c => ({n: OC.get(OC_NORM(c.n))[0], af: c.af.split(', ').map(OC_NORM)})); }
+/* One affiliation: its members, and the leaders who can be drawn. Null when its characters aren't in the tool yet. */
+function roAff(aff, pool){
+  const k = OC_NORM(aff[1]), solo = RO_SOLO[k], mem = pool.filter(c => c.af.includes(k)), named = [...aff[2], ...aff[3]].map(OC_NORM);
+  const lead = mem.filter(c => solo ? OC_NORM(c.n) === OC_NORM(solo) : named.includes(OC_NORM(c.n)));
+  return lead.length ? {id: aff[0], k, solo, mem, lead, named} : null;
+}
+/* A squad for one affiliation at a Threat, or null after enough tries. */
+function roSquad(a, pool, T){
+  const inA = new Set(a.mem.map(c => c.n));
+  for(let i = 0; i < 3000; i++){
+    const lead = roPick(a.lead).n, sq = [lead], gems = {}, used = new Set();
+    const free = (a.k === 'blackorder' && /^thanos/i.test(lead)) || (a.k === 'guardiansofthegalaxy' && lead === 'Adam Warlock');
+    const addGems = (n, c) => { const b = GEM_BEARERS.get(OC_NORM(n)); if(!b) return; const g = [];
+      while(g.length < c){ const o = b.g.filter(x => !used.has(x)); if(!o.length) break; const x = roPick(o); used.add(x); g.push(x); }
+      if(g.length) gems[OC_NORM(n)] = gemCanon(b, g); };
+    addGems(lead, free ? 2 : Math.random() < .5 ? 1 : 0);
+    let left = T - roT(lead, gems);
+    while(left > 0){
+      const from = a.solo || Math.random() < .25 ? pool : a.mem, egos = new Set(sq.map(roEgo));
+      const o = from.filter(c => !egos.has(roEgo(c.n)) && roT(c.n) <= left && !(OC_NORM(lead) === 'corvusglaive' && a.k === 'blackorder' && /^thanos/i.test(c.n)));
+      if(!o.length) break;
+      const n = roPick(o).n; sq.push(n); left -= roT(n);
+      if(left > 0 && Math.random() < .5){ addGems(n, 1); left -= gemCost(gems[OC_NORM(n)]); }
+    }
+    if(left !== 0 || sq.length < (i < 2000 ? 4 : 3)) continue;
+    if(!a.solo && sq.filter(n => inA.has(n)).length * 2 <= sq.length) continue;
+    return {id: a.id, lead, sq, gems, can: sq.filter(n => n === lead || (!a.solo && inA.has(n) && a.named.includes(OC_NORM(n))))};
+  }
+  return null;
+}
+const RO_KEYS = ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppGems', 'oppTraits', 'live', 'squad', 'leader', 'pin'];
+function roRoll(){
+  const pool = roPool(), affs = AFFILIATIONS.map(a => roAff(a, pool)).filter(Boolean);
+  if(RO_SIG !== roSig() || !RO_WAS) RO_WAS = Object.fromEntries(RO_KEYS.map(k => [k, st[k]]));   /* keep what you had entered, not an earlier roll */
+  unpin(); st.live = null; ocMiss = '';
+  let T = missionReady() ? derive().threat : 17, a = roPick(affs);
+  /* The suggested crisis, and so the Threat, can depend on who they are: roll again for the new Threat if it moves. */
+  for(let i = 0; i < 6; i++){
+    const r = roSquad(a, pool, T); if(!r){ a = roPick(affs); continue; }
+    Object.assign(st, {opp: r.id, oppLeaders: r.can, oppLead: r.lead, oppChars: r.sq, ocAuto: [], oppGems: r.gems});
+    st.oppTraits = Object.fromEntries(ocTraitHints(ocRows()).map(x => [x[0], true]));
+    RO_T = T; RO_SIG = roSig();
+    const now = missionReady() ? derive().threat : T; if(now === T) break; T = now;
+  }
+}
+function roUndo(){ if(RO_WAS) RO_KEYS.forEach(k => { if(RO_WAS[k] === undefined) delete st[k]; else st[k] = RO_WAS[k]; }); RO_WAS = null; RO_SIG = ''; ocMiss = ''; }
+function roHtml(){
+  const on = RO_WAS && RO_SIG === roSig(), t = missionReady() ? derive().threat : 0;
+  return `<div class="field"><div class="ocrow"><button type="button" class="ocbtn" data-act="roRoll">${on ? 'Roll another opponent' : 'Roll a random opponent'}</button>${on ? '<button type="button" class="ocbtn" data-act="roUndo">Undo</button>' : ''}</div>
+    <p class="note">${on ? `Rolled at Threat ${RO_T}: ${esc(st.oppLead)} leads ${esc(st.oppChars.filter(n => n !== st.oppLead).map(n => { const g = (st.oppGems || {})[OC_NORM(n)]; return n + (g && g.length ? ` (${gemNames(g)})` : ''); }).join(', '))}.${(g => g && g.length ? ` ${esc(st.oppLead)} has the ${esc(gemNames(g))}.` : '')((st.oppGems || {})[OC_NORM(st.oppLead)])}${!t ? ' No mission yet, so it used 17.' : t !== RO_T ? ` The mission is now Threat ${t}, so roll again to match.` : ''}` : 'For testing: fills in an affiliation, leader and legal squad.'}</p></div>`;
+}
 function ocField(){
   const rows = ocRows();
   const chips = rows.map(r => `<button type="button" class="chip" data-act="ocDel" data-v="${esc(r[0])}" aria-label="Remove ${esc(r[0])}">${esc(r[0])}<span class="t">${r[1]}</span> ×</button>`).join('');
-  const total = rows.reduce((s, r) => s + r[1], 0);
+  const total = rows.reduce((s, r) => s + roT(r[0], st.oppGems), 0);
   let html = `<div class="field"><label class="label" for="ocIn">Their characters (optional)</label>
     <div class="ocrow"><input id="ocIn" list="ocList" autocomplete="off" placeholder="Type a name, e.g. Blue Marvel"><button type="button" class="ocbtn" data-act="ocAdd">Add</button>${rows.length ? '<button type="button" class="ocbtn" data-act="ocClear">Clear</button>' : ''}</div>
     <datalist id="ocList">${OPP_CHARS.map(r => `<option value="${esc(r[0])}"></option>`).join('')}</datalist>
@@ -4403,6 +4465,7 @@ function render(){
     <div class="field"><label class="label" for="opp">Opponent’s affiliation</label>
       <select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
       ${st.opp ? `<div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div>` : ''}</div>
+    ${roHtml()}
     <div class="field"${st.opp ? '' : ' hidden'}><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
       return `${ts.length ? `<p class="note"><b>Usual game plan:</b> ${ts.map(([l, t]) => `${esc(l)}: type ${esc(t.t)}, ${esc(t.label)} (${esc(t.src)})`).join('; ')}.</p>` : ''}${st.oppLeaders.length >= 2 ? `<p class="note">${st.oppLead ? `Confirmed: ${esc(st.oppLead)} leads.` : 'Once they declare their leader after deployment, confirm it in step 11.'}</p>` : ''}`; })()}</div>
     ${ocField()}
@@ -4710,6 +4773,8 @@ document.addEventListener('click', e=>{
   else if(act==='newgameAsk'){ NG_ASK=true; }
   else if(act==='newgameNo'){ NG_ASK=false; }
   else if(act==='ocAdd'){ const el=document.getElementById('ocIn'); ocAdd(el?el.value:''); ocFocus=true; }
+  else if(act==='roRoll'){ roRoll(); }
+  else if(act==='roUndo'){ roUndo(); }
   else if(act==='ocDel'){ ocRemove([v]); clearFrom(5); }
   else if(act==='ocClear'){ ocRemove(st.oppChars||[]); ocMiss=''; clearFrom(5); }
   else if(act==='ocTraits'){ const t={...(st.oppTraits||{})}; v.split(' ').forEach(id=>{ t[id]=true; }); st.oppTraits=t; clearFrom(5); }
