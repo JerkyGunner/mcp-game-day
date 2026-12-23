@@ -3566,6 +3566,54 @@ function dsHtml(d, P){
   return `<div class="advice" data-shape="${S.kind}"><p><b>${title}.</b> ${how}</p>
     ${dnote('shape', '<b>Why this shape</b>', `<p>${race}${agree}${foc}.</p><p>Who wins the fight: each side’s damage an activation into the other’s defences, over the other’s stamina. How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)}, theirs ${pc(P.thF)}. The fight counts most. Objectives on your side and in the middle always come first: the plan never leaves more of them open because of the shape. When you press, nobody goes to their side alone in another lane, and a point-holder may take a nearby token too, to free someone. Two characters trade objectives only when both suit the swap.${S.held ? ' Here the shape would have left a point or token uncovered, so the plan keeps everyone on their jobs.' : ''} Reasoned from the cards, not measured in games; healing, terrain and team tactics aren’t counted.</p>`)}</div>`;
 }
+/* ---------- Supporters stay near allies (change 107, Matthew: Wong shouldn't hold a side on his own). Judgement from the cards, not measured.
+   An Enabler's powers only reach allies nearby, so it's "alone" when no ally's job is within that reach. The reach is the longest ally range on
+   its card (Range 3 if none is given), plus the space both have to stand around their objectives. */
+const SUP_IN = [0, 1.5, 3, 5.25, 7.6, 10];
+function supRange(name){
+  const c = (typeof CH_CARDS !== 'undefined' ? CH_CARDS : []).find(x => OC_NORM(x.n) === OC_NORM(name)); if(!c || !c.st) return 0;
+  const n = c.st.split(/[.;] /).filter(s => !/Leadership/.test(s)).flatMap(s => [...s.matchAll(/all(?:y|ies)\b[^;.]*?Range (\d)/g)].map(m => +m[1])); return n.length ? Math.min(5, Math.max(...n)) : 0;
+}
+const isSup = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.includes('Enabler')); };
+const supReach = k => SUP_IN[supRange(A.chars[k].n) || 3] + 2 * COMBO_IN.base + COMBO_IN.R1;
+/* How far apart two jobs put their characters. Someone without an objective moves with the allies in their lane, so counts as beside them. */
+function supDist(a, b){
+  const at = j => j.targets && j.targets.length ? {x: j.targets.reduce((t, o) => t + o.X, 0) / j.targets.length, y: j.targets.reduce((t, o) => t + o.D, 0) / j.targets.length} : null;
+  const p = at(a), q = at(b); if(p && q) return Math.hypot(p.x - q.x, p.y - q.y);
+  return depJobLane(a) === depJobLane(b) ? 0 : Math.abs((p ? p.x : LANE_X[a.lane]) - (q ? q.x : LANE_X[b.lane]));
+}
+function supNear(plan, e){ return plan.filter(q => q !== e).map(q => ({q, d: q.job.of === e.k || e.job.of === q.k ? 0 : supDist(e.job, q.job)})).sort((a, b) => a.d - b.d); }
+/* What being out of reach costs a plan: nearly two steps of job fit each, and a little more the further away. Half that when the only one in
+   reach is another supporter, since the two of them would mostly be supporting each other. */
+function supCost(plan){ return plan.filter(e => isSup(e.k)).reduce((t, e) => { const l = supNear(plan, e), R = supReach(e.k); if(!l.length) return t;
+  return t + (l[0].d > R ? 1.8 + .03 * (l[0].d - R) : l.some(x => x.d <= R && !isSup(x.q.k)) || l.every(x => isSup(x.q.k)) ? 0 : .9); }, 0); }
+/* Two characters trade jobs, or three pass them round, when that brings a supporter back within reach of an ally for at most one step of job fit
+   each. Every objective keeps someone. A supporter who takes over a fighter's place gets the objective there, or supports in that lane. */
+function supApply(plan, c){
+  const {pinned, jobFit, canDo} = c, free = () => plan.filter(p => !pinned.has(p.k) && p.job.kind !== 'guard');
+  const give = (k, p) => { const j = p.job; if(j.kind !== 'fight' || k === p.k) return j; if(!isSup(k) || j.point === 'pressure') return null;
+    return j.targets.length ? {kind: j.targets[0].type === 'E' ? 'run' : 'contest', lane: j.lane, w: 8, targets: j.targets} : {kind: 'support', lane: j.lane, w: 1, targets: [], laneOnly: j.lane !== 1}; };
+  const fit = (k, j) => j.kind === 'fight' ? 2 : jobFit(k, j);
+  for(let n = 0; n < 6; n++){
+    const c0 = supCost(plan); if(!c0) return; const F = free(); let best = null;
+    const attempt = (who, from) => { const js = who.map((p, i) => give(p.k, from[i])); if(js.some((j, i) => !j || (j.targets.length && !canDo(who[i].k, j)))) return;
+      const was = who.map(p => p.job), f0 = who.reduce((t, p) => t + fit(p.k, p.job), 0), fs = who.map((p, i) => fit(p.k, js[i])); if(Math.min(...fs) < 0) return;
+      who.forEach((p, i) => { p.job = js[i]; }); const c1 = supCost(plan); who.forEach((p, i) => { p.job = was[i]; });
+      const g = c0 - c1 - (f0 - fs.reduce((a, b) => a + b, 0)) - .05 * who.length; if(c1 < c0 - .02 && g > 0 && (!best || g > best.g)) best = {who, js, g}; };
+    F.forEach(e => { if(!isSup(e.k)) return;
+      if(!e.job.targets.length) [0, 1, 2].forEach(l => { if(l !== depJobLane(e.job)) attempt([e], [{k: '', job: {kind: 'support', lane: l, w: 1, targets: [], laneOnly: l !== 1}}]); });
+      F.forEach(b => { if(b === e) return; attempt([e, b], [b, e]); F.forEach(x => { if(x !== e && x !== b) attempt([e, b, x], [b, x, e]); }); }); });
+    if(!best) return; best.who.forEach((p, i) => { p.job = best.js[i]; });
+  }
+}
+/* The line on each supporter's job: who to stay near, or, if nobody could take over a spot out of reach, say so. */
+function supNotes(plan){
+  plan.filter(e => isSup(e.k) && e.job.kind !== 'guard').forEach(e => { const l = supNear(plan, e); if(!l.length) return;
+    const g = l.find(x => x.q.job.of === e.k), near = l.filter(x => x.d <= supReach(e.k)).sort((a, b) => isSup(a.q.k) - isSup(b.q.k)), n = (g || near[0] || l[0]).q;
+    e.job = {...e.job, near: A.chars[n.k].n, nearR: supRange(A.chars[e.k].n), nearAlone: !near.length}; });
+}
+function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${j.nearR} of` : 'close to';
+  return j.nearAlone ? `; its support may not reach an ally from here and nobody better is free for this job, so stay as near ${esc(j.near)} as you can` : `; stay ${r} ${esc(j.near)} so its support reaches them`; }
 function deployPlan(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
@@ -3820,33 +3868,12 @@ function deployPlan(d, opt){
         const t = a.job; a.job = b.job; b.job = t; a.fit = score(a.k, a.job.kind); b.fit = score(b.k, b.job.kind); again = true; }
     }
   }
-  // 4c'. Change 66: Enablers work through nearby allies (Lockjaw gains Power only near one), so one left alone in a lane swaps
-  //      jobs with someone else whenever that brings it closer to allies and neither fits its job worse than before.
-  //      Distance is across the table (left to right), from where each job sends them; a guard counts where its ward is.
-  { const jx = j => j.targets && j.targets.length ? j.targets.reduce((t, o) => t + o.X, 0) / j.targets.length : LANE_X[j.lane];
-    const isEn = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.includes('Enabler')); };
-    const gap = (e, list) => Math.min(99, ...list.filter(q => q !== e).map(q => Math.abs(jx(q.job) - jx(e.job))));
-    for(let pass = 0; pass < 6; pass++){
-      let best = null;
-      plan.filter(e => isEn(e.k) && !['guard', 'fight'].includes(e.job.kind) && !pinned.has(e.k)).forEach(e => {
-        const g0 = gap(e, plan); if(g0 <= 4) return;
-        plan.filter(b => b !== e && !['guard', 'fight'].includes(b.job.kind) && !pinned.has(b.k)).forEach(b => {
-          if(jobFit(e.k, b.job) < jobFit(e.k, e.job) || jobFit(b.k, e.job) < jobFit(b.k, b.job)) return;
-          if(!canDo(e.k, b.job) || !canDo(b.k, e.job)) return;
-          const t = e.job; e.job = b.job; b.job = t; const g1 = gap(e, plan); b.job = e.job; e.job = t;
-          if(g1 < g0 - 1 && (!best || g1 < best.g)) best = {e, b, g: g1}; }); });
-      if(!best) break;
-      const t = best.e.job; best.e.job = best.b.job; best.b.job = t;
-    }
-    // Still alone: say so on its line, naming the nearest ally to work beside.
-    plan.filter(e => isEn(e.k) && !['guard', 'fight'].includes(e.job.kind) && gap(e, plan) > 4).forEach(e => {
-      const nb = plan.filter(q => q !== e).sort((a, b) => Math.abs(jx(a.job) - jx(e.job)) - Math.abs(jx(b.job) - jx(e.job)))[0];
-      if(nb) e.job = {...e.job, near: A.chars[nb.k].n}; });
-  }
   // Change 87: the shape of the deployment, before the harm swaps so those have the last word.
   if(shape && !(opt && opt.noShape)) dsApply(shape, {plan, objs, foes, pinned, open, jobFit, canDo, isBack, focus, fightJob, mu});
   // 4c''. Change 84: keep the ones their placed characters hurt most out of those lanes, when somebody else suits the job as well.
   fxSwap(plan, foes, pinned, jobFit, canDo);
+  // Change 107: supporters within reach of an ally, last, so nothing moves them out again.
+  supApply(plan, {pinned, jobFit, canDo});
   // 4d. Change 65: with their characters entered, each Backliner gets a target to shoot at from where it stands: the opponent
   //     it matches best (after the swap pass, so the target stays with the character), weighed against your other characters and by target priority, preferring one not already drawn.
   if(foes.length) plan.forEach(p => { if(!isBack(p.k) || p.job.kind === 'fight') return;
@@ -3891,6 +3918,7 @@ function deployPlan(d, opt){
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
+  supNotes(plan);
   const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced, shape};
   /* cover counted with the objectives on their side, or without (a squad that groups up leaves those for later) */
   const cov = (Q, mine) => { const seen = new Set(); let w = 0;
@@ -3907,14 +3935,14 @@ function deployPlan(d, opt){
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
   const base = depJobText0(j, leaderName);
-  const nr = j.near ? `; as an Enabler it works through nearby allies, so finish each move close to ${esc(j.near)}` : '';
+  const nr = supText(j);
   return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr;
 }
 function depJobText0(j, leaderName){
   const t = j.targets[0], s = t ? CRISES[t.k].s : '', L = j.targets.length === 1 ? depPos(t.X) : LANES[j.lane];
   const tk = t && EXT_TOK[t.k];
   if(j.kind === 'run' && tk){
-    if(j.one) return tk[2] ? `Take ${tk[0] === 'Evidence' ? 'an' : 'a'} ${tk[0] === 'Evidence' ? 'Evidence token' : tk[0]} from a ${tk[2]}, ${L} (one per character; ${tk[1]} leave the game every Cleanup, so stay near the ${tk[2]}s and take a new one each round)` : `Grab ${tk[0] === 'Supplies' ? 'the' : 'a'} ${tk[0]}, ${L} (one per character)`;
+    if(j.one) return tk[2] ? `Take ${tk[0] === 'Evidence' ? 'an' : 'a'} ${tk[0] === 'Evidence' ? 'Evidence token' : tk[0]} from a ${tk[2]}, ${L} (one per character; ${tk[1]} leave the game every Cleanup, so stay near the ${tk[2].replace(/y$/, 'ie')}s and take a new one each round)` : `Grab ${tk[0] === 'Supplies' ? 'the' : 'a'} ${tk[0]}, ${L} (one per character)`;
     return j.targets.length === 1 ? `Run the ${tk[0]}, ${L}` : `Run the ${j.targets.length} ${tk[1]}, ${L}`;
   }
   if(j.kind === 'run') return j.targets.length === 1 ? `Run the ${esc(s)} token, ${L}` : `Run the ${j.targets.length} ${esc(s)} tokens, ${L}`;
@@ -4108,7 +4136,7 @@ function deployHtml(d){
         ${P.foes.length ? `<p class="note"><b>Where they’re expected</b> (a guess from their jobs): ${[0, 1, 2].map(l => [l, P.foes.filter(f => f.lane === l).map(f => f.r[0])]).filter(x => x[1].length).map(([l, n]) => `${LANES[l]}: ${esc(n.join(', '))}`).join(' · ')}. Fight-focused characters are aimed at the opponent they match best there; deployment alternates, so place them late and move them to face their target wherever it actually goes.</p>` : ''}
         ${leadDeployHtml(d)}
         ${comboHtml(d, P)}
-        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
+        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. Enablers stay close enough for their support to reach an ally (the ally range on their card, Range 3 if it gives none): someone who works alone takes the far-off objective instead, even if it suits them a little less. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
     ${P.foes.length ? '' : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}</div></div>`;
 }
 
