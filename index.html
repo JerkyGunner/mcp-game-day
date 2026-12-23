@@ -4251,10 +4251,17 @@ function fxHit(from, to, extra){
   const my = fxGems(from), free = fxFree(from), df = fxGems(to[0]).includes('reality') ? 'd' : '', ways = a => [df, ...(my.includes('reality') && (free || a.cost <= 4) ? ['R' + df] : []), ...(my.includes('time') && (free || a.cost <= 3) ? ['T' + df] : [])];
   fxAtks(from, to).forEach(a => a.tys.forEach(ty => ways(a).forEach(gx => { const dice = a.dice + (extra || 0) + (a.dd ? d[MU_TI[ty]] : 0), pm = fxPmf(dice, d[MU_TI[ty]], a.cap ? {cap: 1} : redOf(to, ty), gx); if(!best || pm.mean > best.pm.mean + 1e-9) best = {pm, ty, dice, rg: a.rg, cost: a.cost, from}; })));
   return best; }
+/* How much a character gets out of a whole activation next to its biggest single attack: the character model's damage an activation (second attack,
+   rerolls, Power to pay) over its best attack into 3 defence, 1 = average for the field. So a 5-Threat attacker with rerolls outranks a 3-Threat one with the same dice. */
+const FX_PUNCH = new Map(), FX_MID = ['', 3, 2, 'M', '3/3/3', '6'];
+function fxPunch(n){
+  const raw = c => { const m = Math.max(0, ...fxAtks(c.n, FX_MID).flatMap(a => a.tys.map(() => fxPmf(a.dice + (a.dd ? 3 : 0), 3, a.cap ? {cap: 1} : null).mean))); return m ? c.num.damage_real / m : 0; };
+  if(!FX_PUNCH.size){ const l = CH_CARDS.filter(c => c.num && OC.has(OC_NORM(c.n))).map(c => [OC_NORM(c.n), raw(c)]).filter(x => x[1]), avg = l.reduce((t, x) => t + x[1], 0) / l.length; l.forEach(([k, x]) => FX_PUNCH.set(k, x / avg)); }
+  return FX_PUNCH.get(OC_NORM(n)) || 1; }
 function fxDown(hits, stam){ let q = [1]; hits.forEach(h => { const o = []; q.forEach((x, i) => h.pm.forEach((p, j) => { o[i + j] = (o[i + j] || 0) + x * p; })); q = o; });
   return q.reduce((t, p, i) => t + (i >= stam ? p || 0 : 0), 0); }
 /* The two attackers that do most to a character, and the chance they Daze it from full with one attack each. */
-function fxTwo(names, r){ const hs = names.map(n => fxHit(n, r)).filter(Boolean).sort((x, y) => y.pm.mean - x.pm.mean).slice(0, 2); return {p: hs.length ? fxDown(hs, +r[5] || 6) : 0, hs, by: hs.map(h => h.from)}; }
+function fxTwo(names, r){ const hs = names.map(n => fxHit(n, r)).filter(Boolean).sort((x, y) => Math.abs(y.pm.mean - x.pm.mean) > 1e-9 ? y.pm.mean - x.pm.mean : fxPunch(y.from) - fxPunch(x.from)).slice(0, 2); return {p: hs.length ? fxDown(hs, +r[5] || 6) : 0, hs, by: hs.map(h => h.from)}; }
 function fxMovers(names, r){ const sz = +r[2] || 2, im = fxOf(r[0]).i; return names.filter(n => { const f = fxOf(n);
   return (f.t && f.t[0] >= sz) || (f.p && im !== 'power' && im !== 'push'); }); }
 const fxRow = k => OC.get(OC_NORM(A.chars[k].n));
@@ -4266,9 +4273,9 @@ function fxView(squad){
   const mine = my.map(k => { const r = fxRow(k); return {k, n: A.chars[k].n, r, two: fxTwo(foes, r), mov: fxMovers(foes, r)}; }).sort((a, b) => b.two.p - a.two.p);
   const them = rows.map(r => ({n: r[0], r, two: fxTwo(names, r)})).sort((a, b) => b.two.p - a.two.p);
   const avg = l => l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0;
-  const hit = foes.map(n => ({n, m: avg(my.map(k => { const h = fxHit(n, fxRow(k)); return h ? h.pm.mean : 0; })), rg: Math.max(0, ...fxAtks(n).map(a => a.rg)), free: Math.max(0, ...fxAtks(n).filter(a => a.cost <= 1).map(a => a.rg))})).sort((a, b) => b.m - a.m);
+  const hit = foes.map(n => ({n, m: avg(my.map(k => { const h = fxHit(n, fxRow(k)); return h ? h.pm.mean : 0; })), rg: Math.max(0, ...fxAtks(n).map(a => a.rg)), free: Math.max(0, ...fxAtks(n).filter(a => a.cost <= 1).map(a => a.rg))})).sort((a, b) => Math.abs(b.m - a.m) > 1e-9 ? b.m - a.m : fxPunch(b.n) - fxPunch(a.n)), hard = [...hit].sort((a, b) => b.m * fxPunch(b.n) - a.m * fxPunch(a.n));
   const cut = avg(foes.map(n => avg(my.map(k => { const h = fxHit(n, fxRow(k)); if(!h) return 0; const w = h.pm.reduce((t, p, i) => t + p * (i ? Math.max(1, i - 1) : 0), 0); return h.pm.mean ? 1 - w / h.pm.mean : 0; }))));
-  const v = {rows, foes, mine, them, hit, cut, risk: avg(mine.map(m => m.two.p)), kill: avg(them.map(t => t.two.p)),
+  const v = {rows, foes, mine, them, hit, hard, cut, risk: avg(mine.map(m => m.two.p)), kill: avg(them.map(t => t.two.p)),
     movers: foes.filter(n => { const f = fxOf(n); return f.t || f.p || fxAtks(n).some(a => a.mv); }), throwers: foes.filter(n => fxOf(n).t),
     far: foes.filter(n => fxAtks(n).some(a => a.cost <= 1 && a.rg >= 4)), near: hit.filter(h => h.free <= 3).map(h => h.n),
     conds: [...new Set(rows.flatMap(r => r[9] ? r[9].split(',') : []))], cut3: rows.filter(r => redOf(r)).map(r => r[0]), heal: rows.filter(r => ocFlags(r).includes('hl')).map(r => r[0])};
@@ -4367,7 +4374,7 @@ function fxDeployHtml(d, P){
   out.push(mid.length ? `<b>Round 1 reach:</b> ${mid.length === R.length ? 'all of them' : nm(mid.map(x => x.n))} can move and attack someone standing on the middle line.${me.length ? ` Of yours, ${me.length === d.squad.length ? 'everyone' : nm(me.map(x => x.n))} can.` : ' None of yours can, so let them come to you.'}` : `<b>Round 1 reach:</b> none of them can move and attack on the middle line in round 1, so taking the middle early is safe.`);
   if(risk.length && risk[0].two.p >= .2){ const x = risk[0]; out.push(`<b>Careful with ${esc(x.n)}:</b> on ${x.t.type === 'S' ? 'its point' : 'its token'} in the ${LANES[x.t.lane]} lane it can be attacked by ${nm(x.two.by)} in round 1${placed.length ? '' : ' if they set up opposite'} (${pct(x.two.p)} to go down${x.two.by.length > 1 ? ' if both do' : ''}). Send it in after they’ve activated, or stop short of the middle.`); }
   // 2 their hitter against your weak spot
-  const H = V.hit[0], ans = H && V.them.find(t => t.n === H.n);
+  const H = V.hard[0], ans = H && V.them.find(t => t.n === H.n);
   if(H && H.m >= 2){ const hr = rows.find(r => r[0] === H.n), weak = V.mine.map(m => ({m, h: fxHit(H.n, m.r)})).filter(x => x.h).sort((a, b) => b.h.pm.mean / (+b.m.r[5] || 6) - a.h.pm.mean / (+a.m.r[5] || 6)), at = P.plan.filter(p => p.job.kind !== 'guard').map(p => p.k), w = weak.find(x => at.includes(x.m.k)), g = weak[weak.length - 1], hf = F.find(f => f.r[0] === H.n), wl = w && P.plan.find(p => p.k === w.m.k);
     if(w && g && w !== g) out.push(hf && hf.placed ? fxFacing(P, H.n, hf.lane, weak.map(x => x.m), ans ? ans.two.by : [])
       : `<b>Wait for ${esc(H.n)},</b> their hardest hitter. ${late(w.m.k) ? `Hold back ${esc(w.m.n)} until it’s down, then use another lane for it` : `Give ${esc(w.m.n)} an outer spot it can leave, since it goes down early`}, and put ${esc(g.m.n)} opposite.`); }
@@ -4403,7 +4410,7 @@ function fxFacing(P, foe, lane, weak, by){
    Harm = each placed enemy's average best hit on each of yours in its lane, as a share of stamina. */
 function fxSwap(plan, foes, pinned, jobFit, canDo){
   const F = foes.filter(f => f.placed); if(!F.length) return;
-  const harm = (k, l) => F.filter(f => f.lane === l).reduce((t, f) => { const r = fxRow(k), h = r && fxHit(f.r[0], r); return t + (h ? h.pm.mean / (+r[5] || 6) : 0); }, 0);
+  const harm = (k, l) => F.filter(f => f.lane === l).reduce((t, f) => { const r = fxRow(k), h = r && fxHit(f.r[0], r); return t + (h ? h.pm.mean * fxPunch(f.r[0]) / (+r[5] || 6) : 0); }, 0);
   const free = plan.filter(p => ['run', 'hold', 'contest', 'pressure'].includes(p.job.kind) && p.job.targets.length && !pinned.has(p.k));
   for(let n = 0; n < 6; n++){ let best = null;
     free.forEach((a, i) => free.slice(i + 1).forEach(b => { const la = depJobLane(a.job), lb = depJobLane(b.job); if(la === lb || !canDo(a.k, b.job) || !canDo(b.k, a.job)) return;
