@@ -220,7 +220,7 @@ details.lfold>p.note{margin-top:4px}
 .step.min > :not(h2){display:none}
 .step.min h2{font-size:19px;color:var(--muted)}
 /* change 79: four screens */
-.step[hidden],#gdHead[hidden],#stepTools[hidden]{display:none}
+.step[hidden],#gdHead[hidden],#gameEnd[hidden]{display:none}
 .tabmore,.tabmenu{display:none}
 body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(--tabsH,44px)}
 .phases{max-width:600px;margin:8px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -449,6 +449,56 @@ body.chpop-open{overflow:hidden}
 .tibar b{position:absolute;top:-3px;width:3px;height:16px;border-radius:2px;background:var(--tc)}
 .tibar u{position:absolute;top:-3px;width:1px;height:16px;background:var(--ink);opacity:.5}
 @media (max-width:600px){#tiView{padding:10px 8px 32px}#tiView .tisec{padding:12px}#tiView .tisec:first-of-type{padding:8px}.tichips{padding:6px;gap:5px}.tichip{padding:5px 8px;font-size:13px;flex-direction:column;align-items:flex-start}#tiView .tihead h2{font-size:24px}.tirow{grid-template-columns:48px minmax(0,1fr)}.tilab b{font-size:24px}.tilab span{display:none}.tidet td:nth-child(2),.tidet th:nth-child(2){display:none}}
+/* change 97: visual and usability pass. Yours is gold, theirs is red; two columns on a computer; step headings fold with a chevron. */
+.summary{padding:10px 16px 8px}
+.summary-inner{gap:2px 10px;font-size:14px;align-items:center}
+.hd1{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;flex-basis:100%}.hd1 b{font-size:20px;line-height:1.15}.hd1>span:not(.pill){color:var(--muted)}.hd1 .pill{margin-left:auto;align-self:center}
+.hd2{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center;min-width:0}.hd2 .me{color:var(--accent);font-weight:600}.hd2 .them{color:var(--bad);font-weight:600}.hd2 .ty{color:var(--muted);font-weight:400;font-size:13px}.hd2 .off{color:var(--bad);font-weight:600}
+#gdHead{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#gdHead>*{grid-column:1/-1}#gdHead h1{grid-column:1;font-size:30px}#gdHead .newgame{grid-column:2;grid-row:1}
+#gdHead .newgame:has(.ask),#gdHead .newgame:has(.ngf),#gdHead .newgame:has(.ppf),#gdHead .newgame:has(p){grid-column:1/-1;grid-row:auto}
+#gdHead .newgame>.linkbtn,.endgame>.linkbtn{font:600 14px var(--body);text-decoration:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:40px;padding:6px 14px}
+.step h2{cursor:pointer;font-size:24px;align-items:center;-webkit-tap-highlight-color:transparent}.step h2 .num{display:none}
+.step h2 .stog{border:0;background:none;min-width:40px;min-height:40px;margin:-6px -8px -6px auto;padding:0}
+.step h2 .stog::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(2px) rotate(225deg)}.step.min h2 .stog::after{transform:translateY(-2px) rotate(45deg)}
+.step.min{padding-block:12px}.step.min h2{font-size:21px;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.step.min h2 .stog{grid-column:2;grid-row:1/span 2;margin-block:-6px}
+.sline{grid-column:1;font:400 14px/1.4 var(--body);color:var(--muted);letter-spacing:0}
+.step.gone{display:none!important}.pendgo{justify-self:start}
+#s1{background:none;border:0;padding:0}#s1.min{background:var(--surface);border:1px solid var(--line);padding:12px 16px}
+#s1 .sg{align-content:start;background:var(--surface);border-radius:12px;padding:14px 16px}#s1 .sg.foe{border-top:3px solid var(--bad)}#s1 .sg.cri{border-top:3px solid var(--accent)}
+#s1 .ocbtn,#s1 select,#s1 .ocrow input,#s1 .seg button,#s1 .chip:not([aria-pressed="true"]),#s1 .aov{background:var(--bg)}#s1 .seg button[aria-pressed="true"]{background:var(--accent)}
+.sgh{border-bottom:0;padding-bottom:0}.sgh h3{font-size:22px}
+.crv{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ocrow input{flex:1 1 130px}.ocrow .ocbtn{padding-inline:12px}
+.phnext button[data-go]{background:var(--accent);color:var(--surface)}
+.endgame{justify-content:center}.endgame>.linkbtn{flex:1;min-height:48px;border-color:var(--accent);background:var(--accent);color:var(--surface);font-size:15px}
+.unit.lead{border-color:var(--accent);background:var(--accent-soft)}.unit.lead::after{content:"leads";font-size:12px;font-weight:600;color:var(--accent-ink)}
+.ppc{gap:8px}.ppt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;line-height:1.3}.ppc [data-act="ppLoad"]{white-space:nowrap}
+.ppc .rt2{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px 8px;align-items:center;font-size:13px;color:var(--muted)}.ppc .rtc b{color:var(--ink);font-size:14px}
+.ppc .dnote>div,.ppc .dnote>p{margin:6px 0 0}
+.mnum{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font:700 13px var(--body);background:var(--surface)}.mnum{font-size:11px}.ono{color:var(--muted);font-weight:600}.mnum.lead{border-color:var(--accent)}.mnum.foe{border-color:var(--bad);color:var(--bad);font-size:11px}
+.live .lrow{padding:6px 0}.live .lrow .nm{line-height:1.3;font-weight:600}.live .lrow .nm .note{display:block;font-weight:400}.live .lrow{flex-wrap:wrap}.live .lrow .nm{flex:1 1 0}.lrow .jb{flex-basis:100%;padding-left:34px;line-height:1.35;margin-top:-2px}.reasons.cols:has(>div:only-child){grid-template-columns:1fr}.live .lrow.next{background:var(--accent-soft);margin-inline:-10px;padding-inline:10px}.live .lrow.down{opacity:.72}
+.live .lseg .chip{min-height:40px}.live .label.th{color:var(--bad)}.live .label.my{color:var(--accent)}
+.live .lcols{gap:14px 18px}.live>b{font-size:16px}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dcol{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}.dcol .live{margin:0}
+.deptop{font-size:16px;line-height:1.4}.dcol .advice p{margin:0 0 6px}
+.dNum.foe{fill:#fff}.opt .top .meta{white-space:nowrap}
+#s8p .dplan li{line-height:1.45}
+@media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] #gameEnd{order:3}.wrap[data-ph="play"] #foot{order:4}}
+@media (min-width:1000px){
+  #gdView .wrap{max-width:1160px;gap:16px;align-items:start}
+  #gdView .summary-inner,#gdView .phases{max-width:none;margin:0}#gdView .summary{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:center;padding-inline:max(16px,calc((100% - 1128px)/2))}
+  #gdHead #lockNote{margin-top:-2px}
+  .wrap[data-ph="mission"] #s1:not(.min){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#s1>h2{grid-column:1/-1}#s1>.lsg{display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
+  .wrap[data-ph="mission"]{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap[data-ph="mission"]>*{grid-column:1/-1}.wrap[data-ph="mission"]>#s2{grid-column:1}.wrap[data-ph="mission"]>#s3{grid-column:2}
+  .wrap[data-ph="squad"]{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr}.wrap[data-ph="squad"]>*{grid-column:1/-1}
+  .wrap[data-ph="squad"]:not(.wait)>#s5{grid-column:1;grid-row:1}.wrap[data-ph="squad"]:not(.wait)>#s7{grid-column:1;grid-row:2}.wrap[data-ph="squad"]:not(.wait)>#s6{grid-column:2;grid-row:1/span 2}
+  .wrap[data-ph="play"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.wrap[data-ph="play"]>*{grid-column:1/-1}
+  .wrap[data-ph="play"]:not(.wait)>#s8p{grid-column:1;grid-row:1/span 2}.wrap[data-ph="play"]:not(.wait)>#s9{grid-column:2;grid-row:1}.wrap[data-ph="play"]:not(.wait)>#s8{grid-column:2;grid-row:2}
+  .live .lcols{grid-template-columns:minmax(0,1fr)}.phnext,.endgame:not(:has(.ngf)):not(:has(.ask)){width:440px;justify-self:end}#gdHead .field{max-width:556px}#gdView .hd1 .pill{margin-left:4px}
+  .dcols>.dcol:first-child{position:sticky;top:calc(var(--sumH,67px) + 12px)}.wrap[data-ph="mission"] #s4 .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}.dmap{max-width:460px}
+}
+@media (max-width:999px){#s1>.lsg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -465,8 +515,7 @@ body.chpop-open{overflow:hidden}
     <div id="lockNote"></div>
     <div class="newgame" data-newgame></div>
   </header>
-  <div class="steptools" id="stepTools"><button type="button" class="linkbtn" id="minAll">Minimise these steps</button><button type="button" class="linkbtn" id="maxAll">Show these steps</button></div>
-  <section class="step" id="s1"></section>
+    <section class="step" id="s1"></section>
   <section class="step" id="s2"></section>
   <section class="step" id="s3"></section>
   <section class="step" id="s4"></section>
@@ -477,6 +526,7 @@ body.chpop-open{overflow:hidden}
   <section class="step" id="s8p"></section>
   <section class="step" id="s8"></section>
   <section class="step" id="s9"></section>
+  <div class="newgame endgame" id="gameEnd" data-newgame hidden></div>
   <div class="phnext" id="phNext"></div>
   <footer id="foot"></footer>
 </main>
@@ -2119,13 +2169,9 @@ function ocField(){
     <div class="ocrow"><input id="ocIn" list="ocList" autocomplete="off" placeholder="Type a name, e.g. Blue Marvel"><button type="button" class="ocbtn" data-act="ocAdd">Add</button>${rows.length ? '<button type="button" class="ocbtn" data-act="ocClear">Clear</button>' : ''}</div>
     <datalist id="ocList">${OPP_CHARS.map(r => `<option value="${esc(r[0])}"></option>`).join('')}</datalist>
     ${ocMiss ? `<p class="note ocwarn">${esc(ocMiss)}</p>` : ''}
-    <p class="note">Add their squad once you can see it; until then the leaders above are enough. Leaders ticked above are added here, and any leader you add here is ticked above.${rows.length ? ` ${rows.length} listed, ${total}${missionReady() ? ` of ${derive().threat}` : ''} Threat.` : ''}</p>
+    <p class="note">${rows.length ? `${rows.length} listed, ${total}${missionReady() ? ` of ${derive().threat}` : ''} Threat. Tap one to remove it.` : 'Add their squad once you can see it; until then the leaders above are enough.'}</p>
     ${rows.length ? `<div class="chips">${chips}</div>` : ''}</div>`;
   if(!rows.length) return html;
-  const hints = ocTraitHints(rows);
-  if(hints.length) html += `<div class="ochint"><p><b>Their characters suggest:</b> ${hints.map(([id, why]) => `${esc((A.oppTraits.find(t => t[0] === id) || [id, id])[1])} (${esc(why)})`).join('; ')}.</p>
-    <button type="button" class="linkbtn" data-act="ocTraits" data-v="${hints.map(h => h[0]).join(' ')}">Tick ${hints.length > 1 ? 'these' : 'this'} under “what their squad does”</button></div>`;
-  html += `<p class="note">Target order, matchups for your squad and card-by-card notes are in step 11, on the Play screen.</p>`;
   return html;
 }
 
@@ -2681,7 +2727,7 @@ wakanda: {
     'convocation':{rec:'56% (16)',cls:'avg',note:'About average. Convocation hates being pushed.'},
     'inhumans':{rec:'42% (19)',cls:'warn',note:'Below Wakanda’s average.'},
     'x-force':{rec:'100% (2)',cls:'avg',note:'Small sample. At 17, don’t rush the midline.'},
-    'onslaughts-grip':{rec:'67% (9)',cls:'avg',note:'About average. There’s a matchup plan in the project doc wakanda-vs-onslaught.md; its Omega Sentinel section applies, its Angela section no longer does.'}
+    'onslaughts-grip':{rec:'67% (9)',cls:'avg',note:'About average.'}
   },
   oppLeaderNotes:{
     'Kingpin':'Criminal Syndicate 62% over 29.',
@@ -3232,8 +3278,8 @@ function deriveAny(){
 function seg(act, opts, cur){
   return `<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-act="${act}" data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${esc(l)}</button>`).join('')}</div>`;
 }
-function squadHtml(s){
-  return `<div class="squad">${s.map(k=>`<span class="unit${A.chars[k].aff?'':' splash'}">${esc(A.chars[k].n)}${myGems(k).length?` <span class="note">+ ${esc(gemNames(myGems(k)))}</span>`:''}<span class="t">${charT(k)}</span></span>`).join('')}</div>`;
+function squadHtml(s, lead){
+  return `<div class="squad">${s.map(k=>`<span class="unit${A.chars[k].aff?'':' splash'}${k === lead ? ' lead' : ''}">${esc(A.chars[k].n)}${myGems(k).length?` <span class="note">+ ${esc(gemNames(myGems(k)))}</span>`:''}<span class="t">${charT(k)}</span></span>`).join('')}</div>`;
 }
 function verdPill(k){ const c=cd(k), v=VERD[c.v]; return `<span class="pill ${v.cls}">${v.label}${c.card?' · from card text':''}</span>`; }
 
@@ -3505,8 +3551,8 @@ function dsHtml(d, P){
   const how = S.kind === 'press' ? `${inL.length >= 2 ? `${join(inL)} work together there` : 'The objectives are too far apart to start together, so close in from round 2'}. Take out one character at a time${first ? `, ${esc(first.n)} first if it comes within reach` : ''}. The rest score with as few characters as they can.`
     : S.kind === 'spread' ? `One character to each objective where you can. Make them chase you, and don’t send a second character into a fight you’re losing${H ? `. Stay out of ${esc(H.n)}’s reach until it has activated` : ''}.`
     : 'Neither shape has a clear edge, so the plan goes by jobs. Fight where two of yours can reach one of theirs.';
-  return `<div class="advice" data-shape="${S.kind}"><p><b>${title}.</b> ${race}${agree}${foc}.</p><p>${how}</p>
-    ${dnote('shape', '<b>How the shape is chosen</b>', `<p>Who wins the fight: each side’s damage an activation into the other’s defences, over the other’s stamina. How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)}, theirs ${pc(P.thF)}. The fight counts most. Objectives on your side and in the middle always come first: the plan never leaves more of them open because of the shape. When you press, nobody goes to their side alone in another lane, and a point-holder may take a nearby token too, to free someone. Two characters trade objectives only when both suit the swap.${S.held ? ' Here the shape would have left a point or token uncovered, so the plan keeps everyone on their jobs.' : ''} Reasoned from the cards, not measured in games; healing, terrain and team tactics aren’t counted.</p>`)}</div>`;
+  return `<div class="advice" data-shape="${S.kind}"><p><b>${title}.</b> ${how}</p>
+    ${dnote('shape', '<b>Why this shape</b>', `<p>${race}${agree}${foc}.</p><p>Who wins the fight: each side’s damage an activation into the other’s defences, over the other’s stamina. How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)}, theirs ${pc(P.thF)}. The fight counts most. Objectives on your side and in the middle always come first: the plan never leaves more of them open because of the shape. When you press, nobody goes to their side alone in another lane, and a point-holder may take a nearby token too, to free someone. Two characters trade objectives only when both suit the swap.${S.held ? ' Here the shape would have left a point or token uncovered, so the plan keeps everyone on their jobs.' : ''} Reasoned from the cards, not measured in games; healing, terrain and team tactics aren’t counted.</p>`)}</div>`;
 }
 function deployPlan(d, opt){
   const prio = !!st.prio;
@@ -3919,6 +3965,12 @@ function depExposure(d, P){
       return w; }
     const ro = ocRole(n); return ro && ro.traits && ro.traits.includes('Fragile') ? {edge: 4, fragile: true} : null; });
 }
+/* Two letters for each character of one side, all different: initials, then the part after the comma, then the first letter with a later one. */
+function abOf(n, all){ const ab = x => { const w = x.replace(/[^A-Za-z0-9 .-]/g, '').split(/[ .-]+/).filter(Boolean); return w.length > 1 ? w[0][0] + w[1][0].toUpperCase() : (w[0] || '?').slice(0, 2); }, used = new Set(), out = {};
+  [...new Set(all)].sort().forEach(x => { const [h, t] = x.split(', '), L = h.replace(/[^A-Za-z]/g, ''); const c = [ab(h), ...(t ? [ab(t)] : []), ...[...L.slice(1)].map(y => L[0] + y.toLowerCase())]; const v = c.find(y => !used.has(y.toLowerCase())) || c[0]; used.add(v.toLowerCase()); out[x] = v; }); return out[n]; }
+const foeAb = n => abOf(n, ocRows().map(r => r[0])), myAb = (n, s) => abOf(n, s.map(k => A.chars[k].n));
+/* The place of each character in the order: those already down in the order they went down, then the order to place the rest in. */
+function depNos(d, P){ const down = Object.keys(P.live.mine).map(k => P.plan.findIndex(p => p.k === k)).filter(i => i >= 0), l = [...down, ...depOrder(d, P).out.filter(i => !down.includes(i))], no = []; l.forEach((i, n) => { no[i] = n + 1; }); return no; }
 function liveHtml(d, P, topOnly){
   const L = P.live, foes = P.foes, rows = ocRows();
   const nMine = d.squad.filter(k => L.mine[k]).length, nTh = rows.filter(r => L.foe[r[0]] != null).length;
@@ -3929,7 +3981,7 @@ function liveHtml(d, P, topOnly){
   const yourTurn = !rows.length ? mineLeft > 0 : !thLeft ? mineLeft > 0 : !mineLeft ? false : youFirst ? nMine <= nTh : nMine < nTh;
   const O = depOrder(d, P), nextI = O.out.find(i => !L.mine[P.plan[i].k]);
   let next = '';
-  if(!mineLeft && (!rows.length || !thLeft)) next = `<b>Everyone is down.</b> Clear the taps after the game, or start a new one in step 11.`;
+  if(!mineLeft && (!rows.length || !thLeft)) next = `<b>Everyone is down.</b> Clear the taps after the game, or start a new one from the Play screen.`;
   else if(yourTurn && nextI != null){ const p = P.plan[nextI], n = A.chars[p.k].n;
     const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
     next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack is ${danger.w.edge} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
@@ -3938,11 +3990,12 @@ function liveHtml(d, P, topOnly){
   const pc = v => Math.round(v * 100);
   const lt = (v, who) => v == null ? `${who} Leadership has no game-plan type yet, so characters only` : `${who} Leadership ${pc(v)}`;
   const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)} (characters ${pc(P.myCF)}, ${lt(P.myLT, 'your')}), theirs ${pc(P.thF)} (characters ${pc(P.thCF)}, ${lt(P.thLT, st.oppLead ? 'their' : 'their possible')}). Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
-  const foeRows = rows.map(r => `<div class="lrow"><span class="nm">${esc(r[0])}${L.foe[r[0]] == null ? (() => { const f = foes.find(f => f.r[0] === r[0]); return f ? ` <span class="note">(guess: ${LANES[f.lane]})</span>` : ''; })() : ''}</span>${segs('liveFoe', r[0], L.foe[r[0]] ?? null, null)}</div>`).join('');
-  const myRows = P.plan.map(p => `<div class="lrow"><span class="nm">${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}</div>`).join('');
-  return `<div class="live"><b>Live deployment</b> <span class="note">Tap the lane each model goes down in, theirs and yours (tap again to undo). The plan updates with every tap; yours keep the job they were put down for. A dashed lane is the plan’s suggestion.</span>
-    <p class="lnext">${next}</p>${lean ? `<p class="note">${lean}</p>` : ''}
-    <div class="lcols">${rows.length ? `<div><span class="label">Theirs</span>${foeRows}</div>` : `<div><p class="note">Add their characters in step 1 to tap theirs in as they go down.</p></div>`}<div><span class="label">Yours</span>${myRows}</div></div>
+  const NO = depNos(d, P), foeRows = rows.map(r => { const at = L.foe[r[0]], f = foes.find(f => f.r[0] === r[0]); return `<div class="lrow${at != null ? ' down' : ''}"><span class="mnum foe">${esc(foeAb(r[0]))}</span><span class="nm">${esc(r[0])}${at == null && f ? ` <span class="note">expected ${LANES[f.lane]}</span>` : ''}</span>${segs('liveFoe', r[0], at ?? null, null)}</div>`; }).join('');
+  const lead = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader', up = yourTurn && nextI != null ? P.plan[nextI].k : null;
+  const myRows = P.plan.map((p, i) => [NO[i], `<div class="lrow${L.mine[p.k] ? ' down' : p.k === up ? ' next' : ''}"><span class="mnum${p.k === d.leader ? ' lead' : ''}">${esc(myAb(A.chars[p.k].n, d.squad))}</span><span class="nm"><span class="ono">${NO[i]}.</span> ${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}<span class="note jb">${depJobText(p.job, lead).replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \(one per character\)/g, '')}</span></div>`]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  return `<div class="live"><b>Live deployment</b> <span class="note">Tap Left, Centre or Right as each model goes down; tap again to undo. The dashed lane is the plan’s pick, and the plan updates with every tap.</span>
+    ${lean ? `<p class="note">${lean}</p>` : ''}
+    <div class="lcols">${rows.length ? `<div><span class="label th">Theirs</span>${foeRows}</div>` : `<div><p class="note">Add their characters in step 1 to tap theirs in as they go down.</p></div>`}<div><span class="label my">Yours, in the order to place them</span>${myRows}</div></div>
     ${nMine || nTh ? `<button type="button" class="linkbtn" data-act="liveClear">Clear the taps</button>` : ''}</div>`;
 }
 /* Step 9 (change 79): each of your characters with its objective this game (the same job as in the deployment plan, so it follows
@@ -3983,7 +4036,7 @@ function depOrder(d, P){
 function deployHtml(d){
   if(!d.squad.length) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No squad yet: build one in step 6 and the plan appears here.</p>`;
   if(!d.ids.every(k => CMAP[k])) return `<h2><span class="num">8</span>Deployment</h2><p class="note">No map for one of these crises yet.</p>`;
-  const P = deployPlan(d), Y = D => 36 - D;
+  const P = deployPlan(d), Y = D => 36 - D, NO = depNos(d, P);
   // Each marker sits straight below what it's heading for, so the lines run up and don't cross. A multi-token run
   // aims at its nearest token; supports sit in their lane; a guard sits beside the character it guards.
   const want = P.plan.map(p => { const t = [...p.job.targets].sort((a, b) => a.D - b.D)[0]; return t ? t.X : p.job.atX != null ? p.job.atX : LANE_X[p.job.lane]; });
@@ -4002,9 +4055,9 @@ function deployHtml(d){
   const pairs = P.plan.map((p, i) => p.job.kind === 'guard' ? (() => { const o = P.plan.findIndex(q => q.k === p.job.of); return o < 0 ? '' : `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${mark[o].x.toFixed(2)}" y2="${mark[o].y}" class="dPair"/>`; })() : '').join('');
   const lines = P.plan.map((p, i) => p.job.kind === 'guard' ? '' : [...p.job.targets, ...(p.job.grab ? [p.job.grab] : [])].map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
   const fx = [0, 1, 2].map(l => P.foes.filter(f => f.placed && f.lane === l));
-  const foeMarks = fx.map((fl, l) => fl.map((f, n) => { const x = Math.min(34.6, Math.max(1.4, LANE_X[l] + (n - (fl.length - 1) / 2) * 3)), ab = f.r[0].replace(/[^A-Za-z]/g, '').slice(0, 2);
-    return `<g><title>${esc(f.r[0])}</title><circle cx="${x.toFixed(2)}" cy="3" r="1.35" class="dFoe"/><text x="${x.toFixed(2)}" y="3.5" class="dNum">${esc(ab)}</text></g>`; }).join('')).join('');
-  const marks = foeMarks + P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}${P.live.mine[p.k] ? ' placed' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${i + 1}</text></g>`).join('');
+  const foeMarks = fx.map((fl, l) => fl.map((f, n) => { const x = Math.min(34.6, Math.max(1.4, LANE_X[l] + (n - (fl.length - 1) / 2) * 3)), ab = foeAb(f.r[0]);
+    return `<g><title>${esc(f.r[0])}</title><circle cx="${x.toFixed(2)}" cy="3" r="1.35" class="dFoe"/><text x="${x.toFixed(2)}" y="3.5" class="dNum foe">${esc(ab)}</text></g>`; }).join('')).join('');
+  const marks = foeMarks + P.plan.map((p, i) => `<g><circle cx="${mark[i].x.toFixed(2)}" cy="${mark[i].y}" r="1.35" class="dMark${p.k === d.leader ? ' lead' : ''}${P.live.mine[p.k] ? ' placed' : ''}"/><text x="${mark[i].x.toFixed(2)}" y="${mark[i].y + .55}" class="dNum">${esc(myAb(A.chars[p.k].n, d.squad))}</text><title>${NO[i]}. ${esc(A.chars[p.k].n)}</title></g>`).join('');
   const svg = `<svg viewBox="-1 -2.6 38 41.2" class="dmap" role="img" aria-label="Map of both crises' tokens with your edge at the bottom">
     <rect x="0" y="0" width="36" height="36" class="dBoard"/>
     <rect x="0" y="0" width="36" height="6" class="dTheirs"/><rect x="0" y="30" width="36" height="6" class="dYours"/>
@@ -4015,7 +4068,7 @@ function deployHtml(d){
   const leaderName = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader';
   const rows = P.plan.map((p, i) => { const ro = ocRole(A.chars[p.k].n);
     const fo = depFocus(A.chars[p.k].n);
-    return `<li><b>${i + 1}. ${nm(p.k)}</b>${p.k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <span class="note">${ro ? jtHtml(ro) : 'no role yet'}</span><br>${depJobText(p.job, leaderName)}${p.fit > 0 ? '' : ' <span class="note">(nobody built for this; best available)</span>'}</li>`; }).join('');
+    return `<li data-no="${NO[i]}"><b>${NO[i]}. ${nm(p.k)}</b>${p.k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <span class="note">${ro ? jtHtml(ro) : 'no role yet'}</span><br>${depJobText(p.job, leaderName)}${p.fit > 0 ? '' : ' <span class="note">(nobody built for this; best available)</span>'}</li>`; }).map((h, i) => [NO[i], h]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const sides = ['near', 'mid', 'far'].map(z => [z, P.objs.filter(o => o.type === 'S' && o.zone === z).length]);
   const extN = P.objs.filter(o => o.type === 'E').length;
   const glass = P.plan.filter(p => { const ro = ocRole(A.chars[p.k].n); return ro && ro.has('Glass Cannon'); }).map(p => A.chars[p.k].n);
@@ -4026,15 +4079,14 @@ function deployHtml(d){
     ? ` <b>${esc(EXT_TOK[ek] ? EXT_TOK[ek][1] : CRISES[ek].s + ' tokens')} are one per character</b>, so each needs its own carrier: this plan sends ${carriers} for ${extN}.${EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : ''}`
     : (EXT_NOTE[ek] ? ' ' + esc(EXT_NOTE[ek]) : '');
   return `<h2><span class="num">8</span>Deployment</h2>
-    ${liveHtml(d, P, true)}
-    ${dsHtml(d, P)}
+    <div class="dcols"><div class="dcol">${liveHtml(d, P, true)}
     <div class="dwrap">${svg}
       <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}${fxLineKey()}</div></div>
-    ${liveHtml(d, P)}
+    ${dsHtml(d, P)}</div><div class="dcol">${liveHtml(d, P)}
     ${(() => { const O = depOrder(d, P), late = O.out.filter(i => O.ex[i]), G = new Map();
       late.forEach(i => { const e = O.ex[i], w = e.fragile ? 'fragile' : `${e.by}’s ${e.dice}-dice ${e.ty} attack is well over their defence`; G.set(w, [...(G.get(w) || []), P.plan[i].k]); });
       const why = [...G].map(([w, ks]) => `<li>${ks.map(nm).join(', ')}: ${esc(ks.length === 1 ? w.replace('their defence', 'its defence') : w)}.</li>`).join('');
-      return ppGroup(ppFold('dorder', 'Deployment order', O.out.map(i => nm(P.plan[i].k)).join(' → '), `<div><b>${O.out.map(i => nm(P.plan[i].k)).join(' → ')}</b></div>
+      return ppGroup(ppFold('dorder', 'Why this order', late.length ? `Hold back ${late.map(i => nm(P.plan[i].k)).join(', ')}` : 'Nobody needs holding back', `<div><b>${O.out.map(i => nm(P.plan[i].k)).join(' → ')}</b></div>
         ${late.length ? `<div class="advice"><b>Hold back</b><ul>${why}</ul><p>Place ${late.length === 1 ? 'it' : 'them'} last, out of reach or behind cover, once ${P.foes.length ? 'whoever threatens ' + (late.length === 1 ? 'it' : 'them') : 'their hitters'} ${P.foes.length ? 'is' : 'are'} on the table.</p></div>` : ''}
         <p class="note">${P.prio ? 'You place first, so put down the pieces whose spot is obvious and keep the runners and hitters until you’ve seen where theirs go.' : 'They place first, so you can answer them: keep your runners and hitters back and put them opposite whatever they commit.'} If one side has more characters, its extra pieces go down at the end.</p>`),
       ppFold('plan', 'Who does what', `A job for each of your ${P.plan.length} characters`, `<ol class="dplan">${rows}</ol>`), fxDeployHtml(d, P),
@@ -4045,7 +4097,7 @@ function deployHtml(d){
         ${leadDeployHtml(d)}
         ${comboHtml(d, P)}
         ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
-    ${P.foes.length ? '' : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}`;
+    ${P.foes.length ? '' : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}</div></div>`;
 }
 
 /* ---------- Change 84 (22 Dec 2026; Matthew chose "Preparation" from the strategy review): preparing for the opponent.
@@ -4202,21 +4254,19 @@ function ppRate(v, T){
     const s = Object.keys(RT_W).reduce((t, k) => t + RT_W[k] * p[k], 0), c = x => Math.max(0, Math.min(10, 5 + 5 * x));
     return {f: c(.5 * w.win + .5 * (me.up - op.up)), s: c(s), pace: Math.pow(2, w.win), me, op, p}; }); } finally { FX_LEAD = was; } }
 /* The table above the squad cards. L = [{v, name, on}] in the order of the cards. */
-function ppRateHtml(L, d){
-  const R = L.map(x => ({...x, r: ppRate(x.v, d.threat)})); if(R.some(x => !x.r)) return ppFold('rate', 'Squad ratings', 'Add their whole squad in step 1', '<p class="note">Add their whole squad in step 1 to rate yours for fighting and scenario play.</p>');
+function ppRateParts(L, d){
+  const R = L.map(x => ({...x, r: ppRate(x.v, d.threat)})); if(R.some(x => !x.r)) return {say: '', bars: new Map(), line: '', foot: ''};
   const d1f = x => x.toFixed(1), col = x => x >= 5.5 ? 'up' : x <= 4.5 ? 'dn' : '', bar = (x, l) => `<span class="rtb ${col(x)}"><i style="width:${Math.max(2, 10 * x)}%"></i><u></u></span><b>${d1f(x)}</b>`;
   const top = k => { const m = Math.max(...R.map(x => +d1f(x.r[k]))), a = R.filter(x => m - x.r[k] < .3); return a.length === R.length ? null : a.map(x => x.no); }, f = top('f'), s = top('s'), nos = l => `squad${l.length > 1 ? 's' : ''} ${fxJoin(l.map(String))}`;
   const vp = ppVp(d.ids), t = !f && !s ? 'These squads are about level on both.' : f && s && f.some(x => s.includes(x)) ? `<b>${fxCap(nos(f.filter(x => s.includes(x))))}</b> rate${f.filter(x => s.includes(x)).length > 1 ? '' : 's'} best for both.`
     : `${s ? `Best for scenario: <b>${nos(s)}</b>` : 'About level for scenario'}. ${f ? `Best for fighting: <b>${nos(f)}</b>` : 'About level for fighting'}.`;
   const o = R[0].r.op, P = x => Math.round(x), rows = [['Fight pace', r => r.pace.toFixed(2), ''], ['Yours down', r => P(100 - 100 * r.me.up) + '%', ''], ['Theirs down', r => P(100 - 100 * r.op.up) + '%', ''], ['Extracts', r => P(r.me.ex), P(o.ex)], ['Secures', r => P(r.me.se), P(o.se)], ['Models', r => r.me.n, o.n], ['Leader type', r => r.me.ld ?? '–', o.ld == null ? '–' : +o.ld.toFixed(1)]];
   const on = R.find(x => x.on);
-  return ppFold('rate', 'Squad ratings', on ? `Yours: fighting ${d1f(on.r.f)}, scenario ${d1f(on.r.s)}` : 'Fighting and scenario', `<div class="rt"><p>${t}${vp >= PP_VP ? ` This mission can score ${vp} VP a round, so lean towards scenario.` : ''}</p>
-    <div class="rtg"><span class="rt0"></span><span class="rth">Fighting</span><span class="rth">Scenario</span>${R.map(x => `<span class="rtn"><b>${x.no}</b> ${x.name}${x.on ? ' <span class="pill rec">In use</span>' : ''}</span><span class="rtc" aria-label="Fighting ${d1f(x.r.f)} of 10">${bar(x.r.f)}</span><span class="rtc" aria-label="Scenario ${d1f(x.r.s)} of 10">${bar(x.r.s)}</span>`).join('')}</div>
-    <p class="note">Out of 10 against their squad. 5 is level with them. The numbers match the squads under “Squads for this opponent”.</p>
+  return {say: `${t}${vp >= PP_VP ? ` This mission can score ${vp} VP a round, so lean towards scenario.` : ''}`, bars: new Map(R.map(x => [x.no, `<div class="rt2"><span>Fighting</span><span class="rtc" aria-label="Fighting ${d1f(x.r.f)} of 10">${bar(x.r.f)}</span><span>Scenario</span><span class="rtc" aria-label="Scenario ${d1f(x.r.s)} of 10">${bar(x.r.s)}</span></div>`])), line: on ? `Yours: fighting ${d1f(on.r.f)}, scenario ${d1f(on.r.s)}` : '', foot: `
     ${dnote('rt', '<b>What’s in the ratings</b>', `<table class="rtt"><thead><tr><th></th>${R.map(x => `<th>${x.no}</th>`).join('')}<th>Them</th></tr></thead><tbody>${rows.map(([l, g, z]) => `<tr><th>${l}</th>${R.map(x => `<td>${g(x.r)}</td>`).join('')}<td>${z}</td></tr>`).join('')}</tbody></table>
       <p><b>Fighting</b> is half the fight pace and half theirs down against yours down. A pace of 1 means both squads wear each other down equally fast; 2 means you do it twice as fast. Yours down and theirs down are the same odds as on the squads below.</p>
       <p><b>Scenario</b> is mostly how well the best three run Extracts (40%), then how well the best three hold Secures (20%), the number of models (20%), the chance of still being up after one enemy activation (10%) and the Leadership’s game plan, where 1 is pure scenario and 4 pure fighting (10%). Extracts and Secures are percentiles among characters of the same Threat.</p>
-      <p>In 4,036 event games, rosters that run Extracts better won more often. Holding Secures and having cheaper characters showed a weak link, and damage and toughness none. Those games record rosters, not squads, so the weights are judgement. It doesn’t know the crises’ special rules, your tactics cards or where things stand on the table.</p>`)}</div>`); }
+      <p>In 4,036 event games, rosters that run Extracts better won more often. Holding Secures and having cheaper characters showed a weak link, and damage and toughness none. Those games record rosters, not squads, so the weights are judgement. It doesn’t know the crises’ special rules, your tactics cards or where things stand on the table.</p>`)}`}; }
 function ppSquadHtml(d){
   if(!st.opp && !ocRows().length) return '';
   if(ocRows().length < 3) return '<p class="note">Can you see their squad already? Add it in step 1 and this step compares your other squads against it.</p>';
@@ -4225,24 +4275,26 @@ function ppSquadHtml(d){
     swap = (v, h) => { const inn = v.s.filter(k => !b.s.includes(k)), out = b.s.filter(k => !v.s.includes(k)), g = v.s.filter(k => b.s.includes(k) && gof(v, k) !== gof(b, k)).map(k => `${A.chars[k].n} with ${gof(v, k) ? gxShort(v.g[k]) : 'no gem'}`), B = x => h ? `<b>${x}</b>` : x;
       return [inn.length && out.length ? `${B(nl(inn))} for ${nl(out)}` : inn.length ? `${B(nl(inn))} added` : out.length ? `leaving out ${nl(out)}` : '', g.length ? B(esc(fxJoin(g))) : ''].filter(Boolean).join(', and '); }, cur = sortSq(d.squad), bal = cards.find(c => c.tags.includes('bal'));
   const stat = (l, v, o, up) => { const x = Math.round(100 * v) - Math.round(100 * o), g = Math.abs(x) < 4 ? '' : x > 0 === up ? ' ppup' : ' ppdn'; return `<span class="pps${g}"><b>${pct(v)}</b>${l}</span>`; };
+  let RT = {bars: new Map()};
   const card = (v, tags, isB, open, no) => { const on = same(cur, v.s) && d.leader === v.l && (!A.generic || v.s.every(k => gof(v, k) === myGems(k).join('+'))), T = isB ? null : ppTrade(R, v), tr = T ? `${T.plus.length ? `<div><b>Gains:</b> ${T.plus.join('; ')}.</div>` : ''}${T.minus.length ? `<div><b>Costs:</b> ${T.minus.join('; ')}.</div>` : ''}` : '';
-    return `<div class="ppc${on ? ' on' : ''}"><div class="ppt"><span class="rtno">${no}</span> ${tags.map(t => `<b>${t}</b>`).join(' · ')}${on ? ' <span class="pill rec">In use</span>' : ''}</div>
-      ${isB ? `<div>${ng(v)}${R.own ? '' : `. ${esc(A.chars[v.l].n)} leads`}</div>` : `<div>${swap(v, true).replace(/^leaving/, 'Leaving')}</div><div class="note">${ng(v)}. ${esc(A.chars[v.l].n)} leads.</div>`}
-      <div class="ppn">${stat('yours down', v.risk, b.risk, false)}${stat('theirs down', v.kill, b.kill, true)}${big ? stat(`${esc(big[0])} down`, v.big, b.big, true) : ''}<span class="pps"><b>${v.s.length}</b>models</span></div>
-      ${T ? open ? tr : dnote('pt' + v.s.join('') + v.s.map(k => gof(v, k)).join(''), 'Gains and costs', tr) : ''}
-      ${on ? '' : `<button type="button" class="linkbtn" data-act="ppLoad" data-v="${isB && R.own ? 'base' : v.l + ' ' + v.s.join(' ') + (A.generic ? '#' + v.s.filter(k => gof(v, k)).map(k => k + ':' + gof(v, k)).join(',') : '')}">Use this squad</button>`}</div>`; };
+    const body = `${isB ? '' : `<p class="note">${ng(v)}. ${esc(A.chars[v.l].n)} leads.</p>`}<div class="ppn">${stat('yours down', v.risk, b.risk, false)}${stat('theirs down', v.kill, b.kill, true)}${big ? stat(`${esc(big[0])} down`, v.big, b.big, true) : ''}<span class="pps"><b>${v.s.length}</b>models</span></div>${tr}`;
+    return `<div class="ppc${on ? ' on' : ''}"><div class="ppt"><span class="rtno">${no}</span><span>${tags.map(t => `<b>${t}</b>`).join(' · ')}</span>${on ? '<span class="pill rec">In use</span>' : `<button type="button" class="linkbtn" data-act="ppLoad" aria-label="Use squad ${no}" data-v="${isB && R.own ? 'base' : v.l + ' ' + v.s.join(' ') + (A.generic ? '#' + v.s.filter(k => gof(v, k)).map(k => k + ':' + gof(v, k)).join(',') : '')}">Use</button>`}</div>
+      <div>${isB ? `${ng(v)}${R.own ? '' : `. ${esc(A.chars[v.l].n)} leads`}` : swap(v, true).replace(/^leaving/, 'Leaving')}</div>
+      ${RT.bars.get(no) || ''}
+      ${dnote('pt' + v.s.join('') + v.s.map(k => gof(v, k)).join(''), isB ? 'Odds' : 'Whole squad, odds, gains and costs', body)}</div>`; };
   const say = !R.own ? `No full-Threat squad works with ${esc(A.chars[R.lead].n)} leading at ${d.threat}, so these use another Leadership.` : !cards.length ? `Your ${W} squad holds up: none of your ${R.n} legal ${d.threat} Threat squads is clearly better into these characters.`
-    : bal ? `${R.close ? `<b>Close call into this squad:</b> ${swap(bal.v, true)}, or ${swap(R.close, true)}. They score nearly the same, so pick the one you’d rather play.` : `<b>Into this squad, consider ${swap(bal.v)}.</b>`} Your ${W} squad is still the one built for the crises, so keep it if you expect to win on points.`
+    : bal ? `<b>${R.close ? `Close call: squads ${cards.indexOf(bal) + 2} and ${cards.findIndex(c => c.v === R.close) + 2}` : `Into this squad, consider squad ${cards.indexOf(bal) + 2}`}.</b>${R.close ? ' They score nearly the same, so pick the one you’d rather play.' : ''} Your ${W} squad is still the one built for the crises, so keep it if you expect to win on points.`
     : `Your ${W} squad is still the best balance. The others are better at one thing each, at the cost shown.`;
   const use = v => same(cur, v.s) && d.leader === v.l && (!A.generic || v.s.every(k => gof(v, k) === myGems(k).join('+'))), RL = [{v: b, no: 1, name: R.own ? A.generic ? 'Suggested' : 'Prepared' : 'Best for the crises'}, ...cards.map((c, i) => ({v: c.v, no: i + 2, name: swap(c.v, true).replace(/^leaving/, 'Leaving')}))].map(x => ({...x, on: use(x.v)}));
   if(!RL.some(x => x.on) && cur.length && !checks(cur, d.threat, d.leader, d.ids).some(x => x[0] === 'bad')) RL.push({v: {s: cur, l: d.leader, g: Object.fromEntries(cur.map(k => [k, myGems(k)]))}, no: cards.length + 2, name: 'The squad you have now', on: true});
-  return ppRateHtml(RL, d) + ppFold('ppsq', 'Squads for this opponent', !R.own ? 'Another Leadership is needed' : bal ? R.close ? 'Close call between two squads' : `Consider ${swap(bal.v)}` : `Your ${W} squad holds up`, `<div class="advice">${say}</div>
-    <div class="ppcs">${card(b, [R.own ? A.generic ? 'Suggested for these crises' : 'Prepared for these crises' : 'Best for these crises'], true, false, 1)}${cards.map((c, i) => card(c.v, c.tags.map(t => ppTag(t, R)), false, c === bal, i + 2)).join('')}</div>
-    ${dnote('pps', '<b>How this is worked out</b>', `<p>All ${R.n} legal ${d.threat} Threat squads on your roster are compared, under any Leadership${A.generic && gxBearers().length ? ', each with the Infinity Gems that suit it' : ''}. <b>Yours down</b> and <b>theirs down</b>: the average chance that a character goes from full to Dazed in one activation of one of the two that hurt it most, rerolls included. Characters count by their Threat, so losing a 5 Threat weighs more than losing a 2.${big ? ` <b>${esc(big[0])} down</b>: the chance that your two best attackers Daze ${esc(big[0])} from full with an activation each${redUsurp('Killmonger', big) ? ', counting Usurp the Throne for Killmonger' : ''}.` : ''} Cover and Leaderships aren’t counted. “Best balance” puts this opponent first, then counts what you lose in jobs for the crises, Extract ability, second leaders, characters in nearly all your prepared squads and guide warnings.</p><p>This is dice sums and judgement. In event results, Extract ability and all-round answers went with winning; suiting one particular opponent made no measurable difference, but those records only show rosters, not squads.</p>`)}`); }
+  RT = ppRateParts(RL, d); const mine = RL.find(x => x.no === cards.length + 2);
+  return ppFold('sqs', 'Squads for this opponent', RT.line ? RT.line : !R.own ? 'Another Leadership is needed' : bal ? R.close ? 'Close call between two squads' : `Consider ${swap(bal.v)}` : `Your ${W} squad holds up`, `<div class="advice"><p>${say}</p>${RT.say ? `<p>${RT.say}</p>` : ''}</div>${RT.bars.size ? '<p class="note">Ratings are out of 10 against their squad; the mark at 5 is level with them.</p>' : ''}
+    <div class="ppcs">${mine ? `<div class="ppc on"><div class="ppt"><span class="rtno">${mine.no}</span><b>${mine.name}</b><span class="pill rec">In use</span></div>${RT.bars.get(mine.no) || ''}</div>` : ''}${card(b, [R.own ? A.generic ? 'Suggested for these crises' : 'Prepared for these crises' : 'Best for these crises'], true, false, 1)}${cards.map((c, i) => card(c.v, c.tags.map(t => ppTag(t, R)), false, c === bal, i + 2)).join('')}</div>
+    ${RT.foot || ''}${dnote('pps', '<b>How this is worked out</b>', `<p>All ${R.n} legal ${d.threat} Threat squads on your roster are compared, under any Leadership${A.generic && gxBearers().length ? ', each with the Infinity Gems that suit it' : ''}. <b>Yours down</b> and <b>theirs down</b>: the average chance that a character goes from full to Dazed in one activation of one of the two that hurt it most, rerolls included. Characters count by their Threat, so losing a 5 Threat weighs more than losing a 2.${big ? ` <b>${esc(big[0])} down</b>: the chance that your two best attackers Daze ${esc(big[0])} from full with an activation each${redUsurp('Killmonger', big) ? ', counting Usurp the Throne for Killmonger' : ''}.` : ''} Cover and Leaderships aren’t counted. “Best balance” puts this opponent first, then counts what you lose in jobs for the crises, Extract ability, second leaders, characters in nearly all your prepared squads and guide warnings.</p><p>This is dice sums and judgement. In event results, Extract ability and all-round answers went with winning; suiting one particular opponent made no measurable difference, but those records only show rosters, not squads.</p>`)}`); }
 /* A box that folds to one line and stays that way, on this device, until it's opened again. */
 let PP_FOLDS = {}; try { PP_FOLDS = JSON.parse(localStorage.getItem('mcp-gameday-folds') || '{}') || {}; } catch(e){}
 document.addEventListener('toggle', e => { const t = e.target; if(t && t.matches && t.matches('details.ppf')){ PP_FOLDS[t.dataset.pf] = t.open ? 0 : 1; try { localStorage.setItem('mcp-gameday-folds', JSON.stringify(PP_FOLDS)); } catch(x){} } }, true);
-const PP_DEF = {rate: 1, plan: 1, torder: 1};   /* open the first time */
+const PP_DEF = {sqs: 1, torder: 1};   /* open the first time */
 function ppFold(key, title, line, body){ const o = key in PP_FOLDS ? !PP_FOLDS[key] : !!PP_DEF[key]; return `<details class="ppf" data-pf="${key}"${o ? ' open' : ''}><summary><span class="ppfh"><b>${title}</b><span class="ppfl">${line}</span></span></summary><div class="ppfb">${body}</div></details>`; }
 const ppGroup = (...x) => { const b = x.filter(Boolean).join(''); return b ? `<div class="ppfs">${b}</div>` : ''; };
 
@@ -4655,11 +4707,11 @@ const CHOOSE = '<option value="" disabled selected>Choose…</option>';
 const PENDING = {s4: [4, 'Threat'], s5: [5, 'Leadership'], s6: [6, 'Squad'], s7: [7, 'Five tactics'], s8d: [8, 'Deployment'], s8p: [9, 'Your squad’s jobs'], s8: [10, 'Crisis and matchup notes']};
 function pendingHtml(){
   const R = rolledOk(), P = R ? null : presetOk(), need = [];
-  if(st.prio == null) need.push('whether you have priority (step 1)');
-  if(P){ if(!P.s || !P.e) need.push('both crises (step 2)'); }
-  else if(!R){ const t = st.prio ? 3 : 2; if(!(st.a || st.b)) need.push(`their two cards (step ${t})`); if(!st.mine) need.push(`your crisis in play (step ${5 - t})`); }
+  if(st.prio == null) need.push('whether you have priority');
+  if(P){ if(!P.s || !P.e) need.push('both crises'); }
+  else if(!R){ if(!(st.a || st.b)) need.push('their two cards'); if(!st.mine) need.push('your crisis in play'); }
   const txt = need.length > 1 ? need.slice(0, -1).join(', ') + ' and ' + need[need.length - 1] : need[0];
-  Object.entries(PENDING).forEach(([id, [n, t]]) => { document.getElementById(id).innerHTML = `<h2><span class="num">${n}</span>${t}</h2><p class="note pend">Still needed: ${txt}.</p>`; });
+  Object.entries(PENDING).forEach(([id, [n, t]]) => { document.getElementById(id).innerHTML = `<h2><span class="num">${n}</span>${({s5: 'Squad', s8p: 'Play'})[id] || t}</h2><p class="note pend">Still needed: ${txt}.</p>${id === 's4' ? '' : '<button type="button" class="ppb pendgo" data-go="mission" data-top="1">Go to Mission</button>'}`; });
 }
 /* Top line: "vs their leader (type)" and which way to lean. With their whole squad entered it is the deployment shape (step 8), so the two always
    agree; before that, your leader's game-plan type against theirs: a full type apart decides, closer is even. */
@@ -4672,10 +4724,28 @@ function hdVs(d){
   let lean = null, why = '';
   if(d && d.ready){
     const S = d.squad.length && d.ids.every(k => CMAP[k]) ? deployPlan(d).shape : null, me = leaderType(myLeaderNote(d.leader)), v = ty.map(mid);
-    if(S){ lean = {press: 'fight', spread: 'scenario', even: 'even'}[S.kind]; why = 'From both squads: who wins a straight fight and how fight-focused each is. See step 8.'; }
-    else if(me && v.length && Math.max(...v) - Math.min(...v) <= 1){ const g = mid(me) - v.reduce((a, b) => a + b, 0) / v.length; lean = g >= 1 ? 'fight' : g <= -1 ? 'scenario' : 'even'; why = 'From the two Leaderships’ usual game plans. Add their whole squad in step 1 for a better read.'; }
+    if(S){ lean = {press: 'fight', spread: 'scenario', even: 'even'}[S.kind]; why = 'From both squads: who wins a straight fight and how fight-focused each is. See Deployment.'; }
+    else if(me && v.length && Math.max(...v) - Math.min(...v) <= 1){ const g = mid(me) - v.reduce((a, b) => a + b, 0) / v.length; lean = g >= 1 ? 'fight' : g <= -1 ? 'scenario' : 'even'; why = 'From the two Leaderships’ usual game plans. Add their whole squad on Mission for a better read.'; }
   }
-  return `<span>vs ${esc(name)}${ts.length && ts.length < 4 ? ` (type ${esc(ts.join(' or '))})` : ''}</span>${lean ? `<span class="pill ${lean === 'fight' ? 'warn' : lean === 'scenario' ? 'good' : 'avg'}" data-lean="${lean}" title="${esc(why)}">${{fight: 'Lean: fight', scenario: 'Lean: scenario', even: 'Lean: even'}[lean]}</span>` : ''}`;
+  return `<span><span class="ty">vs</span> <span class="them">${esc(name)}${ts.length && ts.length < 4 ? ` <span class="ty">type ${esc(ts.join(' or '))}</span>` : ''}</span></span>${lean ? `<span class="pill ${lean === 'fight' ? 'warn' : lean === 'scenario' ? 'good' : 'avg'}" data-lean="${lean}" title="${esc(why)}">${{fight: 'Lean: fight', scenario: 'Lean: scenario', even: 'Lean: even'}[lean]}</span>` : ''}`;
+}
+/* Change 97: pre-set and rolled crises are picked, judged and given their Threat inside the crises box, instead of in three more steps. */
+function crisisPick(d){
+  const say = k => { const c = cd(k); return `<div class="crv">${verdPill(k)}<span>Threat ${c.t} · ${rec2(c)}</span></div>`; };
+  if(d.rolled){ const r = d.rolled;
+    return `${[r.s, r.e].map(k => `<div><b>${esc(CRISES[k].n)}</b>${say(k)}</div>`).join('')}<p class="note">Sent from the Crisis Roller at Threat ${r.t}.</p>${ppMissionHtml(d, false)}
+      <div class="ppbs"><button type="button" class="ppb" data-act="openCR">Roll another</button><button type="button" class="ppb" data-act="unroll">Draw from decks instead</button></div>`; }
+  const p = d.preset; if(!p) return '';
+  const opt = (k, c) => `<option value="${k}"${k === c ? ' selected' : ''}>${esc(CRISES[k].n)} (${CRISES[k].t})</option>`;
+  const sel = (id, type, cur) => { const o = optionsOfType(type), a = o.filter(k => !CRISES[k].casual), b = o.filter(k => CRISES[k].casual), l = x => x.map(k => opt(k, cur)).join('');
+    return `<select id="${id}" data-act="${id}">${cur ? '' : CHOOSE}${b.length ? `<optgroup label="Organised-play pool">${l(a)}</optgroup><optgroup label="Casual only">${l(b)}</optgroup>` : l(a)}</select>${cur ? say(cur) : ''}`; };
+  const both = p.s && p.e, out = both ? [p.s, p.e].filter(k => !A.deck.includes(k)) : [];
+  const ts = [['', both ? `From the two cards (${threatCands(p.s, p.e).join(' or ')})` : 'From the two cards'], ...[15,16,17,18,19,20].map(t => [String(t), `Set at ${t}`])];
+  return `<div class="field"><label class="label" for="presetS">Secure</label>${sel('presetS', 'S', p.s)}</div>
+    <div class="field"><label class="label" for="presetE">Extraction</label>${sel('presetE', 'E', p.e)}</div>
+    <div class="field"><label class="label" for="presetT">Threat</label><select id="presetT" data-act="presetT">${ts.map(([v, l]) => `<option value="${v}"${v === String(p.t || '') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+    ${out.length ? `<p class="note">${out.map(k => esc(CRISES[k].s)).join(' and ')} ${out.length > 1 ? 'aren’t' : 'isn’t'} in this roster’s crisis deck, so the guide has less to say about ${out.length > 1 ? 'them' : 'it'}.</p>` : ''}
+    ${d.ready && (p.t || d.cands.length === 1) ? ppMissionHtml(d, false) : ''}`;
 }
 function render(){
   A = DATA[st.aff];
@@ -4690,9 +4760,9 @@ function render(){
   if(LN_NORM(A.name) === LN_NORM(HZ_AFF) && A.chars[d.leader] && HZ_NORM(A.chars[d.leader].n) === 'apocalypse') HZ_CUR = hzSetSquad(d.squad.map(k => A.chars[k].n));
   const ok = sum(d.squad)===d.threat && affN(d.squad)*2>d.squad.length;
   document.getElementById('summary').innerHTML =
-    `<b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span class="sep">·</span><span>Threat ${d.threat}</span><span class="sep">·</span><span>${esc(A.chars[d.leader].n)} leads${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` (type ${esc(t.t)})` : ''; })()}</span><span class="sep">·</span><span>${sum(d.squad)}/${d.threat} Threat ${ok?'✓':'✗'}</span>${(v => v ? `<span class="sep">·</span>${v}` : '')(hdVs(d))}`;
+    (() => { const h = hdVs(d), i = h.indexOf('<span class="pill'), vs = i < 0 ? h : h.slice(0, i), lean = i < 0 ? '' : h.slice(i); return `<div class="hd1"><b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span>Threat ${d.threat}</span>${lean}</div><div class="hd2"><span class="me">${esc(A.chars[d.leader].n)}${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` <span class="ty">type ${esc(t.t)}</span>` : ''; })()}</span>${vs}${ok ? '' : `<span class="off">${sum(d.squad) !== d.threat ? `${sum(d.squad)} of ${d.threat} Threat` : `not enough ${esc(A.name)}`}</span>`}</div>`; })();
 
-  if(!d.ready) document.getElementById('summary').innerHTML = `<b>New game</b><span class="sep">·</span>${hdVs(null) || '<span>opponent not chosen</span>'}<span class="sep">·</span><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span>`;
+  if(!d.ready) document.getElementById('summary').innerHTML = `<div class="hd1"><b>New game</b><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span></div><div class="hd2"><span class="me">${esc(A.name)}</span>${hdVs(null) || '<span class="ty">opponent not chosen</span>'}</div>`;
 
   // 1 Setup
   const opp = OPP[st.opp], m = A.matchups[st.opp];
@@ -4705,27 +4775,28 @@ function render(){
       : `<div class="lnote"><h3>${esc(l)}</h3><p class="note">No leader notes yet.</p></div>`; }).join('')}</div>` : '';
   document.getElementById('s1').innerHTML = `
     <h2><span class="num">1</span>Setup</h2>
-    <section class="sg">${rcHtml()}
+    <div class="lsg"><section class="sg cri">${rcHtml()}
     <div class="field"><span class="label">Game type</span>${seg('casual',[['false','League or tournament'],['true','Casual']],st.casual)}
       <p class="note">${st.casual ? `All ${Object.keys(CRISES).length} crises legal in standard play can turn up, including the ${Object.values(CRISES).filter(c=>c.casual).length} rotated out of the organised-play pool.` : `The ${Object.values(CRISES).filter(c=>!c.casual).length} crises in the organised-play pool.`}</p></div>
     ${d.rolled ? '' : `<div class="field"><span class="label">Crisis cards</span>${seg('crMode',[['decks','Drawn from crisis decks'],['preset','Pre-set for this game']], st.preset ? 'preset' : 'decks')}
-      <p class="note">${st.preset ? (RC_WAS && RC_SIG && RC_SIG === rcSig() ? 'No crisis decks: change either card in step 2.' : 'No crisis decks: pick both cards in step 2.') : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
+      <p class="note">${st.preset ? '' : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
     ${st.casual && !d.rolled && !d.preset ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
+    ${crisisPick(d)}
     </section>
     <section class="sg"><div class="sgh"><h3>Do you have priority?</h3></div>
     <div class="field">${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
     ${st.prio == null ? '<p class="note">It decides who draws first, who sets the Threat and who deploys first.</p>' : `<div class="advice">${presetOk() || rolledOk() ? (st.prio ? '<b>You have priority.</b> You deploy from the blue edge of the crisis maps and place first.' : '<b>No priority.</b> You deploy from the red edge of the crisis maps and they place first.') : st.prio ? A.prioAdvice : A.noPrioAdvice}</div>`}
-    </section>
-    <section class="sg">${roHtml()}
+    </section></div>
+    <section class="sg foe">${roHtml()}
     <div class="field"><label class="label" for="opp">Affiliation</label>
       <select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
       ${st.opp ? `<div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div>` : ''}</div>
     <div class="field"${st.opp ? '' : ' hidden'}><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
       return `${ts.length ? `<p class="note"><b>Usual game plan:</b> ${ts.map(([l, t]) => `${esc(l)}: type ${esc(t.t)}, ${esc(t.label)} (${esc(t.src)})`).join('; ')}.</p>` : ''}${st.oppLeaders.length >= 2 ? `<p class="note">${st.oppLead ? `Confirmed: ${esc(st.oppLead)} leads.` : 'Once they declare their leader after deployment, confirm it in step 11.'}</p>` : ''}`; })()}</div>
     ${ocField()}
-    ${A.oppTraits && A.oppTraits.length ? `<div class="field"><span class="label">Optional: what their squad does</span>
-      <div class="chips">${A.oppTraits.map(([k,l,d])=>`<button type="button" class="chip trait" data-act="oppTrait" data-v="${k}" aria-pressed="${!!(st.oppTraits||{})[k]}">${esc(l)}${d?`<span class="sr-only">: ${esc(d)}</span>`:''}</button>`).join('')}</div>
-      <p class="note">These feed the Leadership and tactics suggestions. Hover over a button, or press and hold it on a phone, to see what it means.</p></div>` : ''}</section>`;
+    ${A.oppTraits && A.oppTraits.length ? (() => { const on = A.oppTraits.filter(x => (st.oppTraits || {})[x[0]]).map(x => x[1]), R = ocRows(), H = R.length ? ocTraitHints(R) : [], left = H.filter(h => !(st.oppTraits || {})[h[0]]);
+      return ppFold('traits', 'What their squad does', on.length ? esc(on.join(', ')) : left.length ? `${left.length} suggested from their characters` : 'Optional: sharpens the Leadership and tactics advice', `${left.length ? `<button type="button" class="ppb" data-act="ocTraits" data-v="${H.map(h => h[0]).join(' ')}">Tick the ${H.length > 1 ? `${H.length} that fit` : 'one that fits'} their characters</button>` : ''}<div class="chips">${A.oppTraits.map(([k,l,x])=>`<button type="button" class="chip trait" data-act="oppTrait" data-v="${k}" aria-pressed="${!!(st.oppTraits||{})[k]}">${esc(l)}${x?`<span class="sr-only">: ${esc(x)}</span>`:''}</button>`).join('')}</div>
+      ${H.length ? dnote('hints', '<b>Why these fit</b>', `<ul>${H.map(([id, why]) => `<li><b>${esc((A.oppTraits.find(x => x[0] === id) || [id, id])[1])}:</b> ${esc(why)}</li>`).join('')}</ul>`) : ''}<p class="note">These feed the Leadership and tactics suggestions. Hover over a button, or press and hold it on a phone, to see what it means.</p>`); })() : ''}</section>`;
 
   // 2 Their cards
   const tOpts = optionsOfType(st.theirType);
@@ -4758,33 +4829,7 @@ function render(){
       <span class="top"><span class="name">${esc(c.n)}</span><span class="meta">Threat ${c.t}</span></span>
       <span class="meta">${rec2(c)}</span></button>`; }).join('')}</div>`;
   if(ocFocus){ ocFocus=false; const el=document.getElementById('ocIn'); if(el) el.focus(); }
-  if(d.rolled){
-    const r = d.rolled, when = r.at && !isNaN(new Date(r.at)) ? new Date(r.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
-    document.getElementById('s2').innerHTML = `
-      <h2><span class="num">2</span>Rolled mission</h2>
-      <div class="advice"><b>${esc(CRISES[r.s].n)}</b> and <b>${esc(CRISES[r.e].n)}</b> at Threat ${r.t}, sent from the Crisis Roller${when ? ` (${esc(when)})` : ''}. Both crises and the Threat are set, so there’s nothing to pick.</div>
-      <div class="row"><button type="button" class="linkbtn" data-act="openCR">Roll another</button><span class="note">·</span><button type="button" class="linkbtn" data-act="unroll">Go back to drawing crises</button></div>`;
-    document.getElementById('s3').innerHTML = `
-      <h2><span class="num">3</span>The two crises</h2>
-      <div class="opts">${[r.s, r.e].map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
-        <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span><span>${verdPill(k)}</span></div>`; }).join('')}</div>`;
-  } else if(d.preset){
-    const p = d.preset;
-    const psel = (id, type, cur) => { const o = optionsOfType(type), pool = o.filter(k=>!CRISES[k].casual), cas = o.filter(k=>CRISES[k].casual);
-      return `<select id="${id}" data-act="${id}">${cur ? '' : CHOOSE}${cas.length ? `<optgroup label="Organised-play pool">${optList(pool,cur)}</optgroup><optgroup label="Casual only">${optList(cas,cur)}</optgroup>` : optList(pool,cur)}</select>`; };
-    const tOpt = [['', p.s && p.e ? `From the two cards (${threatCands(p.s, p.e).join(' or ')})` : 'From the two cards'], ...[15,16,17,18,19,20].map(t=>[String(t), `Set at ${t}`])];
-    document.getElementById('s2').innerHTML = `
-      <h2><span class="num">2</span>Pre-set crises</h2>
-      <p class="note">For games without crisis decks, where both cards are chosen in advance.</p>
-      <div class="cols"><div class="field"><label class="label" for="presetS">Secure</label>${psel('presetS','S',p.s)}</div>
-        <div class="field"><label class="label" for="presetE">Extraction</label>${psel('presetE','E',p.e)}</div></div>
-      <div class="field"><label class="label" for="presetT">Threat</label><select id="presetT" data-act="presetT">${tOpt.map(([v,l])=>`<option value="${v}"${v===String(p.t||'')?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
-      <div class="row"><button type="button" class="linkbtn" data-act="crMode" data-v="decks">Go back to drawing crises</button></div>`;
-    document.getElementById('s3').innerHTML = `
-      <h2><span class="num">3</span>The two crises</h2>
-      ${p.s && p.e ? '' : '<p class="note">Choose both in step 2.</p>'}<div class="opts">${[p.s, p.e].filter(Boolean).map(k=>{ const c=cd(k); return `<div class="opt"><span class="top"><span class="name">${esc(c.n)}</span></span>
-        <span class="meta">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)}</span><span>${verdPill(k)}</span></div>`; }).join('')}</div>
-      ${p.s && p.e && [p.s, p.e].some(k=>!A.deck.includes(k)) ? `<p class="note">${[p.s, p.e].filter(k=>!A.deck.includes(k)).map(k=>esc(CRISES[k].n)).join(' and ')} ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'aren’t':'isn’t'} in this roster’s crisis deck, so the guide has less to say about ${[p.s, p.e].filter(k=>!A.deck.includes(k)).length>1?'them':'it'}.</p>` : ''}`;
+  if(d.rolled || d.preset){ document.getElementById('s2').innerHTML = '<h2>The crises</h2>'; document.getElementById('s3').innerHTML = '<h2>The crises</h2>';
   } else {
     const wait = (n, t) => `<h2><span class="num">${n}</span>${t}</h2><p class="note pend">Say in step 1 whether you have priority: it decides whose card comes first.</p>`;
     document.getElementById('s2').innerHTML = st.prio == null ? wait(2, 'First crisis card') : st.prio ? mineHtml : theirsHtml;
@@ -4809,7 +4854,7 @@ function render(){
     <h2><span class="num">5</span>Leadership</h2>
     ${seg('leader', leaderIds().map(id=>[id, A.chars[id].n + (d.sig.rec===id?' (suggested)':'')]), d.leader)}
     ${A.generic ? '' : (() => { const n = myLeaderNote(d.leader); return n ? `<div class="lnote" style="margin-top:10px"><h3>${esc(A.chars[d.leader].n)} <span class="ld">· ${esc(n.ld)}</span></h3>${leaderTypeLine(n)}<p><b>Does:</b> ${esc(n.does)}</p>${leadFitHtml(d.squad.map(k => A.chars[k].n), n)}${leadFiguresHtml(A.name, n, false)}</div>` : ''; })()}
-    ${A.generic && !A.leaderRules.length ? '' : `<div class="reasons cols">${leaderIds().map(id=>`<div><h3>For ${esc(A.chars[id].n)}</h3>${li(d.sig.by[id])}</div>`).join('')}</div>`}
+    ${A.generic && !A.leaderRules.length ? '' : `<div class="reasons cols">${leaderIds().filter(id => (d.sig.by[id] || []).length).map(id=>`<div><h3>For ${esc(A.chars[id].n)}</h3>${li(d.sig.by[id])}</div>`).join('')}</div>`}
     ${A.generic ? `<div class="lnotes" style="margin-top:10px">${leaderIds().map(id => { const c = A.chars[id], n = leaderNote(A.name, c.n) || (c.via ? leaderNote(A.name, c.via) : null);
       const head = `${esc(c.n)}${n ? ` <span class="ld">· ${esc(n.ld)}</span>` : ''}`;
       const body = n ? `${leaderTypeLine(n)}<p><b>Does:</b> ${esc(n.does)}</p><p><b>Playing it:</b> ${esc(n.play)}</p>${leadFitHtml(id === d.leader ? d.squad.map(k => A.chars[k].n) : [], n)}${leadFiguresHtml(A.name, n, false)}` : '<p class="note">No leader notes yet.</p>';
@@ -4822,7 +4867,7 @@ function render(){
     <h2><span class="num">6</span>Squad</h2>
     <div class="row"><span class="label">${d.custom ? gxPinned(d) ? 'Picked for this opponent' : 'Your edited squad' : esc(d.rs.label)}</span>${d.custom?'<button type="button" class="linkbtn" data-act="reset">Reset to suggested</button>':''}</div>
     ${st.aside && !d.custom ? `<div class="advice">Your edited squad (${st.aside.squad.map(k => A.chars[k] ? esc(A.chars[k].n) : '').filter(Boolean).join(', ')}) ${esc(st.aside.why)}, so this is the suggested one. <button type="button" class="linkbtn" data-act="aside">Put mine back</button></div>` : ''}
-    ${squadHtml(d.squad)}
+    ${squadHtml(d.squad, d.leader)}
     ${(() => { const ok = !chk.some(c => c[0] === 'bad'); return `<div class="sqtot"><span class="big">${sum(d.squad)} / ${d.threat}</span><span class="note">Threat · ${affN(d.squad)} of ${d.squad.length} ${esc(A.name)}</span>${ok ? '<span class="ppok">✓ legal squad</span>' : ''}</div>`; })()}
     ${(() => { const l = chk.filter(c => c[0] !== 'good'); return l.length ? `<ul class="checks">${l.map(c=>`<li class="${c[0]}">${esc(c[1])}</li>`).join('')}</ul>` : ''; })()}
     ${ppGroup(sqEditHtml(d, chk), gxHtml(d), d.ready && ocRows().length >= 3 ? ppSquadHtml(d) : '', d.ready ? fxSquadHtml(d) : '', redHtml(d), squadRolesHtml(d.squad))}
@@ -4861,10 +4906,15 @@ function render(){
     <h2><span class="num">11</span>Their leaders and characters</h2>
     ${lconfirm}
     ${lcards ? `<div class="lnotes">${lcards}</div>` : `<p class="note">Tick their possible leaders in step 1 to see how each Leadership plays and how to face it.</p>`}
-    ${det || `<p class="note">Add their characters in step 1 for a target order and card-by-card notes.</p>`}
-    <div class="newgame" data-newgame></div>`;
+    ${det || `<p class="note">Add their characters in step 1 for a target order and card-by-card notes.</p>`}`;
   const figs = (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
   document.getElementById('foot').innerHTML = dnote('foot', 'About the figures and sources', `<p>${esc(figs)}</p><p>${esc(`Source: ${A.source} Card text is not reproduced; check the card when in doubt.`)}</p>`);
+  { const nm = k => A.chars[k].n, un = d.rolled || d.preset, one = !!(un && (d.rolled || d.preset.t || d.cands.length === 1)), gone = (id, on) => document.getElementById(id).classList.toggle('gone', !!on);
+    gone('s2', un); gone('s3', un); gone('s4', un && (!d.ready || one)); ['s6', 's7', 's8'].forEach(id => gone(id, !d.ready));
+    document.querySelector('#gdView .wrap').classList.toggle('wait', !d.ready);
+    STEP_LINE = {s1: `${opp.n && st.opp ? 'Against ' + opp.n : 'No opponent yet'}${st.prio == null ? '' : st.prio ? ', you have priority' : ', they have priority'}`,
+      s2: d.ready ? CRISES[st.prio ? d.mine : d.theirs].n : '', s3: d.ready ? CRISES[st.prio ? d.theirs : d.mine].n : '', ...(d.ready ? {s4: `Threat ${d.threat}`, s5: `${nm(d.leader)} leads`, s6: d.squad.map(nm).join(', '),
+      s7: tactics(d.squad, d.leader, d.ids, d.threat).slice(0, 5).map(x => Array.isArray(x) ? x[0] : x.n || '').filter(x => typeof x === 'string').join(', ')} : {})}; }
   if(!d.ready) pendingHtml();
   foldLong();
   linkSteps();
@@ -4877,6 +4927,7 @@ function render(){
    The ten steps keep their numbers and order; each belongs to one screen. The screen is remembered in this browser, and each
    screen (and each app tab) remembers how far down you were. */
 const PHASES = [['mission', 'Mission', ['s1', 's2', 's3', 's4']], ['squad', 'Squad', ['s5', 's6', 's7']], ['deploy', 'Deploy', ['s8d']], ['play', 'Play', ['s8p', 's8', 's9']]];
+const STEP_NAMES = ['Setup', 'the crises', 'the crises', 'Threat', 'Leadership', 'Squad', 'Five tactics', 'Deployment', 'Your squad’s jobs', 'Crisis notes', 'Their squad'];
 const STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8d', 's8p', 's8', 's9'];   // step number - 1 → section id
 let PHASE = 'mission', NG_ASK = false, NAV_HOLD = 0;   // NAV_HOLD: scrolling done by the page itself doesn't bring the tabs in
 const PH_Y = {};
@@ -4885,7 +4936,8 @@ function phaseShow(){
   const cur = PHASES.findIndex(p => p[0] === PHASE), next = PHASES[cur + 1];
   PHASES.forEach(p => p[2].forEach(id => { document.getElementById(id).hidden = p[0] !== PHASE; }));
   document.getElementById('gdHead').hidden = PHASE !== 'mission';
-  document.getElementById('stepTools').hidden = PHASES[cur][2].length < 2;
+  document.querySelector('#gdView .wrap').dataset.ph = PHASE;
+  document.getElementById('gameEnd').hidden = PHASE !== 'play';
   const bar = document.getElementById('phases');
   if(!bar.firstChild) bar.innerHTML = PHASES.map(p => `<button type="button" data-go="${p[0]}">${p[1]}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.dataset.go === PHASE ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
@@ -4901,6 +4953,7 @@ function phaseGo(id, top){
   phaseShow(); NAV_HOLD = performance.now() + 200; document.body.classList.remove('navup'); window.scrollTo(0, y);
 }
 function stepGo(id){
+  if((id === 's2' || id === 's3' || id === 's4') && document.getElementById(id).classList.contains('gone')) id = 's1';
   const p = PHASES.find(x => x[2].includes(id)); if(!p) return;
   if(p[0] !== PHASE) phaseGo(p[0]);
   if(MIN_STEPS.has(id)){ MIN_STEPS.delete(id); saveMin(); stepToggles(); }
@@ -4917,8 +4970,8 @@ function linkSteps(){
     while(w.nextNode()){ const n = w.currentNode; if(/\bstep \d+\b/.test(n.data) && !n.parentElement.closest('button,summary,select,title')) hits.push(n); }
     hits.forEach(n => { const f = document.createDocumentFragment();
       n.data.split(/(\bstep \d+\b)/).forEach(t => { const m = /^step (\d+)$/.exec(t), id = m && STEP_IDS[m[1] - 1];
-        if(!id || id === sec.id){ f.append(t); return; }
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'steplink'; b.dataset.step = id; b.textContent = t; f.append(b); });
+        if(!id){ f.append(t); return; } if(id === sec.id){ f.append(STEP_NAMES[m[1] - 1]); return; }
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'steplink'; b.dataset.step = id; b.textContent = STEP_NAMES[m[1] - 1]; f.append(b); });
       n.replaceWith(f); });
   });
 }
@@ -5006,6 +5059,7 @@ function foldLong(){
 let MIN_STEPS;
 try { MIN_STEPS = new Set(JSON.parse(localStorage.getItem('mcp-gameday-min') || '[]')); } catch(e){ MIN_STEPS = new Set(); }
 function saveMin(){ try { localStorage.setItem('mcp-gameday-min', JSON.stringify([...MIN_STEPS])); } catch(e){} }
+let STEP_LINE = {};
 function stepToggles(){
   document.querySelectorAll('#gdView .step').forEach(sec => {
     const h = sec.querySelector('h2'); if(!h) return;
@@ -5013,17 +5067,15 @@ function stepToggles(){
     sec.classList.toggle('min', closed);
     let b = h.querySelector('.stog');
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'stog'; h.appendChild(b); }
-    b.textContent = closed ? 'Show' : 'Hide';
+    let sl = h.querySelector('.sline'); if(sl) sl.remove();
+    if(closed && STEP_LINE[sec.id]){ sl = document.createElement('span'); sl.className = 'sline'; sl.textContent = STEP_LINE[sec.id]; h.appendChild(sl); }
     b.setAttribute('aria-expanded', String(!closed));
-    b.setAttribute('aria-label', (closed ? 'Show ' : 'Hide ') + h.textContent.replace(/(Show|Hide)$/, '').trim());
+    b.setAttribute('aria-label', (closed ? 'Show ' : 'Hide ') + [...h.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('').trim());
   });
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.stog');
+  const b = e.target.closest('#gdView .step > h2');
   if(b){ const id = b.closest('.step').id; MIN_STEPS.has(id) ? MIN_STEPS.delete(id) : MIN_STEPS.add(id); saveMin(); stepToggles(); return; }
-  const here = () => document.querySelectorAll('#gdView .step:not([hidden])');
-  if(e.target.closest('#minAll')){ here().forEach(s => MIN_STEPS.add(s.id)); saveMin(); stepToggles(); }
-  else if(e.target.closest('#maxAll')){ here().forEach(s => MIN_STEPS.delete(s.id)); saveMin(); stepToggles(); }
 });
 
 // Card and Threat picks below a changed step are cleared so the suggestions flow down. Your leader and your edited squad are
