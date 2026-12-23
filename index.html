@@ -142,6 +142,12 @@ footer{font-size:12.5px;color:var(--muted)}
 .lnote p{margin:0;font-size:14px}
 .lnote b{font-weight:600}
 .lnotes{display:grid;gap:8px;margin-top:8px}
+.sg{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sgh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sgh h3{margin:0;font-family:var(--display);font-size:19px;font-weight:700;line-height:1.2}.sgb{display:flex;gap:6px}
+.sgb .ocbtn{padding:4px 12px;min-height:40px;font-size:13.5px;border-style:dashed}
+.sg .ocbtn,.sg select,.sg .ocrow input,.sg .seg button,.sg .chip:not([aria-pressed="true"]),.sg .aov{background:var(--surface)}
+.sg .seg button[aria-pressed="true"]{background:var(--accent)}
 .ocrow{display:flex;gap:8px;flex-wrap:wrap}
 .ocrow input{flex:1 1 200px;min-width:0;font:inherit;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .ocbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:44px;font:inherit;font-weight:500}
@@ -2087,15 +2093,14 @@ function rcRoll(){
   clearFrom(1); RC_SIG = rcSig();
 }
 function rcUndo(){ if(RC_WAS) RC_KEYS.forEach(k => { if(RC_WAS[k] === undefined) delete st[k]; else st[k] = RC_WAS[k]; }); RC_WAS = null; RC_SIG = ''; }
+function sgHead(title, act, label, undo, tip, line){ return `<div class="sgh"><h3>${title}</h3><span class="sgb"><button type="button" class="ocbtn" data-act="${act}Roll" title="${esc(tip)}">${label}</button>${undo ? `<button type="button" class="ocbtn" data-act="${act}Undo">Undo</button>` : ''}</span></div>${line ? `<p class="note">${line}</p>` : ''}`; }
 function rcHtml(){
   const on = RC_WAS && RC_SIG && RC_SIG === rcSig(), p = st.preset;
-  return `<div class="field"><div class="ocrow"><button type="button" class="ocbtn" data-act="rcRoll">${on ? 'Roll other crises' : 'Roll random crises'}</button>${on ? '<button type="button" class="ocbtn" data-act="rcUndo">Undo</button>' : ''}</div>
-    <p class="note">${on ? `Rolled: ${esc(CRISES[p.s].n)} and ${esc(CRISES[p.e].n)}, Threat ${threatCands(p.s, p.e).join(' or ')}.${RC_PRIO ? ` Priority was rolled too: ${st.prio ? 'you have it' : 'they have it'}.` : ''}` : `For testing: picks a Secure and an Extraction from the ${st.casual ? 'casual' : 'organised-play'} pool.`}</p></div>`;
+  return sgHead('The crises', 'rc', on ? 'Roll others' : 'Roll random', on, `For testing: picks a Secure and an Extraction from the ${st.casual ? 'casual' : 'organised-play'} pool.`, `${on ? `Rolled: ${esc(CRISES[p.s].n)} and ${esc(CRISES[p.e].n)}, Threat ${threatCands(p.s, p.e).join(' or ')}.${RC_PRIO ? ` Priority was rolled too: ${st.prio ? 'you have it' : 'they have it'}.` : ''}` : ''}`);
 }
 function roHtml(){
   const on = RO_WAS && RO_SIG === roSig(), t = missionReady() ? derive().threat : 0;
-  return `<div class="field"><div class="ocrow"><button type="button" class="ocbtn" data-act="roRoll">${on ? 'Roll another opponent' : 'Roll a random opponent'}</button>${on ? '<button type="button" class="ocbtn" data-act="roUndo">Undo</button>' : ''}</div>
-    <p class="note">${on ? `Rolled at Threat ${RO_T}: ${esc(st.oppLead)} leads ${esc(st.oppChars.filter(n => n !== st.oppLead).map(n => { const g = (st.oppGems || {})[OC_NORM(n)]; return n + (g && g.length ? ` (${gemNames(g)})` : ''); }).join(', '))}.${(g => g && g.length ? ` ${esc(st.oppLead)} has the ${esc(gemNames(g))}.` : '')((st.oppGems || {})[OC_NORM(st.oppLead)])}${!t ? ' No mission yet, so it used 17.' : t !== RO_T ? ` The mission is now Threat ${t}, so roll again to match.` : ''}` : 'For testing: fills in an affiliation, leader and legal squad.'}</p></div>`;
+  return sgHead('Your opponent', 'ro', on ? 'Roll another' : 'Roll random', on, 'For testing: fills in an affiliation, leader and legal squad.', `${on ? `Rolled at Threat ${RO_T}: ${esc(st.oppLead)} leads ${esc(st.oppChars.filter(n => n !== st.oppLead).map(n => { const g = (st.oppGems || {})[OC_NORM(n)]; return n + (g && g.length ? ` (${gemNames(g)})` : ''); }).join(', '))}.${(g => g && g.length ? ` ${esc(st.oppLead)} has the ${esc(gemNames(g))}.` : '')((st.oppGems || {})[OC_NORM(st.oppLead)])}${!t ? ' No mission yet, so it used 17.' : t !== RO_T ? ` The mission is now Threat ${t}, so roll again to match.` : ''}` : ''}`);
 }
 function ocField(){
   const rows = ocRows();
@@ -4590,24 +4595,27 @@ function render(){
       : `<div class="lnote"><h3>${esc(l)}</h3><p class="note">No leader notes yet.</p></div>`; }).join('')}</div>` : '';
   document.getElementById('s1').innerHTML = `
     <h2><span class="num">1</span>Setup</h2>
+    <section class="sg">${rcHtml()}
     <div class="field"><span class="label">Game type</span>${seg('casual',[['false','League or tournament'],['true','Casual']],st.casual)}
       <p class="note">${st.casual ? `All ${Object.keys(CRISES).length} crises legal in standard play can turn up, including the ${Object.values(CRISES).filter(c=>c.casual).length} rotated out of the organised-play pool.` : `The ${Object.values(CRISES).filter(c=>!c.casual).length} crises in the organised-play pool.`}</p></div>
     ${d.rolled ? '' : `<div class="field"><span class="label">Crisis cards</span>${seg('crMode',[['decks','Drawn from crisis decks'],['preset','Pre-set for this game']], st.preset ? 'preset' : 'decks')}
-      <p class="note">${st.preset ? 'No crisis decks: pick both cards in step 2.' : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
+      <p class="note">${st.preset ? (RC_WAS && RC_SIG && RC_SIG === rcSig() ? 'No crisis decks: change either card in step 2.' : 'No crisis decks: pick both cards in step 2.') : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
     ${st.casual && !d.rolled && !d.preset ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
-    ${rcHtml()}
-    <div class="field"><span class="label">Do you have priority?</span>${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
+    </section>
+    <section class="sg"><div class="sgh"><h3>Do you have priority?</h3></div>
+    <div class="field">${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
     ${st.prio == null ? '<p class="note">It decides who draws first, who sets the Threat and who deploys first.</p>' : `<div class="advice">${presetOk() || rolledOk() ? (st.prio ? '<b>You have priority.</b> You deploy from the blue edge of the crisis maps and place first.' : '<b>No priority.</b> You deploy from the red edge of the crisis maps and they place first.') : st.prio ? A.prioAdvice : A.noPrioAdvice}</div>`}
-    <div class="field"><label class="label" for="opp">Opponent’s affiliation</label>
+    </section>
+    <section class="sg">${roHtml()}
+    <div class="field"><label class="label" for="opp">Affiliation</label>
       <select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
       ${st.opp ? `<div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div>` : ''}</div>
-    ${roHtml()}
     <div class="field"${st.opp ? '' : ' hidden'}><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
       return `${ts.length ? `<p class="note"><b>Usual game plan:</b> ${ts.map(([l, t]) => `${esc(l)}: type ${esc(t.t)}, ${esc(t.label)} (${esc(t.src)})`).join('; ')}.</p>` : ''}${st.oppLeaders.length >= 2 ? `<p class="note">${st.oppLead ? `Confirmed: ${esc(st.oppLead)} leads.` : 'Once they declare their leader after deployment, confirm it in step 11.'}</p>` : ''}`; })()}</div>
     ${ocField()}
     ${A.oppTraits && A.oppTraits.length ? `<div class="field"><span class="label">Optional: what their squad does</span>
       <div class="chips">${A.oppTraits.map(([k,l,d])=>`<button type="button" class="chip trait" data-act="oppTrait" data-v="${k}" aria-pressed="${!!(st.oppTraits||{})[k]}">${esc(l)}${d?`<span class="sr-only">: ${esc(d)}</span>`:''}</button>`).join('')}</div>
-      <p class="note">These feed the Leadership and tactics suggestions. Hover over a button, or press and hold it on a phone, to see what it means.</p></div>` : ''}`;
+      <p class="note">These feed the Leadership and tactics suggestions. Hover over a button, or press and hold it on a phone, to see what it means.</p></div>` : ''}</section>`;
 
   // 2 Their cards
   const tOpts = optionsOfType(st.theirType);
