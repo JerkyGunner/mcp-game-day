@@ -499,6 +499,12 @@ body.chpop-open{overflow:hidden}
   .dcols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}.dmap{max-width:460px}
 }
 @media (max-width:999px){#s1>.lsg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}}
+/* change 99: icons */
+.afi{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;overflow:hidden;background:var(--af);vertical-align:-5px;box-shadow:0 0 0 1px var(--line)}.afi svg{width:100%;height:100%;display:block}
+.afi.big{width:44px;height:44px;vertical-align:middle}.afi.mid{width:30px;height:30px;vertical-align:-8px}
+.withic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}.withic:not(:has(.afi)){grid-template-columns:minmax(0,1fr)}
+.hd2>span{white-space:normal}
+@media (max-width:480px){.hd2 .afi{display:none}}.tichip{gap:8px}.chc .sub .afl{white-space:nowrap;margin-right:8px;line-height:1.9}
 </style>
 </head>
 <body>
@@ -511,7 +517,7 @@ body.chpop-open{overflow:hidden}
 <main class="wrap">
   <header id="gdHead">
     <h1>MCP Game Day</h1>
-    <div class="field"><label class="label" for="aff">Playing as</label><select id="aff" data-act="aff"></select></div>
+    <div class="field"><label class="label" for="aff">Playing as</label><div class="withic"><span id="affIc" style="display:contents"></span><select id="aff" data-act="aff"></select></div></div>
     <div id="lockNote"></div>
     <div class="newgame" data-newgame></div>
   </header>
@@ -4724,7 +4730,7 @@ function hdVs(d){
     if(S){ lean = {press: 'fight', spread: 'scenario', even: 'even'}[S.kind]; why = 'From both squads: who wins a straight fight and how fight-focused each is. See Deployment.'; }
     else if(me && v.length && Math.max(...v) - Math.min(...v) <= 1){ const g = mid(me) - v.reduce((a, b) => a + b, 0) / v.length; lean = g >= 1 ? 'fight' : g <= -1 ? 'scenario' : 'even'; why = 'From the two Leaderships’ usual game plans. Add their whole squad on Mission for a better read.'; }
   }
-  return `<span><span class="ty">vs</span> <span class="them">${esc(name)}${ts.length && ts.length < 4 ? ` <span class="ty">type ${esc(ts.join(' or '))}</span>` : ''}</span></span>${lean ? `<span class="pill ${lean === 'fight' ? 'warn' : lean === 'scenario' ? 'good' : 'avg'}" data-lean="${lean}" title="${esc(why)}">${{fight: 'Lean: fight', scenario: 'Lean: scenario', even: 'Lean: even'}[lean]}</span>` : ''}`;
+  return `<span><span class="ty">vs</span> <span class="them">${afIcon(st.opp)} ${esc(name)}${ts.length && ts.length < 4 ? ` <span class="ty">type ${esc(ts.join(' or '))}</span>` : ''}</span></span>${lean ? `<span class="pill ${lean === 'fight' ? 'warn' : lean === 'scenario' ? 'good' : 'avg'}" data-lean="${lean}" title="${esc(why)}">${{fight: 'Lean: fight', scenario: 'Lean: scenario', even: 'Lean: even'}[lean]}</span>` : ''}`;
 }
 /* Change 97: pre-set and rolled crises are picked, judged and given their Threat inside the crises box, instead of in three more steps. */
 function crisisPick(d){
@@ -4751,15 +4757,16 @@ function render(){
       : `<p class="note">Another affiliation: <button type="button" class="linkbtn" data-act="ownRR">Enter your own roster</button> or spin one on the <button type="button" class="linkbtn" data-act="openRR">Roster Roulette</button> tab.</p>`; }
   if(st.oppLead && !(st.oppLeaders || []).includes(st.oppLead)) st.oppLead = null;
   document.getElementById('aff').innerHTML = Object.keys(DATA).map(k=>`<option value="${k}"${k===st.aff?' selected':''}>${k==='locked' ? 'Locked roster: ' + esc(DATA[k].name) : esc(DATA[k].name)}</option>`).join('');
+  document.getElementById('affIc').innerHTML = afIcon(A.name, 'big');
   HZ_CUR = null;
   gxSync();
   const d = derive();
   if(LN_NORM(A.name) === LN_NORM(HZ_AFF) && A.chars[d.leader] && HZ_NORM(A.chars[d.leader].n) === 'apocalypse') HZ_CUR = hzSetSquad(d.squad.map(k => A.chars[k].n));
   const ok = sum(d.squad)===d.threat && affN(d.squad)*2>d.squad.length;
   document.getElementById('summary').innerHTML =
-    (() => { const h = hdVs(d), i = h.indexOf('<span class="pill'), vs = i < 0 ? h : h.slice(0, i), lean = i < 0 ? '' : h.slice(i); return `<div class="hd1"><b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span>Threat ${d.threat}</span>${lean}</div><div class="hd2"><span class="me">${esc(A.chars[d.leader].n)}${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` <span class="ty">type ${esc(t.t)}</span>` : ''; })()}</span>${vs}${ok ? '' : `<span class="off">${sum(d.squad) !== d.threat ? `${sum(d.squad)} of ${d.threat} Threat` : `not enough ${esc(A.name)}`}</span>`}</div>`; })();
+    (() => { const h = hdVs(d), i = h.indexOf('<span class="pill'), vs = i < 0 ? h : h.slice(0, i), lean = i < 0 ? '' : h.slice(i); return `<div class="hd1"><b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span>Threat ${d.threat}</span>${lean}</div><div class="hd2"><span class="me">${afIcon(A.name)} ${esc(A.chars[d.leader].n)}${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` <span class="ty">type ${esc(t.t)}</span>` : ''; })()}</span>${vs}${ok ? '' : `<span class="off">${sum(d.squad) !== d.threat ? `${sum(d.squad)} of ${d.threat} Threat` : `not enough ${esc(A.name)}`}</span>`}</div>`; })();
 
-  if(!d.ready) document.getElementById('summary').innerHTML = `<div class="hd1"><b>New game</b><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span></div><div class="hd2"><span class="me">${esc(A.name)}</span>${hdVs(null) || '<span class="ty">opponent not chosen</span>'}</div>`;
+  if(!d.ready) document.getElementById('summary').innerHTML = `<div class="hd1"><b>New game</b><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span></div><div class="hd2"><span class="me">${afIcon(A.name)} ${esc(A.name)}</span>${hdVs(null) || '<span class="ty">opponent not chosen</span>'}</div>`;
 
   // 1 Setup
   const opp = OPP[st.opp], m = A.matchups[st.opp];
@@ -4786,7 +4793,7 @@ function render(){
     </section></div>
     <section class="sg foe">${roHtml()}
     <div class="field"><label class="label" for="opp">Affiliation</label>
-      <select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select>
+      <div class="withic">${st.opp ? afIcon(st.opp, 'big') : ''}<select id="opp" data-act="opp">${st.opp ? '' : CHOOSE}${AFFILIATIONS.map(([id,n])=>`<option value="${id}"${id===st.opp?' selected':''}>${esc(n)}</option>`).join('')}</select></div>
       ${st.opp ? `<div style="margin-top:8px">${aovHtml(opp.n, `How ${opp.n} plays`)}</div>` : ''}</div>
     <div class="field"${st.opp ? '' : ' hidden'}><span class="label">Their possible leaders (tap any that apply)</span>${leaderChips}${(() => { const ts = (st.oppLead ? [st.oppLead] : st.oppLeaders).map(l => [l, leaderType(leaderNote(opp.n, l))]).filter(x => x[1]);
       return `${ts.length ? `<p class="note"><b>Usual game plan:</b> ${ts.map(([l, t]) => `${esc(l)}: type ${esc(t.t)}, ${esc(t.label)} (${esc(t.src)})`).join('; ')}.</p>` : ''}${st.oppLeaders.length >= 2 ? `<p class="note">${st.oppLead ? `Confirmed: ${esc(st.oppLead)} leads.` : 'Once they declare their leader after deployment, confirm it in step 11.'}</p>` : ''}`; })()}</div>
@@ -4929,6 +4936,52 @@ const STEP_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8d', 's8p', 's8', 
 let PHASE = 'mission', NG_ASK = false, NAV_HOLD = 0;   // NAV_HOLD: scrolling done by the page itself doesn't bring the tabs in
 const PH_Y = {};
 try { const p = localStorage.getItem('mcp-gameday-screen'); if(PHASES.some(x => x[0] === p)) PHASE = p; } catch(e){}
+/* ---------- Change 99: icons ----------
+   Round badges in the colours and with the subjects players know each affiliation by, redrawn by hand for this page; most follow the usual designs closely.
+   24 x 24 grid, clipped to a circle. Each entry: [disc colour, shapes]. afF fills (even-odd, so inner shapes are holes), afL draws lines, afR is a ring. */
+const afF = (c, d) => `<path fill="${c}" fill-rule="evenodd" d="${d}"/>`, afL = (c, w, d, f) => `<path fill="${f || 'none'}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`, afR = (c, w, r, f) => `<circle cx="12" cy="12" r="${r}" fill="${f || 'none'}" stroke="${c}" stroke-width="${w}"/>`;
+/* afP draws in larger numbers around a centre (scale, x, y); afM adds the mirror image about x; afR0 is a ring anywhere; afL0 draws lines with square ends. */
+const afP = (s, x, y, c) => `<g transform="translate(12 12) scale(${s}) translate(${-x} ${-y})">${c}</g>`, afM = (x, c) => `${c}<g transform="translate(${2 * x} 0) scale(-1 1)">${c}</g>`, afR0 = (c, w, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`, afL0 = (c, w, d) => `<path fill="none" stroke="${c}" stroke-width="${w}" d="${d}"/>`;
+const AF_ICON = {
+  'a-force': ['#35393a', afP(.066, 235, 232, afR0('#5fa8dc', 24, 235, 232, 138) + afL('#35393a', 18, 'M213 82H290L293 322H247V292H182L158 357 118 332zM243 140V245H200z') + afF('#5fa8dc', 'M213 82H290L293 322H247V292H182L158 357 118 332zM243 140V245H200z') + afL('#35393a', 6, 'M250 212L292 266 248 308'))],
+  'asgard': ['#12b2f2', afP(.067, 238, 230, afR0('#10273a', 21, 238, 230, 142) + afF('#10273a', 'M130 176L152 154V256L130 238zM346 176L324 154V256L346 238zM210 134H266V148H210zM172 170H304V240H172z') + afL('#10273a', 9, 'M160 157H316V253H160z') + afL('#10273a', 13, 'M217 283L238 270 259 283M217 309L238 296 259 309M217 335L238 322 259 335') + afF('#10273a', 'M214 256H262V272L238 258 214 272z'))],
+  'avengers': ['#c3c6cb', afP(.066, 235, 232, afR0('#cf2f22', 24, 235, 232, 138) + afL('#c3c6cb', 18, 'M213 82H290L293 322H247V292H182L158 357 118 332zM243 140V245H200z') + afF('#cf2f22', 'M213 82H290L293 322H247V292H182L158 357 118 332zM243 140V245H200z') + afL('#c3c6cb', 6, 'M250 212L292 266 248 308'))],
+  'black-order': ['#34155c', afR('#ffe11f', 1.3, 9.8) + afF('#ffe11f', 'M6.4 8.7V7a1.05 1.05 0 0 1 2.1 0V8.5zM8.9 8.5V5.7a1.1 1.1 0 0 1 2.2 0V8.3zM11.5 8.3V5.3a1.1 1.1 0 0 1 2.2 0V8.1zM14.1 8.1V6.1a1.05 1.05 0 0 1 2.1 0V7.9zM6.3 9.4L16.2 8.5C16.6 7.5 18.3 7.7 18.2 9.2L17.7 11.7 15.7 14.7H8.3L6.5 12zM8 15.5H16L18.2 19.3C15 22.8 9 22.8 5.8 19.3z') + afF('#e5322d', 'M7.9 9.9l.8 1-.8 1-.8-1z') + afF('#2f6fe0', 'M10.3 9.7l.8 1-.8 1-.8-1z') + afF('#8a2fc9', 'M12.8 9.5l.8 1-.8 1-.8-1z') + afF('#1c9a4b', 'M15.2 9.3l.8 1-.8 1-.8-1z') + afF('#f0761b', 'M11.7 11.9a1.2 1.2 0 1 0 .01 0z')],
+  'brotherhood': ['#3a0d0e', afP(.061, 237, 235, afF('#a8509e', 'M122 195C122 122 172 82 237 82S352 122 352 195L354 350 318 386H156L120 350z') + afF('#22090a', 'M186 122C160 168 186 196 237 226 288 196 314 168 288 122 290 160 274 176 256 178A20 20 0 1 0 218 178C200 176 184 160 186 122z') + ['#22090a', '#a8509e', '#22090a'].map((c, n) => afL(c, [34, 17, 1][n], 'M237 262L206 232C160 224 142 262 178 286L200 304V384H274V304L296 286C332 262 314 224 268 232z', c)).join(''))],
+  'cabal': ['#dc3626', afP(.066, 232, 233, afR0('#160a08', 13, 232, 233, 149) + afF('#160a08', 'M232 108C264 108 280 130 280 154 280 170 272 180 264 186L258 212 244 226H220L206 212 200 186C192 180 184 170 184 154 184 130 200 108 232 108z') + afM(232, afF('#dc3626', 'M202 166L228 182 222 202 204 196z')) + afM(232, afL('#160a08', 17, 'M218 222C186 222 180 204 172 184 160 160 124 168 122 194 122 210 138 214 146 204M224 234C190 222 130 218 124 250 120 282 146 302 158 290M226 242C190 254 164 284 176 316 190 344 224 332 218 308')))],
+  'convocation': ['#7b3705', afP(.0595, 235, 235, afR0('#ffc95a', 9, 235, 235, 175) + afR0('#ff9a3c', 10, 235, 235, 128) + afL('#f0b04a', 7, 'M235 112L358 235 235 358 112 235zM140 182H330V288H140zM182 140H288V330H182z') + afR0('#ff9a3c', 9, 235, 235, 15) + afL('#ff9a3c', 8, 'M235 192L246 208 265 205 262 224 278 235 262 246 265 265 246 262 235 278 224 262 205 265 208 246 192 235 208 224 205 205 224 208z'))],
+  'criminal-syndicate': ['#8a0404', afP(.0555, 235, 235, '<circle cx="262" cy="172" r="72" fill="#cfc68a"/>' + afF('#c27a84', 'M62 290V276H120V258H142V262H206V280H240V230H305V196H338V250H350V232H372V300H62z') + afF('#160707', 'M48 268 72 312H94V284H138V248H166V300H204V312H226V296H262V182H296V262H318V306H356V270H374V306H384V252H400V300L422 268A190 190 0 0 1 48 268z') + afR0('#160707', 17, 235, 235, 190))],
+  'dark-dimension': ['#1f1736', afP(.0585, 240, 240, afF('#ef7d16', 'M240 48C262 70 300 40 318 74 356 66 372 100 372 122 410 140 402 172 396 196 420 230 402 262 398 284 404 320 372 344 352 352 336 390 296 392 276 390 250 420 214 402 196 392 156 402 130 372 118 350 78 340 84 300 86 280 60 250 72 216 84 200 72 160 98 130 116 122 120 84 156 66 182 74 200 44 226 66 240 48z') + afF('#ffd04a', 'M240 86C300 84 366 140 366 232S310 370 240 370 114 324 114 232 180 88 240 86z') + afM(240, afF('#170b26', 'M241 138L212 160C184 148 180 112 206 84 146 98 124 150 146 198L108 160C90 206 102 254 134 272L118 292 140 352 154 312C172 336 208 350 241 384z')) + afM(240, afF('#ff4a1a', 'M156 214L226 254 218 284C186 286 160 256 156 214z') + afF('#ffe27a', 'M176 238L210 258 206 270C192 270 182 256 176 238z')) + '<circle cx="240" cy="190" r="17" fill="#b48cff"/>')],
+  'defenders': ['#47762f', afP(.069, 235, 235, ['#5c4a10', '#f7e63a'].map((c, n) => afR0(c, [32, 23][n], 235, 235, 135) + afM(235, afL(c, [27, 18][n], 'M170 116C192 178 256 236 352 290M104 214C190 206 256 262 292 352'))).join(''))],
+  'guardians': ['#2b2160', afR('#e9b43a', 1.5, 9.4) + afF('#f0bd42', 'M12 3.6L13.6 7.9 15.5 5.2 15.6 8.6 17.4 7 16.9 10.6 18.6 10.2 17.7 13.3 20 13.9 17 15C16 17.5 14.3 19.3 12 20.4 9.7 19.3 8 17.5 7 15L4 13.9 6.3 13.3 5.4 10.2 7.1 10.6 6.6 7 8.4 8.6 8.5 5.2 10.4 7.9zM12 7.3L11.3 12.7 9.9 11.7 10.7 13.5 6.9 14.4 11.1 15.1 12 19.3 12.9 15.1 17.1 14.4 13.3 13.5 14.1 11.7 12.7 12.7z')],
+  'hellfire-club': ['#191616', afP(.0525, 235, 235, afR0('#a5302a', 27, 235, 235, 192) + afF('#a5302a', 'M114 92H214V108L196 118V194H274V118L256 108V92H356V108L336 118V332L356 342V358H256V342L274 332V240H196V332L214 342V358H114V342L134 332V118L114 108z') + afL('#191616', 24, 'M235 40V440') + afL('#d8c274', 11, 'M235 18V452M212 34C192 66 210 84 235 84S278 66 258 34'))],
+  'hydra': ['#e6d512', afP(.0635, 235, 235, afR0('#0b5a30', 17, 235, 235, 158) + afF('#0b5a30', 'M235 88C278 88 304 118 304 154 304 174 298 186 292 196L294 226 272 244H198L176 226 178 196C172 186 166 174 166 154 166 118 192 88 235 88zM188 176L226 190 220 212 196 206zM282 176L244 190 250 212 274 206zM235 208L226 224H244zM200 228H270L262 236H208z') + afM(235, afL('#0b5a30', 15, 'M210 246C176 254 160 236 152 212 142 186 104 190 100 222 100 242 122 248 132 234M222 254C190 262 164 256 146 266 120 282 130 318 158 314 172 308 170 292 158 290M230 262C196 276 174 306 184 334 196 360 228 350 222 326')) + afF('#0b5a30', 'M204 240H266L250 284 235 296 220 284z'))],
+  'inhumans': ['#173544', afP(.07, 235, 236, afL('#eefafb', 19, 'M178 104A146 146 0 0 1 292 104') + afM(235, afL('#eefafb', 18, 'M144 124A143 143 0 0 0 233 378L190 306 208 288 162 240 186 206z')))],
+  'intelligencia': ['#5c34a0', afP(.0535, 235, 237, afL('#f7ee2c', 13, 'M42 212C30 164 68 116 108 106 146 64 200 62 226 80 262 60 312 70 326 96 372 96 402 130 406 170 440 200 440 242 420 266 426 310 392 332 364 326 356 352 346 372 322 380L310 408H284L272 378C252 368 248 358 250 350 210 344 184 320 188 306 150 306 130 292 134 270 88 284 30 260 42 212zM226 80C202 104 202 134 216 152 202 178 206 206 234 218M84 128C112 138 134 132 150 114M58 178C92 164 118 172 130 196M148 156C152 184 184 184 194 166M262 116C294 98 326 124 314 154 302 180 268 178 272 148M352 118C364 138 358 152 350 166M134 270C140 238 192 222 218 246 238 270 216 292 186 288M250 268C286 266 330 262 366 238M404 172C372 184 362 208 380 232M250 350C280 312 330 314 364 326M288 296C330 304 366 298 384 276'))],
+  'legion-of-the-lost': ['#2b0d08', afP(.052, 235, 235, afF('#8a4a3a', 'M104 226L34 186C38 262 62 326 104 348zM366 226L436 186C432 262 408 326 366 348z') + afF('#b87460', 'M100 170C116 96 176 92 235 122 294 92 354 96 370 170L372 330 344 404 296 462H174L126 404 98 330z') + afF('#1d0805', 'M235 144L262 74 330 92C372 116 384 170 378 230 366 190 350 160 320 140 284 122 256 128 235 144 214 128 186 122 150 140 120 160 104 190 92 230 86 170 98 116 140 92L208 74z') + afM(235, afF('#1d0805', 'M122 164C162 166 204 186 226 216L214 226C186 218 152 222 128 206z') + afF('#fff3ea', 'M142 192C168 188 190 198 204 212 184 218 154 214 142 192z')) + afF('#1d0805', 'M128 272C190 296 280 296 342 272 332 334 290 352 235 352S138 334 128 272z') + afF('#fff3ea', 'M156 294C204 308 266 308 314 294 304 322 276 332 235 332S166 322 156 294z') + afL('#1d0805', 8, 'M208 250C218 262 252 262 262 250M194 390C220 398 250 398 276 390M200 306V326M235 306V330M270 306V326'))],
+  'midnight-sons': ['#4a7982', afP(.052, 238, 236, afF('#7df0c0', 'M0 368C80 316 160 352 240 334S390 306 476 336V410H0z') + afF('#122b32', 'M0 398C110 376 160 398 180 394V362A17 17 0 0 1 214 362V396C260 400 300 392 316 388V350A17 17 0 0 1 350 350V384L476 374V476H0z') + afL('#071014', 30, 'M88 312V112L158 214 228 112V312M392 112H286V200H390V296H286'))],
+  'mighty-avengers': ['#d06a0c', afP(.053, 235, 235, ['#1d0d02', '#ffcf8e'].map((c, n) => (n ? '' : afL(c, 26, 'M196 88H274L364 382H296L278 318H192L174 382H106zM235 168L208 266H262z')) + afF(c, 'M196 88H274L364 382H296L278 318H192L174 382H106zM235 168L208 266H262z')).join('') + afL('#1d0d02', 9, 'M254 250L298 292 266 334'))],
+  'new-mutants': ['#f2e24e', '<g transform="rotate(-9 12 12) skewX(-12) translate(2.5 0)">' + afF('#14130c', 'M2.6 16.3V7.7H5.3L8.3 12.4V7.7H10.7V15.3L9.7 16.3H8.3L5 11.3V16.3zM11.9 16.3V8.7L12.9 7.7H14.6L16.9 11.3 19.2 7.7H21.8V16.3H19.4V11.5L17.5 14.4H16.3L14.3 11.5V16.3z') + '</g>' + afL('#14130c', .8, 'M5 19.3L19 16.9')],
+  'onslaughts-grip': ['#0b090d', afP(.0555, 235, 235, afR0('#8e2f30', 25, 235, 235, 178) + afM(235, afF('#7d55b4', 'M96 74L140 116 236 194V232L134 146C128 190 136 218 158 250L188 290 200 424H174L160 302C130 270 96 246 72 200L102 210C96 170 102 140 112 116z') + '<ellipse cx="153" cy="178" rx="30" ry="13" transform="rotate(28 153 178)" fill="#fff"/>'))],
+  'sentinels': ['#2456b8', afP(.058, 230, 234, afF('#7a123c', 'M118 132C128 92 172 76 230 76S332 92 342 132L356 152V206L350 272 336 292C336 348 322 392 282 392H178C138 392 124 348 124 292L110 272 104 206V152z') + afF('#a8385f', 'M104 152H356V200H104z') + afF('#7a123c', 'M150 152H160V200H150zM300 152H310V200H300z') + afF('#c8587c', 'M188 142H272V204H188z') + afF('#f0a01e', 'M134 208H326V276L302 330H158L134 276z') + afF('#ffd98a', 'M210 208H250L258 268H202z') + afM(230, afF('#2a0510', 'M142 212H200V236L150 240z') + afF('#ff3a24', 'M160 216H186V230H160z') + afL('#2a0510', 8, 'M136 268L166 316')) + afF('#2a0510', 'M176 292L196 280H264L284 292 276 306H184z') + afF('#c8587c', 'M190 340H270V364H190z') + afL('#4d0823', 7, 'M168 86L186 140M292 86L274 140'))],
+  'servants-of-the-apocalypse': ['#0a0a0b', afP(.0515, 235, 228, afL0('#cfcfcf', 32, 'M242 36L48 356M228 36L422 356M235 228V424') + afL0('#cfcfcf', 25, 'M124 248H346') + afL('#cfcfcf', 20, 'M235 128C196 140 194 192 235 236 276 192 274 140 235 128z', '#0a0a0b'))],
+  'shield': ['#a9627f', afR('#451a29', 1.3, 9.3, '#f6d3ac') + afF('#451a29', 'M5 6.6L7.2 4.3 10.8 3.1 9.9 7.2 6.5 5.6zM19 6.6L16.8 4.3 13.2 3.1 14.1 7.2 17.5 5.6z') + afL('#451a29', 1.1, 'M4.6 7.2L12 11.2 19.4 7.2M10.1 10.4L6.3 18.6M7.2 8.9L3.4 14.4M13.9 10.4L17.7 18.6M16.8 8.9L20.6 14.4')],
+  'spider-foes': ['#c00d0d', afP(.066, 233, 230, afF('#120303', 'M233 158A16 16 0 0 1 247 180L262 190 256 222 233 286 210 222 204 190 219 180A16 16 0 0 1 233 158z') + afM(233, afL('#120303', 11, 'M212 196L170 176 178 112M218 188L196 164 204 118M210 208L156 222 146 292M216 220L186 252 204 340')) + afR0('#fff', 17, 233, 230, 150) + afL0('#fff', 17, 'M339 124L127 336'))],
+  'thralls-of-dracula': ['#8a0d3e', afP(.054, 237, 226, ['#d9a3bd', '#120509'].map((c, n) => afL(c, [14, 2][n], 'M40 122C88 98 138 112 172 142 200 166 216 194 226 216L236 200 246 164 258 206 286 208 300 188 306 214 336 190C384 212 424 258 432 316 402 294 374 298 350 316 326 302 296 308 280 328L250 332 216 346 186 330 194 312C166 292 150 264 150 232 138 208 118 196 92 202 94 172 72 140 40 122z', '#120509')).join('') + afL('#8f6aa8', 6, 'M172 142L194 306M172 142L152 230M172 142L98 196M336 190L284 322M336 190L350 308M336 190L418 296') + afF('#ff5a5a', 'M232 236l12 6-10 6zM262 236l-6 8 10 2z'))],
+  'thunderbolts': ['#0c0707', afP(.0555, 235, 235, afR0('#ea2a1e', 20, 235, 235, 178) + afR0('#ea2a1e', 8, 235, 235, 134) + afL0('#ea2a1e', 14, 'M235 26V118M235 352V444M26 235H118M352 235H444M235 198V272M198 235H272') + afL0('#ea2a1e', 9, 'M126 126L156 156M344 126L314 156M126 344L156 314M344 344L314 314'))],
+  'uncanny-x-men': ['#2660c4', afP(.06, 235, 235, '<circle cx="235" cy="235" r="132" fill="#ee2b22"/>' + afL0('#0f0f10', 58, 'M138 138L332 332M332 138L138 332') + afR0('#0f0f10', 42, 235, 235, 148) + afR0('#fbee5c', 30, 235, 235, 148))],
+  'wakanda': ['#14a070', afP(.067, 244, 230, afR0('#08201a', 20, 244, 230, 145) + afF('#08201a', 'M186 134C216 122 272 122 302 134L296 184 262 216H226L192 184zM214 250H274L262 276 252 284H236L226 276z') + afM(244, afF('#08201a', 'M134 118L170 134 176 194 222 232 214 248 146 200zM138 204L208 252 220 284 190 296 150 262zM232 292L238 318 222 344 206 330 176 332 192 304z') + afF('#3fe0a4', 'M156 230L206 260 200 272 166 252z')))],
+  'weapon-x': ['#8d8580', afP(.07, 232, 230, ['M100 84C190 150 304 270 368 376 274 306 160 196 100 84z', 'M362 98C306 196 206 304 98 358 158 256 262 154 362 98z', 'M284 118C244 180 186 236 112 276 154 212 214 154 284 118z', 'M362 190C322 254 262 308 188 346 232 284 290 228 362 190z'].map(d => afF('#0e0b0a', d)).join(''))],
+  'web-warriors': ['#6aa2ea', afP(.069, 238, 238, '<circle cx="238" cy="238" r="136" fill="#27468f"/>' + afL('#c8382c', 5, 'M238 106V370M238 238L128 160M238 238L348 160M238 238L118 290M238 238L358 290M238 238L170 354M238 238L306 354M186 124C206 150 270 150 290 124M170 168C206 190 270 190 306 168M176 300C210 284 266 284 300 300M196 342C214 324 262 324 280 342') + afR0('#e2341f', 23, 238, 238, 140) + afM(238, afL('#e2341f', 17, 'M136 186C178 200 214 222 216 246 210 272 178 278 158 266 140 252 134 222 136 186z', '#f2f6ff')))],
+  'winter-guard': ['#171717', afP(.0515, 235, 232, afL('#f4f4f4', 14, 'M235 38L276 178H428L306 262 352 404 235 316 118 404 164 262 42 178H194z', '#d40a0a'))],
+  'x-factor': ['#07597c', afP(.0525, 235, 232, afF('#1c9be6', 'M112 118L134 196 18 268V282H452V268L336 196 358 118z') + afF('#ffe80a', 'M118 118H206L236 148 266 118H352L276 184 388 256H290L234 214 178 256H82L194 184z') + afL('#07597c', 24, 'M24 276H446') + afL0('#ffe80a', 13, 'M36 334V286H86M36 310H76M104 334V286H148V334M104 314H148M216 286H170V328H216M230 286H284M257 286V334M300 286H346V328H300zM366 334V286H414V310H366M392 310L416 334'))],
+  'x-force': ['#2a2a22', afP(.066, 233, 236, '<circle cx="233" cy="236" r="140" fill="#11130d"/><circle cx="233" cy="236" r="106" fill="#f5c824"/>' + afL0('#11130d', 54, 'M150 153L316 319M316 153L150 319') + afR0('#f5c824', 21, 233, 236, 151))],
+  'young-avengers': ['#40591f', afP(.051, 228, 226, '<circle cx="232" cy="240" r="160" fill="#93b814"/>' + afR0('#d9d9de', 19, 232, 240, 160) + ['M186 30H238V100L264 30H318L198 238H138L186 146z', 'M226 160H290V354H242V324H194L156 412H98zM246 218V290H210z'].map(d => afL('#161c0a', 20, d) + afF('#e6e6ea', d)).join('') + afL('#161c0a', 6, 'M248 270L288 306 246 344'))]
+};
+const AF_BY = new Map(AFFILIATIONS.map(a => [LN_NORM(a[1]), a[0]]));
+const AF_ALIAS = {xmen: 'uncanny-x-men', brotherhood: 'brotherhood', brotherhoodofmutants: 'brotherhood', spiderfoes: 'spider-foes', guardiansofthegalaxy: 'guardians'};
+/* An affiliation's badge. Takes its id or its name; nothing at all when it isn't known. */
+function afIcon(x, cls){ const id = AF_ICON[x] ? x : AF_BY.get(LN_NORM(x || '')) || AF_ALIAS[LN_NORM(x || '')], a = AF_ICON[id]; return a ? `<span class="afi${cls ? ' ' + cls : ''}" style="--af:${a[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${a[1]}</svg></span>` : ''; }
 function phaseShow(){
   const cur = PHASES.findIndex(p => p[0] === PHASE), next = PHASES[cur + 1];
   PHASES.forEach(p => p[2].forEach(id => { document.getElementById(id).hidden = p[0] !== PHASE; }));
@@ -5282,7 +5335,7 @@ function chCardHtml(c0){
   const forms = (c.forms || []).map(f => `<br><b>${jtEsc(f.n)}</b> (${jtHtml(jtParse(f.j, true))}): ${chNumbers(f.num, c.t)}`).join('');
   return `<article class="chc" id="ch-${c.s}" style="border-top-color:${CH_JOBCOL[firstJob] || 'var(--line)'}">
     <h3>${jtEsc(c.n)} · Threat ${c.t}${lo ? ' <span class="note">with ' + jtEsc(loName) + '</span>' : ''}</h3>
-    <div class="sub">${jtEsc(c.af)}${c.ld ? ` · leads ${jtEsc(c.ld)}` : ''}</div>
+    <div class="sub">${String(c.af || '').split(/, */).filter(Boolean).map(a => `<span class="afl">${afIcon(a)} ${jtEsc(a)}</span>`).join(' ')}${c.ld ? ` · leads ${jtEsc(c.ld)}` : ''}</div>
     <div class="sub">${jtEsc(c.stat)}${c.kw.length ? ' · ' + c.kw.map(jtEsc).join(', ') : ''}</div>
     ${gemUi}
     <div class="jt-line">${jtHtml(ro)}</div>
@@ -5409,7 +5462,7 @@ function roBuild(){
 function roRender(){
   const A = DATA[RO.aff], D = RO_DATA[RO.aff];
   document.querySelectorAll('#roPick [data-ro]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ro === RO.aff)));
-  document.getElementById('roTitle').textContent = A.name + ' roster';
+  document.getElementById('roTitle').innerHTML = afIcon(A.name, 'mid') + ' ' + jtEsc(A.name) + ' roster';
   document.getElementById('roSrc').innerHTML = dnote('rosrc', '<b>Where this comes from</b>', `<p>${esc('From the project docs ' + D.doc + ', and this page’s game-day data. ' + (A.source || ''))}</p>`);
   const ids = A.order, chars = ids.map(k => A.chars[k]);
   const tot = chars.reduce((s, c) => s + c.t, 0), mem = chars.filter(c => c.aff).length;
@@ -5506,7 +5559,7 @@ function tiBuild(){
   const placed = rows.filter(r => !r.few).sort((x, y) => y.sc - x.sc), few = rows.filter(r => r.few);
   const chip = r => { const t = tiTier(r.sc, v), wr = tiPct(r.st.w, r.st.g);
     const flag = r.st.n < 30 ? '<span class="tif">small sample</span>' : (v === 'all' && tiLean(r.a)) ? '<span class="tif">leans on a few</span>' : '';
-    return `<button type="button" class="tichip" data-a="${jtEsc(r.a.a)}" aria-pressed="${tiSel === r.a.a}" style="--tc:${t ? t[3] : 'var(--line)'}"><span class="tin">${jtEsc(r.a.a)}</span><small>${r.few ? r.st.n + ' entries' : wr.toFixed(0) + '% · ' + r.st.g + ' games'}</small>${r.few ? '' : flag}</button>`; };
+    return `<button type="button" class="tichip" data-a="${jtEsc(r.a.a)}" aria-pressed="${tiSel === r.a.a}" style="--tc:${t ? t[3] : 'var(--line)'}">${afIcon(r.a.a, 'mid')}<span class="tin">${jtEsc(r.a.a)}</span><small>${r.few ? r.st.n + ' entries' : wr.toFixed(0) + '% · ' + r.st.g + ' games'}</small>${r.few ? '' : flag}</button>`; };
   let h = TI_TIERS.map(t => { const rs = placed.filter(r => tiTier(r.sc, v) === t);
     return `<div class="tirow" style="--tc:${t[3]}"><div class="tilab"><b>${t[0]}</b><span>${t[2]}</span></div><div class="tichips">${rs.map(chip).join('') || '<span class="note">None</span>'}</div></div>`; }).join('');
   if(few.length) h += `<div class="tirow none"><div class="tilab"><b>?</b><span>Too few to place</span></div><div class="tichips">${few.map(chip).join('')}</div></div>`;
