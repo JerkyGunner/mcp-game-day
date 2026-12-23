@@ -2074,6 +2074,24 @@ function roRoll(){
   }
 }
 function roUndo(){ if(RO_WAS) RO_KEYS.forEach(k => { if(RO_WAS[k] === undefined) delete st[k]; else st[k] = RO_WAS[k]; }); RO_WAS = null; RO_SIG = ''; ocMiss = ''; }
+/* Roll random crises (change 88), for testing: one Secure and one Extraction from the pool of the game type above, as pre-set crises, so the
+   Threat comes from the two cards as usual. Rolls priority too when it isn't set, because nothing works without it. */
+const RC_KEYS = ['preset', 'rolled', 'prio', 'threat', 'theirPick', 'live', 'squad', 'leader', 'pin', 'aside'];
+let RC_WAS = null, RC_SIG = '', RC_PRIO = false;
+const rcSig = () => { const p = st.preset; return p && !st.rolled ? [p.s, p.e, p.t || ''].join('|') : ''; };
+function rcRoll(){
+  if(!RC_WAS || RC_SIG !== rcSig()){ RC_WAS = JSON.parse(JSON.stringify(Object.fromEntries(RC_KEYS.map(k => [k, st[k]])))); RC_PRIO = st.prio == null; }   /* keep what you had, not an earlier roll */
+  const old = rcSig(); let p;
+  do p = {s: roPick(optionsOfType('S')), e: roPick(optionsOfType('E')), t: null}; while([p.s, p.e, ''].join('|') === old);
+  st.rolled = null; st.preset = p; if(RC_PRIO) st.prio = Math.random() < .5;
+  clearFrom(1); RC_SIG = rcSig();
+}
+function rcUndo(){ if(RC_WAS) RC_KEYS.forEach(k => { if(RC_WAS[k] === undefined) delete st[k]; else st[k] = RC_WAS[k]; }); RC_WAS = null; RC_SIG = ''; }
+function rcHtml(){
+  const on = RC_WAS && RC_SIG && RC_SIG === rcSig(), p = st.preset;
+  return `<div class="field"><div class="ocrow"><button type="button" class="ocbtn" data-act="rcRoll">${on ? 'Roll other crises' : 'Roll random crises'}</button>${on ? '<button type="button" class="ocbtn" data-act="rcUndo">Undo</button>' : ''}</div>
+    <p class="note">${on ? `Rolled: ${esc(CRISES[p.s].n)} and ${esc(CRISES[p.e].n)}, Threat ${threatCands(p.s, p.e).join(' or ')}.${RC_PRIO ? ` Priority was rolled too: ${st.prio ? 'you have it' : 'they have it'}.` : ''}` : `For testing: picks a Secure and an Extraction from the ${st.casual ? 'casual' : 'organised-play'} pool.`}</p></div>`;
+}
 function roHtml(){
   const on = RO_WAS && RO_SIG === roSig(), t = missionReady() ? derive().threat : 0;
   return `<div class="field"><div class="ocrow"><button type="button" class="ocbtn" data-act="roRoll">${on ? 'Roll another opponent' : 'Roll a random opponent'}</button>${on ? '<button type="button" class="ocbtn" data-act="roUndo">Undo</button>' : ''}</div>
@@ -3095,6 +3113,17 @@ function recSquad(threat, leader, mine, theirs){
     return {squad:sq(L.fallback[threat]), label:`${A.chars[leader].n} squad at ${threat} (the crisis row leaves them out)`, alts:[{squad:r.squad,label:r.label}], split:true, why:`keeping ${A.chars[leader].n} in to lead`};
   return r;
 }
+function rcGuide(threat, leader, ids){
+  const seen = new Set(), all = [];
+  const add = (s, from, k) => s && s.split('|').forEach(x => { const q = sq(x), id = [...q].sort().join(); if(seen.has(id)) return; seen.add(id); all.push({q, from, k}); });
+  Object.entries(A.crisis).forEach(([k, c]) => add(c.sq && c.sq[threat], CRISES[k] && CRISES[k].s, k));
+  A.leaders.forEach(l => { add(l.squads && l.squads[threat], ''); add(l.fallback && l.fallback[threat], ''); });
+  const ok = all.filter(o => o.q.includes(leader)).map(o => ({...o, c: checks(o.q, threat, leader, ids)})).filter(o => !o.c.some(x => x[0] === 'bad'))
+    .map(o => ({...o, p: problemCount(o.c), near: o.k ? Math.min(...ids.filter(i => CRISES[i].type === CRISES[o.k].type).map(i => Math.abs((CRISES[i].vp || 0) - (CRISES[o.k].vp || 0)))) : 9})).sort((a, b) => a.p - b.p || a.near - b.near);
+  if(!ok.length) return null;
+  const say = o => o.from ? `the guide’s ${o.from} squad at ${threat}` : `the guide’s ${A.chars[leader].n} squad at ${threat}`;
+  return {squad: ok[0].q, label: `The guide has no squad for these two crises at ${threat}, so this starts from ${say(ok[0])}`, alts: ok.slice(1, 3).map(o => ({squad: o.q, label: say(o).replace('the guide', 'The guide')})), split: ok.length > 1, why: 'having the fewest warnings for these crises', near: true};
+}
 function recSquadRaw(threat, leader, mine, theirs){
   if(A.generic) return genRec(threat, leader, mine, theirs);
   const ids=[mine,theirs];
@@ -3108,6 +3137,7 @@ function recSquadRaw(threat, leader, mine, theirs){
   }
   const ra = A.crisis[mine] && A.crisis[mine].sq ? A.crisis[mine].sq[threat] : null;
   const rb = A.crisis[theirs] && A.crisis[theirs].sq ? A.crisis[theirs].sq[threat] : null;
+  if(!ra && !rb){ const g = rcGuide(threat, leader, ids); if(g) return g; }
   if(!ra && !rb) return {squad:[], label:`No suggested squad at ${threat} Threat yet: build one with the buttons below`, alts:[], none:true};
   if(!ra) return {squad:sq(rb), label:`${CRISES[theirs].n} squad at ${threat}`, alts:[]};
   const a = sq(ra), b = rb ? sq(rb) : null;
@@ -3200,7 +3230,7 @@ function myLeaderNote(id){ const c = A.chars[id]; if(!c) return null; return lea
 function sqEditHtml(d, chk){
   const alts = !d.custom && d.rs.split ? d.rs.alts : [], good = chk.filter(c => c[0] === 'good' && !/^Uses the full|, a majority\.$/.test(c[1]));
   const why = d.custom ? '' : d.rs.split ? (d.rs.generic ? 'Built from your locked roster: full Threat, the affiliation rule and no shared Alter Egos first, then the squad covering the most battlefield roles (an extract runner, a point holder, damage), with five or six bodies when a crisis scores 4+ VP a round.'
-    : `${d.rs.leaderAlt ? 'The guide gives more than one squad for this Leadership at this Threat.' : 'The two crises give different squads.'} This one is picked for ${esc(d.rs.why)}. As a rule, 4–6 VP a round wants five or six bodies, 2–3 wants the taller squad.`) : '';
+    : `${d.rs.leaderAlt ? 'The guide gives more than one squad for this Leadership at this Threat.' : d.rs.near ? 'The guide has no squad for these two crises, so its squads at this Threat for other crises are compared.' : 'The two crises give different squads.'} This one is picked for ${esc(d.rs.why)}. As a rule, 4–6 VP a round wants five or six bodies, 2–3 wants the taller squad.`) : '';
   return ppFold('edit', 'Change the squad', `Tap characters in or out${alts.length ? `, or use ${alts.length > 1 ? 'one of ' + alts.length + ' other squads' : 'another squad'} for these crises` : ''}`, `<div class="field"><span class="label">Tap to add or remove (dashed = splash)</span>
       <div class="chips">${A.order.map(k=>`<button type="button" class="chip${A.chars[k].aff?'':' splash'}" data-act="toggle" data-v="${k}" aria-pressed="${d.squad.includes(k)}">${esc(A.chars[k].n)}<span class="t">${charT(k)}</span></button>`).join('')}</div></div>
     ${alts.length ? `<div class="field"><span class="label">Other squads for these crises</span>${alts.map(a => `<div class="ppalt"><span>${a.squad.map(k => esc(A.chars[k].n)).join(', ')}${/^option/.test(a.label) ? '' : `<br><span class="note">${esc(a.label)}</span>`}</span><button type="button" class="ppb" data-act="load" data-v="${a.squad.join(' ')}">Use</button></div>`).join('')}</div>` : ''}
@@ -4516,6 +4546,22 @@ function pendingHtml(){
   const txt = need.length > 1 ? need.slice(0, -1).join(', ') + ' and ' + need[need.length - 1] : need[0];
   Object.entries(PENDING).forEach(([id, [n, t]]) => { document.getElementById(id).innerHTML = `<h2><span class="num">${n}</span>${t}</h2><p class="note pend">Still needed: ${txt}.</p>`; });
 }
+/* Top line: "vs their leader (type)" and which way to lean. With their whole squad entered it is the deployment shape (step 8), so the two always
+   agree; before that, your leader's game-plan type against theirs: a full type apart decides, closer is even. */
+function hdVs(d){
+  const o = OPP[st.opp]; if(!st.opp || !o) return '';
+  const told = st.oppLead ? [st.oppLead] : st.oppLeaders || [], pool = told.length ? told : [...o.leaders, ...o.tactic];
+  const mid = t => { const x = (t.t.match(/[1-4]/g) || []).map(Number); return x.reduce((a, b) => a + b, 0) / x.length; };
+  const ty = pool.map(l => leaderType(leaderNote(o.n, l))).filter(Boolean), ts = [...new Set(ty.map(t => t.t))].sort();
+  const name = told.length && told.length < 3 ? told.join(' or ') : o.n;
+  let lean = null, why = '';
+  if(d && d.ready){
+    const S = d.squad.length && d.ids.every(k => CMAP[k]) ? deployPlan(d).shape : null, me = leaderType(myLeaderNote(d.leader)), v = ty.map(mid);
+    if(S){ lean = {press: 'fight', spread: 'scenario', even: 'even'}[S.kind]; why = 'From both squads: who wins a straight fight and how fight-focused each is. See step 8.'; }
+    else if(me && v.length && Math.max(...v) - Math.min(...v) <= 1){ const g = mid(me) - v.reduce((a, b) => a + b, 0) / v.length; lean = g >= 1 ? 'fight' : g <= -1 ? 'scenario' : 'even'; why = 'From the two Leaderships’ usual game plans. Add their whole squad in step 1 for a better read.'; }
+  }
+  return `<span>vs ${esc(name)}${ts.length && ts.length < 4 ? ` (type ${esc(ts.join(' or '))})` : ''}</span>${lean ? `<span class="pill ${lean === 'fight' ? 'warn' : lean === 'scenario' ? 'good' : 'avg'}" data-lean="${lean}" title="${esc(why)}">${{fight: 'Lean: fight', scenario: 'Lean: scenario', even: 'Lean: even'}[lean]}</span>` : ''}`;
+}
 function render(){
   A = DATA[st.aff];
   { const ln = document.getElementById('lockNote'), L = DATA.locked;
@@ -4529,9 +4575,9 @@ function render(){
   if(LN_NORM(A.name) === LN_NORM(HZ_AFF) && A.chars[d.leader] && HZ_NORM(A.chars[d.leader].n) === 'apocalypse') HZ_CUR = hzSetSquad(d.squad.map(k => A.chars[k].n));
   const ok = sum(d.squad)===d.threat && affN(d.squad)*2>d.squad.length;
   document.getElementById('summary').innerHTML =
-    `<b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span class="sep">·</span><span>Threat ${d.threat}</span><span class="sep">·</span><span>${esc(A.chars[d.leader].n)} leads${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` (type ${esc(t.t)})` : ''; })()}</span><span class="sep">·</span><span>${sum(d.squad)}/${d.threat} Threat ${ok?'✓':'✗'}</span>`;
+    `<b>${esc(CRISES[d.mine].s)} + ${esc(CRISES[d.theirs].s)}</b><span class="sep">·</span><span>Threat ${d.threat}</span><span class="sep">·</span><span>${esc(A.chars[d.leader].n)} leads${(() => { const t = leaderType(myLeaderNote(d.leader)); return t ? ` (type ${esc(t.t)})` : ''; })()}</span><span class="sep">·</span><span>${sum(d.squad)}/${d.threat} Threat ${ok?'✓':'✗'}</span>${(v => v ? `<span class="sep">·</span>${v}` : '')(hdVs(d))}`;
 
-  if(!d.ready) document.getElementById('summary').innerHTML = `<b>New game</b><span class="sep">·</span><span>${st.opp ? 'into ' + esc(OPP[st.opp].n) : 'opponent not chosen'}</span><span class="sep">·</span><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span>`;
+  if(!d.ready) document.getElementById('summary').innerHTML = `<b>New game</b><span class="sep">·</span>${hdVs(null) || '<span>opponent not chosen</span>'}<span class="sep">·</span><span>${st.prio == null ? 'priority not set' : 'crises not chosen'}</span>`;
 
   // 1 Setup
   const opp = OPP[st.opp], m = A.matchups[st.opp];
@@ -4549,6 +4595,7 @@ function render(){
     ${d.rolled ? '' : `<div class="field"><span class="label">Crisis cards</span>${seg('crMode',[['decks','Drawn from crisis decks'],['preset','Pre-set for this game']], st.preset ? 'preset' : 'decks')}
       <p class="note">${st.preset ? 'No crisis decks: pick both cards in step 2.' : 'Each player builds a Secure and an Extraction deck and draws from them, as in standard play.'}</p></div>`}
     ${st.casual && !d.rolled && !d.preset ? `<p class="note">Want a random mission? <button type="button" class="linkbtn" data-act="openCR">Roll one on the Crisis Roller</button> and send it here.</p>` : ''}
+    ${rcHtml()}
     <div class="field"><span class="label">Do you have priority?</span>${seg('prio',[['true','Yes'],['false','No']],st.prio)}</div>
     ${st.prio == null ? '<p class="note">It decides who draws first, who sets the Threat and who deploys first.</p>' : `<div class="advice">${presetOk() || rolledOk() ? (st.prio ? '<b>You have priority.</b> You deploy from the blue edge of the crisis maps and place first.' : '<b>No priority.</b> You deploy from the red edge of the crisis maps and they place first.') : st.prio ? A.prioAdvice : A.noPrioAdvice}</div>`}
     <div class="field"><label class="label" for="opp">Opponent’s affiliation</label>
@@ -4862,6 +4909,8 @@ document.addEventListener('click', e=>{
   else if(act==='newgameAsk'){ NG_ASK=true; }
   else if(act==='newgameNo'){ NG_ASK=false; }
   else if(act==='ocAdd'){ const el=document.getElementById('ocIn'); ocAdd(el?el.value:''); ocFocus=true; }
+  else if(act==='rcRoll'){ rcRoll(); }
+  else if(act==='rcUndo'){ rcUndo(); render(); return; }
   else if(act==='roRoll'){ roRoll(); }
   else if(act==='roUndo'){ roUndo(); }
   else if(act==='ocDel'){ ocRemove([v]); clearFrom(5); }
