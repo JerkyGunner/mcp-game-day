@@ -482,7 +482,7 @@ body.chpop-open{overflow:hidden}
 .dcols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dcol{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}.dcol .live{margin:0}
 .deptop{font-size:16px;line-height:1.4}.dcol .advice p{margin:0 0 6px}
 .dNum.foe{fill:#fff}.opt .top .meta{white-space:nowrap}
-#s8p .dplan li{line-height:1.45}
+.phnext:empty{display:none}.dplan.short{gap:0}.dplan.short li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0;line-height:1.4}.dplan.short .cardlink{padding:6px;margin:-6px 0}.pj{color:var(--muted);font-size:14px}
 @media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] #gameEnd{order:3}.wrap[data-ph="play"] #foot{order:4}}
 @media (min-width:1000px){
   #gdView .wrap{max-width:1160px;gap:16px;align-items:start}
@@ -4011,17 +4011,14 @@ function playSquadHtml(d){
   if(foes.length) ocSend(d.squad, foes.map(r => ({r, ...ocScore(r)})).sort((x, y) => y.s - x.s || y.r[1] - x.r[1])).forEach(x => { if(x.first) good.set(x.first.name, [...(good.get(x.first.name) || []), x.o.r[0]]); });
   const mission = d.ids.map(k => { const c = CRISES[k], n = P ? P.objs.filter(o => o.k === k).length : 0, S = c.type === 'S';
     return `<li><b>${esc(c.s)}</b> (${S ? 'Secure' : 'Extraction'}): ${n ? `${n} ${S ? 'point' : 'token'}${n === 1 ? '' : 's'}${!S && ONE_EACH.has(k) ? ', one per character' : ''}` : 'see the card'}${c.vp ? `, up to ${c.vp} VP a round` : ''}.${!S && EXT_NOTE[k] ? ` ${esc(EXT_NOTE[k])}` : ''}</li>`; }).join('');
-  const row = (k, job) => { const n = A.chars[k].n, ro = ocRole(n), fo = depFocus(n), jobs = ro && ro.jobs ? ro.jobs.filter(j => JOB_PLAY[j]) : [];
-    const into = job && (job.foe || job.shoot) ? [] : good.get(n) || [];
-    return `<li><b>${esc(n)}</b>${k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <button type="button" class="cardlink" data-chcard="${esc(n)}">Card</button>
-      <br><span class="note">${ro ? jtHtml(ro) : 'no role yet'}</span>
-      ${job ? `<br><b>This game:</b> ${depJobText(job, A.chars[d.leader] ? A.chars[d.leader].n : 'your leader').replace('deploy beside them and go where they go', 'go where they go')}.` : ''}
-      ${jobs.length ? `<br><b>In general:</b> ${jobs.map(j => JOB_PLAY[j]).join('; ')}.` : ''}
-      ${into.length ? `<br><b>Best match for:</b> ${esc(into.join(', '))}.` : ''}</li>`; };
+  const row = (k, job) => { const n = A.chars[k].n, fo = depFocus(n), into = job && (job.foe || job.shoot) ? [] : good.get(n) || [];
+    const say = job ? depJobText(job, A.chars[d.leader] ? A.chars[d.leader].n : 'your leader').replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \((one per character|move, pay [^()]*)\)/g, '').replace('deploy beside them and go where they go, close enough for the guard ability to cover them', 'stay close enough to cover them') : '';
+    return `<li><span class="mnum${k === d.leader ? ' lead' : ''}">${esc(myAb(n, d.squad))}</span><div><b>${esc(n)}</b> <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <button type="button" class="cardlink" data-chcard="${esc(n)}">Card</button>
+      <div class="pj">${say ? `${say}.` : ''}${into.length ? ` Best into ${esc(fxJoin(into))}.`.replace(/\.\.$/, '.') : ''}</div></div></li>`; };
   return `${head}
     <ul class="pmission">${mission}</ul>
-    <ol class="dplan">${P ? P.plan.map(p => row(p.k, p.job)).join('') : d.squad.map(k => row(k, null)).join('')}</ol>
-    <p class="note">Objectives come from the plan in step 8 and follow your taps there. They’re a suggestion for the opening rounds: once the fight moves, go by “In general”.</p>`;
+    <ol class="dplan short">${P ? P.plan.map(p => row(p.k, p.job)).join('') : d.squad.map(k => row(k, null)).join('')}</ol>
+    <p class="note">Objectives come from the plan in step 8 and follow your taps there. They’re a suggestion for the opening rounds. Card shows a character’s usual role and traits.</p>`;
 }
 function depOrder(d, P){
   const ex = depExposure(d, P), tier = {hold: 1, contest: 1, support: 2, backline: 2, run: 3, pressure: 4, fight: 4};
