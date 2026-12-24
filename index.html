@@ -122,6 +122,7 @@ select{width:100%;font:inherit;padding:10px 12px;min-height:44px;border-radius:8
 footer{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .lnote{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
+#gdHead{position:relative}#account{position:absolute;right:0;top:0;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:50%;font-size:14px;text-align:right}#account[hidden]{display:none}#account button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 .apptabs{display:flex;gap:4px;padding:6px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .apptab{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 14px;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px}
 .apptab[aria-selected="true"]{background:var(--surface);color:var(--ink)}
@@ -523,6 +524,7 @@ body.chpop-open{overflow:hidden}
   <nav class="phases" id="phases" aria-label="Game Day screens"></nav></div>
 <main class="wrap">
   <header id="gdHead">
+    <div id="account" hidden></div>
     <h1>MCP Game Day</h1>
     <div class="field"><label class="label" for="aff">Playing as</label><div class="withic"><span id="affIc" style="display:contents"></span><select id="aff" data-act="aff"></select></div></div>
     <div id="lockNote"></div>
@@ -6078,15 +6080,11 @@ window.addEventListener('message', e => {
   lockApply(m, true);
 });
 
-/* Cloud copy of the locked roster for the signed-in user, so it opens on any device. */
-(async () => {
-  try {
-    if(!window.claude || typeof window.claude.use !== 'function') return;
-    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-    if(!db || !user) return;
-    const uid = await user.id(); if(!uid) return;
-    LOCK_REF = db.doc('data/users/' + uid + '/locked');
-    grSync(db.collection('data/users/' + uid)).catch(() => {});   /* Change 94 */
+/* Cloud copy of the locked roster and saved results for the signed-in user, so they open on any device.
+   col is the person's own collection: the claude.ai database there, the site's Firebase project on GitHub Pages. */
+async function cloudStart(col){
+    LOCK_REF = col.doc('locked');
+    grSync(col).catch(() => {});   /* Change 94 */
     const snap = await LOCK_REF.get();
     const local = lockedLoad();
     if(snap.exists){
@@ -6094,10 +6092,58 @@ window.addEventListener('message', e => {
       if(p && Array.isArray(p.roster) && (!local || String(p.at || '') > String(local.at || ''))){
         const fresh = st.aff === DEFAULT.aff && !st.squad && !(st.oppChars || []).length;
         if(lockApply(p, false) && fresh){ st = {...st, aff: 'locked', threat: null, leader: null, squad: null}; render(); }
-      }
+      } else if(local && String(local.at || '') > String(p && p.at || '')) lockSave(local);
     } else if(local){ lockSave(local); }
+}
+(async () => {
+  try {
+    if(!window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if(!db || !user) return;
+    const uid = await user.id(); if(!uid) return;
+    await cloudStart(db.collection('data/users/' + uid));
   } catch(e){}
 })();
+
+/* GitHub Pages: the site's shared Google sign-in (/js/cloud.js in the jerkygunner.github.io repo). */
+const UN_KEY = 'rr:unavailable';
+const UN_BASE = 'mcp-unavailable-synced';   /* the list as this browser last shared it, so changes made signed out are kept */
+const unLoad = (k = UN_KEY) => { try { const l = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(l) ? l.map(String) : []; } catch(e){ return []; } };
+function siteCloud(F){
+  const ref = id => F.doc(F.db, 'gameday', id);
+  /* Reads come from the server, never the device's copy: an empty copy would look like deleted games. */
+  const col = {doc: id => ({set: v => F.setDoc(ref(id), v), delete: () => F.deleteDoc(ref(id)),
+      get: async () => { const x = await F.getDocFromServer(ref(id)); return {exists: x.exists(), data: () => x.data()}; }}),
+    get: () => F.getDocsFromServer(F.collection(F.db, 'gameday'))};
+  const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  let list = null, off = false, started = false;
+  const unPush = () => { const l = unLoad(); if(!off && list && !same(l, list)){ list = l; localStorage.setItem(UN_BASE, JSON.stringify(l)); F.setDoc(ref('unavailable'), {names: l}).catch(() => {}); } };
+  const unSet = l => { if(same(l, unLoad())) return; try { localStorage.setItem(UN_KEY, JSON.stringify(l)); } catch(e){}
+    const fr = document.getElementById('rrFrame'); if(fr.getAttribute('srcdoc') && document.getElementById('rrView').hidden) fr.removeAttribute('srcdoc'); };
+  /* Roster Roulette writes the list from its frame, which this page hears as a storage event. */
+  const heard = e => { if(e.key === UN_KEY) unPush(); };
+  addEventListener('storage', heard);
+  async function start(){
+    if(started || off) return; started = true;
+    try {
+      /* Before the first merge, keep what this browser had, here and in the account. */
+      if(!localStorage.getItem('mcp-before-login')){
+        const before = {games: GR.map(g => ({...g})), locked: lockedLoad(), unavailable: unLoad()};
+        localStorage.setItem('mcp-before-login', JSON.stringify(before));
+        if(before.games.length || before.locked || before.unavailable.length) F.setDoc(ref('before-' + Date.now()), {json: JSON.stringify(before)}).catch(() => {});
+      }
+      const u = await F.getDocFromServer(ref('unavailable')); if(off) return;
+      const saved = u.exists() && Array.isArray(u.data().names) ? u.data().names : [], mine = unLoad(), base = unLoad(UN_BASE);
+      const merged = [...new Set([...saved.filter(n => mine.includes(n) || !base.includes(n)), ...mine.filter(n => !base.includes(n))])];
+      list = saved; unSet(merged); localStorage.setItem(UN_BASE, JSON.stringify(merged)); unPush();
+      await cloudStart(col);
+    } catch(e){ started = false; }   /* no connection: tried again when it is back */
+  }
+  addEventListener('online', start); start();
+  return () => { off = true; removeEventListener('storage', heard); removeEventListener('online', start); GR_COL = null; LOCK_REF = null; };
+}
+if(/\.github\.io$|^localhost$/.test(location.hostname)){ let stop = null;
+  import('/js/cloud.js').then(m => m.account(document.getElementById('account'), (F, state) => { if(stop) stop(); stop = state === 'in' ? siteCloud(F) : null; })).catch(() => {}); }
 </script>
 </body>
 </html>
