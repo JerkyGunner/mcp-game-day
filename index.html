@@ -122,7 +122,7 @@ select{width:100%;font:inherit;padding:10px 12px;min-height:44px;border-radius:8
 footer{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 #roAcc:empty,#roView.none :is(.ropills,.rosec){display:none}
-body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#finBox,#gameEnd,#phNext,#foot){display:none}
+body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#gameEnd,#phNext,#foot){display:none}
 .lnote{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
 #account{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;text-align:right}#account[hidden]{display:none}#account button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 .apptabs{display:flex;gap:4px;padding:6px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -223,7 +223,7 @@ details.lfold>p.note{margin-top:4px}
 .step.min > :not(h2){display:none}
 .step.min h2{font-size:19px;color:var(--muted)}
 /* change 79: four screens */
-.step[hidden],#gdHead[hidden],#gameEnd[hidden],#finBox[hidden]{display:none}
+.step[hidden],#gdHead[hidden],#gameEnd[hidden]{display:none}
 .tabmore,.tabmenu{display:none}
 body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(--tabsH,44px)}
 .phases{max-width:600px;margin:8px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -236,7 +236,6 @@ body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(
 .newgame{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .newgame>p,.newgame>.ppf{flex-basis:100%;margin:0}.ngf{flex-basis:100%;display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
 .ngf label{display:grid;gap:4px;font-size:14px;color:var(--muted)}.ngf input{font:500 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
-.finbox{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}.finbox h2{margin:0}.finbox .field{margin:0}.finbox .advice p{margin:0}.finbox .advice ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.fst{display:grid;gap:4px;font-size:13px;color:var(--muted)}.fst>div{display:flex;align-items:center;gap:8px}.fst b{min-width:26px;text-align:center;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}.fst .chip{min-width:40px;min-height:40px;font-size:18px;justify-content:center}
 .ngs{display:grid;grid-template-columns:repeat(2,minmax(0,110px));gap:12px}.ngf p{margin:0}.ngm{color:var(--bad);font-weight:600}.ngf .ngp{background:var(--accent);color:var(--surface)}
 .grs p{margin:6px 0}.grw{color:var(--good)}.grl{color:var(--bad)}.grt{margin:6px 0;padding-left:18px}
 .rt{display:grid;gap:8px}.rt p{margin:0}.rtg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;font-size:14px}.rth{font-weight:600;font-size:13px;color:var(--muted)}
@@ -489,7 +488,7 @@ body.chpop-open{overflow:hidden}
 .deptop{font-size:16px;line-height:1.4}.dcol .advice p{margin:0 0 6px}
 .dNum.foe{fill:#fff}.opt .top .meta{white-space:nowrap}
 .phnext:empty{display:none}.dplan.short{gap:0}.dplan.short li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0;line-height:1.4}.dplan.short .cardlink{padding:6px;margin:-6px 0}.pj{color:var(--muted);font-size:14px}
-@media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] :is(#finBox,#gameEnd){order:3}.wrap[data-ph="play"] #foot{order:4}}
+@media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] #gameEnd{order:3}.wrap[data-ph="play"] #foot{order:4}}
 @media (min-width:1000px){
   #gdView .wrap{max-width:1160px;gap:16px;align-items:start}
   #gdView .summary-inner,#gdView .phases{max-width:none;margin:0}#gdView .summary{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:center;padding-inline:max(16px,calc((100% - 1128px)/2))}
@@ -547,7 +546,6 @@ body.chpop-open{overflow:hidden}
   <section class="step" id="s8p"></section>
   <section class="step" id="s8"></section>
   <section class="step" id="s9"></section>
-  <section class="finbox" id="finBox" hidden></section>
   <div class="newgame endgame" id="gameEnd" data-newgame hidden></div>
   <div class="phnext" id="phNext"></div>
   <footer id="foot"></footer>
@@ -4220,7 +4218,7 @@ function playSquadHtml(d){
     return `<li>${chDisc(n, myAb(n, d.squad), k === d.leader ? 'lead' : '')}<div><b>${esc(n)}</b> <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <button type="button" class="cardlink" data-chcard="${esc(n)}">Card</button>
       <div class="pj">${say ? `${say}.` : ''}${into.length ? ` Best into ${esc(fxJoin(into))}.`.replace(/\.\.$/, '.') : ''}</div>${G ? gruntRow(G, `<b>${esc(G.g.g)}</b><div class="pj">${fxCap(gruntJobText(G))}. ${esc(G.g.use)}</div>${dnote('gmate', '<b>Limits and coming back</b>', `<p class="pj">${esc(G.g.keep)} ${esc(G.g.back)}${G.rest.some(n => grOf(n).g !== G.g.g) ? ` One Grunt in play at a time, so ${esc(fxJoin(G.rest.filter(n => grOf(n).g !== G.g.g)))} can only bring in ${G.rest.length > 1 ? 'theirs' : esc(grOf(G.rest[0]).g)} once ${grV(G.g, 'these are', 'this is')} gone.` : G.rest.length ? ` Shared with ${esc(fxJoin(G.rest))}.` : ''}</p>`)}`) : ''}</div></li>`; };
   return `${head}
-    <ul class="pmission">${mission}</ul>
+    <ul class="pmission">${mission}${lengthHtml(d)}${xvpHtml(d)}</ul>
     <ol class="dplan short">${P ? P.plan.map(p => row(p.k, p.job)).join('') : d.squad.map(k => row(k, null)).join('')}</ol>
     ${orderSay(d)}
     <p class="note">Objectives come from the plan in step 8 and follow your taps there. They’re a suggestion for the opening rounds.${P && P.grunt ? ' A Grunt activates right before its character, in the same turn, and has no Power.' : ''} Card shows a character’s usual role and traits.</p>`;
@@ -4816,7 +4814,7 @@ const FX_TAC = {
   stalwartdetermination: V => V.movers.length >= 2 ? [1.5, `${fxJoin(V.movers)} push or throw`] : [-1, 'they hardly push or throw'],
   streetsmarts: V => V.movers.length >= 2 ? [1.5, `${fxJoin(V.movers)} push or throw`] : [-1, 'they hardly push or throw'],
   mylatestinvention: (V, s, d) => { const p = d && d.ids.some(k => PTF.has(k)), q = d && d.ids.some(k => MF_SRC.has(k)); return p && q ? [1.5, 'both crises here make them interact again and again, and each time Slows them'] : p || q ? [.5, `${p ? 'flipping points' : 'fetching new tokens'} means interacting, which Slows them, but only one of the two crises asks for it`] : [-.5, 'they hardly need to interact once the tokens are picked up']; },
-  shadowbrokers: (V, s) => { const n = affN(s); return n >= 5 ? [1.5, `${n} Intelligencia characters can pay the 10 Power together and keep the rerolls on if one is Dazed`] : n === 4 ? [.5, 'four Intelligencia characters is just enough: lose two and the rerolls stop, so play it before anyone is close to Dazed'] : n < 3 ? [-3, 'it needs three Intelligencia characters close together'] : [-1.5, `with ${n} Intelligencia characters, one Daze switches it off and 10 Power is a lot to find`]; },
+  shadowbrokers: (V, s) => { const n = affN(s); return n >= 5 ? [1.5, `${n} Intelligencia characters can pay the 10 Power together and keep the rerolls on if one is Dazed. That round, use fragile members first and keep a sturdy one in the middle`] : n === 4 ? [.5, 'four Intelligencia characters is just enough: lose two and the rerolls stop, so play it before anyone is close to Dazed, use fragile members first and keep a sturdy one in the middle'] : n < 3 ? [-3, 'it needs three Intelligencia characters close together'] : [-1.5, `with ${n} Intelligencia characters, one Daze switches it off and 10 Power is a lot to find`]; },
   warofthestrongest: V => { const x = [...V.rows].sort((a, b) => b[1] - a[1])[0]; return x[1] >= 5 ? [1, `adds ${x[1]} dice into ${x[0]}, but use it to finish them, because a survivor attacks back for free`] : [-.5, 'none of them is worth 5 Threat, so it adds few dice']; },
   lightupthesky: V => V.near.length >= V.foes.length * .75 ? [1, 'most of them have to come within Range 3'] : V.far.length >= V.foes.length * .6 ? [-1, `${fxJoin(V.far)} can stay out of its Range 3`] : [0, ''],
   callforbackup: (V, s, d) => d && d.ids.some(k => k === 'po' || k === 'wp') ? [1, 'clearing a single point here can swing more than 1 VP a round'] : [0, ''],
@@ -4897,59 +4895,9 @@ function fxDeployHtml(d, P){
   const hd = out.map(x => (/^<b>(.*?)<\/b>/.exec(x) || [])[1] || '').filter(x => !/^Round 1 reach/.test(x)).map(x => x.replace(/[:,.]$/, '')).slice(0, 2);
   return ppFold('dfoe', 'Against their squad', hd.join('; ') || 'Round 1 reach and answers to their setup', `<div class="advice fxd"><ul>${out.map(x => `<li>${x}</li>`).join('')}</ul>${few ? '<p class="note">Add the rest of their squad in step 1 to compare squad sizes.</p>' : ''}
     ${dnote('fxr', '<b>How reach is worked out</b>', '<p>From the front of the deployment zone: one move and one attack, straight ahead on an open table, with only the Power a character has in round 1. Tool lengths are community measurements. Team tactics, allies moving them and terrain can change it. This and the advice above are reasoned from the cards, not measured.</p>')}</div>`); }
-/* ---------- Change 122 (24 Dec 2026; Matthew: "Go for it"): finishing the game, terrain throws into low Physical, leaving a bad matchup ----------
-   FIN_T: event games (Longshanks, 20 Sep - 20 Dec 2026, 6,375 with rounds recorded) by the mission's most VP a round (10 = 10 or more): how many ended after round 1, 2 ... 6, 7+.
-   The race and the wins on the spot are the rulebook's (Winning the Game); which of the suggestions to show is judgement. */
+/* ---------- Change 122 (24 Dec 2026; Matthew: "Go for it"): game length, terrain throws into low Physical, leaving a bad matchup ----------
+   FIN_T: event games (Longshanks, 20 Sep - 20 Dec 2026, 6,375 with rounds recorded) by the mission's most VP a round (10 = 10 or more): how many ended after round 1, 2 ... 6, 7+. */
 const FIN_T = {6: [0,1,25,136,169,50,4], 7: [0,11,190,835,609,105,4], 8: [0,16,406,1343,377,65,4], 9: [1,14,460,825,180,14,4], 10: [0,8,260,239,17,3,0]};
-const finKey = d => [st.aff, d.ids.join('+'), st.opp].join('#');
-function finSt(d){ const k = finKey(d), f = st.fin, n = ocRows().length; return f && f.key === k ? f : {key: k, r: 0, me: 0, them: 0, a: d.squad.length, b: n >= 3 ? n : d.squad.length}; }
-const rnd = n => `${n} round${n === 1 ? '' : 's'}`;
-/* What to do now: [kind, headline, why]. V = the most VP both crises pay in a round, both sides together. */
-function finSay(f, V){
-  const {r, me, them, a, b} = f, left = 6 - r, L = me - them, nM = 16 - me, nT = 16 - them, last = left === 1, vp = n => `${n} VP`;
-  const kill = b === 1 && a > 1 ? ' They have one character left: taking it out wins at once, but only go for that if it’s already Injured. An uninjured character can’t be removed in one round.' : '';
-  if(!a && !b) return ['play', 'Check the characters left', 'One side should still have somebody in the game.'];
-  if(!a || !b) return ['over', a ? 'You’ve won' : 'They’ve won', 'Only one side has characters left, and that ends the game at once.'];
-  if((me >= 16 || them >= 16) && L) return ['over', L > 0 ? 'You’ve won' : 'They’ve won', `${Math.max(me, them)} to ${Math.min(me, them)}.`];
-  if(left <= 0 && L) return ['over', L > 0 ? 'You’ve won' : 'They’ve won', 'Round 6 is over, so the side with more VP wins.'];
-  if(left <= 0 || me >= 16) return ['contest', 'Next lead wins', 'You’re level, so play goes on until one side scores and has more. One extra point decides it: contest everything you can reach.'];
-  if(L > V * left) return ['protect', 'Protect your lead', `This mission pays at most ${vp(V * left)} more by the end of round 6 and you lead by ${L}, so they can’t catch you on normal scoring. Stay out of reach and keep somebody in the game.`];
-  if(-L > V * left) return ['takeout', 'Go for takedowns', `This mission pays at most ${vp(V * left)} more by the end of round 6 and you trail by ${-L}. Removing all their characters is the way left to win.${kill}`];
-  const cM = nM <= V, cT = nT <= V;
-  if(cT && (!cM || L <= 0)) return ['contest', 'Contest their points', `They need ${nT} of the ${vp(V)} on offer next round. Keep ${V - nT + 1 >= V ? 'every point' : `at least ${V - nT + 1}`} away from them, before you think about takedowns.${cM ? ` You need ${nM} yourself; if both of you reach 16, the higher score wins.` : ''}${kill}`];
-  if(last && L <= 0) return ['contest', 'Contest their points', `Next round is the last, and you need to outscore them by ${1 - L}. Each point you take off them and score yourself counts double.${kill}`];
-  if(cM) return ['protect', 'Protect your points', `You need ${nM} of the ${vp(V)} on offer next round. Hold what you have and skip fights that don’t protect it.${cT ? ` They need ${nT}, so it’s a race: if both of you reach 16, the higher score wins.` : ' They can’t reach 16 next round on normal scoring.'}`];
-  if(last) return ['protect', 'Protect your lead', `Next round is the last, and they have to outscore you by ${L + 1} to win. Hold your points and skip fights that don’t protect them.`];
-  if(a === 1 && b > 1 || a === 2 && b >= 4) return ['protect', a === 1 ? 'Keep your last character alive' : 'Keep your last two alive', `Losing ${a === 1 ? 'it' : 'both'} ends the game at once, whatever the score. ${L > 0 ? 'You’re ahead, so score from where they can’t reach you.' : 'Score only where you can get away again.'}`];
-  if(b === 1 && a > 1 || b === 2 && a >= 4) return ['takeout', b === 1 ? 'Take out their last character' : 'Take out their last two', `Removing ${b === 1 ? 'it' : 'both'} wins at once, and neither side is close to 16. An uninjured character takes at least two rounds to remove, so keep scoring meanwhile.`];
-  const pM = me ? Math.ceil(nM * r / me) : 99, pT = them ? Math.ceil(nT * r / them) : 99;
-  if(r && pT < pM && L < 0) return ['contest', 'Start taking points off them', `At the pace so far they reach 16 first. Nobody can win next round, so there’s time: contest one of their points or a token now, even if the fight isn’t ideal.`];
-  return ['play', 'Play on', r ? 'Nobody can reach 16 next round, so keep to your plan and trade characters only where it also wins points.' : 'Set the score after each round. Until then, keep to your plan.']; }
-function finRace(f, V){
-  const {r, me, them} = f, left = 6 - r; if(left <= 0 || me >= 16 || them >= 16 || !f.a || !f.b) return '';
-  const one = (who, s) => { const n = 16 - s, k = Math.ceil(n / V); return `${who} need <b>${n}</b> more VP to reach 16${k > left ? ', which is more than this mission can still pay' : k === 1 ? ', possible next round' : `, at least ${rnd(k)}`}`; };
-  const T = FIN_T[Math.min(10, Math.max(6, V))], go = T.slice(r).reduce((a, b) => a + b, 0), nx = T[r], big = go >= 60;
-  return `<li>${one('You', me)}. ${one('They', them)}. Up to ${V} VP a round, both sides together.</li>${r && me + them ? (() => { const p = s => s ? Math.ceil((16 - s) * r / s) + r : 99, w = x => x > 6 ? 'not reach 16 by round 6' : `reach 16 in round ${x}`; return `<li>At the pace so far you’d ${w(p(me))}, and they’d ${w(p(them))}.</li>`; })() : ''}
-    ${big ? `<li>${r ? `Of ${go.toLocaleString('en-GB')} event games on missions like this that went past round ${r}, <b>${Math.round(100 * nx / go)}%</b> ended after round ${r + 1}.` : `Event games on missions like this: ${Math.round(100 * T.slice(0, 3).reduce((a, b) => a + b, 0) / go)}% were over by round 3, ${Math.round(100 * T.slice(0, 4).reduce((a, b) => a + b, 0) / go)}% by round 4.`}</li>` : ''}`; }
-/* Who that means, from both squads. The page doesn't know who is already out, so it says "if still in the game". */
-function finWho(d, kind){
-  const rows = ocRows(); if(rows.length < 3 || !d.squad.length) return ''; const V = fxView(d.squad), nm = l => esc(fxJoin(l));
-  const mv = d.squad.map(k => A.chars[k].n).map(n => [n, rows.filter(r => canMove(n, r)).length]).filter(x => x[1] * 2 >= rows.length).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
-  if(kind === 'protect') return `<li>Keep token carriers and point-holders away from ${nm(V.hard.slice(0, 2).map(h => h.n))}, their hardest hitters, if still in the game.</li>`;
-  if(kind === 'contest') return mv.length ? `<li>${nm(mv)} can move most of their squad off a point.</li>` : '<li>Few of yours can push them off points, so contest with bodies: a tied point usually pays nobody. Check the crisis card.</li>';
-  if(kind === 'takeout') return `<li>Easiest for your squad to Daze: ${nm(V.them.slice(0, 2).map(t => t.n))}, if still in the game.</li>`;
-  return ''; }
-function finHtml(){
-  const el = document.getElementById('finBox'); if(!el) return; let d = null; try { d = derive(); } catch(e){}
-  if(!d || !d.ready || !d.squad.length){ el.innerHTML = ''; return; }
-  const f = finSt(d), V = ppVp(d.ids), S = finSay(f, V), race = finRace(f, V);
-  const step = (k, l) => `<div class="fst"><span>${l}</span><div><button type="button" class="chip" data-act="fin" data-v="${k}|-1" aria-label="${l}: one less">−</button><b aria-live="polite">${f[k]}</b><button type="button" class="chip" data-act="fin" data-v="${k}|1" aria-label="${l}: one more">+</button></div></div>`;
-  el.innerHTML = `<h2>Finishing the game</h2>
-    <div class="field"><span class="label">Last round finished</span><div class="chips" role="group" aria-label="Last round finished">${[0, 1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="chip" data-act="fin" data-v="r|${n}" aria-pressed="${f.r === n}">${n || 'None'}</button>`).join('')}</div></div>
-    <div class="fgrid">${step('me', 'Your VP')}${step('them', 'Their VP')}${step('a', 'Your characters left')}${step('b', 'Their characters left')}</div>
-    <div class="advice" data-fin="${S[0]}"><p><b>${S[1]}.</b> ${S[2]}</p>${race || S[0] !== 'over' ? `<ul>${finWho(d, S[0])}${race}${xvpHtml(d)}</ul>` : ''}</div>
-    ${dnote('fin', '<b>Where this comes from</b>', `<p>Count Dazed characters as left, Grunts not. The race is arithmetic from the rulebook: first to 16, most VP after round 6, or the last side with characters. Extra VP from characters, Leaderships and tactics is listed but not counted, and neither are crises that pay a bonus. Game lengths are measured, from event games between 20 September and 20 December 2026, and include games that ran out of time. The suggestion is reasoned, not measured.</p>`)}`; }
-function finSet(v){ const d = derive(), f = {...finSt(d)}, [k, n] = v.split('|'); if(k === 'r') f.r = +n; else f[k] = Math.max(0, Math.min(k === 'me' || k === 'them' ? 40 : 12, f[k] + +n)); st.fin = f; save(); finHtml(); }
 
 /* Terrain throws. Superpowers that Throw a terrain feature, from every card on Jarvis Protocol (24 Dec 2026): largest Size, Power; f = only in its second Form, c = as many Power as the Size. */
 const TTHROW = Object.fromEntries("agent-venom:3/3 angela:4/2 abomination:4/3 beta-ray-bill:4/3 beast:2/2 bishop:4/3 black-dwarf:4/3 cable:4/c blue-marvel:4/3 captain-marvel:4/3 captain-marvel-cosmic-avenger:4/2/f colossus:3/2 clea:2/3 doctor-octopus:2/3 doc-ock-sinister-scientist:3/3 drax-the-destroyer:3/3 ebony-maw:4/3 enchantress:2/3 emma-frost:3/3/f exodus:4/c frankensteins-monster:4/3 gladiator:4/3 gwenom:3/3 hulk:4/2 hulkbuster:4/3 jean-grey:4/3 iron-lad:2/2 kang-the-conqueror:3/2 kingpin:3/2 lockjaw:3/3 lizard:3/3 luke-cage:2/2 magneto:4/2 mbaku:3/2 modok:3/2 modok-scientist-supreme:4/2 ms-marvel:2/3 nimrod:4/3 onslaught:4/3 phoenix:4/3 red-skull-master-of-the-world:3/3 red-hulk:4/3 rhino:4/3 rogue:4/3 scarlet-witch:4/3 sensational-she-hulk:3/3 she-hulk:4/3 skurge-the-executioner:3/3 spider-man:2/3 spider-man-noir:2/2 storm:2/3 sunspot:0/2 the-blob:3/3 the-immortal-hulk:4/3 mighty-thor:4/3 thor-hero-of-midgard:4/3 thor-prince-of-asgard:4/3 ulik:4/3 ultron:4/3 ursa-major:3/2 ultron-metal-tyrant:4/3 valkyrie:2/3 vision:3/2 venom:3/3 wasp:3/3"
@@ -5007,6 +4955,10 @@ function xvpHtml(d){
   if(m.length) li.push(`<li><b>Extra VP you may have:</b> ${m.join('; ')}.</li>`);
   if(t.length) li.push(`<li><b>Extra VP they may have:</b> ${t.join('; ')}. Check their five tactics before you trust a lead.</li>`);
   return li.join(''); }
+
+/* How long games on missions paying this much last, from FIN_T. */
+function lengthHtml(d){ const T = FIN_T[Math.min(10, Math.max(6, ppVp(d.ids)))], n = T.reduce((a, b) => a + b, 0), by = r => Math.round(100 * T.slice(0, r).reduce((a, b) => a + b, 0) / n);
+  return `<li><b>Game length:</b> of ${n.toLocaleString('en-GB')} event games on missions paying about this much, ${by(3)}% were over by the end of round 3 and ${by(4)}% by the end of round 4.</li>`; }
 
 /* What this mission asks of the squad, from the crisis cards: who can't score, tokens against bodies, and who can flip points. */
 const MF_SRC = new Set(['jb', 'sc', 'ev', 'sa']);   /* tokens come from a source or reset, so the count on the map isn't the number in play */
@@ -5257,15 +5209,15 @@ function render(){
   document.getElementById('s8p').innerHTML = playSquadHtml(d);
 
   // 9 Notes
-  const cn = k => { const c=cd(k); return `<div class="crisis-note"><h3>${esc(c.n)}</h3><p class="note">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)} · ${d.rolled?'rolled mission':d.preset?'pre-set':k===d.mine?'your card':'their card'}</p><p>${esc(c.note)}</p></div>`; };
+  const cn = k => { const c = cd(k); return !c.note || /^In [^ ]+% of /.test(c.note) ? '' : `<div class="crisis-note"><h3>${esc(c.n)}</h3><p class="note">${c.type==='S'?'Secure':'Extraction'} · Threat ${c.t} · ${rec2(c)} · ${d.rolled?'rolled mission':d.preset?'pre-set':k===d.mine?'your card':'their card'}</p><p>${esc(c.note)}</p></div>`; };
+  const notes = !d.ready ? '' : cn(d.mine) + (d.theirs !== d.mine ? cn(d.theirs) : '') + (st.opp && m ? `<div class="crisis-note"><h3>Into ${esc(opp.n)}</h3><p class="note"><span class="pill ${m.cls}">${m.rec?esc(m.rec):'No overall record'}</span></p><p>${esc(m.note)}</p></div>` : '');
   document.getElementById('s8').innerHTML = `
     <h2><span class="num">10</span>Crisis and matchup notes</h2>
-    ${cn(d.mine)}${d.theirs!==d.mine?cn(d.theirs):''}
-    <div class="crisis-note"><h3>Into ${esc(opp.n)}</h3>${!st.opp ? '' : m ? `<p class="note"><span class="pill ${m.cls}">${m.rec?esc(m.rec):'No overall record'}</span></p>` : ''}<p>${!st.opp ? 'Choose their affiliation in step 1 for matchup notes.' : esc(m ? m.note : `No matchup notes for ${A.name} into ${opp.n} yet.`)}</p></div>`;
+    ${notes}`;
   // 9 Their leaders and characters
   const lhead = l => { const n=leaderNote(opp.n,l); return `${esc(l)}${n?` <span class="ld">· ${esc(n.ld)}</span>`:''}`; };
   const lbody = l => { const n=leaderNote(opp.n,l), fig=(A.oppLeaderNotes||{})[l];
-    return `${n?`${leaderTypeLine(n)}<p><b>Does:</b> ${esc(n.does)}</p><p><b>How they play it:</b> ${esc(n.play)}</p><p><b>Facing it:</b> ${esc(n.face)}</p>${leadSay(n, true) ? `<p><b>In play:</b> ${esc(leadSay(n, true))}</p>` : ''}${leadFiguresHtml(opp.n, n, true)}`:'<p class="note">No leader notes yet.</p>'}<p class="note"><b>Figures:</b> ${esc(fig || `No figures for ${A.name} into ${l} yet.`)}</p>`; };
+    return `${n?`${leaderTypeLine(n)}<p><b>Does:</b> ${esc(n.does)}</p><p><b>How they play it:</b> ${esc(n.play)}</p><p><b>Facing it:</b> ${esc(n.face)}</p>${leadSay(n, true) ? `<p><b>In play:</b> ${esc(leadSay(n, true))}</p>` : ''}${leadFiguresHtml(opp.n, n, true)}`:'<p class="note">No leader notes yet.</p>'}${fig ? `<p class="note"><b>Figures:</b> ${esc(fig)}</p>` : ''}`; };
   const lorder = st.oppLead ? [st.oppLead, ...st.oppLeaders.filter(l => l !== st.oppLead)] : st.oppLeaders;
   const lcards = lorder.map(l => st.oppLead && l !== st.oppLead
     ? `<details class="lnote"><summary>${lhead(l)} <span class="ld">· not leading</span></summary>${lbody(l)}</details>`
@@ -5281,7 +5233,7 @@ function render(){
   const figs = (A.figuresNote || 'Figures read as game records / statistics page, with games in brackets. Squads are reasoned suggestions, not measured results.');
   document.getElementById('foot').innerHTML = dnote('foot', 'About the figures and sources', `<p>${esc(figs)}</p><p>${esc(`Source: ${A.source} Card text is not reproduced; check the card when in doubt.`)}</p>`);
   { const nm = k => A.chars[k].n, un = d.rolled || d.preset, one = !!(un && (d.rolled || d.preset.t || d.cands.length === 1)), gone = (id, on) => document.getElementById(id).classList.toggle('gone', !!on);
-    gone('s2', un); gone('s3', un); gone('s4', un && (!d.ready || one)); ['s6', 's7', 's8'].forEach(id => gone(id, !d.ready));
+    gone('s2', un); gone('s3', un); gone('s4', un && (!d.ready || one)); ['s6', 's7'].forEach(id => gone(id, !d.ready)); gone('s8', !notes);
     document.querySelector('#gdView .wrap').classList.toggle('wait', !d.ready);
     STEP_LINE = {s1: `${opp.n && st.opp ? 'Against ' + opp.n : 'No opponent yet'}${st.prio == null ? '' : st.prio ? ', you have priority' : ', they have priority'}`,
       s2: d.ready ? CRISES[st.prio ? d.mine : d.theirs].n : '', s3: d.ready ? CRISES[st.prio ? d.theirs : d.mine].n : '', ...(d.ready ? {s4: `Threat ${d.threat}`, s5: `${nm(d.leader)} leads`, s6: d.squad.map(nm).join(', '),
@@ -5290,7 +5242,6 @@ function render(){
   foldLong();
   linkSteps();
   newGameHtml();
-  finHtml();
   stepToggles();
   phaseShow();
   save();
@@ -5726,7 +5677,7 @@ function phaseShow(){
   PHASES.forEach(p => p[2].forEach(id => { document.getElementById(id).hidden = p[0] !== PHASE; }));
   document.getElementById('gdHead').hidden = PHASE !== 'mission';
   document.querySelector('#gdView .wrap').dataset.ph = PHASE;
-  document.getElementById('gameEnd').hidden = PHASE !== 'play'; { const fb = document.getElementById('finBox'); fb.hidden = PHASE !== 'play' || !fb.innerHTML; }
+  document.getElementById('gameEnd').hidden = PHASE !== 'play';
   const bar = document.getElementById('phases');
   if(!bar.firstChild) bar.innerHTML = PHASES.map(p => `<button type="button" data-go="${p[0]}">${p[1]}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.dataset.go === PHASE ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
@@ -5926,8 +5877,7 @@ document.addEventListener('click', e=>{
   else if(act==='reset'){ gxAuto(); const w = ppWas(); if(w) st.leader=w.from; st.ppFrom=null; st.pin=null; st.squad=null; st.aside=null; }
   else if(act==='gxUse'){ gxChange(() => { gxAuto(); if(v === 'alt') st.gxAlt = true; }); return; }
   else if(act==='aside'){ const s = st.aside; if(s){ st.pin=null; st.squad=s.squad; if(s.leader) st.leader=s.leader; } st.aside=null; }
-  else if(act==='fin'){ finSet(v); return; }
-  else if(act==='newgameAsk'){ NG_ASK=true; NGF.msg=''; { const f = st.fin; if(f && f.r && NGF.me == null && NGF.them == null && grCan() && f.key === finKey(derive())){ NGF.me = String(f.me); NGF.them = String(f.them); } } GR_LAST=null; newGameHtml(); return; }
+  else if(act==='newgameAsk'){ NG_ASK=true; NGF.msg=''; GR_LAST=null; newGameHtml(); return; }
   else if(act==='newgameNo'){ NG_ASK=false; newGameHtml(); return; }
   else if(act==='ngRes'){ NGF.res = NGF.res === v ? '' : v; NGF.msg=''; newGameHtml(); return; }
   else if(act==='grDel'){ const g = GR.find(x => x.id === v); if(g){ GR_OLD = {...g}; g.del = 1; GR_LAST = v; grStore(); clearTimeout(GR_T); GR_T = setTimeout(grPush, 15000); } newGameHtml(); return; }
