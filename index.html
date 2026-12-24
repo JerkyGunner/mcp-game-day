@@ -178,6 +178,7 @@ body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.f
 .ocrole{margin:4px 0}.ocrole b{font-weight:600;color:var(--ink,inherit)}.ocrole .rr{font-variant-numeric:tabular-nums}.ocrole .src{opacity:.75;font-style:italic}
 .ftag{font-size:12px;border-radius:999px;padding:2px 8px;background:var(--bg);border:1px solid var(--line)}
 
+#lockNote{display:grid;gap:10px;min-width:0}#lockNote>*{margin:0}#lockNote>:empty{display:none}.lnk{display:flex;flex-wrap:wrap;gap:8px 18px}
 .rcards h3{font:600 12px/1.2 var(--body,inherit);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px;opacity:.8}
 .rcards .pill{font-size:11px;padding:0 6px;vertical-align:1px}
 
@@ -459,7 +460,7 @@ body.chpop-open{overflow:hidden}
 .hd2{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center;min-width:0}.hd2 .me{color:var(--accent);font-weight:600}.hd2 .them{color:var(--bad);font-weight:600}.hd2 .ty{color:var(--muted);font-weight:400;font-size:13px}.hd2 .off{color:var(--bad);font-weight:600}
 #gdHead{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#gdHead>*{grid-column:1/-1}#gdHead h1{grid-column:1;font-size:30px}#gdHead .newgame{grid-column:2;grid-row:1}
 #gdHead .newgame:has(.ask),#gdHead .newgame:has(.ngf),#gdHead .newgame:has(.ppf),#gdHead .newgame:has(p){grid-column:1/-1;grid-row:auto}
-#gdHead:has(#account:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}#gdHead #account{grid-column:3;grid-row:1;max-width:240px}#gdHead #account button{min-height:40px}
+#gdHead:has(#account:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}#gdHead #account{grid-column:3;grid-row:1;max-width:240px}#gdHead #account button{font-size:14px;line-height:1.5;height:40px;min-height:0;background:var(--surface)}#gdHead .newgame>.linkbtn{height:40px;line-height:1.5}
 @media (max-width:599px){#gdHead:has(#account:not([hidden])){grid-template-columns:minmax(0,1fr) auto}#gdHead #account{grid-column:2;max-width:160px}#gdHead:has(#account:not([hidden])) .newgame{grid-column:1/-1;grid-row:auto}}
 #gdHead .newgame>.linkbtn,.endgame>.linkbtn{font:600 14px var(--body);text-decoration:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:40px;padding:6px 14px}
 .step h2{cursor:pointer;font-size:24px;align-items:center;-webkit-tap-highlight-color:transparent}.step h2 .num{display:none}
@@ -492,7 +493,6 @@ body.chpop-open{overflow:hidden}
 @media (min-width:1000px){
   #gdView .wrap{max-width:1160px;gap:16px;align-items:start}
   #gdView .summary-inner,#gdView .phases{max-width:none;margin:0}#gdView .summary{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:center;padding-inline:max(16px,calc((100% - 1128px)/2))}
-  #gdHead #lockNote{margin-top:-2px}
   .wrap[data-ph="mission"] #s1:not(.min){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#s1>h2{grid-column:1/-1}#s1>.lsg{display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
   .wrap[data-ph="mission"]{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap[data-ph="mission"]>*{grid-column:1/-1}.wrap[data-ph="mission"]>#s2{grid-column:1}.wrap[data-ph="mission"]>#s3{grid-column:2}
   .wrap[data-ph="squad"]{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr}.wrap[data-ph="squad"]>*{grid-column:1/-1}
@@ -5067,10 +5067,10 @@ function render(){
     return;
   }
   { const ln = document.getElementById('lockNote'), L = DATA.locked, miss = A.generic && A.cards && A.cards.own ? A.cards.own.miss : [];
-    if(ln) ln.innerHTML = (L ? `<p class="note">${A.generic ? `Playing your locked ${esc(L.name)} roster${L.lockedAt ? ` (locked ${esc(L.lockedAt)})` : ''}.` : `Locked roster ready: ${esc(L.name)}${L.lockedAt ? ` (locked ${esc(L.lockedAt)})` : ''}. Pick it under “Playing as”.`} <button type="button" class="linkbtn" data-act="openRR">Roster Roulette</button> · <button type="button" class="linkbtn" data-act="ownRR">Enter another roster, or one from Jarvis</button> · <button type="button" class="linkbtn" data-act="unlock">Clear locked roster</button></p>${A.generic && A.cards ? rcPanelHtml() : ''}`
+    if(ln) ln.innerHTML = (L ? `<p class="note">${A.generic ? `Playing your locked ${esc(L.name)} roster${L.lockedAt ? ` (locked ${esc(L.lockedAt)})` : ''}.` : `Locked roster ready: ${esc(L.name)}${L.lockedAt ? ` (locked ${esc(L.lockedAt)})` : ''}. Pick it under “Playing as”.`}</p>`
       : `<p class="note">Another affiliation: <button type="button" class="linkbtn" data-act="ownRR">Enter your own roster, or one from Jarvis</button>, or spin one on the <button type="button" class="linkbtn" data-act="openRR">Roster Roulette</button> tab.</p>`)
       + (miss.length ? `<p class="note"><b>Left out:</b> ${esc(miss.join(', '))}. Game Day has no data for ${miss.length > 1 ? 'these cards' : 'this card'}, usually because ${miss.length > 1 ? 'they’re' : 'it’s'} rotated out or banned.</p>` : '')
-      + `<p class="note"><button type="button" class="linkbtn" data-act="jcCopy">Copy this roster for Jarvis</button></p><div id="jcOut"></div>`; }
+      + `<div class="lnk">${L ? '<button type="button" class="linkbtn" data-act="openRR">Roster Roulette</button><button type="button" class="linkbtn" data-act="ownRR">Enter another roster, or one from Jarvis</button>' : ''}<button type="button" class="linkbtn" data-act="jcCopy">Copy this roster for Jarvis</button>${L ? '<button type="button" class="linkbtn" data-act="unlock">Clear locked roster</button>' : ''}</div><div id="jcOut"></div>${L && A.generic && A.cards ? rcPanelHtml() : ''}`; }
   if(st.oppLead && !(st.oppLeaders || []).includes(st.oppLead)) st.oppLead = null;
   document.getElementById('aff').innerHTML = Object.keys(DATA).map(k=>`<option value="${k}"${k===st.aff?' selected':''}>${k==='locked' ? 'Locked roster: ' + esc(DATA[k].name) : esc(DATA[k].name)}</option>`).join('');
   document.getElementById('affIc').innerHTML = afIcon(A.name, 'big');
