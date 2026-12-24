@@ -12,7 +12,9 @@ Live copy: https://jerkygunner.github.io/mcp-game-day/ (GitHub Pages, served fro
 
 Open `index.html` in any browser. It's a single self-contained file, so it needs no install or server. Fonts load from Google Fonts, and the zip import in Crisis Roller loads JSZip from cdnjs, so an internet connection helps.
 
-The live copy is a Claude artifact. When it runs on claude.ai, a locked roster also syncs across your devices. On GitHub Pages, signing in with Google saves results, the locked roster and Roulette's unavailable characters to the site's Firebase project instead (`siteCloud` in `index.html`, using `/js/cloud.js` from the jerkygunner.github.io repo). Keep that part when copying a new version from the artifact. Everything else is saved in the browser.
+The live copy is a Claude artifact. When it runs on claude.ai, a locked roster also syncs across your devices. On GitHub Pages, signing in with Google saves these to the site's Firebase project instead (`siteCloud` in `index.html`, using `/js/cloud.js` from the jerkygunner.github.io repo): results, the locked roster, Roulette's unavailable characters, the detailed rosters and the Crisis Roller's pictures.
+
+The detailed rosters aren't part of `index.html` here. `my-rosters.json` delivers them: when the owner signs in, any roster in it that is newer than the account's copy is saved to the account, and the page then reads the account. Both files are built from the artifact, never edited by hand. Everything else is saved in the browser.
 
 ## Sources
 
