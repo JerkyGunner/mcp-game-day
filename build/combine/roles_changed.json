@@ -147,7 +147,7 @@
 [
 "Crystal",
 "Control, Damage Dealer",
-"Control, Damage Dealer, Extract Runner, Backpoint Sitter"
+"Control, Damage Dealer, Backpoint Sitter"
 ],
 [
 "Cyclops",
@@ -252,7 +252,7 @@
 [
 "Ghost-Spider",
 "Backpoint Sitter, Control, Support",
-"Backpoint Sitter (weak), Control, Support, Extract Runner"
+"Backpoint Sitter (weak), Control, Support"
 ],
 [
 "Gladiator",
@@ -277,7 +277,7 @@
 [
 "Gwenom",
 "Secure Specialist, Brawler",
-"Secure Specialist, Brawler, Extract Runner, Sustainer"
+"Secure Specialist, Brawler, Sustainer"
 ],
 [
 "Gwenpool",
@@ -348,6 +348,11 @@
 "Killmonger, Usurper",
 "Brawler",
 "Brawler, Damage Dealer, Extract Runner, Retaliator"
+],
+[
+"King Black Bolt",
+"Brawler, Support (weak)",
+"Brawler, Support (weak), Damage Dealer"
 ],
 [
 "Kingpin",
@@ -567,7 +572,7 @@
 [
 "Rescue",
 "Support, Backpoint Sitter",
-"Support, Backpoint Sitter, Durable, Extract Runner"
+"Support, Backpoint Sitter, Durable"
 ],
 [
 "Rhino",
@@ -592,7 +597,7 @@
 [
 "Sabretooth, Apex Predator",
 "Brawler, Secure Specialist",
-"Brawler, Secure Specialist, Sustainer"
+"Brawler, Secure Specialist, Damage Dealer, Extract Runner"
 ],
 [
 "Sandman",
@@ -670,6 +675,11 @@
 "Extract Runner, Extract Stealer, Secure Specialist"
 ],
 [
+"Squirrel Girl",
+"Damage Dealer, Control (weak)",
+"Damage Dealer (weak), Control (weak)"
+],
+[
 "Steve Rogers, Captain America",
 "Brawler (weak)",
 "Brawler (weak), Extract Runner"
@@ -702,7 +712,7 @@
 [
 "The Orb",
 "Damage Dealer, Control (weak)",
-"Damage Dealer (weak), Control (weak)"
+"Damage Dealer (weak), Control (weak), Extract Runner"
 ],
 [
 "The Original Human Torch",
@@ -712,7 +722,7 @@
 [
 "The Wrecking Crew",
 "Damage Dealer",
-"Damage Dealer (weak)"
+"Damage Dealer, Extract Runner"
 ],
 [
 "Thor, Hero of Midgard",

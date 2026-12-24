@@ -471,6 +471,14 @@ def jobs_traits(r):
     r['job_why'] = ''.join(f"{o}: " + ow[o]() + '. ' for o in objs) \
         + (f"{fight}: " if fight else 'No fight job: ') + f"front {round(sc['Frontline'])}, strike {round(sc['Striker'])}, enable {round(sc['Enabler'])}, control {round(sc['Controller'])} (percentile score, +25 when its community roles say so; control counts at 0.8, +15 for a Control role; 70 needed beside an objective job)." + ''.join(' ' + w for w in why)
 for x in rows: jobs_traits(x)
+# 24 Dec 2026: self-movement corrections for The Wrecking Crew, Sabretooth, Apex Predator, The Orb, Tigra and Werewolf by Night move
+# the field by a point, which tipped these across a cut-off with nothing on their own cards changed. Their jobs and traits stay as
+# they were; delete an entry when that character's own card data changes.
+JOB_HOLD = {'agent-venom': ('Runner, Striker', 'Fragile, Hits hard'), 'hulk': ('Striker', 'Controls'), 'rescue': ('Runner, Enabler', 'Tough, Supports'),
+            'squirrel-girl': ('Striker', 'Tough, Controls'), 'venom': ('Holder, Striker', 'Hits hard, Controls, Retaliates')}
+for x in rows:
+    if x['slug'] in JOB_HOLD and (x['job'], x['traits']) != JOB_HOLD[x['slug']]:
+        x['job'], x['traits'] = JOB_HOLD[x['slug']]; x['job_why'] += ' Within a point of the cut-off, so its job and traits are kept.'
 
 gem_rows = [x for x in rows if x.get('is_gem')]; rows = [x for x in rows if not x.get('is_gem')]
 json.dump(rows, open('field_rows.json', 'w'), ensure_ascii=False)

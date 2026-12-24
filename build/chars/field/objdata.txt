@@ -187,7 +187,7 @@ red-skull,M,0,2,4,4,,
 silver-sable,M,0,2,5,5,,magnet+wallCrawler
 squirrel-girl,M,0.15,2,3,4,,wallCrawler
 ronin,M,1.35,2,4,4,,stealth
-sabretooth-apex-predator,M,0.15,3,2,3,,
+sabretooth-apex-predator,M,1.27,3,2,3,,
 spider-man,L,0,2,4,4,,magnet+wallCrawler
 scarlet-witch,M,0,2,4,4,,flight
 sentinel-mk4,S,0,5,3,3,,magnet+sabotage+flight
@@ -204,7 +204,7 @@ thor-prince-of-asgard,M,0,2,2,5,,flight
 silk,L,0.9,2,3,3,,magnet+wallCrawler
 star-lord,M,0.6,2,4,4,,flight
 steve-rogers-captain-america,M,1.2,2,3,3,,
-the-wrecking-crew,S,0,2,4,4,,sabotage
+the-wrecking-crew,S,1.2,2,4,4,,sabotage
 storm,M,0,2,4,4,,stealth+flight
 ulik,M,0.3,3,2,2,,
 the-original-human-torch,M,0.6,2,3,3,,forceDrop+flight
@@ -218,13 +218,13 @@ the-blob,S,0.15,3,2,3,,
 ursa-major,S,0.3,3,2,2,,
 ultron-metal-tyrant,M,0,3,4,4,,flight
 spectrum,L,0.3,2,4,4,,flight
-tigra,L,0.9,2,3,3,,
+tigra,L,1.2,2,3,3,,
 viper,L,0.95,2,3,3,,stealth
 the-immortal-hulk,S,0.8,4,2,3,,
 venom,S,0,3,3,3,,magnet+wallCrawler
 vision,M,0,2,4,4,,flight
 war-machine,M,0,2,4,4,,flight
-werewolf-by-night,M,0.5,3,3,3,,
+werewolf-by-night,M,0.8,3,3,3,,
 the-orb,M,0.9,3,3,4,,wallCrawler
 thanos-the-mad-titan,M,0,3,3,3,,extraVP
 the-leader,M,0.9,3,4,4,,
