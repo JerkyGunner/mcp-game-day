@@ -3608,6 +3608,11 @@ function supNotes(plan){
 }
 function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${j.nearR} of` : 'close to';
   return j.nearAlone ? `; its support may not reach an ally from here and nobody better is free for this job, so stay as near ${esc(j.near)} as you can` : `; stay ${r} ${esc(j.near)} so its support reaches them`; }
+/* Change 112 (Matthew: Shuri on the left was told to shoot at Bullseye on the right). How far across the table one of theirs is from where a job puts
+   your character, in inches, and what that costs as a target. Lanes are 12" wide: the next lane is within reach once both sides move up, the far one isn't. */
+const TG_FAR = 14;
+const tgGap = (j, f) => Math.abs((j.targets && j.targets.length ? j.targets.reduce((t, o) => t + o.X, 0) / j.targets.length : LANE_X[j.lane]) - LANE_X[f.lane]);
+const tgCost = g => .2 * Math.max(0, g - 4);
 function deployPlan(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
@@ -3870,12 +3875,21 @@ function deployPlan(d, opt){
   supApply(plan, {pinned, jobFit, canDo});
   // 4d. Change 65: with their characters entered, each Backliner gets a target to shoot at from where it stands: the opponent
   //     it matches best (after the swap pass, so the target stays with the character), weighed against your other characters and by target priority, preferring one not already drawn.
-  if(foes.length) plan.forEach(p => { if(!isBack(p.k) || p.job.kind === 'fight') return;
-    const drawnBy = new Set(plan.filter(q => q.job.kind === 'fight').map(q => q.job.foe));
-    const bo = f => Math.max(0, ...d.squad.filter(o => o !== p.k).map(o => mu(o, f).s));
-    let best = null; foes.forEach(f => { const m = mu(p.k, f), v = m.s - .5 * Math.max(0, bo(f) - m.s) + .3 * f.pri - (drawnBy.has(f.r[0]) ? 1 : 0);
-      if(!best || v > best.v) best = {v, f, m}; });
-    if(best) p.job = {...p.job, shoot: best.f.r[0], shootWhy: [best.m.why[0], best.m.lr].filter(Boolean).join('; ')}; });
+  if(foes.length){
+    const bo = (k, f) => Math.max(0, ...d.squad.filter(o => o !== k).map(o => mu(o, f).s));
+    const drawn = f => plan.filter(q => q.job.foe === f.r[0] || q.job.shoot === f.r[0]).length;
+    const pickFoe = (p, w) => { let best = null; foes.forEach(f => { const g = tgGap(p.job, f); if(g > TG_FAR) return;
+      const m = mu(p.k, f), v = m.s - .5 * Math.max(0, bo(p.k, f) - m.s) + .3 * f.pri - w * drawn(f) - tgCost(g); if(!best || v > best.v) best = {v, f, m}; }); return best; };
+    /* Change 112: a fighter keeps its target while that one is in its lane. If it went down elsewhere, the fighter takes on whoever is nearest and suits it;
+       with nobody near, it just does its objective or supports. */
+    plan.filter(p => p.job.kind === 'fight').forEach(p => { const now = foes.find(f => f.r[0] === p.job.foe); if(now && now.lane === p.job.lane) return;
+      const was = p.job; p.job = {...was, foe: null}; const b = pickFoe(p, 2);
+      p.job = b ? {...was, foe: b.f.r[0], edge: b.m.s, why: [b.m.why[0], b.m.lr].filter(Boolean).join('; ')}
+        : was.targets.length ? {kind: was.point || (was.targets[0].type === 'E' ? 'run' : was.targets[0].zone === 'far' ? 'pressure' : was.targets[0].zone === 'near' ? 'hold' : 'contest'), lane: was.lane, w: 3, targets: was.targets, clear: true}
+        : {kind: 'support', lane: was.lane, w: 1, targets: [], laneOnly: was.lane !== 1, clear: true}; });
+    plan.forEach(p => { if(!isBack(p.k) || p.job.kind === 'fight') return; const b = pickFoe(p, 1);
+      p.job = b ? {...p.job, shoot: b.f.r[0], shootWhy: [b.m.why[0], b.m.lr].filter(Boolean).join('; ')} : {...p.job, clear: true}; });
+  }
   // A non-Backliner left on "stay back" after the swaps (it gave its point to a Backliner) takes an open pressure job if it is
   // built for one (a Striker), otherwise supports.
   plan.forEach(p => { if(p.job.kind !== 'backline' || isBack(p.k) || pinned.has(p.k)) return;
@@ -3930,7 +3944,7 @@ const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'cent
 function depJobText(j, leaderName){
   const base = depJobText0(j, leaderName);
   const nr = supText(j);
-  return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr;
+  return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr + (j.clear ? '; none of theirs is near enough to go for, so score and move towards the centre if you’re needed' : '');
 }
 function depJobText0(j, leaderName){
   const t = j.targets[0], s = t ? CRISES[t.k].s : '', L = j.targets.length === 1 ? depPos(t.X) : LANES[j.lane];
