@@ -754,7 +754,15 @@ function leadFitCheck(squad, leader){
    fs failures count as successes, ca counter-attacks. ---------- */
 const OPP_CHARS = [["Abomination",5,4,"M","4/3/3","7","P3/7","dr","Poison","Poison",2,1],["Adam Warlock",7,2,"M","3/4/3","7","E3/6|M4","dd,rr,dr,fl","","",1,1],["Agent Venom",4,2,"M","4/2/3","7","P4/5|E3","","","Bleed,Incinerate",2,0],["Amazing Spider-Man",5,2,"L","4/4/3","7","P3/5","rr","","Slow",3,0],["Ancient One",4,2,"M","2/3/5","7","M3/5","rr,bl","","Poison,Stagger",2,0],["Angel",3,2,"M","3/3/3","6","P3/4","hl,fl","","Stun",3,0],["Angela",5,2,"L","4/4/4","7","P3/6|E4","nm,fl","","",0,0],["Ant-Man",3,2,"M","3/2/3","6","P3/4","st,rr","","Poison,Stun",0,0],["Apocalypse",6,4,"M","4/4/4","7","P3/7|E3|M3","hl","Bleed, Incinerate, Stun, Judgment, Poison, Shock, Hex, Root, Slow, Stagger","Bleed,Incinerate,Slow,Shock,Root",1,0],["Archangel",4,2,"M","4/3/4","7","P3/5","dd,fl","","Poison,Bleed,Stagger",0,0],["Arnim Zola",3,3,"S","2/3/4","7","P4/4|E4|M4","rr","Bleed, Poison","Bleed,Stun,Slow,Shock",0,0],["Avalanche",3,2,"M","4/3/3","6","P3/4","","","Stun",2,0],["Baron Helmut Zemo",4,2,"M","4/3/4","6","P4/5","rr","","Stun,Stagger,Slow",0,0],["Baron Mordo",3,2,"M","2/4/4","6","M4/4","","","Poison,Incinerate,Hex",1,0],["Baron Strucker",3,2,"M","4/3/3","6","P2|E3/5","hl,fs,rr","","Poison,Incinerate",0,0],["Baron Zemo",3,2,"L","3/3/4","6","P3/5","ca,rr","","Bleed",0,0],["Bastion",4,2,"M","4/4/3","7","E4/5","dr,fl","","Root",0,1],["Beast",3,3,"M","4/2/3","6","P3/5","rr","","",3,0],["Beta Ray Bill",4,2,"M","4/4/3","6","P2/5|E4","dr,fl","Bleed, Incinerate, Poison","Stun,Shock",3,0],["Bishop",4,2,"M","3/4/3","7","P2|E4/5|M2","","Incinerate, Poison, Stun","Incinerate,Slow",3,0],["Black Bolt",5,2,"M","4/4/3","6","P3|E4/6","dd,bg,rr,fl","Poison","Stun,Stagger",1,0],["Black Cat",3,2,"L","3/3/3","5","P3/4","nm,st","","Bleed,Stagger",0,0],["Black Dwarf",4,4,"S","4/3/3","7","P3/6","bg,dr","","Stagger",2,0],["Black Panther",4,2,"L","4/3/3","6","P2/5|E2","rr,bl","","",1,0],["Black Panther, Chosen of Bast",3,2,"M","3/3/3","6","M2/5","st,nm","","Bleed",0,0],["Black Swan",4,2,"M","4/4/3","7","P2/5|E3","fl","","Incinerate",2,0],["Black Widow",2,2,"L","3/2/4","4","P3|E2/4","ca,bl,st","","Stagger",0,1],["Black Widow, Agent of S.H.I.E.L.D.",3,2,"M","4/3/3","6","P3/4|E2","ca,st","","Poison",1,1],["Blackheart, Son of Mephisto",5,3,"M","4/3/4","8","E3|M3/6","hl,fs,st","Bleed, Incinerate, Poison","Incinerate,Stagger,Shock,Root",0,0],["Blade",4,2,"M","4/3/4","6","P4/4|M3/5","rr,hl","","Bleed",0,0],["Blue Marvel",5,2,"M","4/4/4","7","E4/6","rr,fs,fl","Incinerate, Stun","Stun",2,0],["Bob, Agent of Hydra",2,2,"M","2/2/2","3","P4/4","","","",0,0],["Bullseye",2,2,"M","3/3/2","4","P4/4","ca","","Bleed",0,0],["Cable",5,2,"S","3/3/4","7","E5/5|M2","hl,dd","Poison","Incinerate",0,0],["Captain America (Sam Wilson)",3,2,"L","3/3/3","5","P4/4","hl,dd,fl","","",2,0],["Captain America (Steve Rogers)",4,2,"M","4/4/3","6","P4/5","bg,dd,bl","","",2,0],["Captain America, First Avenger",4,2,"M","4/4/3","7","P3/5","dd,bl","","",1,0],["Captain Marvel",4,2,"M","3/4/3","7","P2/5|E4/4","dd,fl","Incinerate, Poison","Stagger",2,0],["Captain Marvel, Cosmic Avenger",5,2,"M","4/4/4","7","P3/6|E4/5","fl,cx","Incinerate, Poison, Stagger, Stun","Incinerate",4,1],["Carnage",4,2,"M","5/1/1","8","P3/5","hl","","Bleed",0,0],["Cassandra Nova",5,2,"M","2/3/4","8","P2|M4/5","df,st,fl,hl","","Slow,Root",2,1],["Clea",3,2,"M","2/3/4","7","M4/4","","Incinerate","Bleed,Stun,Stagger,Slow",2,0],["Colossus",4,3,"M","4/3/3","7","P3/5","bg,dd,bl,dr,np","Bleed","Stun",2,0],["Corvus Glaive",4,2,"M","3/3/3","7","P3/5|E4/4","bl,dr","","",0,0],["Cosmic Ghost Rider",6,3,"M","4/4/4","9","E4/6|M2","fs,fl","Bleed, Hex, Incinerate, Poison","Incinerate",2,1],["Crimson Dynamo",4,3,"S","4/3/4","6","P5|E4/5","np,dr,fl","","Shock",0,0],["Crossbones",3,2,"M","4/2/2","6","P3/5","dr","","",1,0],["Crossbones, Merciless Merc",3,2,"M","4/2/2","6","P2|E3/5","dr","","",1,0],["Crystal",3,2,"L","3/3/3","6","P4/5|E4/4","rr,fl","Poison","Incinerate,Stun,Slow",1,0],["Cyclops",4,2,"M","4/3/3","7","E5/5","dd,ca","","",1,1],["Daredevil",4,2,"L","4/3/3","6","P4/5","ca,bl","","Stun",2,0],["Darkstar",3,2,"M","3/3/4","6","P2|E4/5","dd,np,fl","","Bleed",0,0],["Deadpool",3,2,"M","3/3/4","5","P4/5","rr,np,hl","","Bleed,Slow",0,1],["Doc Ock, Sinister Scientist",4,2,"M","4/4/3","7","P3/5|E4","","","Poison,Bleed,Incinerate,Shock",2,0],["Doctor Octopus",3,2,"M","4/3/4","6","P3/4|E4","","","",2,0],["Doctor Strange",5,2,"M","3/4/4","7","E4/5|M3","hl,dd,rr,fl","","Stagger,Hex",1,0],["Doctor Strange, Sorcerer Supreme",5,2,"M","3/3/5","7","P5|E5|M5/5","hl,rr,fl","","Poison",2,0],["Doctor Voodoo",4,2,"M","2/2/4","6","M3/5","dd,fs,fl","Hex, Incinerate","",1,1],["Domino",3,2,"M","3/3/3","5","P3/4|E4","fs","","Incinerate,Stun",0,1],["Dormammu",8,5,"M","4/4/5","10","E4|M3","fs,fl","Bleed, Incinerate, Stagger","Incinerate,Hex",1,1],["Dracula",5,3,"M","4/3/4","7","P2/7|M3","ca,fl,hl","","Bleed,Slow,Root,Hex",2,0],["Drax the Destroyer",3,2,"M","3/3/2","6","P2/5","dr","","Bleed,Stun",4,0],["Ebony Maw",5,2,"M","2/4/6","8","M4/6","df,fl","","",2,1],["Echo",3,2,"L","3/3/3","5","P4/4","st","","",0,0],["Electro",4,2,"S","3/4/3","7","E4/5","ca,fl","Shock","Shock",0,0],["Elektra",4,2,"M","4/3/3","7","P1|M3/5","dd,ca,st","","",0,0],["Elsa Bloodstone",4,2,"M","4/3/4","7","P4/5|E4|M3","rr,np","","Incinerate,Slow,Root",0,0],["Emma Frost",4,2,"M","2/3/5","7","P2|M4/5","np,df,bl","Bleed, Incinerate, Poison, Stun","Stun",1,0],["Enchantress",4,2,"M","2/2/5","7","E3/5|M3","fl","","Stun,Stagger,Slow",1,1],["Exodus",5,2,"M","4/4/4","8","E2|M4/6","hl,dd,fl","Poison","Incinerate",1,1],["Frankenstein’s Monster",4,3,"M","4/3/3","8","P2/6","hl","Shock","Stagger",2,0],["Gambit",3,2,"M","3/3/3","5","P2/4|E4/4","ca","","Stun",1,0],["Gamora",4,2,"L","3/3/3","7","P3/6","ca,st","","Bleed",0,0],["Ghost Rider",5,3,"M","3/4/4","8","E3/6|M3","","Bleed, Hex, Incinerate, Poison","Incinerate,Hex",0,1],["Ghost-Spider",3,2,"L","3/3/3","6","P4/4","","","",3,0],["Gladiator",6,2,"M","4/5/4","9","P3/6|E4","fl","","Incinerate,Stagger",1,1],["Gorgon",3,2,"M","4/3/3","6","P3/5|E3","bg,rr","Poison","Stun,Stagger,Shock",1,0],["Green Goblin",4,3,"M","4/3/3","8","P4/5|E4","fl","","Poison,Bleed,Incinerate",0,0],["Groot",3,3,"S","4/2/3","7","P3/5","hl","","Stagger,Root",1,0],["Gwenom",4,2,"L","4/2/3","7","P3/5","hl,rr","","",2,0],["Gwenpool",4,2,"M","4/3/4","6","P4/5|E4","rr,dr","","Poison,Bleed,Incinerate,Stun,Shock",0,0],["Hand Ninjas",0,2,"M","1/1/2","2","P2","","","Bleed",0,0],["Havok",4,2,"M","3/4/4","7","E4/5","rr","Incinerate","Incinerate",0,0],["Hawkeye",3,2,"M","4/2/2","5","P5/5|E5","ca","","Poison,Bleed,Slow,Shock",0,0],["Heimdall, The All-Seeing",3,2,"M","3/3/3","6","P2/5","rr","","",1,0],["Hela, Queen of Hel",4,2,"M","4/4/4","7","P3/5|M4","hl","","Bleed",0,0],["Honey Badger",2,2,"M","3/2/2","5","P2/5","bg,hl","","Bleed,Slow",0,0],["Hood",3,2,"M","2/2/3","5","P2|M3/4","bl,dr","","Bleed,Shock",0,0],["Hulk",6,4,"S","4/3/3","20","P2/7|E3","rr","Poison, Stun","Stagger",2,0],["Hulkbuster",6,4,"M","4/3/3","14","P3|E4/6","dr,np,hl,rr,fl","","",2,0],["Hydra Troopers",0,2,"S","1/2/2","2","E4","","","",0,0],["Iceman",3,2,"M","4/3/3","6","E3/4","ca","","Stagger,Slow",0,0],["Invincible Iron Man",4,2,"M","4/3/3","7","P3|E5/5","rr,dr,fl","","",2,0],["Iron Fist",3,2,"M","3/3/3","5","P3/4|E2/5","bl","","Stun,Stagger",1,0],["Iron Lad",3,2,"M","4/3/3","6","P3/5|E4/4","hl,fl","","Stun,Slow",1,0],["Iron Man",3,2,"M","4/3/3","5","P5|E4/4","dr,fl","","",1,0],["Iron Monger",3,4,"S","3/3/3","6","P3/5","dd,dr,fl","","",1,0],["Jack O'Lantern",3,2,"M","3/3/4","6","M3/5","fl","Incinerate","Incinerate",2,0],["Jean Grey",5,2,"M","3/4/5","7","P3|M4/5","np,fl","","",2,1],["Jubilee",2,2,"M","2/3/3","4","E4/4","rr","","Stun",0,0],["Juggernaut",5,4,"S","4/3/5","8","P2/5","dr,np","Stun","",2,0],["Kang the Conqueror",6,2,"M","3/4/4","8","E3/6","hl,fl","","Bleed,Incinerate,Stun,Slow,Shock,Hex",0,0],["Karnak",3,2,"M","3/3/4","5","P3/5","fs,rr,bl","","",1,0],["Killmonger",4,2,"M","4/3/3","7","P3|E2/5","","","Stagger",0,0],["Killmonger, Usurper",4,2,"M","4/3/4","7","P4/4|E2/5","ca","","",0,0],["King Black Bolt",6,2,"M","4/4/4","7","P3|E4/5","rr,dr,fl","Poison","",2,0],["King T’Challa",5,2,"L","4/4/4","7","P2|E3/6","ca","","",3,0],["Kingpin",4,3,"S","4/3/3","7","P2/5|E3","dr,df","","Stun,Stagger",4,0],["Klaw",5,2,"M","3/5/3","8","E5/6","hl,np","Bleed, Incinerate, Poison, Shock","Stun",1,1],["Kraven the Hunter",3,2,"M","3/3/3","6","P3/5","rr","","Bleed",0,0],["Lady Mastermind",4,2,"M","3/3/4","7","M5/5","fs","","Poison,Bleed,Incinerate,Shock",1,0],["Lady Sif",4,2,"M","4/3/3","6","P3/5","rr,dr","","",2,0],["Lizard",3,3,"M","4/3/3","6","P3/4","dr,hl","","Bleed,Slow",3,0],["Lockjaw",3,3,"S","3/3/3","6","P2/4","rr","Poison","Bleed",0,0],["Logan, the Wolverine",4,2,"M","4/4/2","6","P3/5","hl","Stun","Bleed",1,0],["Loki, God of Mischief",4,2,"M","3/3/4","6","P2/5|E3|M4","bl","","Slow",0,0],["Loki, Prince of Lies",5,2,"L","4/4/5","7","M3/6","rr,fs,ca","","Root",1,0],["Luke Cage",3,2,"M","4/3/3","6","P3/5","bg,dr","Bleed","Stun,Stagger,Slow",1,0],["M.O.D.O.K.",5,4,"S","2/3/3","10","P4|M4/6","rr","","Bleed",1,1],["M.O.D.O.K. Scientist Supreme",4,3,"S","3/3/5","8","P4/5|E4|M3","bg,bl,np","","Incinerate,Stun",1,0],["M’Baku",4,3,"M","4/2/4","8","P3/5","np,df","Stun","",2,0],["Magik",3,2,"M","3/3/4","6","E4/4|M3/5","fs","Incinerate","Bleed,Incinerate,Hex",0,0],["Magneto",6,2,"S","4/4/6","7","P4/6","np,fl","Shock","",1,0],["Malekith The Accursed",7,4,"M","4/4/4","9","P3|E2/7|M4/5","hl,fs,fl","Hex, Stun","Poison,Bleed,Stun,Slow,Shock,Hex",1,0],["Man-Thing",3,3,"S","3/3/4","6","P3/5|M3","hl","Hex, Stun","Poison,Incinerate",1,0],["Maverick",3,2,"M","3/3/3","6","P2/5|E3/4","hl","","Bleed",1,0],["Maximus the Mad",4,2,"M","2/3/5","7","M4/5","rr,fs","Poison","Stagger",1,1],["Medusa",4,2,"M","3/3/3","7","P3/5","rr,nm","Poison","Bleed",4,0],["Mephisto, Lord of Temptation",5,3,"M","3/4/4","7","E4/6|M2","bg","Incinerate, Poison","Incinerate",0,1],["Mirage",3,2,"M","3/3/4","6","M5/5","dd,st","","",1,0],["Mister Sinister",4,3,"M","3/3/4","7","M4/5","dr,fl","","Root",1,0],["Moon Knight",3,2,"M","3/3/3","6","P4/4|M3","dd,np,st","","Stagger",1,0],["Moondragon",3,2,"M","3/3/4","6","M3/4","fs,np,bl,fl","","Hex",0,0],["Ms. Marvel",3,2,"M","3/4/3","6","P4/4","rr","Poison","",4,0],["Multiple Man",4,2,"M","4/3/3","6","P3/5","hl","","Stagger",0,0],["Multiple Man Duplicates",0,2,"M","2/2/1","2","P2","","","Slow",0,0],["Mysterio",3,2,"M","1/1/5","6","M3/4","st,fl","","Stagger",2,0],["Mystique",3,2,"L","3/3/3","6","P3/4","bl,st","","Stun",0,0],["N’Kantu, the Living Mummy",3,2,"M","4/2/4","5","P2/5|M4","hl,dr","Bleed, Hex, Poison","Hex",1,0],["Namor, the Sub-Mariner",5,2,"L","4/4/3","7","P2/6","rr,fl","","Stagger",1,0],["Nebula",2,2,"L","3/3/2","4","P2/4|E3/4","rr,hl","Bleed, Poison, Stun","Stun,Shock",0,0],["Nick Fury",4,2,"M","4/3/4","7","P3/5","rr","","Bleed",0,0],["Nick Fury Sr. & The Howling Commandos",3,2,"M","3/3/3","6","P4/5|E3","st","","Incinerate",0,0],["Nightcrawler",4,2,"M","4/3/3","7","P3/5","dd,st","","Stun",0,0],["Nimrod, the Hunter",5,4,"S","4/4/4","7","P3/6|E3","dd,np,fl,hl","Bleed, Poison","Incinerate,Shock,Root",1,0],["Nova",5,2,"L","4/4/4","7","E5/6","rr,fl","Incinerate","",2,0],["Okoye",2,2,"M","3/3/3","4","P2/4|E4","bg,rr,bl","","",0,0],["Omega Red",4,3,"M","3/3/4","7","P3/5|E3","hl,dr","Poison","Poison",2,0],["Omega Sentinel",4,2,"L","3/3/3","7","P3/5|E3","dd,dr,st,np,fl","Bleed, Poison","",1,1],["Onslaught",8,5,"M","3/3/4","8","P2/7|E4|M3","dr,fl","Bleed, Stagger, Stun","",2,0],["Phoenix",6,2,"M","4/4/5","8","E4/6","hl,np,fl,rr","Incinerate, Poison, Stagger, Stun","Incinerate",1,0],["Prime Sentinel",3,2,"M","3/3/3","6","E3/5","rr,fl","Bleed, Poison","Root",0,0],["Professor X",4,2,"M","2/2/6","7","M4/5","np","","Root",1,0],["Prowler",4,2,"L","4/4/3","7","P2/5|E4/4","st","","",1,1],["Proxima Midnight",3,2,"L","3/3/3","6","P2/5|E4","dd,ca,dr","","Poison,Bleed,Stun",0,0],["Psylocke",4,2,"M","3/3/4","7","E2/5|M4/4","rr,bl,st","","Stun",0,1],["Punisher",3,2,"M","3/3/3","6","P5/4","","","Stun,Slow",0,0],["Pyro",3,2,"M","3/4/3","6","E4/5","","","Incinerate,Slow,Root",0,0],["Quasar",4,2,"M","3/4/4","7","E3/5","dd,hl,fl","Poison, Stun","Incinerate",0,1],["Quicksilver",3,2,"L","3/3/3","6","P3/4","rr","","",0,0],["Red Guardian",3,2,"M","3/3/4","6","P4/5","bl","","",2,0],["Red Hulk",5,4,"S","4/4/3","8","P2/6|E2","cx","Incinerate, Poison","Incinerate",3,0],["Red Skull",4,2,"M","4/3/3","7","P2/5|E4","bg","","Stun",2,1],["Red Skull, Master of Hydra",5,2,"M","4/2/2","7","P3/6|M2","fs,dd,np,df","","",2,0],["Red Skull, Master of the World",4,2,"M","4/3/3","7","E4/5|M4","fs","","Shock",2,1],["Rescue",3,2,"M","4/3/3","5","E4/5","dd,dr,fl","","Stun",0,0],["Rhino",4,4,"S","3/3/2","7","P3/5","dr","","",0,0],["Rocket Raccoon",2,1,"M","2/2/3","3","E5/5","bg,df","","",2,0],["Rogue",4,2,"M","4/3/3","6","P2/5|E2","dr,fl","Poison","",1,1],["Ronan the Accuser",4,3,"M","3/4/4","7","P2/5|E4","","Poison","Stun,Stagger,Shock",2,0],["Ronin",4,2,"M","4/3/3","6","P4/5","bl,st","","Bleed",0,0],["S.H.I.E.L.D. Agents",0,2,"M","1/1/1","2","P3","","","",0,0],["Sabretooth",4,3,"L","3/3/3","7","P2/5","ca,hl","","Bleed",0,0],["Sabretooth, Apex Predator",4,3,"M","4/3/4","7","P3/5","hl","","Bleed",1,0],["Sand Construct",0,3,"S","1/1/1","2","P2","dr,np,df","","",1,0],["Sandman",4,3,"S","4/4/3","7","P3/5","hl","","",2,0],["Scarlet Spider",4,2,"M","4/3/3","7","P4/5","rr","","",4,0],["Scarlet Witch",5,2,"M","3/4/4","7","M4/6","fs,fl","","Poison,Bleed,Incinerate,Hex",0,0],["Sensational She-Hulk",4,3,"M","4/4/3","7","P3/6","ca,rr","Poison","Stun,Stagger",1,0],["Sentinel MK4",4,5,"S","4/4/3","8","P3|E3/5","np,fl","Bleed, Poison","Incinerate,Slow,Shock",2,0],["Sentinel Prime MK4",5,5,"S","4/4/3","9","P3|E3/6","rr,np,fl","Bleed, Poison","Incinerate,Slow,Shock",2,0],["Shadow King",5,3,"S","3/4/5","8","M3/6","hl","","Root",1,0],["Shadowcat",3,2,"L","3/3/3","6","P3/4|E3/4","dd,st","","Incinerate",0,0],["Shadowland Daredevil",4,2,"M","4/3/3","6","P4/5","bl,st","","",0,0],["Shang-Chi",4,2,"M","4/3/4","6","P2/6|E3/5|M2","bl,hl","","Stagger",3,0],["She-Hulk",6,3,"M","4/4/3","10","P3/7","bg","Poison","Stun,Stagger,Slow",2,0],["Shocker",3,2,"M","4/3/3","6","P3/5|E3","dd","Stun","Stun,Stagger",0,0],["Shuri",3,2,"M","3/3/3","6","E5/6","rr","","Stun,Stagger",1,0],["Silk",4,2,"L","4/3/3","6","P3/5","rr","","Slow",2,0],["Silver Sable",4,2,"M","3/3/3","7","P5/5","dd","","Stun,Root",2,0],["Sin",3,2,"M","3/3/4","6","P3/4|M2","st","","",1,0],["Skurge, The Executioner",3,2,"M","4/3/2","6","P3/6","bg","","Bleed",0,0],["Spectacular Spider-Man",3,2,"M","3/3/3","5","P4/5","rr","","",3,0],["Spectrum",4,2,"L","3/4/4","6","P3/6|E4/4","fl,cx","Bleed, Incinerate, Poison","Stun",1,0],["Spider-Ham",2,1,"M","2/2/2","3","P4/4","dr,rr","","Stun,Stagger,Slow,Shock",1,0],["Spider-Man (Miles Morales)",3,2,"M","3/3/3","5","P3/4|E2","rr,st","","",1,0],["Spider-Man (Peter Parker)",4,2,"L","3/3/3","7","P4/5|E3","rr","","Stun",4,0],["Spider-Man 2099",5,2,"M","4/4/3","7","P4/6","hl,rr","","Poison,Stun",2,0],["Spider-Man Noir",3,2,"M","3/3/3","5","P4/4","dr,rr","","Slow,Shock",0,0],["Spider-Woman",4,2,"L","4/3/3","7","E3/5","bl,st","Poison","Poison,Stun,Shock",1,0],["Squirrel Girl",4,2,"M","3/3/3","7","P4/5","rr","","Bleed,Stun",1,0],["Star-Lord",3,2,"M","3/3/3","6","E4/5","rr,fl","","Bleed,Stun,Slow,Shock",0,0],["Steve Rogers, Captain America",4,2,"M","4/4/3","7","P3/5","dd","","Stun,Slow",1,0],["Storm",3,2,"M","3/4/3","6","P3|E4/4","rr,st,fl","Shock","Stun,Shock",2,0],["Sunspot",4,2,"M","3/4/3","7","E3/5","fl,ca","","Incinerate",1,0],["Supergiant",3,2,"M","1/3/4","6","M3/5","hl,np,dr","","Stun,Stagger",0,1],["Taskmaster",3,2,"M","3/3/3","6","P4/5","ca,dd,bl","","Bleed",0,0],["Thanos, The Mad Titan",6,3,"M","3/3/4","8","P2/6|E3","dr","Stun","Slow",2,0],["The Black Widow",4,2,"L","4/3/4","7","P2|E4/5","bl,st","","Stun,Shock",0,0],["The Blob",3,3,"S","4/2/2","6","P3/5","dr,np","","",1,0],["The Immortal Hulk",7,4,"S","4/3/5","15","P3/7","hl","Hex, Poison, Stun","",2,1],["The Leader",3,3,"M","3/4/4","6","P3|M4/5","np","Poison","Bleed,Stun,Slow,Shock",1,1],["The Mighty Thor",5,2,"M","4/4/4","8","P3/6|E4","rr,fl","Shock","Shock",1,0],["The Orb",3,3,"M","3/3/4","6","M4/5","rr","","Stagger,Hex",0,0],["The Original Human Torch",3,2,"M","3/4/2","6","E3/4","fl","Incinerate","Incinerate",0,0],["The Wrecking Crew",4,2,"S","4/3/4","7","P3/5|M4/4","","","Stun,Stagger",2,0],["Thor, Hero of Midgard",6,3,"M","4/4/4","9","P3|E3/6","ca,fl","Shock","",2,0],["Thor, Prince of Asgard",5,2,"M","4/4/4","7","P5/6|E2","hl,fl","Shock, Stun","Stagger,Shock",3,0],["Tigra",4,2,"L","4/3/4","7","P3/5","ca,st,nm","","Stagger,Hex",0,0],["Toad",2,2,"M","3/3/3","4","P3/4|E2","","","Poison,Incinerate",0,0],["Ulik",5,3,"M","4/3/4","7","P2/6","dr","","Stagger",1,0],["Ultimate Spider-Man",4,2,"L","4/4/3","7","P3/5|E4/4","ca,rr,st","","Stun,Slow,Shock",1,0],["Ultron",4,3,"M","4/3/4","7","P3/6|E4/5","fl","Bleed, Poison","Bleed,Incinerate",0,0],["Ultron Drones",0,2,"M","2/2/2","3","E3","ca,fl","Bleed, Poison","",0,0],["Ultron, Metal Tyrant",5,3,"M","4/4/5","8","P3|E4/6","np,fl","Bleed, Poison","Poison,Bleed",3,0],["Ursa Major",4,3,"S","4/3/4","8","P2/5","","","Bleed,Stagger",1,0],["Valkyrie",3,2,"M","3/3/3","6","P2/5","","","Bleed",2,0],["Valkyrie and Elendil",4,4,"M","4/3/3","7","P3/5","hl,fl","","Stagger",0,0],["Venom",4,3,"S","4/2/3","8","P3/5","hl,ca","","Bleed",4,0],["Viper",3,2,"L","3/3/3","6","P3/5","dd,ca,st","","Poison,Stun,Slow",0,0],["Vision",4,2,"M","2/2/4","7","P3|E4/5","dd,np,df,fl","Bleed, Poison","",2,1],["Vulture",3,2,"M","3/3/3","6","P3/5","fl","","Bleed",3,0],["War Machine",3,2,"M","4/3/3","5","P4/5","hl,dr,fl","","Bleed",0,0],["Warlock",3,3,"M","3/3/4","6","P2/5|E4/5","hl,dd","Bleed, Poison","Poison,Bleed,Shock",1,0],["Warriors Three",3,2,"S","3/3/3","5","P3/5","fs,ca,hl","","Bleed,Stun",0,0],["Wasp",3,2,"M","3/2/3","6","P3/5|E3","fl,rr,st","","",0,1],["Weapon X",3,2,"M","3/2/3","5","P2/5","hl,ca","","",0,0],["Werewolf by Night",5,3,"M","4/4/2","7","P3/6","ca,hl","","Bleed,Slow,Root,Hex",1,1],["Winter Soldier",3,2,"M","3/3/2","6","P5/4","rr","","Bleed",1,0],["Winter Soldier, Operative",4,2,"M","4/3/4","7","P5/5|E3","rr,st","","Stun,Shock",1,1],["Wolverine",4,2,"M","4/3/2","8","P3/5","hl","Stagger, Stun","Bleed",1,0],["Wong",2,2,"M","3/3/3","4","P2/4","hl,dd","","",0,0],["X-23",3,2,"M","3/3/2","5","P3/5","rr,hl","","Bleed",0,0],["Yondu",4,2,"M","3/4/3","7","E5","ca,rr","","Slow",0,0]];
 /* Largest enemy Size each of your characters can push, pull or throw (5 = any size), from the same tags and card text. */
-const MY_PUSH = {"Black Bolt": 4, "Medusa": 3, "Gorgon": 4, "Karnak": 3, "Ultimate Spider-Man": 3, "Blue Marvel": 4, "Ghost-Spider": 3, "Black Panther": 3, "King T’Challa": 3, "Shuri": 3, "Hulkbuster": 5, "Omega Sentinel": 4};
+/* Change 115: who can move whom. Per character (Jarvis Protocol card texts, 24 Dec 2026, Healthy side): t throws or p pushes or pulls an enemy, the largest Size (9 = any),
+   P/E/M on that type of attack or s with a superpower, and its Power. On its own turn only; most attack ones need a wild. Sunspot's Size is his Flare tokens, taken as 3. */
+const MOVE_TXT = "abomination:p9P0,t4P4 adam-warlock:t4M5 agent-venom:t3s3 angel:t3P3,p9s2 apocalypse:t9P0 avalanche:p4s2 baron-mordo:p2M0 beast:p3P4,t2s2 beta-ray-bill:t9E3,t4s3 bishop:p9P5,t4s3 black-bolt:t4P3 black-dwarf:t4s3 black-panther:p3P0 black-swan:p4P0,t9P4 black-widow-agent-of-shield:p9E3 blue-marvel:t4s3 captain-america:p3P0,t3P2 captain-america-first-avenger:p3P4 captain-america-sam-wilson:p2P0,t3P4 captain-marvel:t4s3 clea:t2s3 colossus:p4P0,t4P3 cosmic-ghost-rider:p9s2 crossbones:t2P2 crossbones-merciless-merc:t2P4 crystal:p2P0 cyclops:p3E0 daredevil:p2P0,p9P5 doc-ock-sinister-scientist:t3s3 doctor-octopus:t2s3 doctor-strange:p9E0 doctor-voodoo:t2M0 dracula:t4M4 drax-the-destroyer:p3P2,t4P3,t3s3 ebony-maw:t2M4 exodus:p4M0 frankensteins-monster:p4P0,t4P4 gambit:p3P0 ghost-spider:p2P0,t3P3,p9s2 gladiator:t9P5 gorgon:t4P4 groot:t9P5 gwenom:t3s3 heimdall-the-all-seeing:p9P3 hulk:p9P0,t9P4 hulkbuster:p9E0,t4P3 invincible-iron-man:p9E0,t3P3 iron-lad:p3E0 iron-man:p9E0 iron-monger:t3P4 jean-grey:t4P5 juggernaut:p9P0 karnak:p9P0 king-black-bolt:p3E0,t9P4 king-tchalla:p3E0,t3P4 kingpin:p3P0,t3P3,t3s2 lady-sif:p3P0,t3P3 lizard:p3P0,t3s3 logan-the-wolverine:t3s3 luke-cage:t3P4 magneto:p9P0 malekith-the-accursed:t3s3 man-thing:p3P0 maverick:t3E3 mbaku:p9P0,t4P4 medusa:p3P0,t3s3 mighty-thor:t4P0 moon-knight:p2M4 ms-marvel:p2P0,t2s3 mysterio:t2M4 nimrod:t4E4 nkantu-the-living-mummy:p3P0 nova:t4E0,p9E0 omega-red:p9s2 omega-sentinel:t4P4 onslaught:t9P0 phoenix:t5s3 prowler:t3E4 red-guardian:p3P0,t3P2 red-hulk:p9E4,t4s3 red-skull:p9P0,t9E4 red-skull-master-of-hydra:p9P0,t4M5 rogue:t4P3 ronan-the-accuser:t4P0,p4E0 sabretooth-apex-predator:t3s3 sandman:t2P0,p9P0 scarlet-spider:p2P0,p9s2,t3s3 sensational-she-hulk:t4P4 sentinel-mk4:p9s2 sentinel-prime-mk4:p9s2 she-hulk:t4s3 shuri:p3E0 silk:p2P0,p9P5 silver-sable:p9P0 spectacular-spider-man:p2P0,t3s3 spectrum:t4P4 spider-ham:p9P0,p3s2 spider-man:p2P0,p9s2,t2s3 spider-man-2099:t4P4,p9s2 spider-man-miles-morales:t3P0 squirrel-girl:p3P2 steve-rogers-captain-america:t3P3 storm:t2s3 sunspot:t3s2 thanos-the-mad-titan:t9P0,p9E0 the-blob:p3P0 the-immortal-hulk:t4P0,t9P5,t4s3 the-leader:t3s3 the-wrecking-crew:p3P0,t9M0 thor-hero-of-midgard:p9E0,t4P4 thor-prince-of-asgard:t4P0,t4s3 ulik:p4P0 ultimate-spider-man:p3P0 ultron-metal-tyrant:t4P4 ursa-major:t4P3 valkyrie-and-elendil:t2s3 venom:t3s3,p9s2 vision:t3s2 vulture:t3P4 warlock:t3E4 werewolf-by-night:t3P3 winter-soldier:p3P4 wolverine:t3P3";
+/* What stops being moved: push = no pushes at all, power = none from Mystic attacks or superpowers (klaw: Energy instead of Mystic), atk = the special rules of attacks,
+   small = pushes on Physical or Energy attacks from Size 3 or less, pay = can pay to refuse any push or throw. */
+const MOVE_STOP = {colossus: 'push', vision: 'push', deadpool: 'power', juggernaut: 'power', modokscientistsupreme: 'power', nimrod: 'power', omegasentinel: 'power', primesentinel: 'power', professorx: 'power',
+  sentinelmk4: 'power', sentinelprimemk4: 'power', theleader: 'power', ultronmetaltyrant: 'power', redskullmasterofhydra: 'power', emmafrost: 'power', jeangrey: 'power', moondragon: 'power', klaw: 'klaw', theblob: 'atk',
+  mbaku: 'small', hulkbuster: 'pay', magneto: 'pay'};
+const MOVE_SAY = {push: 'Can’t be pushed', power: 'Mystic attacks and superpowers can’t push it', klaw: 'Energy attacks and superpowers can’t push it', atk: 'Attacks can’t push or throw it', small: 'Physical and Energy attacks from Size 3 or less can’t push it', pay: 'Can pay to refuse a push or throw'};
 const OC_NORM = s => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9]/g, "");
 
 /* ===================== INFINITY GEMS (8 Dec 2026) =====================
@@ -820,7 +828,15 @@ document.addEventListener('change', e => {
 });
 
 const OC = new Map(OPP_CHARS.map(r => [OC_NORM(r[0]), r]));
-const OC_PUSH = new Map(Object.entries(MY_PUSH).map(([n, s]) => [OC_NORM(n), s]));
+const MOVE_BY = new Map(MOVE_TXT.split(' ').map(x => { const [s, l] = x.split(':'); return [s, l.split(',').map(e => ({t: e[0] === 't', sz: +e[1], ty: e[2], cost: +e[3]}))]; }));
+const moveSlug = n => { const k = OC_NORM(n); if(!moveSlug.m) moveSlug.m = new Map(CH_CARDS.map(c => [OC_NORM(c.n), c.s])); return moveSlug.m.get(k); };
+/* The ways one character can push, pull or throw another off a point, after Size and what the target resists. */
+function movesOf(name, r){
+  const all = MOVE_BY.get(moveSlug(name)) || [], k = OC_NORM(r[0]), stop = MOVE_STOP[k], me = OC.get(OC_NORM(name));
+  const sz = ['wolverine', 'loganthewolverine', 'weaponx'].includes(k) ? 3 : +r[2] || 2;   /* Adamantium Skeleton: counts as Size 3 */
+  return all.filter(m => m.sz >= sz && !(stop === 'pay' || stop === 'atk' && m.ty !== 's' || !m.t && (stop === 'push' || stop === 'power' && 'Ms'.includes(m.ty) || stop === 'klaw' && 'Es'.includes(m.ty)
+    || stop === 'small' && 'PE'.includes(m.ty) && (!me || (+me[2] || 2) <= 3)))); }
+const canMove = (name, r) => movesOf(name, r).length > 0;
 
 /* ---------- Leadership game-plan types (SG Protocol's scale): 1 pure scenario, 2 scenario but will fight,
    3 fights first but can switch to scoring, 4 pure attrition. Source 's' = SG Protocol's affiliation overviews
@@ -2060,8 +2076,8 @@ function ocScore(r){
 }
 function ocTraitHints(rows){
   const ids = (A.oppTraits || []).map(t => t[0]), out = [];
-  const atk = rows.flatMap(ocAtks);
-  const big = rows.filter(r => ocAtks(r).some(a => a.dice >= 7));
+  const atk = rows.flatMap(r => atkList(r[0], null, true));
+  const big = rows.filter(hits8), dm = rows.map(r => { const h = fxAct(r[0], FX_MID); return {n: r[0], d: h ? h.pm.mean : 0}; }).sort((x, y) => y.d - x.d), all = dm.reduce((t, x) => t + x.d, 0);
   const tough = rows.filter(r => ocFlags(r).some(f => ['dr','cx','nm','dd','df'].includes(f))).length;
   const conds = new Set(rows.flatMap(r => r[9] ? r[9].split(',') : []));
   const disp = rows.reduce((s, r) => s + (r[10] || 0), 0);
@@ -2070,9 +2086,11 @@ function ocTraitHints(rows){
   const names = list => list.map(r => r[0]).join(', ');
   const add = (id, why) => { if(ids.includes(id) && !out.some(o => o[0] === id)) out.push([id, why]); };
   if(rows.some(r => OC_NORM(r[0]) === 'angela')) add('angela', 'Angela is listed');
-  if(atk.length >= 4 && phys / atk.length >= 0.6) add('physical', `${phys} of their ${atk.length} attack types are Physical`);
-  if(big.length) { add('hits', `${names(big)} can roll 7+ dice`); add('spiky', `${names(big)} can roll 7+ dice`); }
-  if(big.length === 1 && big[0][1] >= 5) add('bighitter', `${big[0][0]} carries most of the punch`);
+  if(atk.length >= 4 && phys / atk.length >= 0.6) add('physical', `${phys} of their ${atk.length} attacks are Physical`);
+  /* One big hitter: about 40% more than its share of the squad's damage (a quarter of random squads). Big single attacks: two or more characters with one. */
+  const one = rows.length >= 3 && all && dm[0].d / all * rows.length >= 1.4 ? dm[0] : null;
+  if(one) add('bighitter', `${one.n} does about ${Math.round(100 * one.d / all)}% of their damage`);
+  if(big.length >= 2){ add('hits', `${names(big)} can roll 8 or more dice for 4 Power or less`); if(!one) add('spiky', `${names(big)} can roll 8 or more dice for 4 Power or less`); }
   if(tough >= 2) add('tough', `${tough} characters reduce, cancel or block damage`);
   if(conds.size >= 3) add('conditions', `they can inflict ${[...conds].join(', ')}`);
   const drainers = rows.filter(r => r[11]);
@@ -2083,12 +2101,11 @@ function ocTraitHints(rows){
 }
 function ocCard(r){
   const i = ocInfo(r), sz = +r[2] || 2;
-  const push = A.order.map(k => A.chars[k].n).filter(n => (OC_PUSH.get(OC_NORM(n)) || 0) >= sz);
-  const moved = i.flags.includes('np') ? 'Resists being moved: expect pushes and throws to fail or be refused.'
-    : push.length ? `Your characters that can push, pull or throw it: ${push.join(', ')}.`
-    : (A.generic && !A.base ? '' : `Nothing in your ${A.name} roster can push or throw a Size ${sz}.`);
+  const push = A.order.map(k => A.chars[k].n).filter(n => canMove(n, r)), stop = MOVE_STOP[OC_NORM(r[0])];
+  const moved = (stop ? MOVE_SAY[stop] + '. ' : '') + (push.length ? `Your characters that can push, pull or throw it: ${push.join(', ')}.` : `Nobody on your ${A.name} roster can push or throw it.`);
   const def = i.d.map((x, k) => `<span class="dv${i.weak.includes(k) && i.weak.length < 3 ? ' weak' : ''}">${OC_DEF[k][0]} ${x}</span>`).join('');
-  const atk = ocAtks(r).map(a => `${OC_TY[a.ty] || a.ty} Range ${a.rg}${a.dice ? `, up to ${a.dice} dice` : ''}`).join(' · ');
+  const fx = fxAtks(r[0], null, true), atk = (fx.length ? fx.map(a => `${fxOr(a.tys.map(t => OC_TY[t]))} Range ${a.rg}, ${a.dice0} dice${/[TSD]/.test(a.fl) ? ' and more' : ''}${a.cost ? ` for ${a.cost} Power` : ''}${a.cap ? ' (1 damage at most)' : ''}`)
+    : ocAtks(r).map(a => `${OC_TY[a.ty] || a.ty} Range ${a.rg}${a.dice ? `, up to ${a.dice} dice` : ''}`)).join(' · ');
   const tags = i.flags.filter(f => f !== 'np' && OC_FLAG[f]).map(f => `<span class="ftag">${esc(OC_FLAG[f])}</span>`).join('');
   return `<div class="oc"><div class="och">${chIcon(r[0], 'mid')}<b>${esc(r[0])}</b> <span class="note">Threat ${r[1]} · Size ${sz} · ${({S:'Short',M:'Medium',L:'Long'})[r[3]] || esc(r[3])} · Stamina ${esc(r[5])}${i.isLeader ? (i.confirmed ? ' · their leader' : ' · can lead') : ''}</span></div>
     <div class="ocdef">Defence ${def} <span class="note">${i.weak.length < 3 ? `weakest: ${i.weak.map(k => OC_DEF[k]).join(' / ')}` : 'even'}</span></div>
@@ -2197,30 +2214,23 @@ function ocField(){
    Your attacks are typed from the stat cards read on Jarvis Protocol (Oct–Dec 2026): "type range/dice*Power cost".
    Angela's Heven's Wrath rolls 5 dice plus the target's Threat. Shuri's Panther Gauntlets are left out because their damage is capped at 1.
    Their attacks and everyone's defences come from OPP_CHARS. A rough card comparison, not game data. ---------- */
-const MY_ATK = {
-  'Black Bolt':'E4/6|P3/7*3', 'Maximus the Mad':'M4/5|M3/9*5', 'Medusa':'P3/5|P2/7*6', 'Gorgon':'P2/5|E3/4|P3/8*4',
-  'Lockjaw':'P2/4', 'Karnak':'P2/5|P3/7*4', 'Toad':'P3/4', 'Ultimate Spider-Man':'P3/5|E4/4|E2/8*4', 'Blue Marvel':'E4/6|E2/8*5',
-  'Ghost-Spider':'P4/4', 'Black Panther':'P2/5|E2/6*3', 'King T’Challa':'E3/6|P2/8*4', 'Killmonger, Usurper':'E2/5|P4/4|P3/6*3',
-  'Killmonger':'E2/5|P3/7*3', 'Shuri':'E2/7*4', 'Okoye':'P2/4|E4/4|P2/5*4', 'Hulkbuster':'E3/6|P3/8*3', 'Angela':'P2/6|E4/5|P3/A*4',
-  'Omega Sentinel':'P3/5', 'Storm':'E4/4|P3/4|P2/6*4'
-};
-const MU_ATK = new Map(Object.entries(MY_ATK).map(([n, s]) => [OC_NORM(n), s]));
 const MU_TI = {P:0, E:1, M:2};
-function muMyAtks(name, theirThreat){
-  const s = MU_ATK.get(OC_NORM(name));
-  if(!s){ /* Not hand-typed: fall back to the character list's best attack per type (7+ dice treated as a spender). */
-    const r = OC.get(OC_NORM(name)); if(!r) return [];
-    return ocAtks(r).filter(a => a.dice).map(a => ({ty:a.ty, rg:a.rg, dice:a.dice, cost: a.dice >= 7 ? 3 : 0, angela:false}));
-  }
-  return s.split('|').map(a => { const [rd, cost] = a.slice(1).split('*'); const [rg, dice] = rd.split('/');
-    const n = dice === 'A' ? 5 + theirThreat : +dice;
-    return {ty:a[0], rg:+rg, dice:n, cost:+cost || 0, angela: dice === 'A'}; });
-}
+/* Only for Grunts, which have no full attack list: the character list's best attack per type. */
+function muMyAtks(name){
+  const r = OC.get(OC_NORM(name)); if(!r) return [];
+  return ocAtks(r).filter(a => a.dice).map(a => ({ty: a.ty, rg: a.rg, dice: a.dice, cost: a.dice >= 7 ? 3 : 0})); }
+/* Every attack a character can pay for in a normal turn (5 Power or less; all: the dearer ones too), one entry per type, against this target. Bob's 9 dice need his Loaded token, about once a game. */
+function atkList(name, to, all){
+  const d = to ? to[4].split('/').map(Number) : null, fx = fxAtks(name, to, all);
+  const l = fx.length ? fx.flatMap(a => a.tys.map(ty => ({ty, rg: a.rg, dice: a.dice + (a.dd && d ? d[MU_TI[ty]] : 0), cost: a.cost, cap: a.cap}))) : muMyAtks(name);
+  return l.filter(a => a.dice && !(a.dice >= 9 && /^bob, agent/i.test(name))); }
+/* Big single attacks: 8 or more dice for 4 Power or less. Most characters can roll 7 for some price, so 7 tells no squad apart. */
+const hits8 = r => atkList(r[0]).some(a => a.dice >= 8 && a.cost <= 4);
 /* Change 77 (21 Dec 2026; Matthew: Backline or long-range characters shouldn't target Stealth, or anything like it, since
    they'll be too far to hit it most of the time). Rulebook: Stealth means attackers must be within Range 3. Variations from
    the cards: Cyclops's Quick Draw (5 defence dice and 2 damage back against attackers beyond Range 2), Hawkeye's Fast Draw
    (shoots back at attackers beyond Range 3), Warlock's Unstable Outline (a defence die against attackers beyond Range 3).
-   Long-range = a Backliner, or a character whose hardest-hitting attack reaches beyond Range 3. Its matchup into a Stealth
+   Long-range = a Backliner, or (change 115) a character whose attacks lose a die or more when it can only use those of Range 3 or less. Its matchup into a Stealth
    character drops 3, into one of the others 1.5, which steers fight and shooting targets (and the matchups panel) away. */
 const OC_LR_CARD = {cyclops: [1.5, 'Quick Draw: 5 defence dice and 2 damage back against attacks from beyond Range 2'],
   hawkeye: [1.5, 'Fast Draw shoots back at attackers beyond Range 3'], warlock: [1.5, 'Unstable Outline: a defence die against attacks from beyond Range 3']};
@@ -2233,10 +2243,8 @@ function depFar(name){
   const k = OC_NORM(name); if(FAR_MEMO.has(k)) return FAR_MEMO.get(k);
   const ro = ocRole(name); let v;
   if(ro && ro.jobs && ro.jobs.includes('Backline')) v = true;
-  else { const c = (typeof CH_CARDS !== 'undefined' ? CH_CARDS : []).find(x => OC_NORM(x.n) === k);
-    const at = c && c.card && c.card.a || [];
-    const top = at.length ? [...at].sort((a, b) => (+b.d || 0) - (+a.d || 0))[0] : null, m = top && /(\d+)/.exec(top.r || '');
-    v = !!(m && +m[1] > 3); }
+  else { const l = atkList(name, ['', 3, 2, 'M', '3/3/3', '6'], true), eff = l => { const f = Math.max(-3, ...l.filter(a => a.cost <= 1).map(a => a.dice - 3)); return Math.max(f, ...l.filter(a => a.cost > 1).map(a => { const s = MU_PAY(a.cost); return s * (a.dice - 3) + (1 - s) * f; })); };
+    v = eff(l) - eff(l.filter(a => a.rg <= 3)) >= 1; }
   FAR_MEMO.set(k, v); return v;
 }
 /* ---------- Change 83 (22 Dec 2026; Matthew, after Onslaught shrugged off lots of small attacks): damage reduction.
@@ -2276,8 +2284,9 @@ function redUsurp(name, r){ return A.name === 'Wakanda' && !A.generic && OC_NORM
 /* The attack that does the most to it after the reduction. */
 function redBest(name, r){
   const def = r[4].split('/').map(Number), us = redUsurp(name, r) ? 2 : 0; let best = null;
-  muMyAtks(name, r[1]).filter(a => a.dice).forEach(a => { const dice = a.dice + us, v = {...a, dice, us, ...redDmg(dice, def[MU_TI[a.ty]], redOf(r, a.ty))};
-    if(!best || v.net > best.net + 1e-9) best = v; });
+  atkList(name, r).forEach(a => { const dice = a.dice + us, rd = redOf(r, a.ty), v = {...a, dice, us, ...redDmg(dice, def[MU_TI[a.ty]], rd)};
+    if(a.cap) v.net = rd && rd.z && !rd.pay ? 0 : redDmg(dice, def[MU_TI[a.ty]], {cap: 1}).net;
+    if(!best || v.net > best.net + 1e-9 || Math.abs(v.net - best.net) < 1e-9 && v.cost < best.cost) best = v; });
   return best;
 }
 const RED_OK = 1.75, d1 = x => x.toFixed(1);
@@ -2319,7 +2328,7 @@ function redUsurpHtml(d, foes){
   const vp = Math.max(...d.ids.map(k => CRISES[k].vp || 0)), hi = vp >= 4 ? ` These crises score up to ${vp} VP a round, so don’t chase it at the cost of points.` : '';
   if(d.squad.includes('KM')) return redUsurp('Killmonger', f) ? `<div class="advice">Killmonger is in: take <b>Usurp the Throne</b>. It gives him 2 extra dice into ${esc(f[0])} for a round, and 2 VP if he Dazes or KOs them. His second attack on the same target in a turn gets another 2.${hi}</div>` : '';
   let best = null, push = null;   // push: the best one with a character who can push it, when the first pick has nobody who can
-  const canPush = s => s.some(k => (OC_PUSH.get(OC_NORM(A.chars[k].n)) || 0) >= f[2]);
+  const canPush = s => s.some(k => canMove(A.chars[k].n, f));
   for(let m = 0; m < 1 << A.order.length; m++){
     const s = A.order.filter((k, i) => m >> i & 1);
     if(!s.includes('KM') || !s.includes('BP') || sum(s) !== d.threat) continue;
@@ -2342,10 +2351,8 @@ function redUsurpHtml(d, foes){
    An attack capped at 1 damage counts as 2 dice under the defence at best. */
 const MU_PAY = c => c <= 1 ? 1 : Math.min(1, 1.5 / c);
 function muOff(name, to, us){
-  const d = to[4].split('/').map(Number), l = [], fx = fxAtks(name, to, true);   /* Change 114: the 6 and 8 Power attacks too */
-  const src = fx.length ? fx.flatMap(a => a.tys.map(ty => ({ty, rg: a.rg, dice: a.dice + (a.dd ? d[MU_TI[ty]] : 0), cost: a.cost, cap: a.cap}))) : muMyAtks(name, to[1]);
-  /* Bob's 9 dice need his Loaded token, about once a game, so they don't count here. */
-  src.filter(a => a.dice && !(a.dice >= 9 && /^bob, agent/i.test(name))).forEach(a => { const x = {...a, dice: a.dice + us, us}, df = d[MU_TI[a.ty]], rd = redOf(to, a.ty); x.edge = x.dice - df;
+  const d = to[4].split('/').map(Number), l = [];
+  atkList(name, to, true).forEach(a => { const x = {...a, dice: a.dice + us, us}, df = d[MU_TI[a.ty]], rd = redOf(to, a.ty); x.edge = x.dice - df;
     if(rd && !a.cap) x.rd = redDmg(x.dice, df, rd); x.v = a.cap ? Math.min(-2, x.edge) : x.edge - (rd ? x.rd.lost * (rd.pay ? 3 : 6) : 0); l.push(x); });
   if(!l.length) return null;
   const top = f => l.filter(f).sort((x, y) => y.v - x.v || x.cost - y.cost)[0], free = top(a => a.cost <= 1), v0 = free ? free.v : -3;
@@ -2361,31 +2368,31 @@ function muSay(b, to){
 }
 function muPair(mineName, mineRow, r){
   const tDef = r[4].split('/').map(Number), mDef = mineRow ? mineRow[4].split('/').map(Number) : [3,3,3];
-  const tFlags = ocFlags(r), sz = +r[2] || 2;
+  const tFlags = ocFlags(r);
   const us = redOf(r) && redUsurp(mineName, r) ? 2 : 0, best = muOff(mineName, r, us), back = muOff(r[0], mineRow || ['', 3, 2, 'M', '3/3/3', '6'], 0);
-  let worst = null;
-  ocAtks(r).filter(a => a.dice).forEach(a => { const edge = a.dice - mDef[MU_TI[a.ty]]; if(!worst || edge > worst.edge) worst = {...a, edge}; });
+  /* How dangerous it is to this character: its attacks weighed like ours, cheap ones and spenders. 4 or more (about 7% of all pairs) is an obvious weakness. */
+  const worst = back && {ty: back.ty, rg: back.rg, dice: back.dice, cost: back.cost, over: back.dice - mDef[MU_TI[back.ty]], edge: back.eff};
   const why = []; let s = 0;
   if(best){
     s += best.eff;
     why.push(muSay(best, r));
     if(best.rd) why.push(`about ${d1(best.rd.net)} damage a hit after its damage reduction${redOf(r).pay ? ' if they pay' : ''}${best.free ? ', with the expensive attack' : ''} (${d1(best.rd.raw)} without)${best.rd.net < RED_OK ? ': too small to rely on' : ''}`);
-    if(tFlags.includes('bl') && best.rg <= 2){ s -= 1; why.push('close range, where its blanks count'); }
+    const ev = best.free || best, bl = (fxrOf(r[0]).d || '').split(' ').map(x => /^(\$\d)?bl(?:@([PEM]+))?(~c)?$/.exec(x)).find(Boolean);
+    if(bl && (!bl[2] || bl[2].includes(ev.ty)) && (!bl[3] || ev.rg <= 2)){ s -= bl[1] ? .5 : 1; why.push(bl[1] ? 'it can pay to make its blanks count' : bl[3] ? 'close range, where its blanks count' : 'its blanks count on defence'); }
   }
   if(tFlags.includes('cx')) s -= 1;
   if(worst){
-    s -= (back ? back.eff : worst.edge) * 0.5;
-    if(worst.edge >= 4) why.push(`its ${worst.dice}-dice ${OC_TY[worst.ty]} attack hits your ${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]}`);
-    else if(worst.edge <= 1) why.push(`holds up to its attacks (${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]})`);
+    s -= worst.edge * 0.5;
+    if(worst.edge >= 4) why.push(`its ${worst.dice}-dice ${OC_TY[worst.ty]} attack${worst.cost > 1 ? ` (${worst.cost} Power)` : ''} hits your ${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]}`);
+    else if(worst.edge <= 1 && worst.over <= 2) why.push(`holds up to its attacks (${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]})`);
   }
-  const reach = OC_PUSH.get(OC_NORM(mineName)) || 0;
-  if(reach >= sz && !tFlags.includes('np')){ s += 0.5; why.push('can push it off a point'); }
+  if(canMove(mineName, r)){ s += 0.5; why.push('can push it off a point'); }
   const mr = ocRole(mineName), tr = ocRole(r[0]), rwhy = [];
   if(mr && tr && !tr.has('Tank')){
     const a = mr.pick('Damage Dealer','Glass Cannon','Brawler'), b = tr.pick('Glass Cannon','Backpoint Sitter','Support','Control');
     if(a && b){ s += 0.5; rwhy.push(`${a} into ${b}`); }
   }
-  if(tr && tr.has('Retaliator')) rwhy.push('it hits back: attack from beyond Range 3 if you can');
+  if(tr && tr.has('Retaliator')) rwhy.push(tFlags.includes('st') ? 'it hits back, and Stealth keeps you from shooting it from afar' : 'it hits back: attack from beyond Range 3 if you can');
   if(mr && tr && tr.has('Brawler')){
     const a = mr.pick('Tank','Bodyguard','Taunt');
     if(a){ s += 0.5; rwhy.push(`${a}: can soak their Frontline`); }
@@ -2395,40 +2402,45 @@ function muPair(mineName, mineRow, r){
   return {name: mineName, s, why, rwhy, best, worst, lr};
 }
 /* Spread the work: in target order, each of your characters is the first pick for at most one of theirs until everyone has a job. */
-function ocSend(squad, order){
+function ocSend(squad, order, P){
   const mine = (squad || []).map(k => A.chars[k] && A.chars[k].n).filter(Boolean), used = new Set();
+  /* Change 115: the same targets as the deployment plan, and nobody sent across the table to a character that's already down. */
+  const job = new Map(P ? P.plan.map(p => [A.chars[p.k].n, p.job]) : []), at = new Map(P && P.anyPlaced ? P.foes.filter(f => f.placed).map(f => [f.r[0], f]) : []);
+  const near = (n, o) => { const f = at.get(o.r[0]), j = job.get(n); return !f || !j || tgGap(j, f) <= TG_FAR; };
+  const aim = n => { const j = job.get(n); return j ? j.foe || j.shoot || '' : ''; };
   return order.map(o => {
-    const pairs = mine.map(n => muPair(n, OC.get(OC_NORM(n)), o.r)).filter(p => p.best).sort((x, y) => y.s - x.s);
-    const free = pairs.filter(p => !used.has(p.name));
+    const v = p => p.s + (aim(p.name) === o.r[0] ? 100 : aim(p.name) ? -1.5 : 0), ps = mine.map(n => muPair(n, OC.get(OC_NORM(n)), o.r)).filter(p => p.best).sort((x, y) => v(y) - v(x)), close = ps.filter(p => near(p.name, o)), near2 = close.length ? close : ps, safe = near2.filter(p => !(p.worst && p.worst.edge >= 4) || aim(p.name) === o.r[0]), pairs = safe.length ? safe : near2;
+    /* Spread the work, but not onto somebody clearly worse at it (2 or more behind the best). */
+    const free = pairs.filter(p => (!used.has(p.name) || aim(p.name) === o.r[0]) && v(p) > v(pairs[0]) - 2);
     const first = (free.length ? free : pairs)[0];
     if(first) used.add(first.name);
     if(used.size >= mine.length) used.clear();
-    return {o, first, second: pairs.find(p => first && p.name !== first.name)};
+    return {o, first, second: pairs.find(p => first && p.name !== first.name), far: ps.length > 0 && !close.length};
   });
 }
-function ocMatchups(squad, order){
+function ocMatchups(squad, order, P){
   const mine = (squad || []).map(k => A.chars[k] && A.chars[k].n).filter(Boolean);
   if(!mine.length) return '';
-  const items = ocSend(squad, order).map(({o, first, second}) => {
+  const items = ocSend(squad, order, P).map(({o, first, second, far}) => {
     const send = [first, second].filter(Boolean);
     const all = mine.map(n => muPair(n, OC.get(OC_NORM(n)), o.r));
     const avoid = all.filter(p => p.worst && p.worst.edge >= 4 && (!p.best || p.best.eff <= 1)).sort((x, y) => x.s - y.s)[0];
     return `<li><b>${esc(o.r[0])}</b>
-      ${send.length ? `<div class="mu"><span class="mul">Send</span> ${send.map((p, k) => `${k ? '<span class="note">or</span> ' : ''}${esc(p.name)} <span class="note">${esc(p.why.concat(p.rwhy || []).join(' \u00b7 '))}</span>`).join('<br>')}</div>` : ''}
+      ${send.length ? `<div class="mu"><span class="mul">Send</span> ${far ? '<span class="note">(nobody of yours is near it yet)</span> ' : ''}${send.map((p, k) => `${k ? '<span class="note">or</span> ' : ''}${esc(p.name)} <span class="note">${esc(p.why.concat(p.rwhy || []).join(' \u00b7 '))}</span>`).join('<br>')}</div>` : ''}
       ${avoid && !send.some(p => p.name === avoid.name) ? `<div class="mu"><span class="mul bad">Keep away</span> ${esc(avoid.name)} <span class="note">${esc(avoid.why.join(' \u00b7 '))}</span></div>` : ''}</li>`;
   }).join('');
-  return ppFold('match', 'Matchups', ocSend(squad, order).filter(x => x.first).map(x => `${esc(x.first.name)} into ${esc(x.o.r[0])}`).join('; ') || 'Who in your squad takes them on', `
+  return ppFold('match', 'Matchups', ocSend(squad, order, P).filter(x => x.first).map(x => `${esc(x.first.name)} into ${esc(x.o.r[0])}`).join('; ') || 'Who in your squad takes them on', `
     <ol class="ocorder mulist">${items}</ol>
-    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your attacks against their matching defence (the best one you can make every turn, plus the best spender for the share of turns you can pay for it: 2 Power 75%, 3 Power 50%, 4 Power 38%, 5 Power 30%, 6 Power 25%, 8 Power 19%, a judgement; attacks into a character that reduces damage are marked down by the share they lose), their attacks against yours in the same way, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
+    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}.${P && P.anyPlaced ? ' For characters already down, only those of yours in the same lane or the next one are named, and targets follow the plan in Deployment.' : ''} Compares your attacks against their matching defence (the best one you can make every turn, plus the best spender for the share of turns you can pay for it: 2 Power 75%, 3 Power 50%, 4 Power 38%, 5 Power 30%, 6 Power 25%, 8 Power 19%, a judgement; attacks into a character that reduces damage are marked down by the share they lose), their attacks against yours in the same way, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). The work is spread over your characters, unless one is clearly better at a second target. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
 }
 
-function ocDetails(squad){
+function ocDetails(squad, P){
   const rows = ocRows(); if(!rows.length) return '';
   let html = '';
   const order = rows.map(r => ({r, ...ocScore(r)})).sort((x, y) => y.s - x.s || y.r[1] - x.r[1]);
   html += ppFold('torder', 'Suggested target order', order.map(o => esc(o.r[0])).join(' → '), `${ocRoleMix(rows)}<ol class="ocorder">${order.map(o => `<li><b>${esc(o.r[0])}</b>${o.why.length ? ` <span class="note">${esc(o.why.join(' · '))}</span>` : ''}</li>`).join('')}</ol>
     <p class="note">Ranked by what losing each character costs them (possible leader +3 to +5, by how much their squad leans on that Leadership; Runner or Thief +3, a Thief +1 more; Supports or a supporting Enabler +2; Holder, Backline, Striker or Hits hard +1; fragile or top damage for its Threat +1, very tough −1) and how fast you can take it down (stamina 5 or less +2, 6 +1, 9 or more −2; a defence of 2 or less +2; damage reduction −2; hit-cancelling −1). Threat only breaks ties. A rough guide from their cards, not game data; the crises and positioning come first.</p>`);
-  html += ocMatchups(squad, order);
+  html += ocMatchups(squad, order, P);
   html += ppFold('ocards', 'Their characters, card by card', 'Defences, attacks and traits', `${jtLegend(false)}<div class="ocgrid">${rows.map(ocCard).join('')}</div>
     <p class="note">From Jarvis Protocol’s character list and ability tags (5 Dec 2026). Tags can miss abilities, so check a card when it matters. Jobs and traits come from the Dec 2026 character analysis, built on SG Protocol’s community roles (May 2025, checked against current cards) and every card’s rules.</p>`);
   return ppGroup(html);
@@ -3569,10 +3581,10 @@ function dsHtml(d, P){
   const race = Math.abs(S.win) < .15 ? 'A straight fight is about even' : `In a straight fight ${S.win > 0 ? 'you take them out' : 'they take you out'} about ${S.win > 0 || S.win < 0 ? (Math.abs(S.win) >= 1 ? 'twice as fast or better' : `${x.toFixed(1)} times as fast`) : ''}`;
   const foc = S.lean > .1 ? 'your squad is the more fight-focused' : S.lean < -.1 ? 'theirs is the more fight-focused' : 'both squads are about as fight-focused';
   const agree = S.win * S.lean < 0 && Math.abs(S.win) >= .15 && Math.abs(S.lean) > .1 ? ', but ' : ', and ';
-  const L = S.lane, inL = S.kind === 'press' ? P.plan.filter(p => depJobLane(p.job) === L).map(p => A.chars[p.k].n) : [], first = V.them[0], H = V.hard[0];
+  const L = S.lane, inL = S.kind === 'press' ? P.plan.filter(p => depJobLane(p.job) === L).map(p => A.chars[p.k].n) : [], first = V.them[0], H = V.hard[0], aimH = H ? P.plan.filter(p => (p.job.foe || p.job.shoot) === H.n).map(p => A.chars[p.k].n) : [];
   const title = {press: `Group up and press the ${LANES[L]}${L === 1 ? '' : ' lane'}`, spread: 'Spread out and score', even: 'Cover the objectives and pick your fights'}[S.kind];
-  const how = S.kind === 'press' ? `${inL.length >= 2 ? `${join(inL)} work together there` : 'The objectives are too far apart to start together, so close in from round 2'}. Take out one character at a time${first ? `, ${esc(first.n)} first if it comes within reach` : ''}. The rest score with as few characters as they can.`
-    : S.kind === 'spread' ? `One character to each objective where you can. Make them chase you, and don’t send a second character into a fight you’re losing${H ? `. Stay out of ${esc(H.n)}’s reach until it has activated` : ''}.`
+  const how = S.kind === 'press' ? `${inL.length >= 2 ? `${join(inL)} work together there` : 'The objectives are too far apart to start together, so close in from round 2'}. Take out one character at a time${first ? `; ${esc(first.n)} is the easiest to take out` : ''}. The rest score with as few characters as they can.`
+    : S.kind === 'spread' ? `One character to each objective where you can. Make them chase you, and don’t send a second character into a fight you’re losing${H ? `. Stay out of ${esc(H.n)}’s reach until it has activated${aimH.length ? `; ${join(aimH)} can go for it after that` : ''}` : ''}.`
     : 'Neither shape has a clear edge, so the plan goes by jobs. Fight where two of yours can reach one of theirs.';
   return `<div class="advice" data-shape="${S.kind}"><p><b>${title}.</b> ${how}</p>
     ${dnote('shape', '<b>Why this shape</b>', `<p>${race}${agree}${foc}.</p><p>Who wins the fight: each side’s damage an activation into the other’s defences, over the other’s stamina. How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)}, theirs ${pc(P.thF)}. The fight counts most. Objectives on your side and in the middle always come first: the plan never leaves more of them open because of the shape. When you press, nobody goes to their side alone in another lane, and a point-holder may take a nearby token too, to free someone. Two characters trade objectives only when both suit the swap.${S.held ? ' Here the shape would have left a point or token uncovered, so the plan keeps everyone on their jobs.' : ''} Reasoned from the cards, not measured in games; healing, terrain and team tactics aren’t counted.</p>`)}</div>`;
@@ -3641,7 +3653,7 @@ function deployPlan(d, opt){
   const live = liveSt(d), foes = depTheirs(objs, live), MU = new Map();
   const mu = (k, f) => { const key = k + '|' + f.r[0]; if(!MU.has(key)){ const n = A.chars[k].n; MU.set(key, muPair(n, OC.get(OC_NORM(n)), f.r)); } return MU.get(key); };
   // Change 74: once any of their models is down, the placed ones count in full and the rest (still a guess) at 0.6, and a
-  // placed one whose best attack beats this character's matching defence by 4+ dice counts against that lane.
+  // placed one whose attacks, cheap and expensive weighed together, average 4+ dice over this character's defence counts against that lane.
   const anyPlaced = foes.some(f => f.placed);
   // How well a character matches the opponents expected in a lane, about -1 to +1.
   const laneMatch = (k, lane) => { const fl = foes.filter(f => f.lane === lane); if(!fl.length) return 0;
@@ -3896,10 +3908,11 @@ function deployPlan(d, opt){
     const bo = (k, f) => Math.max(0, ...d.squad.filter(o => o !== k).map(o => mu(o, f).s));
     const drawn = f => plan.filter(q => q.job.foe === f.r[0] || q.job.shoot === f.r[0]).length;
     const pickFoe = (p, w) => { let best = null; foes.forEach(f => { const g = tgGap(p.job, f); if(g > TG_FAR) return;
-      const m = mu(p.k, f), v = m.s - .5 * Math.max(0, bo(p.k, f) - m.s) + .3 * f.pri - w * drawn(f) - tgCost(g); if(!best || v > best.v) best = {v, f, m}; }); return best; };
+      const m = mu(p.k, f); if(m.worst && m.worst.edge >= 4 && (!m.best || m.best.eff <= 1)) return;   /* change 115: never one it should keep away from */
+      const v = m.s - .5 * Math.max(0, bo(p.k, f) - m.s) + .3 * f.pri - w * drawn(f) - tgCost(g); if(!best || v > best.v) best = {v, f, m}; }); return best; };
     /* Change 112: a fighter keeps its target while that one is in its lane. If it went down elsewhere, the fighter takes on whoever is nearest and suits it;
        with nobody near, it just does its objective or supports. */
-    plan.filter(p => p.job.kind === 'fight').forEach(p => { const now = foes.find(f => f.r[0] === p.job.foe); if(now && now.lane === p.job.lane) return;
+    plan.filter(p => p.job.kind === 'fight').forEach(p => { const now = foes.find(f => f.r[0] === p.job.foe); const nm = now && mu(p.k, now); if(now && now.lane === p.job.lane && !(nm.worst && nm.worst.edge >= 4 && (!nm.best || nm.best.eff <= 1))) return;
       const was = p.job; p.job = {...was, foe: null}; const b = pickFoe(p, 2);
       p.job = b ? {...was, foe: b.f.r[0], edge: b.m.s, why: [b.m.why[0], b.m.lr].filter(Boolean).join('; ')}
         : was.targets.length ? {kind: was.point || (was.targets[0].type === 'E' ? 'run' : was.targets[0].zone === 'far' ? 'pressure' : was.targets[0].zone === 'near' ? 'hold' : 'contest'), lane: was.lane, w: 3, targets: was.targets, clear: true}
@@ -3919,16 +3932,12 @@ function deployPlan(d, opt){
   // guard can't keep up with a runner. Exposed = their best attack beats its matching defence by the most dice (their
   // characters entered), Fragile counting as 1 more. With nobody clearly exposed (under 3 dice) or no opponents entered: the
   // leader if it stays put, otherwise the most expensive character that does. Only if nobody stays put: the leader, then Threat.
-  // Change 63: guard and ward should fight at the same distance. Close = its hardest-hitting attack reaches Range 3 or less and
-  // it isn't a Backliner; ranged otherwise. A close guard (Okoye) goes with a close fighter, not a Backliner it can't stay beside.
-  const band = k => { const ro = ocRole(A.chars[k].n); if(ro && ro.jobs && ro.jobs.includes('Backline')) return 'far';
-    const c = (typeof CH_CARDS !== 'undefined' ? CH_CARDS : []).find(x => OC_NORM(x.n) === OC_NORM(A.chars[k].n));
-    const at = c && c.card && c.card.a || []; if(!at.length) return 'close';
-    const top = [...at].sort((a, b) => (+b.d || 0) - (+a.d || 0))[0], m = /(\d+)/.exec(top.r || '');
-    return m && +m[1] <= 3 ? 'close' : 'far'; };
+  // Change 63: guard and ward should fight at the same distance. Ranged = depFar (a Backliner, or it needs
+  // attacks beyond Range 3); close otherwise. A close guard (Okoye) goes with a close fighter, not a Backliner it can't stay beside.
+  const band = k => depFar(A.chars[k].n) ? 'far' : 'close';
   const fighter = k => { const ro = ocRole(A.chars[k].n); return !!(ro && ro.jobs && ro.jobs.some(j => j === 'Striker' || j === 'Frontline')); };
   const stays = p => ['hold', 'contest', 'backline', 'support'].includes(p.job.kind);
-  const expo = k => { let w = null; foes.forEach(f => { const m = mu(k, f); if(m.worst && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
+  const expo = k => { let w = null; foes.forEach(f => { const m = mu(k, f); if(m.worst && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, over: m.worst.over, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
     const ro = ocRole(A.chars[k].n); if(w && ro && ro.traits && ro.traits.includes('Fragile')) w.edge += 1; return w; };
   const covered = new Set();
   guards.forEach((g, gi) => {
@@ -3938,7 +3947,7 @@ function deployPlan(d, opt){
     const gs = LM[g] && LM[g].sig && LM[g].sig.kind === 'guard' ? LM[g].sig : null, keep = gs && pool.find(p => p.k === gs.of);
     const best = keep ? rate(keep) : pool.map(rate).sort((a, b) => b.v - a.v)[0];
     const cover = best && best.p;
-    const why = best ? [best.e ? `most exposed: ${best.e.by}’s ${best.e.dice}-dice ${best.e.ty} attack is ${best.e.edge} dice over its ${best.e.ty} defence` : '', best.same ? (gb === 'close' ? 'both fight up close' : 'both fight at range') : ''].filter(Boolean).join('; ') : '';
+    const why = best ? [best.e ? `most exposed: ${best.e.by}’s ${best.e.dice}-dice ${best.e.ty} attack is ${best.e.over} dice over its ${best.e.ty} defence` : '', best.same ? (gb === 'close' ? 'both fight up close' : 'both fight at range') : ''].filter(Boolean).join('; ') : '';
     if(cover) covered.add(cover.k);
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
@@ -4021,12 +4030,12 @@ function comboHtml(d, P){
   return dnote('combo', `<b>Two objectives at once:</b> ${sum}`, `<p>${out.join(' ')} Distances use community-measured tool lengths and straight lines; terrain can stretch them.</p>`);
 }
 /* Counter-deployment (change 61): a character with an obvious weakness to one of their characters goes down late, so they
-   can't place that character to punish it. Obvious = their best attack beats its matching defence by 4 dice or more (the same
+   can't place that character to punish it. Obvious = their attacks, cheap and expensive weighed together, average 4 dice or more over its defence (the same
    test as "its X-dice attack hits your Y" in the matchups). Without their characters entered, Fragile characters go late. */
 function depExposure(d, P){
   return P.plan.map(p => { const n = A.chars[p.k].n;
     if(P.foes.length){ let w = null;
-      P.foes.filter(f => !f.placed).forEach(f => { const m = muPair(n, OC.get(OC_NORM(n)), f.r); if(m.worst && m.worst.edge >= 4 && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
+      P.foes.filter(f => !f.placed).forEach(f => { const m = muPair(n, OC.get(OC_NORM(n)), f.r); if(m.worst && m.worst.edge >= 4 && (!w || m.worst.edge > w.edge)) w = {edge: m.worst.edge, over: m.worst.over, by: f.r[0], dice: m.worst.dice, ty: OC_TY[m.worst.ty]}; });
       return w; }
     const ro = ocRole(n); return ro && ro.traits && ro.traits.includes('Fragile') ? {edge: 4, fragile: true} : null; });
 }
@@ -4049,7 +4058,7 @@ function liveHtml(d, P, topOnly){
   if(!mineLeft && (!rows.length || !thLeft)) next = `<b>Everyone is down.</b> Clear the taps after the game, or start a new one from the Play screen.`;
   else if(yourTurn && nextI != null){ const p = P.plan[nextI], n = A.chars[p.k].n;
     const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
-    next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack is ${danger.w.edge} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
+    next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack${danger.w.cost > 1 ? ` (${danger.w.cost} Power)` : ''} is ${danger.w.over} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
   else if(thLeft) next = `<b>Their turn:</b> tap the lane their model goes down in.${nextI != null ? ` Then yours is ${esc(A.chars[P.plan[nextI].k].n)} (as things stand).` : ''}`;
   if(topOnly) return `<p class="deptop">${next}</p>`;
   const pc = v => Math.round(v * 100);
@@ -4073,7 +4082,7 @@ function playSquadHtml(d){
   if(!d.squad.length) return `${head}<p class="note">No squad yet: build one in step 6.</p>`;
   const P = d.ids.every(k => CMAP[k]) ? deployPlan(d) : null, foes = ocRows();
   const good = new Map();
-  if(foes.length) ocSend(d.squad, foes.map(r => ({r, ...ocScore(r)})).sort((x, y) => y.s - x.s || y.r[1] - x.r[1])).forEach(x => { if(x.first) good.set(x.first.name, [...(good.get(x.first.name) || []), x.o.r[0]]); });
+  if(foes.length) ocSend(d.squad, foes.map(r => ({r, ...ocScore(r)})).sort((x, y) => y.s - x.s || y.r[1] - x.r[1]), P).forEach(x => { if(x.first && !x.far) good.set(x.first.name, [...(good.get(x.first.name) || []), x.o.r[0]]); });
   const mission = d.ids.map(k => { const c = CRISES[k], n = P ? P.objs.filter(o => o.k === k).length : 0, S = c.type === 'S';
     return `<li><b>${esc(c.s)}</b> (${S ? 'Secure' : 'Extraction'}): ${n ? `${n} ${S ? 'point' : 'token'}${n === 1 ? '' : 's'}${!S && ONE_EACH.has(k) ? ', one per character' : ''}` : 'see the card'}${c.vp ? `, up to ${c.vp} VP a round` : ''}.${!S && EXT_NOTE[k] ? ` ${esc(EXT_NOTE[k])}` : ''}</li>`; }).join('');
   const row = (k, job) => { const n = A.chars[k].n, fo = depFocus(n), into = job && (job.foe || job.shoot) ? [] : good.get(n) || [];
@@ -4290,7 +4299,7 @@ function ppTrade(R, v){
   if(big) num(P(v.big) - P(b.big), `better odds of bringing down ${esc(big[0])}`, `worse odds of bringing down ${esc(big[0])}`, pct(b.big), pct(v.big));
   num(P(v.kill) - P(b.kill), big ? 'more punch into the rest' : 'more punch', 'less punch', pct(b.kill), pct(v.kill));
   if(big && v.names.some(n => redUsurp(n, big)) && !b.names.some(n => redUsurp(n, big))) plus.push(`<b>Usurp the Throne</b>: 2 VP if Killmonger Dazes ${esc(big[0])}`);
-  if(big){ const can = s => s.names.filter(n => fxMovers([n], big).length || (OC_PUSH.get(OC_NORM(n)) || 0) >= +big[2]), x = can(v).filter(n => !b.names.includes(n)); if(x.length && !can(b).length) plus.push(`${esc(fxJoin(x))} can push ${esc(big[0])} off a point`); if(!can(v).length && can(b).length) minus.push(`nobody can push ${esc(big[0])}`); }
+  if(big){ const can = s => s.names.filter(n => canMove(n, big)), x = can(v).filter(n => !b.names.includes(n)); if(x.length && !can(b).length) plus.push(`${esc(fxJoin(x))} can push ${esc(big[0])} off a point`); if(!can(v).length && can(b).length) minus.push(`nobody can push ${esc(big[0])}`); }
   const dx = Math.round(v.ex - b.ex); if(Math.abs(dx) >= 4) (dx > 0 ? plus : minus).push(`${dx > 0 ? 'better' : 'weaker'} at running Extracts (${ordn(Math.round(b.ex))} to ${ordn(Math.round(v.ex))} percentile)`);
   v.lost.forEach(l => minus.push(`${esc(A.chars[l].n)}’s Leadership`));
   if(v.core.length) minus.push(`${esc(fxJoin(v.core.map(k => A.chars[k].n)))}, in nearly all your prepared squads`);
@@ -4520,7 +4529,7 @@ const fxOr = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' or ' + l[l.length
 const fxJoin = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || '';
 const fxCap = s => s[0].toUpperCase() + s.slice(1);
 function fxAtks(n, to, big){ return (fxOf(n).a || '').split('|').filter(Boolean).map(x => { const m = /^([PEM]+)(\d)\/(\d+)\*(\d+)(\w*)$/.exec(x);
-  return {tys: [...m[1]], rg: +m[2], dice: +m[3] + (m[5].includes('T') ? to ? to[1] : 4 : m[5].includes('S') ? to ? +to[2] || 2 : 2 : 0), dd: m[5].includes('D'), cap: m[5].includes('c'), cost: +m[4], dice0: m[3], cost0: m[4], mv: m[5].includes('m')}; }).filter(a => a.dice && (big || a.cost <= 5)); }
+  return {tys: [...m[1]], rg: +m[2], dice: +m[3] + (m[5].includes('T') ? to ? to[1] : 4 : m[5].includes('S') ? to ? +to[2] || 2 : 2 : 0), dd: m[5].includes('D'), cap: m[5].includes('c'), cost: +m[4], dice0: m[3], cost0: m[4], fl: m[5], mv: m[5].includes('m')}; }).filter(a => a.dice && (big || a.cost <= 5)); }
 const FX_PMF = new Map();
 /* Gems on the dice: Reality turns a failure into a critical (a success and another die) on attack and defence; Time rerolls both pools when the attack came out below average. */
 const fxShift = (a, p0, p) => { const o = []; a.forEach((x, i) => { o[i] = (o[i] || 0) + x * p0; o[i + 1] = (o[i + 1] || 0) + x * (1 - p0) * (1 - p); o[i + 2] = (o[i + 2] || 0) + x * (1 - p0) * p; }); return o; };
@@ -4610,8 +4619,7 @@ const fxPair = (l, stam) => { const h = l.filter(Boolean).sort((x, y) => y.pm.me
 const fxTwo = (names, r) => fxPair(names.map(n => fxAct(n, r)), +r[5] || 6);
 /* Round 1: they've used an action to get there, so one attack each, added up. */
 const fxRush = (names, r) => { const h = names.map(n => fxHit(n, r)).filter(Boolean).sort((x, y) => y.pm.mean - x.pm.mean).slice(0, 2); return {p: h.length ? fxDown(h, +r[5] || 6) : 0, by: h.map(x => x.from)}; };
-function fxMovers(names, r){ const sz = +r[2] || 2, im = fxOf(r[0]).i; return names.filter(n => { const f = fxOf(n);
-  return (f.t && f.t[0] >= sz) || (f.p && im !== 'power' && im !== 'push'); }); }
+function fxMovers(names, r){ return names.filter(n => canMove(n, r)); }
 const fxRow = k => OC.get(OC_NORM(A.chars[k].n));
 const FX_MEMO = new Map();
 function fxView(squad){
@@ -4624,7 +4632,7 @@ function fxView(squad){
   const hit = foes.map(n => ({n, m: avg(my.map(k => { const h = fxHit(n, fxRow(k)); return h ? h.pm.mean : 0; })), am: avg(my.map(k => { const h = fxAct(n, fxRow(k)); return h ? h.pm.mean : 0; })), rg: Math.max(0, ...fxAtks(n).map(a => a.rg)), free: Math.max(0, ...fxAtks(n).filter(a => a.cost <= 1).map(a => a.rg))})).sort((a, b) => Math.abs(b.m - a.m) > 1e-9 ? b.m - a.m : b.am - a.am), hard = [...hit].sort((a, b) => b.am - a.am);
   const cut = avg(foes.map(n => avg(my.map(k => { const h = fxHit(n, fxRow(k)); if(!h) return 0; const w = h.pm.reduce((t, p, i) => t + p * (i ? Math.max(1, i - 1) : 0), 0); return h.pm.mean ? 1 - w / h.pm.mean : 0; }))));
   const v = {rows, foes, mine, them, hit, hard, cut, risk: avg(mine.map(m => m.two.p)), kill: avg(them.map(t => t.two.p)),
-    movers: foes.filter(n => { const f = fxOf(n); return f.t || f.p || fxAtks(n).some(a => a.mv); }), throwers: foes.filter(n => fxOf(n).t),
+    movers: foes.filter(n => MOVE_BY.has(moveSlug(n))), throwers: foes.filter(n => (MOVE_BY.get(moveSlug(n)) || []).some(m => m.t)),
     far: foes.filter(n => fxAtks(n).some(a => a.cost <= 1 && a.rg >= 4)), near: hit.filter(h => h.free <= 3).map(h => h.n),
     conds: [...new Set(rows.flatMap(r => r[9] ? r[9].split(',') : []))], cut3: rows.filter(r => redOf(r)).map(r => r[0]), heal: rows.filter(r => ocFlags(r).includes('hl')).map(r => r[0])};
   FX_MEMO.set(key, v); return v; }
@@ -4640,7 +4648,7 @@ function fxSquadHtml(d){
   const w = V.mine[0], e = V.them[0], W = dsWin(d.squad, d.threat), df = W ? W.win : 0, few = !W;
   const race = few ? '' : Math.abs(df) < .15 ? 'The two squads take each other out about equally fast.' : df > 0 ? 'You take their characters out faster than they take yours, so fighting early suits you.' : 'They take your characters out faster than you take theirs, so trade points for time: score, spread out and pick your fights.';
   const tough = V.them.filter(t => t.two.p < .1).map(t => t.n);
-  return ppFold('fxsq', 'Their squad against yours', `Protect ${esc(w.n)}${e.two.p >= .1 ? `, go for ${esc(e.n)}` : ''}`, `<div class="advice">${race ? `<p>${race}</p>` : ''}
+  return ppFold('fxsq', 'Their squad against yours', `Protect ${esc(w.n)}${e.two.p >= .1 ? `; ${esc(e.n)} is the easiest to take out` : ''}`, `<div class="advice">${race ? `<p>${race}</p>` : ''}
     <p>${w.two.p >= .25 ? `<b>${esc(w.n)}</b> is the one to protect: ${esc(fxOr(w.two.by))} can take it out in one activation.` : 'None of yours is likely to go down in one activation.'} ${e.two.p >= .1 ? `Their easiest target is <b>${esc(e.n)}</b>, with ${esc(fxOr(e.two.by))}.` : ''}${tough.length ? ` Don’t plan on taking out ${nm(tough)} in one go; score around ${tough.length > 1 ? 'them' : 'it'}.` : ''}</p></div>
     <div class="fxc"><div><span class="label">Yours: chance one activation Dazes it</span><ul>${mr}</ul></div><div><span class="label">Theirs: chance one activation Dazes it</span><ul>${tr}</ul></div></div>
     ${dnote('fxs', '<b>How this is worked out</b>', '<p>For each character: the chance that it goes from full stamina to Dazed in one enemy activation, averaged over the two enemies that hurt it most. An activation is the best attack (5 Power or less) and, as often as that enemy gets one, a second attack. How often comes from the character model, which counts Power, reach and moving.</p><p>Rerolls, damage reduction, failures or blanks that count, and extra dice from the character’s own card are in, for both sides. Defence rules that cost Power count half the time. Cover, conditions, team tactics and help from other characters, such as Shuri’s rerolls, are not. So trust the order more than the exact number. It’s a dice sum from the cards, not a measured result.</p>')}`); }
@@ -4981,7 +4989,7 @@ function render(){
     : `<div class="lnote"><h3>${st.oppLead ? '<span class="tagl">Their leader</span> ' : ''}${lhead(l)}</h3>${lbody(l)}</div>`).join('');
   const lconfirm = st.oppLeaders.length >= 2 ? `<div class="field"><span class="label">Their declared leader</span><div class="chips">${st.oppLeaders.map(l => `<button type="button" class="chip" data-act="oppLead" data-v="${esc(l)}" aria-pressed="${st.oppLead === l}">${esc(l)}</button>`).join('')}<button type="button" class="chip" data-act="oppLead" data-v="" aria-pressed="${!st.oppLead}">Not declared yet</button></div>
     <p class="note">Leaderships are declared after both squads deploy. Pick theirs to put its notes first and update the target order.</p></div>` : '';
-  const det = ocDetails(d.ready ? d.squad : []);
+  const det = ocDetails(d.ready ? d.squad : [], d.ready && d.squad.length && d.ids.every(k => CMAP[k]) ? deployPlan(d) : null);
   document.getElementById('s9').innerHTML = `
     <h2><span class="num">11</span>Their leaders and characters</h2>
     ${lconfirm}
