@@ -2182,15 +2182,16 @@ function roRoll(){
   }
 }
 function roUndo(){ if(RO_WAS) RO_KEYS.forEach(k => { if(RO_WAS[k] === undefined) delete st[k]; else st[k] = RO_WAS[k]; }); RO_WAS = null; RO_SIG = ''; ocMiss = ''; }
-/* Roll random crises (change 88), for testing: one Secure and one Extraction from the pool of the game type above, as pre-set crises, so the
-   Threat comes from the two cards as usual. Rolls priority too when it isn't set, because nothing works without it. */
+/* Roll random crises (change 88), for testing: one Secure and one Extraction from the pool of the game type above, as pre-set crises, and
+   the Threat of one of the two (change 127). Rolls priority too when it isn't set, because nothing works without it. */
 const RC_KEYS = ['preset', 'rolled', 'prio', 'threat', 'theirPick', 'live', 'squad', 'leader', 'pin', 'aside'];
 let RC_WAS = null, RC_SIG = '', RC_PRIO = false;
 const rcSig = () => { const p = st.preset; return p && !st.rolled ? [p.s, p.e, p.t || ''].join('|') : ''; };
 function rcRoll(){
   if(!RC_WAS || RC_SIG !== rcSig()){ RC_WAS = JSON.parse(JSON.stringify(Object.fromEntries(RC_KEYS.map(k => [k, st[k]])))); RC_PRIO = st.prio == null; }   /* keep what you had, not an earlier roll */
-  const old = rcSig(); let p;
-  do p = {s: roPick(optionsOfType('S')), e: roPick(optionsOfType('E')), t: null}; while([p.s, p.e, ''].join('|') === old);
+  const old = st.rolled || !st.preset ? '' : st.preset.s + '|' + st.preset.e; let p;
+  do p = {s: roPick(optionsOfType('S')), e: roPick(optionsOfType('E')), t: null}; while(p.s + '|' + p.e === old);
+  p.t = roPick(threatCands(p.s, p.e));
   st.rolled = null; st.preset = p; if(RC_PRIO) st.prio = Math.random() < .5;
   clearFrom(1); RC_SIG = rcSig();
 }
@@ -2198,7 +2199,7 @@ function rcUndo(){ if(RC_WAS) RC_KEYS.forEach(k => { if(RC_WAS[k] === undefined)
 function sgHead(title, act, label, undo, tip, line){ return `<div class="sgh"><h3>${title}</h3><span class="sgb"><button type="button" class="ocbtn" data-act="${act}Roll" title="${esc(tip)}">${label}</button>${undo ? `<button type="button" class="ocbtn" data-act="${act}Undo">Undo</button>` : ''}</span></div>${line ? `<p class="note">${line}</p>` : ''}`; }
 function rcHtml(){
   const on = RC_WAS && RC_SIG && RC_SIG === rcSig(), p = st.preset;
-  return sgHead('The crises', 'rc', on ? 'Roll others' : 'Roll random', on, `For testing: picks a Secure and an Extraction from the ${st.casual ? 'casual' : 'organised-play'} pool.`, `${on ? `Rolled: ${esc(CRISES[p.s].n)} and ${esc(CRISES[p.e].n)}, Threat ${threatCands(p.s, p.e).join(' or ')}.${RC_PRIO ? ` Priority was rolled too: ${st.prio ? 'you have it' : 'they have it'}.` : ''}` : ''}`);
+  return sgHead('The crises', 'rc', on ? 'Roll others' : 'Roll random', on, `For testing: picks a Secure and an Extraction from the ${st.casual ? 'casual' : 'organised-play'} pool, and the Threat of one of them.`, `${on ? `Rolled: ${esc(CRISES[p.s].n)} and ${esc(CRISES[p.e].n)} at Threat ${p.t}${threatCands(p.s, p.e).length > 1 ? ` (from ${threatCands(p.s, p.e).join(' or ')})` : ''}.${RC_PRIO ? ` Priority was rolled too: ${st.prio ? 'you have it' : 'they have it'}.` : ''}` : ''}`);
 }
 function roHtml(){
   const on = RO_WAS && RO_SIG === roSig(), t = missionReady() ? derive().threat : 0;
