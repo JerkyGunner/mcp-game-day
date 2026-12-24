@@ -2338,11 +2338,11 @@ function redUsurpHtml(d, foes){
 }
 /* Change 113 (Matthew: the cheaper attacks count too, since the expensive ones can't always be paid for). How good one character's attacks are into
    another, in dice over the matching defence: the best attack it can make every turn (1 Power or less), and the best spender for the share of turns it can
-   pay for that. The share takes about 3 Power a round with half of it left for superpowers: 2 Power 75% of turns, 3 half, 4 38%, 5 30%. Judgement.
+   pay for that. The share takes about 3 Power a round with half of it left for superpowers: 2 Power 75% of turns, 3 half, 4 38%, 5 30%, 6 25%, 8 19%. Judgement.
    An attack capped at 1 damage counts as 2 dice under the defence at best. */
 const MU_PAY = c => c <= 1 ? 1 : Math.min(1, 1.5 / c);
 function muOff(name, to, us){
-  const d = to[4].split('/').map(Number), l = [], fx = fxAtks(name, to);
+  const d = to[4].split('/').map(Number), l = [], fx = fxAtks(name, to, true);   /* Change 114: the 6 and 8 Power attacks too */
   const src = fx.length ? fx.flatMap(a => a.tys.map(ty => ({ty, rg: a.rg, dice: a.dice + (a.dd ? d[MU_TI[ty]] : 0), cost: a.cost, cap: a.cap}))) : muMyAtks(name, to[1]);
   /* Bob's 9 dice need his Loaded token, about once a game, so they don't count here. */
   src.filter(a => a.dice && !(a.dice >= 9 && /^bob, agent/i.test(name))).forEach(a => { const x = {...a, dice: a.dice + us, us}, df = d[MU_TI[a.ty]], rd = redOf(to, a.ty); x.edge = x.dice - df;
@@ -2419,7 +2419,7 @@ function ocMatchups(squad, order){
   }).join('');
   return ppFold('match', 'Matchups', ocSend(squad, order).filter(x => x.first).map(x => `${esc(x.first.name)} into ${esc(x.o.r[0])}`).join('; ') || 'Who in your squad takes them on', `
     <ol class="ocorder mulist">${items}</ol>
-    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your attacks against their matching defence (the best one you can make every turn, plus the best spender for the share of turns you can pay for it: 2 Power 75%, 3 Power 50%, 4 Power 38%, 5 Power 30%, a judgement; attacks into a character that reduces damage are marked down by the share they lose), their attacks against yours in the same way, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
+    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your attacks against their matching defence (the best one you can make every turn, plus the best spender for the share of turns you can pay for it: 2 Power 75%, 3 Power 50%, 4 Power 38%, 5 Power 30%, 6 Power 25%, 8 Power 19%, a judgement; attacks into a character that reduces damage are marked down by the share they lose), their attacks against yours in the same way, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
 }
 
 function ocDetails(squad){
@@ -4519,8 +4519,8 @@ const FX_IN = {1: 1.5, 2: 3, 3: 6, 4: 8, 5: 10};
 const fxOr = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' or ' + l[l.length - 1] : l[0] || '';
 const fxJoin = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || '';
 const fxCap = s => s[0].toUpperCase() + s.slice(1);
-function fxAtks(n, to){ return (fxOf(n).a || '').split('|').filter(Boolean).map(x => { const m = /^([PEM]+)(\d)\/(\d+)\*(\d+)(\w*)$/.exec(x);
-  return {tys: [...m[1]], rg: +m[2], dice: +m[3] + (m[5].includes('T') ? to ? to[1] : 4 : m[5].includes('S') ? to ? +to[2] || 2 : 2 : 0), dd: m[5].includes('D'), cap: m[5].includes('c'), cost: +m[4], dice0: m[3], cost0: m[4], mv: m[5].includes('m')}; }).filter(a => a.dice && a.cost <= 5); }
+function fxAtks(n, to, big){ return (fxOf(n).a || '').split('|').filter(Boolean).map(x => { const m = /^([PEM]+)(\d)\/(\d+)\*(\d+)(\w*)$/.exec(x);
+  return {tys: [...m[1]], rg: +m[2], dice: +m[3] + (m[5].includes('T') ? to ? to[1] : 4 : m[5].includes('S') ? to ? +to[2] || 2 : 2 : 0), dd: m[5].includes('D'), cap: m[5].includes('c'), cost: +m[4], dice0: m[3], cost0: m[4], mv: m[5].includes('m')}; }).filter(a => a.dice && (big || a.cost <= 5)); }
 const FX_PMF = new Map();
 /* Gems on the dice: Reality turns a failure into a critical (a success and another die) on attack and defence; Time rerolls both pools when the attack came out below average. */
 const fxShift = (a, p0, p) => { const o = []; a.forEach((x, i) => { o[i] = (o[i] || 0) + x * p0; o[i + 1] = (o[i + 1] || 0) + x * (1 - p0) * (1 - p); o[i + 2] = (o[i + 2] || 0) + x * (1 - p0) * p; }); return o; };
