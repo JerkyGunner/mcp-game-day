@@ -2336,28 +2336,45 @@ function redUsurpHtml(d, foes){
     ${push ? `<div style="margin-top:8px"><button type="button" class="linkbtn" data-act="redLoad" data-v="${push.s.join(' ')}">Or this one, which can push ${esc(f[0])} off a point</button>: ${push.s.map(k => esc(A.chars[k].n)).join(', ')}</div>` : ''}
     <p class="note" style="margin:8px 0 0">${push ? 'Each uses' : 'It uses'} the full ${d.threat} Threat and Black Panther leads. You give up the option of Killmonger, Usurper’s Leadership.${w.length ? ` Watch: ${esc(w.join(' '))}` : ''} A reasoned suggestion, not a measured result.</p></div>`;
 }
+/* Change 113 (Matthew: the cheaper attacks count too, since the expensive ones can't always be paid for). How good one character's attacks are into
+   another, in dice over the matching defence: the best attack it can make every turn (1 Power or less), and the best spender for the share of turns it can
+   pay for that. The share takes about 3 Power a round with half of it left for superpowers: 2 Power 75% of turns, 3 half, 4 38%, 5 30%. Judgement.
+   An attack capped at 1 damage counts as 2 dice under the defence at best. */
+const MU_PAY = c => c <= 1 ? 1 : Math.min(1, 1.5 / c);
+function muOff(name, to, us){
+  const d = to[4].split('/').map(Number), l = [], fx = fxAtks(name, to);
+  const src = fx.length ? fx.flatMap(a => a.tys.map(ty => ({ty, rg: a.rg, dice: a.dice + (a.dd ? d[MU_TI[ty]] : 0), cost: a.cost, cap: a.cap}))) : muMyAtks(name, to[1]);
+  /* Bob's 9 dice need his Loaded token, about once a game, so they don't count here. */
+  src.filter(a => a.dice && !(a.dice >= 9 && /^bob, agent/i.test(name))).forEach(a => { const x = {...a, dice: a.dice + us, us}, df = d[MU_TI[a.ty]], rd = redOf(to, a.ty); x.edge = x.dice - df;
+    if(rd && !a.cap) x.rd = redDmg(x.dice, df, rd); x.v = a.cap ? Math.min(-2, x.edge) : x.edge - (rd ? x.rd.lost * (rd.pay ? 3 : 6) : 0); l.push(x); });
+  if(!l.length) return null;
+  const top = f => l.filter(f).sort((x, y) => y.v - x.v || x.cost - y.cost)[0], free = top(a => a.cost <= 1), v0 = free ? free.v : -3;
+  let out = free ? {...free, eff: v0} : null;
+  l.filter(a => a.cost > 1).forEach(a => { const s = MU_PAY(a.cost), eff = s * a.v + (1 - s) * v0; if(!out || eff > out.eff + 1e-9) out = {...a, eff, free}; });
+  return out;
+}
+/* "5-dice Physical into Physical 3", with the spender behind it when there's a good one. */
+function muSay(b, to){
+  const d = to[4].split('/').map(Number), one = a => `${a.dice}-dice ${OC_TY[a.ty]} into ${OC_TY[a.ty]} ${d[MU_TI[a.ty]]}${a.cap ? ', 1 damage at most' : ''}`;
+  const pay = a => a.us ? `${a.cost + 3} Power with Usurp the Throne` : `${a.cost} Power`;
+  return b.cost > 1 ? b.free ? `${one(b.free)}; ${b.free.ty === b.ty ? `${b.dice} dice` : one(b)} for ${pay(b)}` : `${one(b)} for ${pay(b)}` : one(b) + (b.us || b.cost ? ` (${pay(b)})` : '');
+}
 function muPair(mineName, mineRow, r){
   const tDef = r[4].split('/').map(Number), mDef = mineRow ? mineRow[4].split('/').map(Number) : [3,3,3];
   const tFlags = ocFlags(r), sz = +r[2] || 2;
-  let best = null;
-  /* A spender (3+ Power) counts 1 less than a free attack with the same edge, since it can't be used every turn. */
-  /* Change 83: into a character that reduces damage, take off 6 times the share of the attack's damage that is lost (half if they
-     have to pay for it): about 3 for a 4-dice attack, 1.5 for an 8-dice one. Replaces a flat 1 for attacks under 7 dice. */
-  const us = redOf(r) && redUsurp(mineName, r) ? 2 : 0;
-  muMyAtks(mineName, r[1]).map(a => ({...a, dice: a.dice + (a.dice ? us : 0), us})).forEach(a => { const edge = a.dice - tDef[MU_TI[a.ty]], rd = redOf(r, a.ty); if(rd) a.rd = redDmg(a.dice, tDef[MU_TI[a.ty]], rd);
-    const eff = edge - (a.cost >= 3 ? 1 : 0) - (rd ? a.rd.lost * (rd.pay ? 3 : 6) : 0); if(!best || eff > best.eff || (eff === best.eff && a.cost < best.cost)) best = {...a, edge, eff}; });
+  const us = redOf(r) && redUsurp(mineName, r) ? 2 : 0, best = muOff(mineName, r, us), back = muOff(r[0], mineRow || ['', 3, 2, 'M', '3/3/3', '6'], 0);
   let worst = null;
   ocAtks(r).filter(a => a.dice).forEach(a => { const edge = a.dice - mDef[MU_TI[a.ty]]; if(!worst || edge > worst.edge) worst = {...a, edge}; });
   const why = []; let s = 0;
   if(best){
     s += best.eff;
-    why.push(`${best.angela ? 'Heven’s Wrath, ' : ''}${best.dice}-dice ${OC_TY[best.ty]} into ${OC_TY[best.ty]} ${tDef[MU_TI[best.ty]]}${best.us ? ` (${best.cost + 3} Power with Usurp the Throne)` : best.cost ? ` (${best.cost} Power)` : ''}`);
-    if(best.rd) why.push(`about ${d1(best.rd.net)} damage a hit after its damage reduction${redOf(r).pay ? ' if they pay' : ''} (${d1(best.rd.raw)} without)${best.rd.net < RED_OK ? ': too small to rely on' : ''}`);
+    why.push(muSay(best, r));
+    if(best.rd) why.push(`about ${d1(best.rd.net)} damage a hit after its damage reduction${redOf(r).pay ? ' if they pay' : ''}${best.free ? ', with the expensive attack' : ''} (${d1(best.rd.raw)} without)${best.rd.net < RED_OK ? ': too small to rely on' : ''}`);
     if(tFlags.includes('bl') && best.rg <= 2){ s -= 1; why.push('close range, where its blanks count'); }
   }
   if(tFlags.includes('cx')) s -= 1;
   if(worst){
-    s -= worst.edge * 0.5;
+    s -= (back ? back.eff : worst.edge) * 0.5;
     if(worst.edge >= 4) why.push(`its ${worst.dice}-dice ${OC_TY[worst.ty]} attack hits your ${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]}`);
     else if(worst.edge <= 1) why.push(`holds up to its attacks (${OC_TY[worst.ty]} ${mDef[MU_TI[worst.ty]]})`);
   }
@@ -2395,14 +2412,14 @@ function ocMatchups(squad, order){
   const items = ocSend(squad, order).map(({o, first, second}) => {
     const send = [first, second].filter(Boolean);
     const all = mine.map(n => muPair(n, OC.get(OC_NORM(n)), o.r));
-    const avoid = all.filter(p => p.worst && p.worst.edge >= 4 && (!p.best || p.best.edge <= 1)).sort((x, y) => x.s - y.s)[0];
+    const avoid = all.filter(p => p.worst && p.worst.edge >= 4 && (!p.best || p.best.eff <= 1)).sort((x, y) => x.s - y.s)[0];
     return `<li><b>${esc(o.r[0])}</b>
       ${send.length ? `<div class="mu"><span class="mul">Send</span> ${send.map((p, k) => `${k ? '<span class="note">or</span> ' : ''}${esc(p.name)} <span class="note">${esc(p.why.concat(p.rwhy || []).join(' \u00b7 '))}</span>`).join('<br>')}</div>` : ''}
       ${avoid && !send.some(p => p.name === avoid.name) ? `<div class="mu"><span class="mul bad">Keep away</span> ${esc(avoid.name)} <span class="note">${esc(avoid.why.join(' \u00b7 '))}</span></div>` : ''}</li>`;
   }).join('');
   return ppFold('match', 'Matchups', ocSend(squad, order).filter(x => x.first).map(x => `${esc(x.first.name)} into ${esc(x.o.r[0])}`).join('; ') || 'Who in your squad takes them on', `
     <ol class="ocorder mulist">${items}</ol>
-    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your best attack against their matching defence (spenders count slightly less than free attacks, and attacks into a character that reduces damage are marked down by the share they lose), their best attack against yours, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
+    <p class="note">Uses your squad from step 6: ${esc(mine.join(' \u00b7 '))}. Compares your attacks against their matching defence (the best one you can make every turn, plus the best spender for the share of turns you can pay for it: 2 Power 75%, 3 Power 50%, 4 Power 38%, 5 Power 30%, a judgement; attacks into a character that reduces damage are marked down by the share they lose), their attacks against yours in the same way, whether you can push them, and jobs and traits (a Striker, hard hitter or Frontline into their Enablers, Controllers, Backline or fragile Strikers, unless the target is a tough Frontline; a tough Frontline or a Guard into their Frontline). Each of your characters is first pick for one target before any repeats. A rough card comparison, not game data; Leadership, tactics and positioning will change it.</p>`);
 }
 
 function ocDetails(squad){
