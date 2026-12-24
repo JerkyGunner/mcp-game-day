@@ -122,9 +122,9 @@ select{width:100%;font:inherit;padding:10px 12px;min-height:44px;border-radius:8
 footer{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 #roAcc:empty,#roView.none :is(.ropills,.rosec){display:none}
-body.noroster #gdHead[hidden]{display:grid}body.noroster #gdHead #lockNote{margin-top:12px}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#gameEnd,#phNext,#foot){display:none}
+body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#gameEnd,#phNext,#foot){display:none}
 .lnote{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
-#gdHead{position:relative}#account{position:absolute;right:0;top:0;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:50%;font-size:14px;text-align:right}#account[hidden]{display:none}#account button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+#account{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;text-align:right}#account[hidden]{display:none}#account button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 .apptabs{display:flex;gap:4px;padding:6px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .apptab{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 14px;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px}
 .apptab[aria-selected="true"]{background:var(--surface);color:var(--ink)}
@@ -459,6 +459,8 @@ body.chpop-open{overflow:hidden}
 .hd2{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center;min-width:0}.hd2 .me{color:var(--accent);font-weight:600}.hd2 .them{color:var(--bad);font-weight:600}.hd2 .ty{color:var(--muted);font-weight:400;font-size:13px}.hd2 .off{color:var(--bad);font-weight:600}
 #gdHead{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#gdHead>*{grid-column:1/-1}#gdHead h1{grid-column:1;font-size:30px}#gdHead .newgame{grid-column:2;grid-row:1}
 #gdHead .newgame:has(.ask),#gdHead .newgame:has(.ngf),#gdHead .newgame:has(.ppf),#gdHead .newgame:has(p){grid-column:1/-1;grid-row:auto}
+#gdHead:has(#account:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto}#gdHead #account{grid-column:3;grid-row:1;max-width:240px}#gdHead #account button{min-height:40px}
+@media (max-width:599px){#gdHead:has(#account:not([hidden])){grid-template-columns:minmax(0,1fr) auto}#gdHead #account{grid-column:2;max-width:160px}#gdHead:has(#account:not([hidden])) .newgame{grid-column:1/-1;grid-row:auto}}
 #gdHead .newgame>.linkbtn,.endgame>.linkbtn{font:600 14px var(--body);text-decoration:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-height:40px;padding:6px 14px}
 .step h2{cursor:pointer;font-size:24px;align-items:center;-webkit-tap-highlight-color:transparent}.step h2 .num{display:none}
 .step h2 .stog{border:0;background:none;min-width:40px;min-height:40px;margin:-6px -8px -6px auto;padding:0}
