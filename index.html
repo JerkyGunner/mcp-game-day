@@ -4275,7 +4275,7 @@ function orderSay(d){
   { const nf = S.filter(x => NO_FEED[OC_NORM(x.n)]); if(nf.length) li.push(`<b>Big hits that don’t feed them:</b> ${esc(fxJoin(nf.map(x => `${x.n}’s ${NO_FEED[OC_NORM(x.n)]}`)))} give${nf.length > 1 ? '' : 's'} the target no Power for the damage. Use ${nf.length > 1 ? 'them' : 'it'} on a character that needs Power to hit back and won’t go down this turn.`); }
   if(d.ids.some(k => CRISES[k] && CRISES[k].type === 'E')) li.push(`<b>Attack a token holder while a teammate nearby still has to activate:</b> when it’s Dazed, you place the dropped token within Range 2 of it, so put it where that teammate can pick it up (usually 1 Power).`);
   S.forEach(x => { const p = OWN_SPLASH[OC_NORM(x.n)]; if(p) li.push(`<b>Keep your own characters clear of ${esc(x.n)}:</b> ${esc(p[1])} also hits allies ${p[0]}.`); });
-  return li.length ? dnote('order', `<b>Order of attacks</b>: ${li.length === 1 ? 'one tip' : li.length + ' tips'} for this squad`, `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><p class="note">From the condition and dropped-token rules in the rulebook and the characters’ cards. Most of these need the right dice, so treat them as a bonus, not a plan. Reasoned, not measured.</p>`) : ''; }
+  return li.length ? dnote('order', `<b>Order of attacks</b>: ${li.length === 1 ? 'one tip' : li.length + ' tips'} for this squad`, `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>`) : ''; }
 function playSquadHtml(d){
   const head = `<h2><span class="num">9</span>Your squad’s jobs</h2>`;
   if(!d.squad.length) return `${head}<p class="note">No squad yet: build one in step 6.</p>`;
