@@ -122,7 +122,7 @@ select{width:100%;font:inherit;padding:10px 12px;min-height:44px;border-radius:8
 footer{font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 #roAcc:empty,#roView.none :is(.ropills,.rosec){display:none}
-body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#gameEnd,#phNext,#foot){display:none}
+body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.field,#gdHead>.newgame,.step,#finBox,#gameEnd,#phNext,#foot){display:none}
 .lnote{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);display:grid;gap:4px}
 #account{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;text-align:right}#account[hidden]{display:none}#account button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 .apptabs{display:flex;gap:4px;padding:6px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -223,7 +223,7 @@ details.lfold>p.note{margin-top:4px}
 .step.min > :not(h2){display:none}
 .step.min h2{font-size:19px;color:var(--muted)}
 /* change 79: four screens */
-.step[hidden],#gdHead[hidden],#gameEnd[hidden]{display:none}
+.step[hidden],#gdHead[hidden],#gameEnd[hidden],#finBox[hidden]{display:none}
 .tabmore,.tabmenu{display:none}
 body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(--tabsH,44px)}
 .phases{max-width:600px;margin:8px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -236,6 +236,7 @@ body.navup .apptabs{position:sticky;top:0;z-index:6}body.navup .summary{top:var(
 .newgame{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .newgame>p,.newgame>.ppf{flex-basis:100%;margin:0}.ngf{flex-basis:100%;display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
 .ngf label{display:grid;gap:4px;font-size:14px;color:var(--muted)}.ngf input{font:500 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px;width:100%;min-width:0}
+.finbox{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}.finbox h2{margin:0}.finbox .field{margin:0}.finbox .advice p{margin:0}.finbox .advice ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.fst{display:grid;gap:4px;font-size:13px;color:var(--muted)}.fst>div{display:flex;align-items:center;gap:8px}.fst b{min-width:26px;text-align:center;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}.fst .chip{min-width:40px;min-height:40px;font-size:18px;justify-content:center}
 .ngs{display:grid;grid-template-columns:repeat(2,minmax(0,110px));gap:12px}.ngf p{margin:0}.ngm{color:var(--bad);font-weight:600}.ngf .ngp{background:var(--accent);color:var(--surface)}
 .grs p{margin:6px 0}.grw{color:var(--good)}.grl{color:var(--bad)}.grt{margin:6px 0;padding-left:18px}
 .rt{display:grid;gap:8px}.rt p{margin:0}.rtg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;font-size:14px}.rth{font-weight:600;font-size:13px;color:var(--muted)}
@@ -488,7 +489,7 @@ body.chpop-open{overflow:hidden}
 .deptop{font-size:16px;line-height:1.4}.dcol .advice p{margin:0 0 6px}
 .dNum.foe{fill:#fff}.opt .top .meta{white-space:nowrap}
 .phnext:empty{display:none}.dplan.short{gap:0}.dplan.short li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:8px 0;line-height:1.4}.dplan.short .cardlink{padding:6px;margin:-6px 0}.pj{color:var(--muted);font-size:14px}
-@media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] #gameEnd{order:3}.wrap[data-ph="play"] #foot{order:4}}
+@media (max-width:999px){.wrap[data-ph="play"] #s9{order:1}.wrap[data-ph="play"] #s8{order:2}.wrap[data-ph="play"] :is(#finBox,#gameEnd){order:3}.wrap[data-ph="play"] #foot{order:4}}
 @media (min-width:1000px){
   #gdView .wrap{max-width:1160px;gap:16px;align-items:start}
   #gdView .summary-inner,#gdView .phases{max-width:none;margin:0}#gdView .summary{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:center;padding-inline:max(16px,calc((100% - 1128px)/2))}
@@ -546,6 +547,7 @@ body.chpop-open{overflow:hidden}
   <section class="step" id="s8p"></section>
   <section class="step" id="s8"></section>
   <section class="step" id="s9"></section>
+  <section class="finbox" id="finBox" hidden></section>
   <div class="newgame endgame" id="gameEnd" data-newgame hidden></div>
   <div class="phnext" id="phNext"></div>
   <footer id="foot"></footer>
@@ -2447,6 +2449,7 @@ function ocDetails(squad, P){
   html += ppFold('torder', 'Suggested target order', order.map(o => esc(o.r[0])).join(' → '), `${ocRoleMix(rows)}<ol class="ocorder">${order.map(o => `<li><b>${esc(o.r[0])}</b>${o.why.length ? ` <span class="note">${esc(o.why.join(' · '))}</span>` : ''}</li>`).join('')}</ol>
     <p class="note">Ranked by what losing each character costs them (possible leader +3 to +5, by how much their squad leans on that Leadership; Runner or Thief +3, a Thief +1 more; Supports or a supporting Enabler +2; Holder, Backline, Striker or Hits hard +1; fragile or top damage for its Threat +1, very tough −1) and how fast you can take it down (stamina 5 or less +2, 6 +1, 9 or more −2; a defence of 2 or less +2; damage reduction −2; hit-cancelling −1). Threat only breaks ties. A rough guide from their cards, not game data; the crises and positioning come first.</p>`);
   html += ocMatchups(squad, order, P);
+  html += throwHtml(squad);
   { const l = foeGrunts(); if(l.length) html += ppFold('ogr', 'Their Grunts', l.map(x => `${esc(x.g.g)} with ${esc(x.n)}`).join('; '), `<ul class="ocgr"><li>${gruntFoeText(l)}</li></ul><p class="note">A Grunt activates right before its character, in the same turn. It leaves the game once that character is KO’d (both, if two share it). The Daze chances and damage figures for its character already count the Grunt’s attack.</p>`); }
   html += ppFold('ocards', 'Their characters, card by card', 'Defences, attacks and traits', `${jtLegend(false)}<div class="ocgrid">${rows.map(ocCard).join('')}</div>
     <p class="note">From Jarvis Protocol’s character list and ability tags (5 Dec 2026). Tags can miss abilities, so check a card when it matters. Jobs and traits come from the Dec 2026 character analysis, built on SG Protocol’s community roles (May 2025, checked against current cards) and every card’s rules.</p>`);
@@ -4874,6 +4877,7 @@ function fxDeployHtml(d, P){
   if(H && H.m >= 2){ const hr = rows.find(r => r[0] === H.n), weak = V.mine.map(m => ({m, h: fxAct(H.n, m.r)})).filter(x => x.h).sort((a, b) => b.h.pm.mean / (+b.m.r[5] || 6) - a.h.pm.mean / (+a.m.r[5] || 6)), at = P.plan.filter(p => p.job.kind !== 'guard').map(p => p.k), w = weak.find(x => at.includes(x.m.k)), g = weak[weak.length - 1], hf = F.find(f => f.r[0] === H.n), wl = w && P.plan.find(p => p.k === w.m.k);
     if(w && g && w !== g) out.push(hf && hf.placed ? fxFacing(P, H.n, hf.lane, weak.map(x => x.m), ans ? ans.two.by : [])
       : `<b>Wait for ${esc(H.n)},</b> their hardest hitter. ${late(w.m.k) ? `Hold back ${esc(w.m.n)} until it’s down, then use another lane for it` : `Give ${esc(w.m.n)} an outer spot it can leave, since it goes down early`}, and put ${esc(g.m.n)} opposite.`); }
+  fxLeave(d, P).forEach(x => out.push(fxLeaveSay(x)));   /* change 122 */
   // 3 how their models are spread
   const T = [0, 1, 2].map(l => placed.filter(f => f.lane === l).reduce((t, f) => t + f.r[1], 0)), tot = T.reduce((a, b) => a + b, 0), pts = l => P.objs.filter(o => o.lane === l).length;
   if(placed.length >= 3 && placed.length * 2 >= F.length){ const top = T.indexOf(Math.max(...T)), empty = [0, 1, 2].filter(l => !T[l] && pts(l));
@@ -4892,6 +4896,96 @@ function fxDeployHtml(d, P){
   const hd = out.map(x => (/^<b>(.*?)<\/b>/.exec(x) || [])[1] || '').filter(x => !/^Round 1 reach/.test(x)).map(x => x.replace(/[:,.]$/, '')).slice(0, 2);
   return ppFold('dfoe', 'Against their squad', hd.join('; ') || 'Round 1 reach and answers to their setup', `<div class="advice fxd"><ul>${out.map(x => `<li>${x}</li>`).join('')}</ul>${few ? '<p class="note">Add the rest of their squad in step 1 to compare squad sizes.</p>' : ''}
     ${dnote('fxr', '<b>How reach is worked out</b>', '<p>From the front of the deployment zone: one move and one attack, straight ahead on an open table, with only the Power a character has in round 1. Tool lengths are community measurements. Team tactics, allies moving them and terrain can change it. This and the advice above are reasoned from the cards, not measured.</p>')}</div>`); }
+/* ---------- Change 122 (24 Dec 2026; Matthew: "Go for it"): finishing the game, terrain throws into low Physical, leaving a bad matchup ----------
+   FIN_T: event games (Longshanks, 20 Sep - 20 Dec 2026, 6,375 with rounds recorded) by the mission's most VP a round (10 = 10 or more): how many ended after round 1, 2 ... 6, 7+.
+   The race and the wins on the spot are the rulebook's (Winning the Game); which of the suggestions to show is judgement. */
+const FIN_T = {6: [0,1,25,136,169,50,4], 7: [0,11,190,835,609,105,4], 8: [0,16,406,1343,377,65,4], 9: [1,14,460,825,180,14,4], 10: [0,8,260,239,17,3,0]};
+const finKey = d => [st.aff, d.ids.join('+'), st.opp].join('#');
+function finSt(d){ const k = finKey(d), f = st.fin, n = ocRows().length; return f && f.key === k ? f : {key: k, r: 0, me: 0, them: 0, a: d.squad.length, b: n >= 3 ? n : d.squad.length}; }
+const rnd = n => `${n} round${n === 1 ? '' : 's'}`;
+/* What to do now: [kind, headline, why]. V = the most VP both crises pay in a round, both sides together. */
+function finSay(f, V){
+  const {r, me, them, a, b} = f, left = 6 - r, L = me - them, nM = 16 - me, nT = 16 - them, last = left === 1, vp = n => `${n} VP`;
+  const kill = b === 1 && a > 1 ? ' They have one character left: taking it out wins at once, but only go for that if it’s already Injured. An uninjured character can’t be removed in one round.' : '';
+  if(!a && !b) return ['play', 'Check the characters left', 'One side should still have somebody in the game.'];
+  if(!a || !b) return ['over', a ? 'You’ve won' : 'They’ve won', 'Only one side has characters left, and that ends the game at once.'];
+  if((me >= 16 || them >= 16) && L) return ['over', L > 0 ? 'You’ve won' : 'They’ve won', `${Math.max(me, them)} to ${Math.min(me, them)}.`];
+  if(left <= 0 && L) return ['over', L > 0 ? 'You’ve won' : 'They’ve won', 'Round 6 is over, so the side with more VP wins.'];
+  if(left <= 0 || me >= 16) return ['contest', 'Next lead wins', 'You’re level, so play goes on until one side scores and has more. One extra point decides it: contest everything you can reach.'];
+  if(L > V * left) return ['protect', 'Protect your lead', `This mission pays at most ${vp(V * left)} more by the end of round 6 and you lead by ${L}, so they can’t catch you on normal scoring. Stay out of reach and keep somebody in the game.`];
+  if(-L > V * left) return ['takeout', 'Go for takedowns', `This mission pays at most ${vp(V * left)} more by the end of round 6 and you trail by ${-L}. Removing all their characters is the way left to win.${kill}`];
+  const cM = nM <= V, cT = nT <= V;
+  if(cT && (!cM || L <= 0)) return ['contest', 'Contest their points', `They need ${nT} of the ${vp(V)} on offer next round. Keep ${V - nT + 1 >= V ? 'every point' : `at least ${V - nT + 1}`} away from them, before you think about takedowns.${cM ? ` You need ${nM} yourself; if both of you reach 16, the higher score wins.` : ''}${kill}`];
+  if(last && L <= 0) return ['contest', 'Contest their points', `Next round is the last, and you need to outscore them by ${1 - L}. Each point you take off them and score yourself counts double.${kill}`];
+  if(cM) return ['protect', 'Protect your points', `You need ${nM} of the ${vp(V)} on offer next round. Hold what you have and skip fights that don’t protect it.${cT ? ` They need ${nT}, so it’s a race: if both of you reach 16, the higher score wins.` : ' They can’t reach 16 next round on normal scoring.'}`];
+  if(last) return ['protect', 'Protect your lead', `Next round is the last, and they have to outscore you by ${L + 1} to win. Hold your points and skip fights that don’t protect them.`];
+  if(a === 1 && b > 1 || a === 2 && b >= 4) return ['protect', a === 1 ? 'Keep your last character alive' : 'Keep your last two alive', `Losing ${a === 1 ? 'it' : 'both'} ends the game at once, whatever the score. ${L > 0 ? 'You’re ahead, so score from where they can’t reach you.' : 'Score only where you can get away again.'}`];
+  if(b === 1 && a > 1 || b === 2 && a >= 4) return ['takeout', b === 1 ? 'Take out their last character' : 'Take out their last two', `Removing ${b === 1 ? 'it' : 'both'} wins at once, and neither side is close to 16. An uninjured character takes at least two rounds to remove, so keep scoring meanwhile.`];
+  const pM = me ? Math.ceil(nM * r / me) : 99, pT = them ? Math.ceil(nT * r / them) : 99;
+  if(r && pT < pM && L < 0) return ['contest', 'Start taking points off them', `At the pace so far they reach 16 first. Nobody can win next round, so there’s time: contest one of their points or a token now, even if the fight isn’t ideal.`];
+  return ['play', 'Play on', r ? 'Nobody can reach 16 next round, so keep to your plan and trade characters only where it also wins points.' : 'Set the score after each round. Until then, keep to your plan.']; }
+function finRace(f, V){
+  const {r, me, them} = f, left = 6 - r; if(left <= 0 || me >= 16 || them >= 16 || !f.a || !f.b) return '';
+  const one = (who, s) => { const n = 16 - s, k = Math.ceil(n / V); return `${who} need <b>${n}</b> more VP to reach 16${k > left ? ', which is more than this mission can still pay' : k === 1 ? ', possible next round' : `, at least ${rnd(k)}`}`; };
+  const T = FIN_T[Math.min(10, Math.max(6, V))], go = T.slice(r).reduce((a, b) => a + b, 0), nx = T[r], big = go >= 60;
+  return `<li>${one('You', me)}. ${one('They', them)}. Up to ${V} VP a round, both sides together.</li>${r && me + them ? (() => { const p = s => s ? Math.ceil((16 - s) * r / s) + r : 99, w = x => x > 6 ? 'not reach 16 by round 6' : `reach 16 in round ${x}`; return `<li>At the pace so far you’d ${w(p(me))}, and they’d ${w(p(them))}.</li>`; })() : ''}
+    ${big ? `<li>${r ? `Of ${go.toLocaleString('en-GB')} event games on missions like this that went past round ${r}, <b>${Math.round(100 * nx / go)}%</b> ended after round ${r + 1}.` : `Event games on missions like this: ${Math.round(100 * T.slice(0, 3).reduce((a, b) => a + b, 0) / go)}% were over by round 3, ${Math.round(100 * T.slice(0, 4).reduce((a, b) => a + b, 0) / go)}% by round 4.`}</li>` : ''}`; }
+/* Who that means, from both squads. The page doesn't know who is already out, so it says "if still in the game". */
+function finWho(d, kind){
+  const rows = ocRows(); if(rows.length < 3 || !d.squad.length) return ''; const V = fxView(d.squad), nm = l => esc(fxJoin(l));
+  const mv = d.squad.map(k => A.chars[k].n).map(n => [n, rows.filter(r => canMove(n, r)).length]).filter(x => x[1] * 2 >= rows.length).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  if(kind === 'protect') return `<li>Keep token carriers and point-holders away from ${nm(V.hard.slice(0, 2).map(h => h.n))}, their hardest hitters, if still in the game.</li>`;
+  if(kind === 'contest') return mv.length ? `<li>${nm(mv)} can move most of their squad off a point.</li>` : '<li>Few of yours can push them off points, so contest with bodies: a tied point usually pays nobody. Check the crisis card.</li>';
+  if(kind === 'takeout') return `<li>Easiest for your squad to Daze: ${nm(V.them.slice(0, 2).map(t => t.n))}, if still in the game.</li>`;
+  return ''; }
+function finHtml(){
+  const el = document.getElementById('finBox'); if(!el) return; let d = null; try { d = derive(); } catch(e){}
+  if(!d || !d.ready || !d.squad.length){ el.innerHTML = ''; return; }
+  const f = finSt(d), V = ppVp(d.ids), S = finSay(f, V), race = finRace(f, V);
+  const step = (k, l) => `<div class="fst"><span>${l}</span><div><button type="button" class="chip" data-act="fin" data-v="${k}|-1" aria-label="${l}: one less">−</button><b aria-live="polite">${f[k]}</b><button type="button" class="chip" data-act="fin" data-v="${k}|1" aria-label="${l}: one more">+</button></div></div>`;
+  el.innerHTML = `<h2>Finishing the game</h2>
+    <div class="field"><span class="label">Last round finished</span><div class="chips" role="group" aria-label="Last round finished">${[0, 1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="chip" data-act="fin" data-v="r|${n}" aria-pressed="${f.r === n}">${n || 'None'}</button>`).join('')}</div></div>
+    <div class="fgrid">${step('me', 'Your VP')}${step('them', 'Their VP')}${step('a', 'Your characters left')}${step('b', 'Their characters left')}</div>
+    <div class="advice" data-fin="${S[0]}"><p><b>${S[1]}.</b> ${S[2]}</p>${race || S[0] !== 'over' ? `<ul>${finWho(d, S[0])}${race}</ul>` : ''}</div>
+    ${dnote('fin', '<b>Where this comes from</b>', `<p>Count Dazed characters as left, Grunts not. The race is arithmetic from the rulebook: first to 16, most VP after round 6, or the last side with characters. Some Leaderships, tactics and crises pay extra VP, which isn’t counted. Game lengths are measured, from event games between 20 September and 20 December 2026, and include games that ran out of time. The suggestion is reasoned, not measured.</p>`)}`; }
+function finSet(v){ const d = derive(), f = {...finSt(d)}, [k, n] = v.split('|'); if(k === 'r') f.r = +n; else f[k] = Math.max(0, Math.min(k === 'me' || k === 'them' ? 40 : 12, f[k] + +n)); st.fin = f; save(); finHtml(); }
+
+/* Terrain throws. Superpowers that Throw a terrain feature, from every card on Jarvis Protocol (24 Dec 2026): largest Size, Power; f = only in its second Form, c = as many Power as the Size. */
+const TTHROW = Object.fromEntries("agent-venom:3/3 angela:4/2 abomination:4/3 beta-ray-bill:4/3 beast:2/2 bishop:4/3 black-dwarf:4/3 cable:4/c blue-marvel:4/3 captain-marvel:4/3 captain-marvel-cosmic-avenger:4/2/f colossus:3/2 clea:2/3 doctor-octopus:2/3 doc-ock-sinister-scientist:3/3 drax-the-destroyer:3/3 ebony-maw:4/3 enchantress:2/3 emma-frost:3/3/f exodus:4/c frankensteins-monster:4/3 gladiator:4/3 gwenom:3/3 hulk:4/2 hulkbuster:4/3 jean-grey:4/3 iron-lad:2/2 kang-the-conqueror:3/2 kingpin:3/2 lockjaw:3/3 lizard:3/3 luke-cage:2/2 magneto:4/2 mbaku:3/2 modok:3/2 modok-scientist-supreme:4/2 ms-marvel:2/3 nimrod:4/3 onslaught:4/3 phoenix:4/3 red-skull-master-of-the-world:3/3 red-hulk:4/3 rhino:4/3 rogue:4/3 scarlet-witch:4/3 sensational-she-hulk:3/3 she-hulk:4/3 skurge-the-executioner:3/3 spider-man:2/3 spider-man-noir:2/2 storm:2/3 sunspot:0/2 the-blob:3/3 the-immortal-hulk:4/3 mighty-thor:4/3 thor-hero-of-midgard:4/3 thor-prince-of-asgard:4/3 ulik:4/3 ultron:4/3 ursa-major:3/2 ultron-metal-tyrant:4/3 valkyrie:2/3 vision:3/2 venom:3/3 wasp:3/3"
+  .split(' ').map(x => { const [s, v] = x.split(':'), [z, c, f] = v.split('/'); return [s, {z: +z, c, f: !!f}]; }));
+/* What changes a dodge roll: 0 = takes nothing (or can pay to), m = rolls Mystic, one = at most 1, less = 1 less, dN = N more dice, r = rerolls. */
+const DODGE = {'rocket-raccoon': '0', 'cassandra-nova': '0', 'ebony-maw': '0', mysterio: 'm', hood: 'm', supergiant: 'one', 'the-leader': 'less', 'doctor-voodoo': 'd2', archangel: 'd2', nightcrawler: 'd2', rescue: 'd2', shadowcat: 'd2', 'doctor-strange': 'd2', 'emma-frost': 'd2', 'cosmic-ghost-rider': 'd2', 'ant-man': 'r9', wasp: 'r9', 'amazing-spider-man': 'r9',
+  'ancient-one': 'r2', beast: 'r2', gwenom: 'r2', quicksilver: 'r2', 'scarlet-spider': 'r2', silk: 'r2', 'spectacular-spider-man': 'r2', 'spider-man': 'r2', 'spider-man-miles-morales': 'r2', 'spider-ham': 'r2', 'spider-man-noir': 'r2', 'ultimate-spider-man': 'r2', 'squirrel-girl': 'r2'};
+/* Average damage of one collision: 3, less 1 for each critical, wild or block on the dodge roll (rulebook, Dodging). */
+function dodgeDmg(r){ const s = moveSlug(r[0]) || '', x = DODGE[s] || '', D = r[4].split('/').map(Number); if(x === '0') return 0;
+  const p = fxPool((x === 'm' ? D[2] : D[0]) + (x[0] === 'd' ? +x[1] : 0), [1, 1, 0, 1, 0, 0], x[0] === 'r' ? +x[1] : 0, 0, false), m = p.reduce((t, q, i) => t + q * Math.max(0, 3 - i), 0); return x === 'one' ? Math.min(1, m) : x === 'less' ? Math.max(0, m - 1) : m; }
+const LOWDODGE = 1.9;
+function throwHtml(squad){
+  const rows = ocRows(), mine = (squad || []).map(k => OC.get(OC_NORM(A.chars[k].n))).filter(Boolean); if(!rows.length || !mine.length) return '';
+  const th = l => l.map(r => ({n: r[0], t: TTHROW[moveSlug(r[0])]})).filter(x => x.t), low = l => l.map(r => ({n: r[0], m: dodgeDmg(r)})).filter(x => x.m >= LOWDODGE).sort((a, b) => b.m - a.m);
+  const say = x => `${esc(x.n)} (${x.t.z ? `Size ${x.t.z} or less` : 'Size up to its Flare tokens'}, ${x.t.c === 'c' ? '1 Power per Size' : `${x.t.c} Power`}${x.t.f ? ', only in its second Form' : ''})`, li = [], mT = th(mine), tT = th(rows), tl = low(rows), ml = low(mine), D = l => fxOr(l.map(x => esc(x.n)));
+  const avg = l => { const a = Math.min(...l.map(x => x.m)), b = Math.max(...l.map(x => x.m)); return a.toFixed(1) === b.toFixed(1) ? `about ${a.toFixed(1)}` : `about ${a.toFixed(1)} to ${b.toFixed(1)}`; };
+  if(mT.length && tl.length) li.push(`<li><b>Throw terrain at ${D(tl)}.</b> ${tl.length > 1 ? 'They dodge' : 'It dodges'} badly, so a throw does ${avg(tl)} damage on average, for a superpower and no action. You have ${fxJoin(mT.map(say))}.</li>`);
+  if(tT.length && ml.length) li.push(`<li><b>Keep ${esc(fxJoin(ml.map(x => x.n)))} away from terrain they can throw.</b> A hit does ${avg(ml)} damage on average. They have ${fxJoin(tT.map(say))}.</li>`);
+  if(!li.length) return '';
+  return ppFold('tthrow', 'Terrain throws', [mT.length && tl.length ? `Throw at ${D(tl)}` : '', tT.length && ml.length ? `${esc(fxJoin(ml.map(x => x.n)))} at risk` : ''].filter(Boolean).join('; '), `<div class="advice"><ul>${li.join('')}</ul></div>
+    <p class="note">Dodging rolls Physical defence and starts from 3 damage, so Physical 2 takes about 2.2 on average and Physical 4 about 1.4. It counts rerolls and extra dice on a character’s own card, not help from allies. It needs terrain within reach, and each piece is gone once thrown. Worked out from the rulebook and cards, not game data.</p>`); }
+
+/* Leaving a bad matchup: one of yours is down in a lane with somebody likely to Daze it in one activation, and can't answer. Looks for a lane it can reach in round 1 (two moves), else a teammate for that enemy. */
+function fxLeave(d, P){
+  const F = P.foes.filter(f => f.placed); if(!F.length) return [];
+  const dz = (a, r) => { const h = r && fxAct(a, r); return h ? fxDown([h], +r[5] || 6) : 0; }, out = [];
+  P.plan.forEach(p => { const L = P.live.mine[p.k]; if(!L) return; const n = A.chars[p.k].n, me = fxRow(p.k), l = L.lane; if(!me) return;
+    const at = x => F.filter(f => f.lane === x).map(f => ({n: f.r[0], r: f.r, p: dz(f.r[0], me)})).sort((a, b) => b.p - a.p)[0], w = at(l); if(!w || w.p < .4) return;
+    const back = dz(n, w.r); if(back > w.p - .25) return;
+    const go = 6 + 2 * COMBO_IN[depSpeed(n)] + 2 * baseIn(n), taken = new Set(P.plan.filter(q => q !== p).flatMap(q => q.job.targets || []));
+    const to = P.objs.filter(o => o.lane !== l && Math.hypot(o.X - LANE_X[l], o.D - 6) <= go - 6 + COMBO_IN.R1).map(o => ({o, x: at(o.lane)})).filter(y => !y.x || y.x.p <= w.p - .2).sort((a, b) => (taken.has(a.o) - taken.has(b.o)) || (a.x ? a.x.p : 0) - (b.x ? b.x.p : 0) || Math.abs(a.o.X - LANE_X[l]) - Math.abs(b.o.X - LANE_X[l]))[0];
+    const mate = P.plan.filter(q => q !== p && fxRow(q.k) && q.job.kind !== 'guard').map(q => ({k: q.k, l: P.live.mine[q.k] ? P.live.mine[q.k].lane : null, risk: dz(w.n, fxRow(q.k)), hit: dz(A.chars[q.k].n, w.r)})).filter(m => (m.l == null || Math.abs(m.l - l) <= 1) && m.risk <= w.p - .2 && m.hit >= back).sort((a, b) => (b.hit - b.risk) - (a.hit - a.risk))[0];
+    out.push({k: p.k, n, w, back, l, to, mate}); });
+  return out.sort((a, b) => (b.w.p - b.back) - (a.w.p - a.back)).slice(0, 2); }
+function fxLeaveSay(x){ const where = x.to && `the ${x.to.o.type === 'S' ? 'Secure point' : 'token'} in the ${LANES[x.to.o.lane]} lane`;
+  return `<b>Bad matchup for ${esc(x.n)}:</b> ${esc(x.w.n)} is in the same lane and Dazes it ${pct(x.w.p)} of the time in one activation, against ${pct(x.back)} the other way. ${x.to ? `Two moves in round 1 can take it to ${where}, where ${x.to.x ? `the danger is lower (${pct(x.to.x.p)})` : 'none of theirs is down yet'}. That costs its first attack, but keeps it in the game.` : x.mate ? `No safer objective is within two moves, so let ${esc(A.chars[x.mate.k].n)} face ${esc(x.w.n)} (${pct(x.mate.hit)} to Daze it, ${pct(x.mate.risk)} at risk) and send ${esc(x.n)} at somebody else.` : `Nothing safer is within two moves and nobody else answers it better: activate ${esc(x.n)} after ${esc(x.w.n)}, or stay out of its reach.`}`; }
+
 /* What the plan does about their hardest hitter once it's down. Reads the plan, so it can't contradict it (fxSwap has already moved whoever could move). */
 function fxFacing(P, foe, lane, weak, by){
   const inL = P.plan.filter(p => p.job.kind !== 'guard' && depJobLane(p.job) === lane).map(p => p.k), risky = weak.slice(0, Math.ceil(weak.length / 3)), names = l => esc(fxJoin(l.map(m => m.n)));
@@ -5148,6 +5242,7 @@ function render(){
   foldLong();
   linkSteps();
   newGameHtml();
+  finHtml();
   stepToggles();
   phaseShow();
   save();
@@ -5583,7 +5678,7 @@ function phaseShow(){
   PHASES.forEach(p => p[2].forEach(id => { document.getElementById(id).hidden = p[0] !== PHASE; }));
   document.getElementById('gdHead').hidden = PHASE !== 'mission';
   document.querySelector('#gdView .wrap').dataset.ph = PHASE;
-  document.getElementById('gameEnd').hidden = PHASE !== 'play';
+  document.getElementById('gameEnd').hidden = PHASE !== 'play'; { const fb = document.getElementById('finBox'); fb.hidden = PHASE !== 'play' || !fb.innerHTML; }
   const bar = document.getElementById('phases');
   if(!bar.firstChild) bar.innerHTML = PHASES.map(p => `<button type="button" data-go="${p[0]}">${p[1]}</button>`).join('');
   bar.querySelectorAll('button').forEach(b => b.dataset.go === PHASE ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
@@ -5783,7 +5878,8 @@ document.addEventListener('click', e=>{
   else if(act==='reset'){ gxAuto(); const w = ppWas(); if(w) st.leader=w.from; st.ppFrom=null; st.pin=null; st.squad=null; st.aside=null; }
   else if(act==='gxUse'){ gxChange(() => { gxAuto(); if(v === 'alt') st.gxAlt = true; }); return; }
   else if(act==='aside'){ const s = st.aside; if(s){ st.pin=null; st.squad=s.squad; if(s.leader) st.leader=s.leader; } st.aside=null; }
-  else if(act==='newgameAsk'){ NG_ASK=true; NGF.msg=''; GR_LAST=null; newGameHtml(); return; }
+  else if(act==='fin'){ finSet(v); return; }
+  else if(act==='newgameAsk'){ NG_ASK=true; NGF.msg=''; { const f = st.fin; if(f && f.r && NGF.me == null && NGF.them == null && grCan() && f.key === finKey(derive())){ NGF.me = String(f.me); NGF.them = String(f.them); } } GR_LAST=null; newGameHtml(); return; }
   else if(act==='newgameNo'){ NG_ASK=false; newGameHtml(); return; }
   else if(act==='ngRes'){ NGF.res = NGF.res === v ? '' : v; NGF.msg=''; newGameHtml(); return; }
   else if(act==='grDel'){ const g = GR.find(x => x.id === v); if(g){ GR_OLD = {...g}; g.del = 1; GR_LAST = v; grStore(); clearTimeout(GR_T); GR_T = setTimeout(grPush, 15000); } newGameHtml(); return; }
