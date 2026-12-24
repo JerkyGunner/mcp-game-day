@@ -517,6 +517,7 @@ body.chpop-open{overflow:hidden}
 .withic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}.withic:not(:has(.afi)){grid-template-columns:minmax(0,1fr)}
 .hd2>span{white-space:normal}
 @media (max-width:480px){.hd2 .afi{display:none}}.tichip{gap:8px}.chc .sub .afl{white-space:nowrap;margin-right:8px;line-height:1.9}
+.gmate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:start;margin-top:6px;font-size:14px;line-height:1.4}.gmate .chd{margin-right:0;transform:scale(.75);transform-origin:0 0;margin-bottom:-10px}.gmate .chd .ab{display:none}.dplan .gmate,.lrow .gmate{border-top:1px dashed var(--line);padding-top:6px}.ocgr{margin:0;padding-left:18px;display:grid;gap:6px}
 </style>
 </head>
 <body>
@@ -2446,6 +2447,7 @@ function ocDetails(squad, P){
   html += ppFold('torder', 'Suggested target order', order.map(o => esc(o.r[0])).join(' → '), `${ocRoleMix(rows)}<ol class="ocorder">${order.map(o => `<li><b>${esc(o.r[0])}</b>${o.why.length ? ` <span class="note">${esc(o.why.join(' · '))}</span>` : ''}</li>`).join('')}</ol>
     <p class="note">Ranked by what losing each character costs them (possible leader +3 to +5, by how much their squad leans on that Leadership; Runner or Thief +3, a Thief +1 more; Supports or a supporting Enabler +2; Holder, Backline, Striker or Hits hard +1; fragile or top damage for its Threat +1, very tough −1) and how fast you can take it down (stamina 5 or less +2, 6 +1, 9 or more −2; a defence of 2 or less +2; damage reduction −2; hit-cancelling −1). Threat only breaks ties. A rough guide from their cards, not game data; the crises and positioning come first.</p>`);
   html += ocMatchups(squad, order, P);
+  { const l = foeGrunts(); if(l.length) html += ppFold('ogr', 'Their Grunts', l.map(x => `${esc(x.g.g)} with ${esc(x.n)}`).join('; '), `<ul class="ocgr"><li>${gruntFoeText(l)}</li></ul><p class="note">A Grunt activates right before its character, in the same turn. It leaves the game once that character is KO’d (both, if two share it). The Daze chances and damage figures for its character already count the Grunt’s attack.</p>`); }
   html += ppFold('ocards', 'Their characters, card by card', 'Defences, attacks and traits', `${jtLegend(false)}<div class="ocgrid">${rows.map(ocCard).join('')}</div>
     <p class="note">From Jarvis Protocol’s character list and ability tags (5 Dec 2026). Tags can miss abilities, so check a card when it matters. Jobs and traits come from the Dec 2026 character analysis, built on SG Protocol’s community roles (May 2025, checked against current cards) and every card’s rules.</p>`);
   return ppGroup(html);
@@ -3257,8 +3259,9 @@ function tactics(squad, leader, ids, threat){
   const ctx = ctxFor(threat, ids, leader, squad), list=[];
   A.tactics.slots.forEach(slot=>{ const o = slot.find(x=>match(x.when, ctx)); if(o) list.push([o.n, fillText(o.why, o.when, ctx)]); });
   (A.tactics.fill||[]).forEach(o=>{ if(list.length<5 && match(o.when, ctx) && !list.some(x=>x[0]===o.n)) list.push([o.n, fillText(o.why, o.when, ctx)]); });
-  const own = tcOf(leader), dead = list.filter(x => x[0].split(' or ').some(n => !tcDead(n, squad, leader)));
+  const own = tcOf(leader), cs = squad.map(k => A.chars[k]), can = n => { const q = TREQ.get(RC_NORM(n)); return !tcDead(n, squad, leader) && (!A.generic || !q || rcUsable(q, cs, A.name)); }, dead = list.filter(x => x[0].split(' or ').some(can));
   if(own && !tcDead(own.n, squad, leader) && !dead.some(x => RC_NORM(x[0]).includes(RC_NORM(own.n)))) dead.unshift([own.n, `Gives ${A.chars[leader].n} the Leadership.`]);
+  if(A.generic && RO_DATA[A.base]) RO_DATA[A.base].tactics.forEach(t => { if(dead.length < 5 && can(t[0]) && !dead.some(x => x[0].split(' or ').some(n => RC_NORM(n) === RC_NORM(t[0])))) dead.push([t[0], 'Fills a gap: a usual pick needs a character this squad doesn’t have.']); });
   return dead.slice(0, 5);
 }
 
@@ -3653,7 +3656,72 @@ function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${
 const TG_FAR = 14;
 const tgGap = (j, f) => Math.abs((j.targets && j.targets.length ? j.targets.reduce((t, o) => t + o.X, 0) / j.targets.length : LANE_X[j.lane]) - LANE_X[f.lane]);
 const tgCost = g => .2 * Math.max(0, g - 4);
-function deployPlan(d, opt){
+/* ===== Change 120 (Matthew: Grunts weren't considered in Deployment and Play) =====
+   Rulebook Appendix G: a Grunt goes down together with its Parent and is part of the squad, one Grunt in play at a time; it activates just before
+   its Parent in the same turn, has no Power and no Injured side. What each may do with objectives, and how it comes back: cards on Jarvis, 24 Dec 2026.
+   ext = may pick up Extracts (free); sec = may contest Secures (free Interact); near = only beside another ally; none of the three = no objectives. */
+const GRUNT = (() => { const HN = back => ({g: 'Hand Ninjas', sp: 'Medium', ext: 1, atk: '4 dice, Range 2', st: 2, back,
+      keep: 'They can’t contest Secure points. Ninja Vanish moves a token to an ally within Range 3 for an action, then they’re KO’d.', foe: 'They can pick up tokens for free and pass them on, but can’t contest Secure points. Go for them when they hold a token.'});
+  const m = {
+    'Elektra': {...HN('KO’d Ninjas come back when Elektra uses Ancient Throwing Blades.'), use: 'Get them within Range 2 of Elektra’s target first: Impale then rolls 2 more dice.', add: '2 dice on Impale'},
+    'Shadowland Daredevil': {...HN('KO’d Ninjas come back when Shadowland Daredevil uses Coordinated Strike.'), use: 'Get them within Range 2 of his target first: Demon’s Devastation then rolls 2 more dice.', add: '2 dice on Demon’s Devastation'},
+    'Nick Fury': {g: 'S.H.I.E.L.D. Agents', sp: 'Medium', ext: 1, atk: '4 dice, Range 3', st: 2, use: 'Keep them within Range 3 of Nick Fury: they reroll a die, and he gains 1 Power when they deal or suffer damage.',
+      keep: 'They can’t contest Secure points. If they drop a token, you place it.', back: 'Call in the Cavalry (2 Power) brings KO’d Agents back within Range 3, and they can pick up a token at once.', foe: 'They can pick up tokens for free but can’t contest Secure points. Damaging them near Nick Fury gives him Power, so go for them only when they hold a token.'},
+    'Red Skull, Master of Hydra': {g: 'Hydra Troopers', sp: 'Short', sec: 1, atk: '4 dice, Range 3', st: 2, use: 'Hydra Assault (move, then reroll the next attack) KOs them, so use it when their spot no longer matters.',
+      keep: 'They can’t touch Extract tokens.', back: 'New ones arrive beside Red Skull, Staggered, whenever he activates without them.', foe: 'They count as a body on Secure points. New ones arrive for free each time he activates, so only remove them when it wins you the point.'},
+    'Multiple Man': {g: 'Multiple Man Duplicates', sp: 'Medium', near: 1, atk: '4 dice, Range 2', st: 2, use: 'Within Range 2 of his target they give Strike rerolls and Madrox Monkey Pile! 2 more dice.',
+      keep: 'They only count for an objective while another ally contests it, and drop tokens if they end more than Range 3 from him.', back: 'A new one appears when Multiple Man suffers damage without one in play.', foe: 'They only count for an objective beside another ally. Attacking them gives Multiple Man Power, and a new one appears when he is damaged, so aim at him instead.'},
+    'Sandman': {g: 'Sand Construct', one: 1, sp: 'Short', atk: '4 dice, Range 2, with a Small push', st: 2, use: 'Each Construct within Range 2 of his target adds 2 dice to Punchin’ Your Ticket.',
+      keep: 'It can’t do anything with objectives, and is KO’d if it’s more than Range 3 from Sandman when his activation ends.', back: 'Sandman may suffer 2 damage at the start of his activation to add one, up to two in play.', foe: 'It can’t touch objectives. Pull or push Sandman more than Range 3 away and it goes by itself; each one near his target adds 2 dice to his big attack.'},
+    'Ultron, Metal Tyrant': {g: 'Ultron Drones', sp: 'Medium', atk: '4 dice, Range 3', st: 3, use: 'Send them in among several enemies: when they’re removed, each enemy within Range 2 suffers 1 damage and Ultron gains that much Power.',
+      keep: 'They can’t do anything with objectives.', back: 'New ones can arrive when one of your effects destroys terrain.', foe: 'They can’t touch objectives. Remove them from Range 3 or more, because everyone of yours within Range 2 suffers 1 damage when they go.'}};
+  return new Map(Object.entries(m).map(([n, v]) => [LN_NORM(n), {...v, p: n}])); })();
+const grOf = n => GRUNT.get(LN_NORM(n)) || null, grV = (g, they, it) => g.one ? it : they;
+const GRUNT_NEAR = 12;   /* a Grunt helps its Parent, so it only takes an objective within a lane's width of them */
+/* The Grunt's part in the plan. Only one goes down: the one whose Parent is placed first. It takes an objective nobody has, else a token someone
+   would have picked up on the way, else it helps its Parent. Runs on the finished plan, so no character loses its job to a Grunt. */
+function gruntPlan(d, P){
+  const ps = P.plan.filter(p => grOf(A.chars[p.k].n)); if(!ps.length) return null;
+  const down = Object.keys(P.live.mine), ord = [...down, ...depOrder(d, P).out.map(i => P.plan[i].k)], own = ps.sort((a, b) => ord.indexOf(a.k) - ord.indexOf(b.k))[0], rest = ps.slice(1).map(p => A.chars[p.k].n);
+  const g = grOf(A.chars[own.k].n), t0 = [...(own.job.targets || [])].sort((a, b) => a.D - b.D)[0], X = t0 ? t0.X : own.job.atX != null ? own.job.atX : LANE_X[depJobLane(own.job)];
+  const has = o => P.plan.some(p => (p.job.targets || []).includes(o) || p.job.grab === o), ok = o => o.zone !== 'far' && Math.abs(o.X - X) <= GRUNT_NEAR;
+  const pick = l => l.sort((a, b) => Math.abs(a.X - X) + a.D * .3 - Math.abs(b.X - X) - b.D * .3)[0];
+  let job = null;
+  if(g.ext){
+    const free = pick(P.objs.filter(o => o.type === 'E' && o.k !== 'sv' && !has(o) && ok(o)));
+    if(free) job = {kind: 'token', o: free};
+    else { const h = P.plan.filter(p => p.job.grab && p.job.kind !== 'guard' && p.job.grab.k !== 'sv' && !(p.job.pair && p.job.pair.tight) && ok(p.job.grab)).sort((a, b) => (b.k === own.k) - (a.k === own.k))[0];
+      if(h){ job = {kind: 'token', o: h.job.grab, spare: A.chars[h.k].n}; h.job = {...h.job, grab: null, pair: null}; }
+      else if(own.job.kind === 'run' && t0 && t0.k !== 'sv' && t0.zone !== 'far'){ job = {kind: 'fetch', o: t0}; own.job = {...own.job, fetch: g.g}; } } }
+  if(g.sec){ const free = pick(P.objs.filter(o => o.type === 'S' && !has(o) && ok(o)));
+    if(free) job = {kind: 'point', o: free};
+    else { const h = P.plan.filter(p => (p.job.kind === 'hold' || p.job.kind === 'contest') && p.job.targets[0] && ok(p.job.targets[0])).sort((a, b) => Math.abs(a.job.targets[0].X - X) - Math.abs(b.job.targets[0].X - X))[0]; if(h) job = {kind: 'body', o: h.job.targets[0], at: A.chars[h.k].n}; } }
+  if(g.near && t0 && t0.type === 'S') job = {kind: 'body', o: t0, at: A.chars[own.k].n};
+  return {k: own.k, n: A.chars[own.k].n, g, job: job || {kind: 'with'}, rest, foe: own.job.foe || null};
+}
+const gPos = X => ({left: 'on the left', centre: 'in the centre', right: 'on the right'})[depPos(X)] || depPos(X);
+function gruntJobText(G){
+  const {g, job: j} = G, n = esc(G.n), tk = j.o && EXT_TOK[j.o.k], tok = j.o ? (tk ? tk[0] === 'Evidence' ? 'Evidence token' : tk[0] : CRISES[j.o.k].s + ' token') : '', a = tok === 'Supplies' ? 'the' : /^[AEIO]/.test(tok) ? 'an' : 'a', S = j.o ? CRISES[j.o.k].s : '', late = j.o && j.o.zone === 'mid' && g.sp === 'Short' ? ', from round 2' : '';
+  if(j.kind === 'token') return `pick up ${a} ${esc(tok)} ${gPos(j.o.X)}, which costs them no Power${j.spare ? ` and saves ${esc(j.spare)} the detour` : ''}`;
+  if(j.kind === 'fetch') return `pick up ${a} ${esc(tok)} ${gPos(j.o.X)} for ${n}: it costs them no Power, and they go first`;
+  if(j.kind === 'point') return `hold the ${j.o.zone === 'mid' ? 'middle ' : ''}${esc(S)} point ${gPos(j.o.X)}${late}`;
+  if(j.kind === 'body') return `stand on the ${esc(S)} point ${gPos(j.o.X)} with ${esc(j.at)}${late}: the side with more Healthy characters there secures it`;
+  return `go with ${n}${G.foe ? ` against ${esc(G.foe)}` : ''} as an extra attack (${esc(g.atk)})`;
+}
+/* Which of theirs bring a Grunt. Only the first Parent they place does. */
+const foeGrunts = () => ocRows().map(r => ({n: r[0], g: grOf(r[0])})).filter(x => x.g);
+/* The Grunt that's theirs as things stand: null while they have several Parents with different Grunts and none is down. */
+function foeGruntOf(P){ const l = foeGrunts(); if(!l.length) return null; const dn = Object.keys(P.live.foe || {}).map(n => l.find(x => x.n === n)).filter(Boolean)[0]; return dn || (l.length === 1 ? l[0] : null); }
+function gruntFoeText(l){ if(!l.length) return ''; const names = [...new Set(l.map(x => x.g.g))];
+  return l.map(x => `<b>${esc(x.g.g)}</b> with ${esc(x.n)}: ${esc(x.g.atk)}, ${x.g.st} stamina${x.g.add ? `, and ${esc(x.g.add)} when near the target` : ''}. ${esc(x.g.foe)}`).join('</li><li>') + (l.length > 1 ? `</li><li>${names.length > 1 ? 'Only one Grunt goes down: the one whose character they place first.' : 'They share one set between them.'}` : ''); }
+const gruntRow = (G, body) => `<span class="gmate">${chDisc(G.g.g, '', '')}<span>${body}</span></span>`;
+const gruntShare = G => { if(!G.rest.length) return ''; const same = G.rest.filter(n => grOf(n).g === G.g.g), oth = G.rest.filter(n => grOf(n).g !== G.g.g);
+  return `${same.length ? ` Shared with ${esc(fxJoin(same))}, one set in play at a time.` : ''}${oth.length ? ` Only one Grunt goes down, with whoever you place first: put ${esc(fxOr(oth))} down before ${esc(G.n)} if you’d rather start with ${esc(fxOr(oth.map(n => (grOf(n).one ? 'a ' : '') + grOf(n).g)))}.` : ''}`; };
+/* A small portrait on the shoulder of its Parent's marker, with a line to its own objective. */
+function gruntMark(g, n, x, y, foe){ const v = CH_ICON_BY.get(LN_NORM(g.g)), R = 1.05, cx = Math.min(35.6, x + 1.55), cy = y - (foe ? .9 : 1.5);
+  return `<g class="grm"><title>${esc(g.g)}, with ${esc(n)}</title>${v ? `<g transform="translate(${(cx - R).toFixed(2)} ${(cy - R).toFixed(2)}) scale(${R / 50})" clip-path="url(#chClip)"><rect width="100" height="100" fill="${v[0]}"/>${v[1]}</g>` : ''}<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${R}" class="${foe ? 'dFoe' : 'dMark'} pic"/></g>`; }
+function deployPlan(d, opt){ const P = deployPlan0(d, opt); P.grunt = gruntPlan(d, P); return P; }
+function deployPlan0(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
   const view = ([x, y]) => prio ? {X: x, D: 36 - y} : {X: 36 - x, D: y};
@@ -3968,19 +4036,19 @@ function deployPlan(d, opt){
   /* cover counted with the objectives on their side, or without (a squad that groups up leaves those for later) */
   const cov = (Q, mine) => { const seen = new Set(); let w = 0;
     Q.plan.forEach(p => [...(p.job.targets || []), ...(p.job.grab ? [p.job.grab] : [])].forEach(o => { const i = o.type + o.k + o.X + '|' + o.D; if(mine && o.zone === 'far') return; if(!seen.has(i)){ seen.add(i); w += o.type === 'S' ? (o.zone === 'far' ? 3 : 8) : o.zone === 'far' ? 2 : 8; } })); return w; };
-  if(shape && shape.kind !== 'even' && !(opt && opt.noShape)){ const base = deployPlan(d, {...opt, noShape: true});
+  if(shape && shape.kind !== 'even' && !(opt && opt.noShape)){ const base = deployPlan0(d, {...opt, noShape: true});
     if(cov(base, true) > cov(out, true) || (shape.kind === 'spread' && cov(base) > cov(out))) return {...base, shape: {...shape, held: true}}; }
   // Change 74: the lean toward matchups never costs an objective. If the plan without it covers more points and tokens
   // (weighted as the jobs are), that one is used, with the lean's numbers kept for the note.
   if(LW){
-    const base = deployPlan(d, {...opt, noLean: true});
+    const base = deployPlan0(d, {...opt, noLean: true});
     if(cov(base) > cov(out)) return {...base, lean, leanHeld: true}; }
   return out;
 }
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
   const base = depJobText0(j, leaderName);
-  const nr = supText(j);
+  const nr = supText(j) + (j.fetch ? `; their ${esc(j.fetch)} can pick it up for them` : '');
   return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr + (j.clear ? '; none of theirs is near enough to go for, so score and move towards the centre if you’re needed' : '');
 }
 function depJobText0(j, leaderName){
@@ -4069,15 +4137,15 @@ function liveHtml(d, P, topOnly){
   if(!mineLeft && (!rows.length || !thLeft)) next = `<b>Everyone is down.</b> Clear the taps after the game, or start a new one from the Play screen.`;
   else if(yourTurn && nextI != null){ const p = P.plan[nextI], n = A.chars[p.k].n;
     const danger = foes.filter(f => f.placed && f.lane === lane(p)).map(f => ({f, w: muPair(n, OC.get(OC_NORM(n)), f.r).worst})).filter(x => x.w && x.w.edge >= 4).sort((a, b) => b.w.edge - a.w.edge)[0];
-    next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack${danger.w.cost > 1 ? ` (${danger.w.cost} Power)` : ''} is ${danger.w.over} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
+    next = `<b>Your turn:</b> put down <b>${esc(n)}</b>, ${LANES[lane(p)]} lane: ${depJobText(p.job, '')}.${P.grunt && P.grunt.k === p.k ? ` ${esc(P.grunt.g.g)} go${grV(P.grunt.g, '', 'es')} down with them.` : ''}${danger ? ` <span class="note">Careful: ${esc(danger.f.r[0])}’s ${danger.w.dice}-dice ${OC_TY[danger.w.ty]} attack${danger.w.cost > 1 ? ` (${danger.w.cost} Power)` : ''} is ${danger.w.over} dice over its ${OC_TY[danger.w.ty]} defence there; stay out of its reach or behind cover.</span>` : ''}`; }
   else if(thLeft) next = `<b>Their turn:</b> tap the lane their model goes down in.${nextI != null ? ` Then yours is ${esc(A.chars[P.plan[nextI].k].n)} (as things stand).` : ''}`;
   if(topOnly) return `<p class="deptop">${next}</p>`;
   const pc = v => Math.round(v * 100);
   const lt = (v, who) => v == null ? `${who} Leadership has no game-plan type yet, so characters only` : `${who} Leadership ${pc(v)}`;
   const lean = !foes.length ? '' : !P.anyPlaced ? '' : ` How fight-focused, 0 to 100 (characters and Leadership half each): yours ${pc(P.myF)} (characters ${pc(P.myCF)}, ${lt(P.myLT, 'your')}), theirs ${pc(P.thF)} (characters ${pc(P.thCF)}, ${lt(P.thLT, st.oppLead ? 'their' : 'their possible')}). Your squad is ${P.myF > P.thF + .1 ? 'more fight-focused than theirs' : P.myF < P.thF - .1 ? 'less fight-focused than theirs' : 'about as fight-focused as theirs'}, so where jobs fit equally the plan leans ${P.lean >= .6 ? 'hard' : P.lean <= .4 ? 'only a little' : 'some way'} toward lanes where you match up well and away from their hitters; ${P.leanHeld ? 'but right now leaning would leave a point or token uncovered, so the plan holds off.' : 'every point and token it covered is still covered.'}`;
-  const NO = depNos(d, P), foeRows = rows.map(r => { const at = L.foe[r[0]], f = foes.find(f => f.r[0] === r[0]); return `<div class="lrow${at != null ? ' down' : ''}">${chDisc(r[0], foeAb(r[0]), 'foe')}<span class="nm">${esc(r[0])}${at == null && f ? ` <span class="note">expected ${LANES[f.lane]}</span>` : ''}</span>${segs('liveFoe', r[0], at ?? null, null)}</div>`; }).join('');
+  const NO = depNos(d, P), fG = foeGruntOf(P), foeRows = rows.map(r => { const at = L.foe[r[0]], f = foes.find(f => f.r[0] === r[0]); return `<div class="lrow${at != null ? ' down' : ''}">${chDisc(r[0], foeAb(r[0]), 'foe')}<span class="nm">${esc(r[0])}${at == null && f ? ` <span class="note">expected ${LANES[f.lane]}</span>` : ''}</span>${segs('liveFoe', r[0], at ?? null, null)}${fG && fG.n === r[0] ? `<span class="note jb">${gruntRow({g: fG.g}, `${esc(fG.g.g)} go${grV(fG.g, '', 'es')} down at the same time.`)}</span>` : ''}</div>`; }).join('');
   const lead = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader', up = yourTurn && nextI != null ? P.plan[nextI].k : null;
-  const myRows = P.plan.map((p, i) => [NO[i], `<div class="lrow${L.mine[p.k] ? ' down' : p.k === up ? ' next' : ''}">${chDisc(A.chars[p.k].n, myAb(A.chars[p.k].n, d.squad), p.k === d.leader ? 'lead' : '')}<span class="nm"><span class="ono">${NO[i]}.</span> ${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}<span class="note jb">${depJobText(p.job, lead).replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \(one per character\)/g, '')}</span></div>`]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const myRows = P.plan.map((p, i) => [NO[i], `<div class="lrow${L.mine[p.k] ? ' down' : p.k === up ? ' next' : ''}">${chDisc(A.chars[p.k].n, myAb(A.chars[p.k].n, d.squad), p.k === d.leader ? 'lead' : '')}<span class="nm"><span class="ono">${NO[i]}.</span> ${esc(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}<span class="note jb">${depJobText(p.job, lead).replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \(one per character\)/g, '')}${P.grunt && P.grunt.k === p.k ? gruntRow(P.grunt, `<b>${esc(P.grunt.g.g)}</b> (put ${grV(P.grunt.g, 'them', 'it')} down at the same time): ${gruntJobText(P.grunt)}.`) : ''}</span></div>`]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   return `<div class="live"><b>Live deployment</b> <span class="note">Tap Left, Centre or Right as each model goes down; tap again to undo. The dashed lane is the plan’s pick, and the plan updates with every tap.</span>
     ${lean ? `<p class="note">${lean}</p>` : ''}
     <div class="lcols">${rows.length ? `<div><span class="label th">Theirs</span>${foeRows}</div>` : `<div><p class="note">Add their characters in step 1 to tap theirs in as they go down.</p></div>`}<div><span class="label my">Yours, in the order to place them</span>${myRows}</div></div>
@@ -4144,15 +4212,15 @@ function playSquadHtml(d){
   if(foes.length) ocSend(d.squad, foes.map(r => ({r, ...ocScore(r)})).sort((x, y) => y.s - x.s || y.r[1] - x.r[1]), P).forEach(x => { if(x.first && !x.far) good.set(x.first.name, [...(good.get(x.first.name) || []), x.o.r[0]]); });
   const mission = d.ids.map(k => { const c = CRISES[k], n = P ? P.objs.filter(o => o.k === k).length : 0, S = c.type === 'S';
     return `<li><b>${esc(c.s)}</b> (${S ? 'Secure' : 'Extraction'}): ${n ? `${n} ${S ? 'point' : 'token'}${n === 1 ? '' : 's'}${!S && ONE_EACH.has(k) ? ', one per character' : ''}` : 'see the card'}${c.vp ? `, up to ${c.vp} VP a round` : ''}.${!S && EXT_NOTE[k] ? ` ${esc(EXT_NOTE[k])}` : ''}${flipSay(d, k)}</li>`; }).join('');
-  const row = (k, job) => { const n = A.chars[k].n, fo = depFocus(n), into = job && (job.foe || job.shoot) ? [] : good.get(n) || [];
+  const row = (k, job) => { const n = A.chars[k].n, fo = depFocus(n), G = P && P.grunt && P.grunt.k === k ? P.grunt : null, into = job && (job.foe || job.shoot) ? [] : good.get(n) || [];
     const say = job ? depJobText(job, A.chars[d.leader] ? A.chars[d.leader].n : 'your leader').replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \((one per character|move, pay [^()]*)\)/g, '').replace('deploy beside them and go where they go, close enough for the guard ability to cover them', 'stay close enough to cover them') : '';
     return `<li>${chDisc(n, myAb(n, d.squad), k === d.leader ? 'lead' : '')}<div><b>${esc(n)}</b> <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <button type="button" class="cardlink" data-chcard="${esc(n)}">Card</button>
-      <div class="pj">${say ? `${say}.` : ''}${into.length ? ` Best into ${esc(fxJoin(into))}.`.replace(/\.\.$/, '.') : ''}</div></div></li>`; };
+      <div class="pj">${say ? `${say}.` : ''}${into.length ? ` Best into ${esc(fxJoin(into))}.`.replace(/\.\.$/, '.') : ''}</div>${G ? gruntRow(G, `<b>${esc(G.g.g)}</b><div class="pj">${fxCap(gruntJobText(G))}. ${esc(G.g.use)}</div>${dnote('gmate', '<b>Limits and coming back</b>', `<p class="pj">${esc(G.g.keep)} ${esc(G.g.back)}${G.rest.some(n => grOf(n).g !== G.g.g) ? ` One Grunt in play at a time, so ${esc(fxJoin(G.rest.filter(n => grOf(n).g !== G.g.g)))} can only bring in ${G.rest.length > 1 ? 'theirs' : esc(grOf(G.rest[0]).g)} once ${grV(G.g, 'these are', 'this is')} gone.` : G.rest.length ? ` Shared with ${esc(fxJoin(G.rest))}.` : ''}</p>`)}`) : ''}</div></li>`; };
   return `${head}
     <ul class="pmission">${mission}</ul>
     <ol class="dplan short">${P ? P.plan.map(p => row(p.k, p.job)).join('') : d.squad.map(k => row(k, null)).join('')}</ol>
     ${orderSay(d)}
-    <p class="note">Objectives come from the plan in step 8 and follow your taps there. They’re a suggestion for the opening rounds. Card shows a character’s usual role and traits.</p>`;
+    <p class="note">Objectives come from the plan in step 8 and follow your taps there. They’re a suggestion for the opening rounds.${P && P.grunt ? ' A Grunt activates right before its character, in the same turn, and has no Power.' : ''} Card shows a character’s usual role and traits.</p>`;
 }
 function depOrder(d, P){
   const ex = depExposure(d, P), tier = {hold: 1, contest: 1, support: 2, backline: 2, run: 3, pressure: 4, fight: 4};
@@ -4190,19 +4258,21 @@ function deployHtml(d){
   const pairs = P.plan.map((p, i) => p.job.kind === 'guard' ? (() => { const o = P.plan.findIndex(q => q.k === p.job.of); return o < 0 ? '' : `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${mark[o].x.toFixed(2)}" y2="${mark[o].y}" class="dPair"/>`; })() : '').join('');
   const lines = P.plan.map((p, i) => p.job.kind === 'guard' ? '' : [...p.job.targets, ...(p.job.grab ? [p.job.grab] : [])].map(t => `<line x1="${mark[i].x.toFixed(2)}" y1="${mark[i].y}" x2="${t.X.toFixed(2)}" y2="${Y(t.D).toFixed(2)}" class="dLine"/>`).join('')).join('');
   const fs = [0, 1, 2].flatMap(l => P.foes.filter(f => f.placed && f.lane === l)), fxs = spread(fs.map(f => LANE_X[f.lane]));
-  const marks = fs.map((f, i) => mapMark(f.r[0], foeAb(f.r[0]), fxs[i], 2.3, 'foe', f.r[0])).join('')
-    + P.plan.map((p, i) => mapMark(A.chars[p.k].n, myAb(A.chars[p.k].n, d.squad), mark[i].x, mark[i].y, (p.k === d.leader ? 'lead' : '') + (P.live.mine[p.k] ? ' placed' : ''), `${NO[i]}. ${A.chars[p.k].n}`)).join('');
+  const G = P.grunt, gi = G ? P.plan.findIndex(p => p.k === G.k) : -1, fGm = foeGruntOf(P);
+  const gl = G && G.job.o && (G.job.kind === 'token' || G.job.kind === 'point' || (G.job.kind === 'body' && G.job.at !== G.n)) ? `<line x1="${Math.min(35.6, mark[gi].x + 1.55).toFixed(2)}" y1="${mark[gi].y - 1.5}" x2="${G.job.o.X.toFixed(2)}" y2="${Y(G.job.o.D).toFixed(2)}" class="dLine"/>` : '';
+  const marks = fs.map((f, i) => mapMark(f.r[0], foeAb(f.r[0]), fxs[i], 2.3, 'foe', f.r[0]) + (fGm && fGm.n === f.r[0] ? gruntMark(fGm.g, fGm.n, fxs[i], 2.3, true) : '')).join('')
+    + P.plan.map((p, i) => mapMark(A.chars[p.k].n, myAb(A.chars[p.k].n, d.squad), mark[i].x, mark[i].y, (p.k === d.leader ? 'lead' : '') + (P.live.mine[p.k] ? ' placed' : ''), `${NO[i]}. ${A.chars[p.k].n}`) + (i === gi ? gruntMark(G.g, G.n, mark[i].x, mark[i].y) : '')).join('');
   const svg = `<svg viewBox="-1 -2.6 38 41.2" class="dmap" role="img" aria-label="Map of both crises' tokens with your edge at the bottom">
     <clipPath id="chClip"><circle cx="50" cy="50" r="50"/></clipPath><rect x="0" y="0" width="36" height="36" class="dBoard"/>
     <rect x="0" y="0" width="36" height="6" class="dTheirs"/><rect x="0" y="30" width="36" height="6" class="dYours"/>
     <line x1="0" y1="18" x2="36" y2="18" class="dMid"/><line x1="12" y1="0" x2="12" y2="36" class="dLane"/><line x1="24" y1="0" x2="24" y2="36" class="dLane"/>
-    ${lines}${pairs}${P.objs.map(tok).join('')}${marks}
+    ${lines}${gl}${pairs}${P.objs.map(tok).join('')}${marks}
     ${fxLine()}<text x="18" y="-.8" class="dEdge">Their edge</text><text x="18" y="38.2" class="dEdge">Your edge</text></svg>`;
   const nm = k => esc(A.chars[k].n);
   const leaderName = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader';
   const rows = P.plan.map((p, i) => { const ro = ocRole(A.chars[p.k].n);
     const fo = depFocus(A.chars[p.k].n);
-    return `<li data-no="${NO[i]}"><b>${NO[i]}. ${nm(p.k)}</b>${p.k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <span class="note">${ro ? jtHtml(ro) : 'no role yet'}</span><br>${depJobText(p.job, leaderName)}${p.fit > 0 ? '' : ' <span class="note">(nobody built for this; best available)</span>'}</li>`; }).map((h, i) => [NO[i], h]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+    return `<li data-no="${NO[i]}"><b>${NO[i]}. ${nm(p.k)}</b>${p.k === d.leader ? ' <span class="pill rec">Leader</span>' : ''} <span class="pill dfoc ${fo}">${FOCUS_LABEL[fo]}</span> <span class="note">${ro ? jtHtml(ro) : 'no role yet'}</span><br>${depJobText(p.job, leaderName)}${p.fit > 0 ? '' : ' <span class="note">(nobody built for this; best available)</span>'}${G && G.k === p.k ? gruntRow(G, `<b>${esc(G.g.g)}</b>: ${gruntJobText(G)}.${gruntShare(G)}`) : ''}</li>`; }).map((h, i) => [NO[i], h]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   const sides = ['near', 'mid', 'far'].map(z => [z, P.objs.filter(o => o.type === 'S' && o.zone === z).length]);
   const extN = P.objs.filter(o => o.type === 'E').length;
   const glass = P.plan.filter(p => { const ro = ocRole(A.chars[p.k].n); return ro && ro.has('Glass Cannon'); }).map(p => A.chars[p.k].n);
@@ -4215,7 +4285,7 @@ function deployHtml(d){
   return `<h2><span class="num">8</span>Deployment</h2>
     <div class="dcols"><div class="dcol">${liveHtml(d, P, true)}
     <div class="dwrap">${svg}
-      <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}${fxLineKey()}</div></div>
+      <div class="dkey"><span><svg viewBox="0 0 2 2" class="dk"><rect x=".4" y=".4" width="1.2" height="1.2" transform="rotate(45 1 1)" class="dtS"/></svg>Secure</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".7" class="dtE"/></svg>Extract</span><span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dMark"/></svg>Your character, by lane</span>${G || (fGm && P.foes.some(f => f.placed && f.r[0] === fGm.n)) ? '<span class="note">Small portrait: the Grunt placed with them</span>' : ''}${P.anyPlaced ? `<span><svg viewBox="0 0 2 2" class="dk"><circle cx="1" cy="1" r=".8" class="dFoe"/></svg>Theirs, as placed</span>` : ''}${fxLineKey()}</div></div>
     ${dsHtml(d, P)}</div><div class="dcol">${liveHtml(d, P)}
     ${(() => { const O = depOrder(d, P), late = O.out.filter(i => O.ex[i]), G = new Map();
       late.forEach(i => { const e = O.ex[i], w = e.fragile ? 'fragile' : `${e.by}’s ${e.dice}-dice ${e.ty} attack is well over their defence`; G.set(w, [...(G.get(w) || []), P.plan[i].k]); });
@@ -4814,6 +4884,7 @@ function fxDeployHtml(d, P){
   // 4 who moves you off points
   const hold = P.plan.filter(p => p.job.kind === 'hold' || p.job.kind === 'contest').map(p => V.mine.find(m => m.k === p.k)).filter(m => m && m.mov.length);
   if(hold.length) out.push(`<b>Being moved:</b> ${nm([...new Set(hold.flatMap(m => m.mov))])} can move ${nm(hold.map(m => m.n))} off a point. Activate ${hold.length > 1 ? 'them' : 'it'} late, or keep a second character near the point.`);
+  { const l = foeGrunts(), x = foeGruntOf(P); if(l.length) out.push(`<b>Expect a Grunt:</b> ${x ? `${esc(x.g.g)} go${grV(x.g, '', 'es')} down with ${esc(x.n)}` : `${esc(fxOr([...new Set(l.map(y => y.g.g))]))}, with whichever of ${nm(l.map(y => y.n))} they place first`}. ${x && x.g.ext ? 'That’s an extra body to carry tokens, right from round 1.' : x && x.g.sec ? 'That’s an extra body on a Secure point.' : 'That’s an extra attack each round, not an extra turn.'}`); }
   // 5 activations (rulebook: Activation and Cleanup Phases)
   const a = d.squad.length, b = rows.length, few = rows.reduce((t, r) => t + r[1], 0) < d.threat - 1;
   if(!few && a !== b) out.push(a < b ? `<b>You have ${a} characters to their ${b}.</b> While fewer of yours are left to activate you may pass, so make them commit first. They’ll usually go last, which hands you priority if they had it.`
