@@ -872,7 +872,7 @@ function aovWhen(a){
 function aovHtml(aff, label){
   const a = aovGet(aff);
   if(!a) return '';
-  return `<details class="lnote aov"><summary>${esc(label)} <span class="ld">· SG Protocol, ${esc(aovWhen(a))}</span></summary>
+  return `<details class="lnote aov" data-dn="aov-${esc(aff)}"${DN_OPEN.has('aov-' + aff) ? ' open' : ''}><summary>${esc(label)} <span class="ld">· SG Protocol, ${esc(aovWhen(a))}</span></summary>
     <p><b>Game plan:</b> type ${esc(a.ty)}. ${esc(a.why)}</p>
     ${a.ld.map(([c, l, t]) => `<p><b>${esc(c)}</b> <span class="ld">(${esc(l)})</span>: ${esc(t)}</p>`).join('')}
     <p><b>Strengths:</b> ${esc(a.st)}. <b>Weaknesses:</b> ${esc(a.wk)}.</p>
@@ -2924,6 +2924,7 @@ function rosterCards(affName, chars, own){
   return {key, n: D ? D.n : 0, avg: D ? D.avg : null, tactics, deck, crisis, own: own ? {t: mine, S: full('S'), E: full('E'), miss: own.miss} : null};
 }
 /* Step 7 for a locked roster: five of the roster's ten that this squad can play. */
+const tcSixth = leader => !!(A.cards && A.chars[leader] && RC_NORM(A.name) === 'hydra' && A.chars[leader].n === 'Baron Helmut Zemo');
 function rcTactics(squad, leader){
   const R = A.cards; if(!R) return [];
   const cs = squad.map(k => A.chars[k]), isAff = squad.length > 0 && affN(squad) * 2 > squad.length;
@@ -2933,7 +2934,7 @@ function rcTactics(squad, leader){
   const rest = R.tactics.filter(t => ok(t));
   const first = viaT ? rest.find(t => RC_NORM(t.n) === RC_NORM(viaT.n)) : null;
   if(first) out.push([first.n, `${RC_NORM(RC_CARD_LEADS[A.name] || '') === RC_NORM(first.n) ? `Gives the squad its Leadership-style ability; ${lc.n} plays it.` : `Gives ${lc.n} the Leadership.`}${need(first)} ${first.data}`]);
-  const bar = rest.find(t => RC_NORM(t.n) === 'thebarwithnodoors'), max = bar ? 6 : 5;
+  const bar = rest.find(t => RC_NORM(t.n) === 'thebarwithnodoors'), max = (bar ? 6 : 5) + (tcSixth(leader) ? 1 : 0);
   if(bar && bar !== first) out.push([bar.n, `Gives ${lc ? lc.n : 'the squad'} the Leadership. ${bar.data}`]);
   if(bar) out[0][1] += ' Doesn’t count towards your five.';
   rest.filter(t => t !== first && t !== bar).sort((x, y) => y.sc - x.sc).forEach(t => {
@@ -4004,7 +4005,7 @@ function leadDeployHtml(d){
   return out.length ? `<p class="note">${out.join(' ')}</p>` : '';
 }
 const DN_OPEN = new Set();
-document.addEventListener('toggle', e => { const t = e.target; if(t && t.matches && t.matches('details.dnote')){ (t.open ? DN_OPEN.add(t.dataset.dn) : DN_OPEN.delete(t.dataset.dn)); } }, true);
+document.addEventListener('toggle', e => { const t = e.target; if(t && t.matches && t.matches('details.dnote, details.aov')){ (t.open ? DN_OPEN.add(t.dataset.dn) : DN_OPEN.delete(t.dataset.dn)); } }, true);
 function dnote(key, summary, body){ return `<details class="dnote" data-dn="${key}"${DN_OPEN.has(key) ? ' open' : ''}><summary>${summary}</summary>${body}</details>`; }
 function comboHtml(d, P){
   const sk = d.ids.find(k => CRISES[k].type === 'S'), ek = d.ids.find(k => CRISES[k].type === 'E');
@@ -4710,7 +4711,7 @@ function fxTacticsHtml(d){
   const R = A.cards, avg = R && R.key ? `<p class="note">Figures: share of ${R.n} ${esc(R.key)} event lists with the card, and how those lists did. The affiliation’s average is ${R.avg}%.</p>` : '';
   const out = tcNote(d), left = T.V && T.bench.length ? `<p><b>Left out for this opponent:</b> ${T.bench.map(t => `${esc(t.n)} (${esc(t.s[1])})`).join('; ')}.</p>` : '';
   const trust = T.V ? '<p><b>How far to trust this:</b> the five start from your usual picks and change only where another card in your ten clearly fits their squad better, after counting how lists with each card did in events. The reasons come from the card texts and a dice sum. In 4,036 event games no common card did reliably better against one kind of opponent than another, so this is reasoning, not a measured result.</p>' : '';
-  return `<ol class="tactics">${T.tl.map(li).join('')}</ol>${avg}${out || left || trust ? dnote('fxt', `<b>${out || left ? 'Cards left out, and how far to trust this' : 'How far to trust this'}</b>`, out + left + trust) : ''}`; }
+  return `<ol class="tactics">${T.tl.map(li).join('')}</ol>${tcSixth(d.leader) && T.tl.length > 5 ? '<p class="note">Bring any five. Baron Helmut Zemo’s Leadership adds the sixth from your unused cards once it is active, as long as it is a Hydra or unaffiliated card.</p>' : ''}${avg}${out || left || trust ? dnote('fxt', `<b>${out || left ? 'Cards left out, and how far to trust this' : 'How far to trust this'}</b>`, out + left + trust) : ''}`; }
 
 /* ---- step 8: round 1 reach, and answers to their setup ----
    Depth from their own edge an attack can reach in round 1: front of the zone (Range 3), one move, one attack it can pay for with round 1's Power
@@ -5002,7 +5003,7 @@ function render(){
     document.querySelector('#gdView .wrap').classList.toggle('wait', !d.ready);
     STEP_LINE = {s1: `${opp.n && st.opp ? 'Against ' + opp.n : 'No opponent yet'}${st.prio == null ? '' : st.prio ? ', you have priority' : ', they have priority'}`,
       s2: d.ready ? CRISES[st.prio ? d.mine : d.theirs].n : '', s3: d.ready ? CRISES[st.prio ? d.theirs : d.mine].n : '', ...(d.ready ? {s4: `Threat ${d.threat}`, s5: `${nm(d.leader)} leads`, s6: d.squad.map(nm).join(', '),
-      s7: tactics(d.squad, d.leader, d.ids, d.threat).slice(0, 5).map(x => Array.isArray(x) ? x[0] : x.n || '').filter(x => typeof x === 'string').join(', ')} : {})}; }
+      s7: tactics(d.squad, d.leader, d.ids, d.threat).map(x => Array.isArray(x) ? x[0] : x.n || '').filter(x => typeof x === 'string').join(', ')} : {})}; }
   if(!d.ready) pendingHtml();
   foldLong();
   linkSteps();
@@ -5329,7 +5330,7 @@ Object.assign(CH_ICON, {
   'Gwenom': ['#6a86a0', hF('#23303f', 'M2 104C6 84 26 86 38 80H62C74 86 94 84 98 104z') + hF('#d85a94', 'M24 40C14 60 20 84 12 100L34 96 40 84 36 50zM76 40C86 60 80 84 88 100L66 96 60 84 64 50z') + hF('#2f4456', 'M50 4C22 4 14 30 20 56L30 74 32 48 50 34 68 48 70 74 80 56C86 30 78 4 50 4z') + hLite('M42 6C32 10 25 18 23 30') + hF('#f4f7fa', 'M18 48C20 28 34 20 50 20S80 28 82 48L78 62 74 48 70 58 66 42 61 50 56 36 50 46 44 36 39 50 34 42 30 58 26 48 22 62z') + hF('#5a86a8', 'M31 50L36 46 39 52 44 42 50 48 56 42 61 52 64 46 69 50 68 68C64 82 57 90 50 90S36 82 32 68z') + hShade('M50 48L56 42 61 52 64 46 69 50 68 68C64 82 57 90 50 90z') + hM(hF('#1b2733', 'M31 55C38 52 47 57 48 64 42 70 33 66 31 55z') + hF('#fff', 'M34 58C39 56.5 44 60 45.5 63.5 41 66 36 64 34 58z')) + hL('#1b2733', 2.2, 'M43 78C48 76 52 76 57 78')],
   'Gwenpool': ['#3f7f8a', hF('#e07ab0', 'M4 104C8 86 30 86 40 80H60C70 86 92 86 96 104z') + hL('#fff', 4, 'M50 90V104') + hM(hL('#7a4a2a', 4, 'M32 86L30 104')) + hF('#f0c444', 'M44 12L50 0 57 12z') + hF('#f3f1ee', 'M24 44C22 6 78 6 76 44 76 66 66 88 50 90 34 88 24 66 24 44z') + hShade('M50 15C72 15 76 30 76 44 76 66 66 88 50 90z') + hM(hF('#d8559a', 'M27 42C36 36 48 44 48 56 44 66 30 64 27 42z') + hF('#fff', 'M32 47C38 45 44 50 44 56 40 60 34 56 32 47z')) + hF('#5a1430', 'M36 68C45 72 55 72 64 68 63 84 57 87 50 87S37 84 36 68z') + hF('#fff', 'M38 70C46 73 54 73 62 70L60 75H40z') + hF('#e86a94', 'M42 82C46 78 54 78 58 82 54 87 46 87 42 82z') + hL('#c9c4be', 2, 'M50 14V40')],
   'Hand Ninjas': ['#5a5f6a', hF('#23252d', 'M0 104C4 82 24 84 36 80H64C76 84 96 82 100 104z') + hF('#c4391f', 'M50 0C24 2 14 28 18 56L10 104H40L30 74 32 44 50 26 68 44 70 74 60 104H90L82 56C86 28 76 2 50 0z') + hF('#8a2414', 'M50 12C32 16 24 34 27 58L34 78 34 46 50 30 66 46 66 78 73 58C76 34 68 16 50 12z') + hF(HT[0], 'M33 46L50 34 67 46V64H33z') + hF('#23181a', 'M33 46L50 34 67 46V50L50 42 33 50z') + hEy('#fff', '#17181d') + hM(hC('#17181d', 41, 53.5, 1.8)) + hF('#a8748c', 'M31 61C42 57 58 57 69 61L66 80 50 92 34 80z') + hM(hL('#7a4a62', 2, 'M36 66C40 70 45 71 50 71M37 75C41 79 45 80 50 80')) + hLite('M40 4C30 10 25 20 24 34')],
-  'Havok': ['#7a4a1c', hM(hF('#2f5fa4', 'M44 104H-2L8 80 30 70 40 84z') + hL('#e8b02c', 5, 'M31 70L20 90 22 104')) + hF('#e8b02c', 'M36 104L42 88H58L64 104z') + hCowl('#23406e', HW, '#12233f', '#fff', 'grit').replace('M50 0', 'M50 0') + hF('#f5cf4a', 'M22 40C12 30 16 14 28 12 28 2 42 -2 50 4 60 -4 74 0 74 12 88 14 90 30 78 42 74 34 66 36 62 30 54 36 48 32 42 36 34 32 28 36z') + hM(hL('#c98f1a', 2, 'M46 8C40 14 40 22 42 28M32 14C27 20 27 26 30 31'))],
+  'Havok': ['#7a4a1c', hM(hF('#2f5fa4', 'M44 104H-2L8 80 30 70 40 84z') + hL('#e8b02c', 5, 'M31 70L20 90 22 104')) + hF('#e8b02c', 'M36 104L42 88H58L64 104z') + hCowl('#23406e', HW, '#12233f', '#fff', 'grit').replace('M50 0', 'M50 0') + hF('#f5cf4a', 'M22 40C12 30 16 14 28 12 28 2 42 -2 50 4 60 -4 74 0 74 12 88 14 90 30 78 42 74 34 66 36 62 30 54 36 48 32 42 36 34 32 28 36 22 40z') + hM(hL('#c98f1a', 2, 'M46 8C40 14 40 22 42 28M32 14C27 20 27 26 30 31'))],
   'Hawkeye': ['#4f6a5a', hM(hF('#4a3a7a', 'M16 40L24 -4 32 -2 28 44z') + hL('#8a78c4', 2, 'M22 0L19 34')).split('</g>')[0] + '</g>' + hP(HW, '#2f3044', 'none', '#e8b63c', {brow: '#a8781a'}) + hF('#efc04a', 'M25 44C22 28 26 14 34 12 44 4 62 5 70 14 78 20 78 32 75 44L71 32 62 27 54 31 46 27 38 31 30 32z') + hM(hL('#c4902a', 2, 'M44 11L42 24M34 15L33 27')) + hF('#5a45a0', 'M22 45H78V54L72 60C64 63 56 61 53 54H47C44 61 36 63 28 60L22 54z') + hM(hF('#c4b8f0', 'M31 48.5H44C43 56 35 58 31 48.5z')) + hF('#5a45a0', 'M44 86L50 94 56 86 60 104H40z')],
   'Heimdall, The All-Seeing': ['#3f4a6e', hM(hF('#d8b478', 'M28 40C10 42 -8 30 -2 8 0 0 4 -4 8 -6 6 8 14 22 32 22z') + hL('#8f6c38', 2, 'M6 6C8 18 16 27 29 28M1 14C4 26 14 34 28 34')) + hF('#7a5a24', 'M0 104C2 80 24 80 36 82H64C76 80 98 80 100 104z') + hM(hC('#d8a24a', 14, 95, 10) + hC('#6b4a14', 14, 95, 6)) + hBody(HT[0], HT[1], '#7a5a24').replace(/^<path[^>]*>/, '') + hFace('#3a2010', '#d8902a', '#7a3a2c') + hEven('#8a5f30', 'M30 58C29 72 32 86 40 95L50 102 60 95C68 86 71 72 70 58 68 64 65 67 61 68 57 66 53 66.4 50 68 47 66.4 43 66 39 68 35 67 32 64 30 58zM42.5 73.8C46 71 54 71 57.5 73.8 57.5 77 54.5 78.4 50 78.4S42.5 77 42.5 73.8z') + hM(hL('#c4975a', 1.6, 'M34 70C35 78 38 86 42 92M39.5 72C39.5 80 42 88 45.5 95M46.5 82L48.5 97')) + hF('#a8702c', 'M22 50C16 2 84 2 78 50L75 74 66 84C69 74 70 64 69 54L58 45 50 57 42 45 31 54C30 64 31 74 34 84L25 74z') + hShade('M50 14C80 14 80 34 78 50L75 74 66 84C69 74 70 64 69 54L58 45 50 57z') + hL('#f0d8a4', 2.4, 'M34 84C31 74 30 64 31 54L42 45 50 57 58 45 69 54C70 64 69 74 66 84') + hF('#cf4a34', 'M30 32C28 4 72 4 70 32 64 40 56 40 50 46 44 40 36 40 30 32z') + hF('rgba(0,0,0,.14)', 'M50 11C68 11 71 20 70 32 64 40 56 40 50 46z') + hL('#f0917c', 2.4, 'M37 22C40 16 44 14 49 14')],
   'Hela, Queen of Hel': ['#7a8a86', hL('#163a30', 6, 'M34 26C24 16 22 4 10 -4M30 36C16 30 10 18 -2 14M66 26C76 16 78 4 90 -4M70 36C84 30 90 18 102 14M42 18C38 8 40 0 34 -8M58 18C62 8 60 0 66 -8') + hF('#1c4a3a', 'M2 104C6 82 28 84 38 80H62C72 84 94 82 98 104z') + hP(['#ecd6cc', '#bb9c92'], 'none', 'none', '#10201c', {eye: '#3fd08a', lip: '#1d5a40'}).replace(/^<path[^>]*>/, '') + hF('#1f5a46', 'M23 50C18 6 82 6 77 50L76 72 66 82 68 60C60 63 54 60 50 54 46 60 40 63 32 60L34 82 24 72z') + hShade('M50 16C76 16 80 34 77 50L76 72 66 82 68 60C60 63 54 60 50 54z') + hM(hF('#0d2a22', 'M29 48C37 47 45 50 48 55 45 61 34 61 29 48z') + hF('#d8ffe8', 'M34 51.5L45 55.5C41 59 37 57.5 34 51.5z')) + hL('#3f9a78', 2, 'M50 18V46M38 22C40 32 43 38 47 44M62 22C60 32 57 38 53 44')],
