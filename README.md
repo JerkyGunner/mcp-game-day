@@ -1,10 +1,12 @@
 # MCP Game Day
 
-One web page for Marvel Crisis Protocol game nights, with three tabs:
+One web page for Marvel Crisis Protocol game nights. New here? [See an example game](https://jerkygunner.github.io/mcp-game-day/#example).
 
-- **Game Day**: pick your affiliation and opponent, then follow the steps from setup to squad, tactics, deployment and matchup notes. Inhumans and Wakanda are loaded, and a roster locked in from Roster Roulette also works.
-- **Roster Roulette**: spin a random roster for any affiliation, weighted towards characters that fit, then lock it in for Game Day.
-- **Crisis Roller**: roll a random Secure, Extract and Threat for a casual game, copy it as an image, or send it straight to Game Day.
+- **[Game Day](https://jerkygunner.github.io/mcp-game-day/)**: [enter your ten characters](https://jerkygunner.github.io/mcp-game-day/#enter-roster) (or paste a Jarvis Protocol code) and the mission, and it suggests a squad, team tactics, deployment and a job for each character.
+- **[Roster Roulette](https://jerkygunner.github.io/mcp-game-day/#roster-roulette)**: spin a random roster for any affiliation, weighted towards characters that fit, then lock it in for Game Day.
+- **[Crisis Roller](https://jerkygunner.github.io/mcp-game-day/#crisis-roller)**: roll a random Secure, Extract and Threat for a casual game, copy it as an image, or send it straight to Game Day.
+- **[Terrain](https://jerkygunner.github.io/mcp-game-day/#terrain)**: a random table layout.
+- **[Characters](https://jerkygunner.github.io/mcp-game-day/#characters)** and **[Affiliation tiers](https://jerkygunner.github.io/mcp-game-day/#tiers)**: what each character is good at, and how affiliations have done at events.
 
 ## Using it
 
