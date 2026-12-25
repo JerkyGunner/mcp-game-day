@@ -3725,9 +3725,10 @@ function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${
   return j.nearAlone ? `; its support may not reach an ally from here and nobody better is free for this job, so stay as near ${esc(j.near)} as you can` : `; stay ${r} ${esc(j.near)} so its support reaches them`; }
 /* ---------- Change 133 (Matthew: Corvus and Proxima should deploy near each other because of their superpower) ----------
    Husband of Proxima Midnight / Wife of Corvus Glaive (reactive, 1 Power): when one ends its activation within Range 3 of the other, the other can activate next.
-   So the plan keeps the two within that reach of each other: [name, name, range]. */
-const DUOS = [['Corvus Glaive', 'Proxima Midnight', 3]];
-const duoFind = plan => DUOS.map(([a, b, r]) => ({r, a: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(a)), b: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(b))})).filter(x => x.a && x.b);
+   Change 134 (Matthew: yes, Sin and Crossbones too): Sin's Partners in Crime (reactive, free) does the same for Brock Rumlow, so either Crossbones, one way only: she goes first.
+   So the plan keeps the two within that reach of each other: [name, name, range, Power, 1 if only the first one has the power]. */
+const DUOS = [['Corvus Glaive', 'Proxima Midnight', 3, 1, 0], ['Sin', 'Crossbones', 4, 0, 1], ['Sin', 'Crossbones, Merciless Merc', 4, 0, 1]];
+const duoFind = plan => DUOS.map(([a, b, r, c, one]) => ({r, c, one, a: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(a)), b: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(b))})).filter(x => x.a && x.b);
 const duoReach = x => SUP_IN[x.r] + baseIn(A.chars[x.a.k].n) + baseIn(A.chars[x.b.k].n) + COMBO_IN.R1;
 const duoNear = x => supDist(x.a.job, x.b.job) <= duoReach(x);
 /* When they're out of reach, tries every two places for them that are within reach; whoever stood there takes the places they leave. Every objective keeps
@@ -3735,7 +3736,7 @@ const duoNear = x => supDist(x.a.job, x.b.job) <= duoReach(x);
    Where no two places are within reach, the closest pair of places, if that is at least 3" nearer. */
 function duoApply(plan, c){
   const {pinned, jobFit, canDo, isBack, focus, fightJob, laneMatch} = c;
-  duoFind(plan).forEach(x => { if(duoNear(x)) return;
+  const all = duoFind(plan); all.forEach((x, i) => { if(duoNear(x)) return; const kept = all.filter((y, n) => n !== i && duoNear(y));   /* never splits another pair */
     const free = plan.filter(p => !pinned.has(p.k) && p.job.kind !== 'guard' && p.job.kind !== 'backline'), was = new Map(plan.map(p => [p, p.job]));
     const fit = (k, j) => j.kind === 'fight' ? 2 : jobFit(k, j), sup = l => ({kind: 'support', lane: l, w: 1, targets: [], laneOnly: l !== 1});
     /* A place as this character would fill it. A fighter picks its own target there; a place without an objective can move to another lane. */
@@ -3747,7 +3748,7 @@ function duoApply(plan, c){
     const slots = p => free.includes(p) ? free : [p], f0 = plan.reduce((t, p) => t + fit(p.k, p.job), 0), s0 = supCost(plan), d0 = supDist(x.a.job, x.b.job); let best = null;
     const attempt = set => { if(set.some(([p, j]) => !j || (j.targets.length && !canDo(p.k, j)) || fit(p.k, j) < Math.min(0, fit(p.k, was.get(p))))) return;
       set.forEach(([p, j]) => { p.job = j; });
-      const far = duoNear(x) ? 0 : supDist(x.a.job, x.b.job); if(!far || far < d0 - 3){ const v = (far ? -20 - far : 0) + plan.reduce((t, p) => t + fit(p.k, p.job), 0) - f0 + s0 - supCost(plan) - .05 * set.filter(([p, j]) => j !== was.get(p)).length
+      const far = duoNear(x) ? 0 : supDist(x.a.job, x.b.job); if((!far || far < d0 - 3) && kept.every(duoNear)){ const v = (far ? -20 - far : 0) + plan.reduce((t, p) => t + fit(p.k, p.job), 0) - f0 + s0 - supCost(plan) - .05 * set.filter(([p, j]) => j !== was.get(p)).length
           + .5 * set.reduce((t, [p, j]) => t + laneMatch(p.k, depJobLane(j)) - laneMatch(p.k, depJobLane(was.get(p))), 0); if(!best || v > best.v) best = {v, set}; }
       set.forEach(([p]) => { p.job = was.get(p); }); };
     slots(x.a).forEach(pa => slots(x.b).forEach(pb => { if(pa === pb) return;
@@ -3759,9 +3760,11 @@ function duoApply(plan, c){
     if(best) best.set.forEach(([p, j]) => { p.job = j; }); });
 }
 /* The line on both of their jobs. */
-function duoNotes(plan){ duoFind(plan).forEach(x => { const ok = duoNear(x); [[x.a, x.b], [x.b, x.a]].forEach(([p, q]) => { p.job = {...p.job, duo: {n: A.chars[q.k].n, k: q.k, r: x.r, ok}}; }); }); }
+function duoNotes(plan){ duoFind(plan).forEach(x => { const ok = duoNear(x); [[x.a, x.b], [x.b, x.a]].forEach(([p, q], i) => { p.job = {...p.job, duo: {n: A.chars[q.k].n, k: q.k, r: x.r, c: x.c, second: !!(x.one && i), ok}}; }); }); }
 function duoText(j){ if(!j.duo) return ''; const n = esc(j.duo.n), r = j.duo.r;
-  return j.duo.ok ? `; deploy near ${n} and end your activation within Range ${r} of them, so they can activate right after you (1 Power)` : `; ${n} is too far away for one to activate right after the other, so move to within Range ${r} of them when you can`; }
+  if(!j.duo.ok) return `; ${n} is too far away for ${j.duo.second ? 'you to activate right after them' : 'them to activate right after you'}, so move to within Range ${r} of them when you can`;
+  return j.duo.second ? `; deploy near ${n} and let them activate first: if they end within Range ${r} of you, you can activate right after them (free)`
+    : `; deploy near ${n} and end your activation within Range ${r} of them, so they can activate right after you (${j.duo.c ? `${j.duo.c} Power` : 'free'})`; }
 /* Change 112 (Matthew: Shuri on the left was told to shoot at Bullseye on the right). How far across the table one of theirs is from where a job puts
    your character, in inches, and what that costs as a target. Lanes are 12" wide: the next lane is within reach once both sides move up, the far one isn't. */
 const TG_FAR = 14;
@@ -4411,7 +4414,7 @@ function deployHtml(d){
         ${P.foes.length ? `<p class="note"><b>Where they’re expected</b> (a guess from their jobs): ${[0, 1, 2].map(l => [l, P.foes.filter(f => f.lane === l).map(f => f.r[0])]).filter(x => x[1].length).map(([l, n]) => `${LANES[l]}: ${esc(n.join(', '))}`).join(' · ')}. Fight-focused characters are aimed at the opponent they match best there; deployment alternates, so place them late and move them to face their target wherever it actually goes.</p>` : ''}
         ${leadDeployHtml(d)}
         ${comboHtml(d, P)}
-        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. Enablers stay close enough for their support to reach an ally (the ally range on their card, Range 3 if it gives none): someone who works alone takes the far-off objective instead, even if it suits them a little less. Corvus Glaive and Proxima Midnight are kept near each other, so one can activate right after the other. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
+        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. Enablers stay close enough for their support to reach an ally (the ally range on their card, Range 3 if it gives none): someone who works alone takes the far-off objective instead, even if it suits them a little less. Corvus Glaive and Proxima Midnight, and Sin and Crossbones, are kept near each other, so one can activate right after the other. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
     ${P.foes.length ? '' : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}</div></div>`;
 }
 
