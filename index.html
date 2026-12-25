@@ -3723,6 +3723,45 @@ function supNotes(plan){
 }
 function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${j.nearR} of` : 'close to';
   return j.nearAlone ? `; its support may not reach an ally from here and nobody better is free for this job, so stay as near ${esc(j.near)} as you can` : `; stay ${r} ${esc(j.near)} so its support reaches them`; }
+/* ---------- Change 133 (Matthew: Corvus and Proxima should deploy near each other because of their superpower) ----------
+   Husband of Proxima Midnight / Wife of Corvus Glaive (reactive, 1 Power): when one ends its activation within Range 3 of the other, the other can activate next.
+   So the plan keeps the two within that reach of each other: [name, name, range]. */
+const DUOS = [['Corvus Glaive', 'Proxima Midnight', 3]];
+const duoFind = plan => DUOS.map(([a, b, r]) => ({r, a: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(a)), b: plan.find(p => OC_NORM(A.chars[p.k].n) === OC_NORM(b))})).filter(x => x.a && x.b);
+const duoReach = x => SUP_IN[x.r] + baseIn(A.chars[x.a.k].n) + baseIn(A.chars[x.b.k].n) + COMBO_IN.R1;
+const duoNear = x => supDist(x.a.job, x.b.job) <= duoReach(x);
+/* When they're out of reach, tries every two places for them that are within reach; whoever stood there takes the places they leave. Every objective keeps
+   someone, nobody gets a job against its role, and the option that costs the least job fit wins (then supporters' reach, then matchups).
+   Where no two places are within reach, the closest pair of places, if that is at least 3" nearer. */
+function duoApply(plan, c){
+  const {pinned, jobFit, canDo, isBack, focus, fightJob, laneMatch} = c;
+  duoFind(plan).forEach(x => { if(duoNear(x)) return;
+    const free = plan.filter(p => !pinned.has(p.k) && p.job.kind !== 'guard' && p.job.kind !== 'backline'), was = new Map(plan.map(p => [p, p.job]));
+    const fit = (k, j) => j.kind === 'fight' ? 2 : jobFit(k, j), sup = l => ({kind: 'support', lane: l, w: 1, targets: [], laneOnly: l !== 1});
+    /* A place as this character would fill it. A fighter picks its own target there; a place without an objective can move to another lane. */
+    const as = (p, j, lane) => { if(j === was.get(p) && lane == null) return j; const t = j.targets || [], l = lane == null ? depJobLane(j) : lane;
+      if(j.kind !== 'fight') return t.length ? j : j.kind === 'support' ? sup(l) : {...j, lane: l};
+      if(j.point === 'pressure' && isBack(p.k)) return null;
+      const f = focus(p.k) === 'fight' && !isBack(p.k) ? fightJob(p.k, l) : null; if(f) return {...f, targets: t, point: j.point};
+      return t.length ? {kind: j.point || (t[0].type === 'E' ? 'run' : t[0].zone === 'far' ? 'pressure' : t[0].zone === 'near' ? 'hold' : 'contest'), lane: l, w: 3, targets: t} : sup(l); };
+    const slots = p => free.includes(p) ? free : [p], f0 = plan.reduce((t, p) => t + fit(p.k, p.job), 0), s0 = supCost(plan), d0 = supDist(x.a.job, x.b.job); let best = null;
+    const attempt = set => { if(set.some(([p, j]) => !j || (j.targets.length && !canDo(p.k, j)) || fit(p.k, j) < Math.min(0, fit(p.k, was.get(p))))) return;
+      set.forEach(([p, j]) => { p.job = j; });
+      const far = duoNear(x) ? 0 : supDist(x.a.job, x.b.job); if(!far || far < d0 - 3){ const v = (far ? -20 - far : 0) + plan.reduce((t, p) => t + fit(p.k, p.job), 0) - f0 + s0 - supCost(plan) - .05 * set.filter(([p, j]) => j !== was.get(p)).length
+          + .5 * set.reduce((t, [p, j]) => t + laneMatch(p.k, depJobLane(j)) - laneMatch(p.k, depJobLane(was.get(p))), 0); if(!best || v > best.v) best = {v, set}; }
+      set.forEach(([p]) => { p.job = was.get(p); }); };
+    slots(x.a).forEach(pa => slots(x.b).forEach(pb => { if(pa === pb) return;
+      const out = [pa, pb].filter(p => p !== x.a && p !== x.b), left = [x.a, x.b].filter(p => p !== pa && p !== pb), ja = pa.job, jb = pb.job;
+      (out.length === 2 ? [left, [left[1], left[0]]] : [left]).forEach(lv => { const rest = out.map((p, i) => [p, as(p, lv[i].job)]);
+        attempt([[x.a, as(x.a, ja)], [x.b, as(x.b, jb)], ...rest]);
+        if(!ja.targets.length && free.includes(x.a)) attempt([[x.a, as(x.a, ja, depJobLane(jb))], [x.b, as(x.b, jb)], ...rest]);
+        if(!jb.targets.length && free.includes(x.b)) attempt([[x.a, as(x.a, ja)], [x.b, as(x.b, jb, depJobLane(ja))], ...rest]); }); }));
+    if(best) best.set.forEach(([p, j]) => { p.job = j; }); });
+}
+/* The line on both of their jobs. */
+function duoNotes(plan){ duoFind(plan).forEach(x => { const ok = duoNear(x); [[x.a, x.b], [x.b, x.a]].forEach(([p, q]) => { p.job = {...p.job, duo: {n: A.chars[q.k].n, k: q.k, r: x.r, ok}}; }); }); }
+function duoText(j){ if(!j.duo) return ''; const n = esc(j.duo.n), r = j.duo.r;
+  return j.duo.ok ? `; deploy near ${n} and end your activation within Range ${r} of them, so they can activate right after you (1 Power)` : `; ${n} is too far away for one to activate right after the other, so move to within Range ${r} of them when you can`; }
 /* Change 112 (Matthew: Shuri on the left was told to shoot at Bullseye on the right). How far across the table one of theirs is from where a job puts
    your character, in inches, and what that costs as a target. Lanes are 12" wide: the next lane is within reach once both sides move up, the far one isn't. */
 const TG_FAR = 14;
@@ -4053,6 +4092,7 @@ function deployPlan0(d, opt){
   fxSwap(plan, foes, pinned, jobFit, canDo);
   // Change 107: supporters within reach of an ally, last, so nothing moves them out again.
   supApply(plan, {pinned, jobFit, canDo});
+  duoApply(plan, {pinned, jobFit, canDo, isBack, focus, fightJob, laneMatch});   /* Change 133 */
   // 4d. Change 65: with their characters entered, each Backliner gets a target to shoot at from where it stands: the opponent
   //     it matches best (after the swap pass, so the target stays with the character), weighed against your other characters and by target priority, preferring one not already drawn.
   if(foes.length){
@@ -4103,7 +4143,7 @@ function deployPlan0(d, opt){
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
-  supNotes(plan);
+  supNotes(plan); duoNotes(plan);
   const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced, shape};
   /* cover counted with the objectives on their side, or without (a squad that groups up leaves those for later) */
   const cov = (Q, mine) => { const seen = new Set(); let w = 0;
@@ -4120,7 +4160,7 @@ function deployPlan0(d, opt){
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
   const base = depJobText0(j, leaderName);
-  const nr = supText(j) + (j.fetch ? `; their ${esc(j.fetch)} can pick it up for them` : '');
+  const nr = supText(j) + duoText(j) + (j.fetch ? `; their ${esc(j.fetch)} can pick it up for them` : '');
   return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr + (j.clear ? '; none of theirs is near enough to go for, so score and move towards the centre if you’re needed' : '');
 }
 function depJobText0(j, leaderName){
@@ -4371,7 +4411,7 @@ function deployHtml(d){
         ${P.foes.length ? `<p class="note"><b>Where they’re expected</b> (a guess from their jobs): ${[0, 1, 2].map(l => [l, P.foes.filter(f => f.lane === l).map(f => f.r[0])]).filter(x => x[1].length).map(([l, n]) => `${LANES[l]}: ${esc(n.join(', '))}`).join(' · ')}. Fight-focused characters are aimed at the opponent they match best there; deployment alternates, so place them late and move them to face their target wherever it actually goes.</p>` : ''}
         ${leadDeployHtml(d)}
         ${comboHtml(d, P)}
-        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. Enablers stay close enough for their support to reach an ally (the ally range on their card, Range 3 if it gives none): someone who works alone takes the far-off objective instead, even if it suits them a little less. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
+        ${dnote('jobs', '<b>How jobs are assigned</b>', `<p>Jobs decide who does what: Runners and Thieves run tokens, Holders and Backliners hold your points, Holders and Frontliners take the middle, Strikers pressure and fight, Enablers and Controllers support; Backliners never go onto their side. The leader is planned by their jobs like everyone else: a Leadership works at any range (rulebook p. 7), so it doesn't tie them to a spot. Two characters swap jobs whenever both then fit better. Enablers stay close enough for their support to reach an ally (the ally range on their card, Range 3 if it gives none): someone who works alone takes the far-off objective instead, even if it suits them a little less. Corvus Glaive and Proxima Midnight are kept near each other, so one can activate right after the other. The <b>Scenario</b>/<b>Fight</b>/<b>Both</b> label is a character’s main strength from the character analysis: it breaks ties (Fight characters go after matchups when their characters are entered), not the job itself.</p>`)}`)); })()}
     ${P.foes.length ? '' : `<p class="note">Add their characters in step 1 and fight-focused characters are aimed at the opponents they match best; until then they go where most objectives are fought over.</p>`}</div></div>`;
 }
 
@@ -4997,7 +5037,8 @@ function fxLeave(d, P){
     const at = x => F.filter(f => f.lane === x).map(f => ({n: f.r[0], r: f.r, p: dz(f.r[0], me)})).sort((a, b) => b.p - a.p)[0], w = at(l); if(!w || w.p < .4) return;
     const back = dz(n, w.r); if(back > w.p - .25) return;
     const go = 6 + 2 * COMBO_IN[depSpeed(n)] + 2 * baseIn(n), taken = new Set(P.plan.filter(q => q !== p).flatMap(q => q.job.targets || []));
-    const to = P.objs.filter(o => o.lane !== l && Math.hypot(o.X - LANE_X[l], o.D - 6) <= go - 6 + COMBO_IN.R1).map(o => ({o, x: at(o.lane)})).filter(y => !y.x || y.x.p <= w.p - .2).sort((a, b) => (taken.has(a.o) - taken.has(b.o)) || (a.x ? a.x.p : 0) - (b.x ? b.x.p : 0) || Math.abs(a.o.X - LANE_X[l]) - Math.abs(b.o.X - LANE_X[l]))[0];
+    const duo = p.job.duo && P.plan.find(q => q.k === p.job.duo.k), byDuo = o => !duo || supDist({targets: [o]}, duo.job) <= duoReach({r: p.job.duo.r, a: p, b: duo});   /* change 133 */
+    const to = P.objs.filter(o => o.lane !== l && byDuo(o) && Math.hypot(o.X - LANE_X[l], o.D - 6) <= go - 6 + COMBO_IN.R1).map(o => ({o, x: at(o.lane)})).filter(y => !y.x || y.x.p <= w.p - .2).sort((a, b) => (taken.has(a.o) - taken.has(b.o)) || (a.x ? a.x.p : 0) - (b.x ? b.x.p : 0) || Math.abs(a.o.X - LANE_X[l]) - Math.abs(b.o.X - LANE_X[l]))[0];
     const mate = P.plan.filter(q => q !== p && fxRow(q.k) && q.job.kind !== 'guard').map(q => ({k: q.k, l: P.live.mine[q.k] ? P.live.mine[q.k].lane : null, risk: dz(w.n, fxRow(q.k)), hit: dz(A.chars[q.k].n, w.r)})).filter(m => (m.l == null || Math.abs(m.l - l) <= 1) && m.risk <= w.p - .2 && m.hit >= back).sort((a, b) => (b.hit - b.risk) - (a.hit - a.risk))[0];
     out.push({k: p.k, n, w, back, l, to, mate}); });
   return out.sort((a, b) => (b.w.p - b.back) - (a.w.p - a.back)).slice(0, 2); }
