@@ -3711,7 +3711,7 @@ function dsHtml(d, P){
   const race = Math.abs(S.win) < .15 ? 'A straight fight is about even' : `In a straight fight ${S.win > 0 ? 'you take them out' : 'they take you out'} about ${S.win > 0 || S.win < 0 ? (Math.abs(S.win) >= 1 ? 'twice as fast or better' : `${x.toFixed(1)} times as fast`) : ''}`;
   const foc = S.lean > .1 ? 'your squad is the more fight-focused' : S.lean < -.1 ? 'theirs is the more fight-focused' : 'both squads are about as fight-focused';
   const agree = S.win * S.lean < 0 && Math.abs(S.win) >= .15 && Math.abs(S.lean) > .1 ? ', but ' : ', and ';
-  const L = S.lane, inL = S.kind === 'press' ? P.plan.filter(p => depJobLane(p.job) === L).map(p => A.chars[p.k].n) : [], first = V.them[0], H = V.hard[0], aimH = H ? P.plan.filter(p => (p.job.foe || p.job.shoot) === H.n).map(p => A.chars[p.k].n) : [];
+  const L = S.lane, inL = S.kind === 'press' ? P.plan.filter(p => depJobLane(p.job) === L && !loneOf(p.k)).map(p => A.chars[p.k].n) : [], first = V.them[0], H = V.hard[0], aimH = H ? P.plan.filter(p => (p.job.foe || p.job.shoot) === H.n).map(p => A.chars[p.k].n) : [];
   const title = {press: `Group up and press the ${LANES[L]}${L === 1 ? '' : ' lane'}`, spread: 'Spread out and score', even: 'Cover the objectives and pick your fights'}[S.kind];
   const how = S.kind === 'press' ? `${inL.length >= 2 ? `${join(inL)} work together there` : 'The objectives are too far apart to start together, so close in from round 2'}. Take out one character at a time${first ? `; ${esc(first.n)} is the easiest to take out` : ''}. The rest score with as few characters as they can.`
     : S.kind === 'spread' ? `One character to each objective where you can. Make them chase you, and don’t send a second character into a fight you’re losing${H ? `. Stay out of ${esc(H.n)}’s reach until it has activated${aimH.length ? `; ${join(aimH)} can go for it after that` : ''}` : ''}.`
@@ -3739,7 +3739,7 @@ function supNear(plan, e){ return plan.filter(q => q !== e).map(q => ({q, d: q.j
 /* What being out of reach costs a plan: nearly two steps of job fit each, and a little more the further away. Half that when the only one in
    reach is another supporter, since the two of them would mostly be supporting each other. */
 function supCost(plan){ return plan.filter(e => isSup(e.k)).reduce((t, e) => { const l = supNear(plan, e), R = supReach(e.k); if(!l.length) return t;
-  return t + (l[0].d > R ? 1.8 + .03 * (l[0].d - R) : l.some(x => x.d <= R && !isSup(x.q.k)) || l.every(x => isSup(x.q.k)) ? 0 : .9); }, 0); }
+  return t + (l[0].d > R ? 1.8 + .03 * (l[0].d - R) : l.some(x => x.d <= R && !isSup(x.q.k) && !loneOf(x.q.k)) || l.every(x => isSup(x.q.k)) ? 0 : .9); }, 0); }
 /* Two characters trade jobs, or three pass them round, when that brings a supporter back within reach of an ally for at most one step of job fit
    each. Every objective keeps someone. A supporter who takes over a fighter's place gets the objective there, or supports in that lane. */
 function supApply(plan, c){
@@ -3762,7 +3762,7 @@ function supApply(plan, c){
 /* The line on each supporter's job: who to stay near, or, if nobody could take over a spot out of reach, say so. */
 function supNotes(plan){
   plan.filter(e => isSup(e.k) && e.job.kind !== 'guard').forEach(e => { const l = supNear(plan, e); if(!l.length) return;
-    const g = l.find(x => x.q.job.of === e.k), near = l.filter(x => x.d <= supReach(e.k)).sort((a, b) => isSup(a.q.k) - isSup(b.q.k)), n = (g || near[0] || l[0]).q;
+    const g = l.find(x => x.q.job.of === e.k), near = l.filter(x => x.d <= supReach(e.k)).sort((a, b) => !!loneOf(a.q.k) - !!loneOf(b.q.k) || isSup(a.q.k) - isSup(b.q.k)), n = (g || near[0] || l[0]).q;
     e.job = {...e.job, near: A.chars[n.k].n, nearR: supRange(A.chars[e.k].n), nearAlone: !near.length}; });
 }
 function supText(j){ if(!j.near) return ''; const r = j.nearR ? `within Range ${j.nearR} of` : 'close to';
@@ -3882,13 +3882,27 @@ function gruntMark(g, n, x, y, foe){ const v = CH_ICON_BY.get(LN_NORM(g.g)), R =
    Those taps are kept as `on` and the plan is worked out without them, so it comes out the same as before the tap. They turn into
    fixed placements (liveSettle) when something really changes: one of theirs goes down, or one of yours goes somewhere else. If the plan
    changes for another reason (their squad was edited, say) and no longer has them where they stand, they're fixed there at once. */
+/* ---------- Change 140 (Matthew: Logan ideally wants to be outside Range 3 of allies) ----------
+   On the Hunt: attacking with no ally within that range, he may reroll up to 2 attack dice. [range, dice]. Worth less than an objective (DB_OBJ),
+   more than one step of job fit. The only card with such a rule on 26 Dec 2026. */
+const LONE = new Map([['Logan, the Wolverine', [3, 2]]].map(([n, v]) => [OC_NORM(n), v])), LONE_COST = 1.5;
+const loneOf = k => LONE.get(OC_NORM(A.chars[k].n)) || null;
+/* Others whose job puts them within that range of him, from where the objectives are. A guard goes with whoever it guards. */
+const loneNear = (plan, e) => { const v = loneOf(e.k); return !v ? [] : plan.filter(q => { if(q === e) return false; if(q.job.of) return q.job.of === e.k || loneIn(v, e, plan.find(x => x.k === q.job.of) || q); if(!(q.job.targets || []).length && plan.some(x => x !== e && x !== q && (x.job.targets || []).length && depJobLane(x.job) === depJobLane(q.job) && !loneIn(v, e, x))) return false;   /* somebody without an objective waits beside that ally instead */
+  return loneIn(v, e, q); }); };
+const loneIn = (v, e, q) => q !== e && supDist(e.job, q.job) <= SUP_IN[v[0]] + baseIn(A.chars[e.k].n) + baseIn(A.chars[q.k].n);
+const loneCost = plan => plan.filter(e => loneOf(e.k) && loneNear(plan, e).length).length * LONE_COST;
+function loneNotes(plan){ plan.filter(e => loneOf(e.k) && e.job.kind !== 'guard').forEach(e => { const v = loneOf(e.k); e.job = {...e.job, lone: {r: v[0], dice: v[1], near: loneNear(plan, e).map(q => A.chars[q.k].n)}}; }); }
+function loneText(j){ if(!j.lone) return ''; const {r, dice, near} = j.lone;
+  return near.length ? `; ${esc(fxJoin(near))} ${near.length > 1 ? 'start' : 'starts'} close by, so move away before attacking: with no ally within Range ${r} it can reroll up to ${dice} attack dice`
+    : `; keep allies more than Range ${r} away when it attacks, so it can reroll up to ${dice} attack dice`; }
 /* ---------- Change 139 (Matthew: is the plan really the best one?): every arrangement compared ----------
    The steps above hand out jobs one at a time. This looks at every way of sharing the same jobs out and rates each whole plan by the same
    rules: objectives covered, never fewer than before, each worth DB_OBJ steps of job fit; how well jobs fit, supporters within reach and pairs
    together; then, where those are level, roles, matchups and harm.
    It keeps to what the plan already settled: anyone on the table, guards, who picks up a token on the way, and the size of the group in a pressed lane.
    Returns {now, best, set}: both ratings [objectives, fit, matchups] and the jobs of the best one. Judgement from the cards, not measured. */
-const DB_OBJ = 2.5, DB_FIT = .9, DB_MATCH = 10, DB_MAX = 20000;   /* DB_FIT, DB_MATCH: how much better a plan has to be before it replaces the steps' plan. DB_MAX: search steps, best options first */
+const DB_OBJ = 2.5, DB_FIT = .9, DB_MATCH = 10, DB_MAX = 5000;   /* DB_FIT, DB_MATCH: how much better a plan has to be before it replaces the steps' plan. DB_MAX: search steps, best options first */
 function depBest(plan, c){
   const {pinned, objs, jobs, open, foes, shape, jobFit, canDo, isBack, focus, fightJob, laneMatch, score, LW, mu} = c;
   const P = plan.filter(p => !pinned.has(p.k) && p.job.kind !== 'guard'); if(P.length < 2) return null;
@@ -3907,6 +3921,8 @@ function depBest(plan, c){
     if(fj){ fit = Math.max(fit, jobFit(k, fj)); sc = Math.max(sc, score(k, 'fight')); }
     if(j.kind === 'fight' && T.length && j.point){ fit = Math.max(fit, jobFit(k, {kind: j.point, targets: T})); sc = Math.max(sc, score(k, j.point)); }
     const m = f ? Math.max(-1, Math.min(1, mu(k, f).s / 4)) : laneMatch(k, l);
+    /* Change 140: the plan heeds its own "Keep away from": a step of fit for the middle, or a fight, facing one of those */
+    if((j.kind === 'fight' || (T.length && T[0].zone !== 'near')) && F.some(x => { const w = x.lane === l && mu(k, x); return w && w.worst && w.worst.edge >= 4 && (!w.best || w.best.eff <= 1); })) fit -= 1;
     return [got(j).filter(o => !far(o)).length, fit + (press ? 0 : .25 * got(j).filter(far).length), sc * 10 + m * (LW + (focus(k) === 'both' ? 4 : f ? 6 : 0)) - 20 * harm(k, l)]; };
   const Z = v => (v[0] * DB_OBJ + v[1]) * 1e3 + v[2];
   /* what each may do; a fighter only picks tokens up while going for somebody there, as in the steps above */
@@ -3921,10 +3937,10 @@ function depBest(plan, c){
     out.slice(1).forEach(s => { s.v[2] -= .05; });   /* even: leave it as it is */
     return out.map(s => ({...s, z: Z(s.v)})).sort((a, b) => b.z - a.z); });
   const gd = plan.filter(p => p.job.kind === 'guard'), was = new Map(plan.map(p => [p, p.job]));
-  const inL = () => P.filter(p => depJobLane(p.job) === L).length, needL = press ? inL() : 0, duo0 = duoFind(plan).filter(x => !duoNear(x)).length;
+  const inL = () => P.filter(p => depJobLane(p.job) === L && !loneOf(p.k)).length, needL = press ? Math.min(2, inL()) : 0, duo0 = duoFind(plan).filter(x => !duoNear(x)).length;
   /* the parts that depend on who else is where: all of them only ever cost something, so the search can stop early on the rest */
   const extra = () => { const far = duoFind(plan).filter(x => !duoNear(x)).length, seen = {}; let dup = 0; P.forEach(p => { if(p.job.foe){ if(seen[p.job.foe]) dup++; seen[p.job.foe] = 1; } });
-    return [0, -supCost(plan) - 2 * far, -3 * dup]; };
+    return [0, -supCost(plan) - 2 * far - loneCost(plan), -3 * dup]; };
   const sum = (a, b) => a.map((x, i) => x + b[i]), now = P.reduce((t, p) => sum(t, rate(p.k, p.job)), extra());
   let best = {z: Z(now), v: now, set: null}, n = 0;
   const ord = P.map((p, i) => i).sort((a, b) => slots[a].length - slots[b].length), up = []; ord.reduceRight((t, i, x) => up[x] = t + slots[i][0].z, 0); up.push(0);
@@ -4256,7 +4272,7 @@ function deployPlan0(d, opt){
   guards.forEach((g, gi) => {
     const pool = plan.filter(p => p.job.kind !== 'guard' && !covered.has(p.k)), gb = band(g);
     const rate = p => { const e = expo(p.k), ex = e && e.edge >= 4 ? e.edge : 0, same = band(p.k) === gb;
-      return {p, e: ex ? e : null, same, v: ex + (same ? 3 : -3) + (fighter(p.k) && gb === 'close' ? 2 : 0) + (stays(p) ? 1 : 0) + (p.k === lead ? 1 : 0) + A.chars[p.k].t * .01}; };
+      return {p, e: ex ? e : null, same, v: ex + (same ? 3 : -3) + (fighter(p.k) && gb === 'close' ? 2 : 0) + (stays(p) ? 1 : 0) + (p.k === lead ? 1 : 0) - (loneOf(p.k) ? 8 : 0) + A.chars[p.k].t * .01}; };
     const gs = LM[g] && LM[g].sig && LM[g].sig.kind === 'guard' ? LM[g].sig : null, keep = gs && pool.find(p => p.k === gs.of);
     const best = keep ? rate(keep) : pool.map(rate).sort((a, b) => b.v - a.v)[0];
     const cover = best && best.p;
@@ -4265,7 +4281,7 @@ function deployPlan0(d, opt){
     if(!cover){ plan.push({k: g, job: {kind: 'support', lane: 1, w: 1, targets: []}, fit: 0}); return; }
     plan.splice(plan.indexOf(cover) + 1, 0, {k: g, job: {kind: 'guard', lane: cover.job.lane, w: 0, targets: cover.job.targets, of: cover.k, ofJob: cover.job, why}, fit: 1});
   });
-  supNotes(plan); duoNotes(plan);
+  supNotes(plan); duoNotes(plan); loneNotes(plan);
   const out = {prio, objs, plan, foes, pairs, merged: plan.filter(p => p.job.grab).length, live, lean, myF, thF, myCF, thCF, myLT, thLT, anyPlaced, shape};
   /* cover counted with the objectives on their side, or without (a squad that groups up leaves those for later) */
   const cov = (Q, mine) => { const seen = new Set(); let w = 0;
@@ -4282,7 +4298,7 @@ function deployPlan0(d, opt){
 const depPos = X => X < 9 ? 'left' : X < 16 ? 'left of centre' : X <= 20 ? 'centre' : X <= 27 ? 'right of centre' : 'right';
 function depJobText(j, leaderName){
   const base = depJobText0(j, leaderName);
-  const nr = supText(j) + duoText(j) + (j.fetch ? `; their ${esc(j.fetch)} can pick it up for them` : '');
+  const nr = supText(j) + duoText(j) + loneText(j) + (j.fetch ? `; their ${esc(j.fetch)} can pick it up for them` : '');
   return j.shoot ? `${base}${nr}; from there, shoot at ${esc(j.shoot)}${j.shootWhy ? ` <span class="note">(${esc(j.shootWhy)})</span>` : ''}` : base + nr + (j.clear ? '; none of theirs is near enough to go for, so score and move towards the centre if you’re needed' : '');
 }
 function depJobText0(j, leaderName){
