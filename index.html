@@ -3882,6 +3882,12 @@ function gruntMark(g, n, x, y, foe){ const v = CH_ICON_BY.get(LN_NORM(g.g)), R =
    Those taps are kept as `on` and the plan is worked out without them, so it comes out the same as before the tap. They turn into
    fixed placements (liveSettle) when something really changes: one of theirs goes down, or one of yours goes somewhere else. If the plan
    changes for another reason (their squad was edited, say) and no longer has them where they stand, they're fixed there at once. */
+/* ---------- Change 141 (Matthew: Logan is fragile and might die to sustained pressure on the middle point) ----------
+   Holding a middle point means standing there while they come. What that costs, in steps of job fit, by how many of theirs are in that lane (one, or two
+   and more; still a guess until they're placed, then only the placed ones and at half for the rest). Fragile and Tough are the page's own labels. */
+const FRONT = {Fragile: [.8, 1.6], '': [.3, .6], Tough: [0, 0]};
+const frontCost = (k, lane, foes) => { const ro = ocRole(A.chars[k].n), t = ro && ro.traits || [], v = FRONT[t.includes('Fragile') ? 'Fragile' : t.includes('Tough') ? 'Tough' : ''];
+  const any = foes.some(f => f.placed), n = foes.filter(f => f.lane === lane).reduce((a, f) => a + (any && !f.placed ? .5 : 1), 0); return n >= 2 ? v[1] : n >= 1 ? v[0] + (n - 1) * (v[1] - v[0]) : n * v[0]; };
 /* ---------- Change 140 (Matthew: Logan ideally wants to be outside Range 3 of allies) ----------
    On the Hunt: attacking with no ally within that range, he may reroll up to 2 attack dice. [range, dice]. Worth less than an objective (DB_OBJ),
    more than one step of job fit. The only card with such a rule on 26 Dec 2026. */
@@ -3923,6 +3929,7 @@ function depBest(plan, c){
     const m = f ? Math.max(-1, Math.min(1, mu(k, f).s / 4)) : laneMatch(k, l);
     /* Change 140: the plan heeds its own "Keep away from": a step of fit for the middle, or a fight, facing one of those */
     if((j.kind === 'fight' || (T.length && T[0].zone !== 'near')) && F.some(x => { const w = x.lane === l && mu(k, x); return w && w.worst && w.worst.edge >= 4 && (!w.best || w.best.eff <= 1); })) fit -= 1;
+    if(T.length && T[0].type === 'S' && T[0].zone === 'mid') fit -= frontCost(k, l, foes);   /* change 141 */
     return [got(j).filter(o => !far(o)).length, fit + (press ? 0 : .25 * got(j).filter(far).length), sc * 10 + m * (LW + (focus(k) === 'both' ? 4 : f ? 6 : 0)) - 20 * harm(k, l)]; };
   const Z = v => (v[0] * DB_OBJ + v[1]) * 1e3 + v[2];
   /* what each may do; a fighter only picks tokens up while going for somebody there, as in the steps above */
