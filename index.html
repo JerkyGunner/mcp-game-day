@@ -3882,6 +3882,64 @@ function gruntMark(g, n, x, y, foe){ const v = CH_ICON_BY.get(LN_NORM(g.g)), R =
    Those taps are kept as `on` and the plan is worked out without them, so it comes out the same as before the tap. They turn into
    fixed placements (liveSettle) when something really changes: one of theirs goes down, or one of yours goes somewhere else. If the plan
    changes for another reason (their squad was edited, say) and no longer has them where they stand, they're fixed there at once. */
+/* ---------- Change 139 (Matthew: is the plan really the best one?): every arrangement compared ----------
+   The steps above hand out jobs one at a time. This looks at every way of sharing the same jobs out and rates each whole plan by the same
+   rules: objectives covered, never fewer than before, each worth DB_OBJ steps of job fit; how well jobs fit, supporters within reach and pairs
+   together; then, where those are level, roles, matchups and harm.
+   It keeps to what the plan already settled: anyone on the table, guards, who picks up a token on the way, and the size of the group in a pressed lane.
+   Returns {now, best, set}: both ratings [objectives, fit, matchups] and the jobs of the best one. Judgement from the cards, not measured. */
+const DB_OBJ = 2.5, DB_FIT = .9, DB_MATCH = 10, DB_MAX = 20000;   /* DB_FIT, DB_MATCH: how much better a plan has to be before it replaces the steps' plan. DB_MAX: search steps, best options first */
+function depBest(plan, c){
+  const {pinned, objs, jobs, open, foes, shape, jobFit, canDo, isBack, focus, fightJob, laneMatch, score, LW, mu} = c;
+  const P = plan.filter(p => !pinned.has(p.k) && p.job.kind !== 'guard'); if(P.length < 2) return null;
+  const press = shape && shape.kind === 'press', L = press ? shape.lane : -1;
+  const far = o => o.zone === 'far';   /* objectives deep on their side never outrank yours and the middle: they count a little with the fit */
+  const fixed = new Set(plan.filter(p => !P.includes(p)).flatMap(p => [...(p.job.targets || []), ...(p.job.grab ? [p.job.grab] : [])]));
+  const J = []; [...jobs, ...open, ...P.map(p => p.job).filter(j => j.kind !== 'fight')].forEach(j => { if(!j.targets || !j.targets.length || ![ 'run', 'hold', 'contest', 'pressure'].includes(j.kind)) return;
+    if(j.targets.some(o => fixed.has(o)) || J.some(q => q.targets.some(o => j.targets.includes(o)))) return; J.push(j); });
+  const ix = j => j.targets && j.targets.length ? J.findIndex(q => q.targets.includes(j.targets[0])) : -1;
+  const F = foes.filter(f => f.placed), HM = new Map();
+  const harm = (k, l) => { const key = k + l; if(!HM.has(key)) HM.set(key, F.filter(f => f.lane === l).reduce((t, f) => { const r = fxRow(k), h = r && fxAct(f.r[0], r); return t + (h ? h.pm.mean / (+r[5] || 6) : 0); }, 0)); return HM.get(key); };
+  const got = j => [...(j.targets || []), ...(j.grab ? [j.grab] : [])];
+  /* a fighter on an objective in the middle or beyond with one of theirs in that lane is fighting there, whatever the job is called */
+  const rate = (k, j) => { const l = depJobLane(j), T = j.targets || [], fj = j.kind !== 'fight' && T.length && ['run', 'contest', 'pressure'].includes(j.kind) && !far(T[0]) && focus(k) === 'fight' && !isBack(k) ? fightJob(k, l) : null;
+    let fit = j.kind === 'backline' ? 1 : jobFit(k, j), sc = j.kind === 'backline' ? 1 : score(k, j.kind); const f = foes.find(x => x.r[0] === (fj || j).foe);
+    if(fj){ fit = Math.max(fit, jobFit(k, fj)); sc = Math.max(sc, score(k, 'fight')); }
+    if(j.kind === 'fight' && T.length && j.point){ fit = Math.max(fit, jobFit(k, {kind: j.point, targets: T})); sc = Math.max(sc, score(k, j.point)); }
+    const m = f ? Math.max(-1, Math.min(1, mu(k, f).s / 4)) : laneMatch(k, l);
+    return [got(j).filter(o => !far(o)).length, fit + (press ? 0 : .25 * got(j).filter(far).length), sc * 10 + m * (LW + (focus(k) === 'both' ? 4 : f ? 6 : 0)) - 20 * harm(k, l)]; };
+  const Z = v => (v[0] * DB_OBJ + v[1]) * 1e3 + v[2];
+  /* what each may do; a fighter only picks tokens up while going for somebody there, as in the steps above */
+  const slots = P.map(p => { const k = p.k, out = [], bk = isBack(k), ft = focus(k) === 'fight' && !bk && foes.length > 0, floor = Math.min(0, p.job.kind === 'backline' ? 0 : jobFit(k, p.job));
+    const add = (j, n) => out.push({j, n, v: rate(k, j)});
+    add(p.job, ix(p.job));
+    J.forEach((j, n) => { if(n === out[0].n && p.job.kind !== 'fight') return; if((ft && j.kind === 'run') || (j.kind === 'pressure' && bk) || !canDo(k, j) || jobFit(k, j) < floor) return;
+      if(press && j.targets.every(o => o.zone === 'far') && depJobLane(j) !== L) return; add(j, n); });
+    if(ft) [0, 1, 2].forEach(l => { const b = fightJob(k, l); if(!b) return; add(b, -1);
+      J.forEach((j, n) => { if(j.lane !== l || j.grab || !['run', 'contest', 'pressure'].includes(j.kind) || !canDo(k, j)) return; if(press && l !== L && j.targets[0].zone === 'far') return; add({...b, targets: j.targets.slice(0, 1), point: j.kind}, n); }); });
+    [0, 1, 2].forEach(l => { if(bk ? p.job.kind !== 'backline' : l !== depJobLane(p.job) || p.job.kind !== 'support') add(bk ? {kind: 'backline', lane: l, w: 1, targets: []} : {kind: 'support', lane: l, w: 1, targets: [], laneOnly: l !== 1}, -1); });
+    out.slice(1).forEach(s => { s.v[2] -= .05; });   /* even: leave it as it is */
+    return out.map(s => ({...s, z: Z(s.v)})).sort((a, b) => b.z - a.z); });
+  const gd = plan.filter(p => p.job.kind === 'guard'), was = new Map(plan.map(p => [p, p.job]));
+  const inL = () => P.filter(p => depJobLane(p.job) === L).length, needL = press ? inL() : 0, duo0 = duoFind(plan).filter(x => !duoNear(x)).length;
+  /* the parts that depend on who else is where: all of them only ever cost something, so the search can stop early on the rest */
+  const extra = () => { const far = duoFind(plan).filter(x => !duoNear(x)).length, seen = {}; let dup = 0; P.forEach(p => { if(p.job.foe){ if(seen[p.job.foe]) dup++; seen[p.job.foe] = 1; } });
+    return [0, -supCost(plan) - 2 * far, -3 * dup]; };
+  const sum = (a, b) => a.map((x, i) => x + b[i]), now = P.reduce((t, p) => sum(t, rate(p.k, p.job)), extra());
+  let best = {z: Z(now), v: now, set: null}, n = 0;
+  const ord = P.map((p, i) => i).sort((a, b) => slots[a].length - slots[b].length), up = []; ord.reduceRight((t, i, x) => up[x] = t + slots[i][0].z, 0); up.push(0);
+  const used = new Set();
+  (function go(x, v, z){ if(++n > DB_MAX || z + up[x] <= best.z + .01) return;
+    if(x === ord.length){ if((press && inL() < needL) || v[0] < now[0]) return; const t = sum(v, extra()), zt = Z(t); if(zt > best.z + .01) best = {z: zt, v: t, set: P.map(p => p.job)}; return; }
+    const i = ord[x]; for(const s of slots[i]){ if(z + s.z + up[x + 1] <= best.z + .01) break; if(s.n >= 0 && used.has(s.n)) continue;
+      if(s.n >= 0) used.add(s.n); P[i].job = s.j; go(x + 1, sum(v, s.v), z + s.z); if(s.n >= 0) used.delete(s.n); } })(0, [0, 0, 0], 0);
+  plan.forEach(p => { p.job = was.get(p); });
+  /* the same places with another label or target isn't a better deployment */
+  const at0 = j => (j.targets && j.targets.length ? ix(j) : 'n') + '|' + depJobLane(j), moved = best.set && best.set.some((j, i) => at0(j) !== at0(P[i].job));
+  const g = best.v.map((x, i) => x - now[i]), main = g[0] * DB_OBJ + g[1], at = !moved ? -1 : main >= DB_FIT ? (g[0] > 0 ? 0 : 1) : Math.abs(main) < .01 && g[2] >= DB_MATCH ? 2 : -1;
+  const set = at >= 0 ? best.set : null, taken = new Set((set || []).map(ix));
+  return {now, best: best.v, set, P, at, gain: g, n, open: [...J.filter((j, i) => !taken.has(i)), ...open.filter(j => !J.includes(j) && !J.some(q => (j.targets || []).some(o => q.targets.includes(o))))]};
+}
 const liveSettle = mine => { Object.keys(mine).forEach(k => { if(mine[k].on){ mine[k] = {...mine[k]}; delete mine[k].on; } }); };
 function deployPlan(d, opt){
   const M = liveSt(d).mine, on = Object.keys(M).filter(k => M[k].on);
@@ -3989,11 +4047,10 @@ function deployPlan0(d, opt){
   const plan = [], open = [...jobs];
   const restored = [];
   const canGrab = (k, j) => { const n = charNums(A.chars[k].n); const q = A.chars[k].n; return !(n && n.ex === null) && (!j.pair || comboReach(depSpeed(q), j.pair.o.k) + 2 * (baseIn(q) - COMBO_IN.base) >= j.pair.dist); };
+  const unpair = j => { const rj = j.rj; j.grab = null; merged.splice(merged.indexOf(j), 1);
+      if(open.includes(rj)) rj.targets = j.rjTargets; else { rj.targets = j.rjTargets; open.push(rj); open.sort((a, b) => b.w - a.w); restored.push(rj); } };
   const take = (k, j) => {
-    if(j.grab && !canGrab(k, j)){
-      const rj = j.rj; j.grab = null; merged.splice(merged.indexOf(j), 1);
-      if(open.includes(rj)) rj.targets = j.rjTargets; else { rj.targets = j.rjTargets; open.push(rj); open.sort((a, b) => b.w - a.w); restored.push(rj); }
-    }
+    if(j.grab && !canGrab(k, j)) unpair(j);
     plan.push({k, job: j, fit: (j.kind === 'guard' || j.kind === 'backline') ? 1 : score(k, j.kind)}); const i = open.indexOf(j); if(i >= 0) open.splice(i, 1); };
   let left = [...d.squad];
   // Change 74: your characters already on the table keep the job they were put down for. One put down in another lane than
@@ -4010,6 +4067,12 @@ function deployPlan0(d, opt){
     if(fj && (!c || score(k, c.j.kind) < 2 * 2)) return fj;
     if(c && score(k, c.j.kind) >= 2) return c.j;
     return fj || {kind: 'support', lane, w: 1, targets: [], laneOnly: true}; };
+  /* Change 139: pair points and tokens the way those already down were placed, before anyone takes a job */
+  { const sgs = Object.keys(LM).filter(k => left.includes(k) && LM[k].sig && LM[k].sig.kind !== 'guard').map(k => LM[k].sig), at = o => objs.indexOf(o);
+    [...merged].forEach(j => { const g = at(j.grab), own = sgs.find(q => q.kind === j.kind && sameT(j, q)); if(own ? own.g !== g : sgs.some(q => q.t.includes(g) || q.g === g)) unpair(j); });
+    sgs.filter(q => q.g >= 0).forEach(q => { const j = open.find(o => o.kind === q.kind && sameT(o, q)), g = objs[q.g]; if(!j || j.grab) return;
+      const pr = pairs.find(x => x.t === g && x.o === j.targets[0]), rj = open.find(o => o.kind === 'run' && o.targets.includes(g)); if(!pr || !rj) return;
+      j.grab = g; j.need = pr.need; j.pair = pr; j.rj = rj; j.rjTargets = [...rj.targets]; rj.targets = rj.targets.filter(t => t !== g); if(!rj.targets.length) open.splice(open.indexOf(rj), 1); merged.push(j); }); }
   Object.keys(LM).filter(k => left.includes(k)).forEach(k => { const sg = LM[k].sig; if(!sg || sg.kind === 'guard') return;
     let j = open.find(o => o.kind === sg.kind && sameT(o, sg));
     if(!j && sg.kind === 'fight'){ const f = foes.find(f => f.r[0] === sg.foe); j = f ? {...fightJob(k, f.lane), lane: sg.lane, foe: f.r[0], edge: mu(k, f).s, why: mu(k, f).why[0] || ''} : fightJob(k, sg.lane);
@@ -4151,6 +4214,7 @@ function deployPlan0(d, opt){
   // Change 107: supporters within reach of an ally, last, so nothing moves them out again.
   supApply(plan, {pinned, jobFit, canDo});
   duoApply(plan, {pinned, jobFit, canDo, isBack, focus, fightJob, laneMatch});   /* Change 133 */
+  { const B = depBest(plan, {pinned, objs, jobs, open, foes, shape: opt && opt.noShape ? null : shape, jobFit, canDo, isBack, focus, fightJob, laneMatch, score, LW, mu}); if(B && B.set) B.P.forEach((p, i) => { p.job = B.set[i]; p.fit = score(p.k, p.job.kind); }), open.splice(0, open.length, ...B.open); }   /* Change 139 */
   // 4d. Change 65: with their characters entered, each Backliner gets a target to shoot at from where it stands: the opponent
   //     it matches best (after the swap pass, so the target stays with the character), weighed against your other characters and by target priority, preferring one not already drawn.
   if(foes.length){
