@@ -3878,7 +3878,18 @@ const gruntShare = G => { if(!G.rest.length) return ''; const same = G.rest.filt
 /* A small portrait on the shoulder of its Parent's marker, with a line to its own objective. */
 function gruntMark(g, n, x, y, foe){ const v = CH_ICON_BY.get(LN_NORM(g.g)), R = 1.05, cx = Math.min(35.6, x + 1.55), cy = y - (foe ? .9 : 1.5);
   return `<g class="grm"><title>${esc(g.g)}, with ${esc(n)}</title>${v ? `<g transform="translate(${(cx - R).toFixed(2)} ${(cy - R).toFixed(2)}) scale(${R / 50})" clip-path="url(#chClip)"><rect width="100" height="100" fill="${v[0]}"/>${v[1]}</g>` : ''}<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${R}" class="${foe ? 'dFoe' : 'dMark'} pic"/></g>`; }
-function deployPlan(d, opt){ const P = deployPlan0(d, opt); P.grunt = gruntPlan(d, P); return P; }
+/* Change 138 (26 Dec 2026; Matthew asked): putting a character down where the plan said must not change the plan for the others.
+   Those taps are kept as `on` and the plan is worked out without them, so it comes out the same as before the tap. They turn into
+   fixed placements (liveSettle) when something really changes: one of theirs goes down, or one of yours goes somewhere else. If the plan
+   changes for another reason (their squad was edited, say) and no longer has them where they stand, they're fixed there at once. */
+const liveSettle = mine => { Object.keys(mine).forEach(k => { if(mine[k].on){ mine[k] = {...mine[k]}; delete mine[k].on; } }); };
+function deployPlan(d, opt){
+  const M = liveSt(d).mine, on = Object.keys(M).filter(k => M[k].on);
+  let P = deployPlan0(d, on.length ? {...opt, free: true} : opt);
+  const same = k => { const p = P.plan.find(q => q.k === k), g = M[k].sig; if(!p) return false; const n = depSig(p.job, P.objs);
+    return n.kind === g.kind && n.lane === g.lane && n.of === g.of && n.t.join() === g.t.join(); };
+  if(!on.every(same)){ P = deployPlan0(d, opt); P.repin = true; }
+  P.grunt = gruntPlan(d, P); return P; }
 function deployPlan0(d, opt){
   const prio = !!st.prio;
   // Your edge always at the bottom: X from your left, D = distance from your edge.
@@ -3987,7 +3998,7 @@ function deployPlan0(d, opt){
   let left = [...d.squad];
   // Change 74: your characters already on the table keep the job they were put down for. One put down in another lane than
   // planned takes the best job in that lane (a point or token there, a fight against one of theirs there, else support there).
-  const pinned = new Set(), LM = live.mine || {};
+  const pinned = new Set(), LM = opt && opt.free ? Object.fromEntries(Object.entries(live.mine || {}).filter(e => !e[1].on)) : live.mine || {};
   const sameT = (j, sg) => j.targets.length === sg.t.length && j.targets.every((o, i) => objs.indexOf(o) === sg.t[i]);
   const fightJob = (k, lane) => { const fl = foes.filter(f => f.lane === lane); if(!fl.length) return null;
     const f = fl.map(f => ({f, m: mu(k, f)})).sort((a, b) => b.m.s - a.m.s)[0];
@@ -4305,7 +4316,7 @@ function liveHtml(d, P, topOnly){
   const NO = depNos(d, P), fG = foeGruntOf(P), foeRows = rows.map(r => { const at = L.foe[r[0]], f = foes.find(f => f.r[0] === r[0]); return `<div class="lrow${at != null ? ' down' : ''}">${chDisc(r[0], foeAb(r[0]), 'foe')}<span class="nm">${esc(r[0])}${rowJob(r[0])}${cdBtn(r[0])}${at == null && f ? ` <span class="note">expected ${LANES[f.lane]}</span>` : ''}</span>${segs('liveFoe', r[0], at ?? null, null)}${fG && fG.n === r[0] ? `<span class="note jb">${gruntRow({g: fG.g}, `${esc(fG.g.g)} go${grV(fG.g, '', 'es')} down at the same time.`)}</span>` : ''}</div>`; }).join('');
   const lead = A.chars[d.leader] ? A.chars[d.leader].n : 'your leader', up = yourTurn && nextI != null ? P.plan[nextI].k : null, best = new Map(ocBest(d.squad, P).map(b => [b.k, b]));
   const myRows = P.plan.map((p, i) => [NO[i], `<div class="lrow${L.mine[p.k] ? ' down' : p.k === up ? ' next' : ''}">${chDisc(A.chars[p.k].n, myAb(A.chars[p.k].n, d.squad), p.k === d.leader ? 'lead' : '')}<span class="nm"><span class="ono">${NO[i]}.</span> ${esc(A.chars[p.k].n)}${rowJob(A.chars[p.k].n)}${cdBtn(A.chars[p.k].n)}</span>${segs('liveMine', p.k, L.mine[p.k] ? L.mine[p.k].lane : null, lane(p))}<span class="note jb">${depJobText(jobNoShot(p.job), lead).replace(/ ?<span class="note">.*?<\/span>/g, '').replace(/ \(one per character\)/g, '')}${ocGo(best.get(p.k))}${P.grunt && P.grunt.k === p.k ? gruntRow(P.grunt, `<b>${esc(P.grunt.g.g)}</b> (put ${grV(P.grunt.g, 'them', 'it')} down at the same time): ${gruntJobText(P.grunt)}.`) : ''}</span></div>`]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
-  return `<div class="live"><b>Live deployment</b> <span class="note">Tap Left, Centre or Right as each model goes down; tap again to undo. The dashed lane is the plan’s pick, and the plan updates with every tap.${rows.length ? ' Best targets are compared from the cards, not measured in games.' : ''}</span>
+  return `<div class="live"><b>Live deployment</b> <span class="note">Tap Left, Centre or Right as each model goes down; tap again to undo. The dashed lane is the plan’s pick, and the plan updates when one of theirs goes down or you pick another lane.${rows.length ? ' Best targets are compared from the cards, not measured in games.' : ''}</span>
     ${lean ? `<p class="note">${lean}</p>` : ''}
     <div class="lcols">${rows.length ? `<div><span class="label th">Theirs</span>${foeRows}</div>` : `<div><p class="note">Add their characters in step 1 to tap theirs in as they go down.</p></div>`}<div><span class="label my">Yours, in the order to place them</span>${myRows}</div></div>
     ${nMine || nTh ? `<button type="button" class="linkbtn" data-act="liveClear">Clear the taps</button>` : ''}</div>`;
@@ -6094,10 +6105,11 @@ document.addEventListener('click', e=>{
     const nl = {key: L.key, foe: {...L.foe}, mine: {...L.mine}};
     if(act==='liveClear'){ unpin(); nl.foe = {}; nl.mine = {}; }
     else { pinSquad(d); const i = v.lastIndexOf('|'), id = v.slice(0, i), lane = +v.slice(i + 1);
-      if(act==='liveFoe'){ if(nl.foe[id] === lane) delete nl.foe[id]; else nl.foe[id] = lane; }
+      if(act==='liveFoe'){ liveSettle(nl.mine); if(nl.foe[id] === lane) delete nl.foe[id]; else nl.foe[id] = lane; }
       else if(nl.mine[id] && nl.mine[id].lane === lane) delete nl.mine[id];
-      else { const P = deployPlan(d), p = P.plan.find(q => q.k === id);
-        nl.mine[id] = {lane, sig: p && depJobLane(p.job) === lane ? depSig(p.job, P.objs) : null}; }
+      else { const P = deployPlan(d), p = P.plan.find(q => q.k === id), hit = !!p && depJobLane(p.job) === lane;
+        if(!hit || P.repin) liveSettle(nl.mine);   /* change 138 */
+        nl.mine[id] = hit ? {lane, sig: depSig(p.job, P.objs), on: true} : {lane, sig: null}; }
       if(!Object.keys(nl.foe).length && !Object.keys(nl.mine).length) unpin(); }
     st.live = nl; }
   else if(act==='newgame' || act==='ngSave'){ if(act==='ngSave' && !grSave()){ newGameHtml(); return; } if(act==='newgame') GR_LAST = null; NGF = {}; st = {...DEFAULT, aff:st.aff, oppLeaders:[]}; NG_ASK=false; Object.keys(PH_Y).forEach(k => delete PH_Y[k]); phaseGo('mission', true); render(); return; }
