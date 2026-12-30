@@ -6330,7 +6330,7 @@ function chSpend(c){
     .concat(sd.p.filter(p => p.c && p.c !== '0' && p.t !== 'Leadership').map(p => `${p.n} (${p.t}, ${pw(p.c)}${form})`)) : [];
   const list = [...new Set(paid(c.card, '').concat(paid(c.injside, ', Injured')).concat(paid(c.s2, ', other Form')))];
   const card = list.length ? list.map(jtEsc).join('; ') + '.' : 'nothing: every attack and superpower on its card is free.';
-  return `<dt>Spends Power on</dt><dd>${c.pr ? `<b>In the model:</b> ${jtEsc(c.pr)}.<br>` : ''}<b>On the card:</b> ${card}</dd>`;
+  return `<details><summary>Spends Power on</summary><div class="cardtxt">${c.pr ? `<b>In the model:</b> ${jtEsc(c.pr)}.<br>` : ''}<b>On the card:</b> ${card}</div></details>`;
 }
 function chCardHtml(c0){
   const gb = GEM_BY_SLUG.get(c0.s), gcur = gb ? (CH.gems[c0.s] || []) : [], gkey = gb ? gemKey(gb, gcur) : null, lo0 = gkey ? GEM_LO[gkey] : null;
@@ -6364,8 +6364,8 @@ function chCardHtml(c0){
       ${c.inj_note ? `<dt>When Injured</dt><dd>${jtEsc(c.inj_note)}</dd>` : ''}
       ${hzOf(c.n).length ? `<dt>Horseman</dt><dd>With Apocalypse leading Servants of the Apocalypse it can take ${hzOf(c.n).map(h => `<span class="jt" tabindex="0" data-tip="${jtEsc(HZ_CARDS[h])}">${h}</span>`).join(' or ')} (one card each, one of each Horseman per squad).</dd>` : ''}
       ${GRUNT_INFO[c.s] ? `<dt>Grunt</dt><dd>${jtEsc(GRUNT_INFO[c.s])} Counted in its numbers: the Grunt’s attack most turns, and some enemy attacks spent on the Grunt instead of on it.</dd>` : ''}
-      ${chSpend(c)}
     </dl>
+    ${chSpend(c)}
     <details><summary>Numbers</summary><div class="cardtxt">${chNumbers(c.num, c.t)}${forms}</div></details>
     <details><summary>On the card (Jarvis Protocol)</summary><div class="cardtxt">${chSide(c.card)}${inj}${s2}</div></details>
     <details><summary>Why this job</summary><div class="cardtxt">${jtEsc(c.why)}</div></details>
