@@ -243,3 +243,6 @@ wolverine#4#Wolverine#4,3,2,8||5:0:d 7:3#4,3,2,6|afury1|5:0:d 7:3
 wong#2#Wong#3,3,3,4|gA1|4:0:1#=
 x-23#3#X-23#3,3,2,5|rr1 ar1|5:0:d 6:2#=
 yondu#4#Yondu#3,4,3,7|$2f5~f rr1~h|5:0:d:rr1:rq50 6:3:rr1:rq50#3,4,3,6|$2f5~f rr1~h|5:0:d:rr1:rq50 6:3:rr1:rq50
+hulkling#4#Hulkling#3,3,3,7|dr1|5:0:d 8:4#=
+speed#3#Speed#3,3,3,6|$2db2|4:0:1:x-d 7:6:x-a2#=
+wiccan#4#Wiccan#4,4,3,7|ps38|5:0:d:hx25 7:3:ctw:bd21:hx25#=

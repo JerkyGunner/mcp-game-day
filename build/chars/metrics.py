@@ -136,11 +136,13 @@ def pct(vals, v):
 
 METRICS = ['tough', 'toughWorst', 'hp', 'freeDmg', 'spDmg', 'maxRng', 'speed']
 by_t = {}
-for c in chars: by_t.setdefault(c['threat'], []).append(c)
+NEW_CARDS = {'hulkling', 'speed', 'wiccan'}   # ranked against the field, not part of it yet (30 Dec 2026)
+for c in chars:
+    if c['slug'] not in NEW_CARDS: by_t.setdefault(c['threat'], []).append(c)
 for c in chars:
     peers = by_t[c['threat']]
     if len(peers) < 5:  # thin Threat bands borrow their neighbours
-        peers = [x for x in chars if abs(x['threat'] - c['threat']) <= 1]
+        peers = [x for x in chars if x['slug'] not in NEW_CARDS and abs(x['threat'] - c['threat']) <= 1]
     c['peerN'] = len(peers)
     for m in METRICS:
         c['pct_' + m] = pct([x[m] for x in peers], c[m])

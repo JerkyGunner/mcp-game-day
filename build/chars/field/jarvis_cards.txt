@@ -108,7 +108,7 @@ king-tchalla|Vibranium Spear/E/3/6/0;The Panther‘s Fury/P/2/8/4#Strength of th
 klaw|Sonic Blast/E/3/6/0;Sonic Shockwave/E/B5/7/5#Black Market Entrepreneur (Affiliation: Criminal Syndicate)/l/;Reconstitute Form/a/2;Soundwave Barrier/r/3;Absorb Vibrations/i/;Immunity [Bleed, Incinerate, Poison, Shock]/i/|###||
 kraven-the-hunter|Kukri Strike/P/2/5/0;Spear Thrust/P/3/4/0#Corner the Beast/a/2;Expert Tracker/a/3;Elixir of Calypso/i/|###||
 lady-mastermind|Deadly Illusions/M/5/5/0;Mass Hallucinations/M/A2/6/4#Your Reality is Whatever I Want it to Be/a/100;Brain Fog/i/;Mental Lock/i/;Try a Little Harder Next Time/i/|###||
-lady-sif|Warrior Born/P/2/5/0;Warrior Forged/P/3/7/3#Charge/a/2;Master Swordswoman/r/2;Asgardian/i/;Battle-Tested/i/|###||
+lady-sif|Warrior Born/P/2/5/0;Warrior Forged/P/3/7/3#Charge/a/2;For Glory! For Asgard!/r/2;Asgardian/i/;Battle-Tested/i/|###||
 lizard|Tail Whip/P/3/4/0;Cold Blooded/P/2/7/3#Biochemical Breakthrough/a/3;Thick Hide/i/;Healing Factor [1], Wall Crawler/i/|###||
 lockjaw|Bite/P/2/4/0#DROP IT!/a/3;Inter-Dimensional Bloodhound/a/3;Teleport/a/2;Inhuman/i/;Who‘s a Good Boy?/i/;Immunity [Poison]/i/|###||
 logan-the-wolverine|X-Slash/P/3/5/0;Tornado Claw/P/B3/7/4#What I Do Isn‘t Very Nice/a/3;Adamantium Skeleton/i/;Get Out of my Head!/i/;On the Hunt/i/;Healing Factor [2], Immunity [Stun]/i/|###||
@@ -240,3 +240,6 @@ wolverine|Adamantium Slash/P/2/5/0;Berserker Barrage/P/3/7/3#The Best At What I 
 wong|Strike/P/2/4/0#Faithful Assistant/a/2;Meditate/a/0;The Vishanti‘s Blessing/a/1;Servant to the Sorcerer Supreme/i/|###||
 x-23|Adamantium Slash/P/2/5/0;Claw Rush/P/3/6/2#Frenzy/r/2;Assassin Training/i/;Big Sis/i/;Healing Factor [2]/i/|###||
 yondu|Yaka Arrow/E/5/5/0;Whistle While You Work/E/4/6/3#Hit and Run/a/2;Ravager Code: Steal Everything/r/1;Quickdraw/r/2;The Pirate Way/i/|###||
+hulkling|Shape-Shifting Strike/P/3/5/0;Excelsior, the Star-Sword/M/3/5/4#Kree Strength/a/3;Let Me Get That For You/a/2;Skrull Heritage/i/;Kree-Skrull Hybrid Physiology/i/;Flight/i/|###||
+speed|Blurring Strike/P/3/4/0;Super Cyclone/P/2/6/6#Speedster/a/2;Fast Hands/r/1;Molecular Acceleration/r/2;Wall Crawler/i/|###||
+wiccan|Chaos Cantrip/M/4/5/0;Reality Manipulation/M/3/7/3#Teleportation/a/2;Bestow Power/r/2;Chaos Magic/i/;Flight/i/|###||

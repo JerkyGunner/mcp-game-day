@@ -32,6 +32,17 @@ ENEMY = 6
 ATT = np.array([1, 1, 1, 1, 0, 0, 0, 0], bool)
 DEF = np.array([1, 1, 0, 0, 1, 0, 0, 0], bool)
 
+# Hulkling, Speed and Wiccan (read on Jarvis Protocol and AMG's card pictures, 30 Dec 2026; released 29 Jan 2027). They are measured
+# against the existing field but don't join it (its defence spread, reach median and percentile pools) until the next full rebuild,
+# so nobody else's figures move.
+#   Hulkling: Excelsior adds dice equal to the defender's Mystic defence (taken as 3: 8 dice), its throw (wild and block, 41%) hits
+#     something half the time (tc21); Kree Strength $3xt57 (terrain within Range 3 85%, Size 3 95%, an enemy in a Medium line 70%).
+#     Skrull Heritage (no enemy reactive superpowers or tactics in his activation) isn't counted: the duel's plain attacker has none.
+#   Speed: Molecular Acceleration $2db2. Super Cyclone at 7 dice (one enemy in range; each more adds one).
+#   Wiccan: Reality Manipulation as Cruel Twist (ctw) plus a die for each critical the defender rolls (about 0.4: bd21).
+#     Chaos Magic, a quarter each: remove 1 damage (hx25), 1 Power (ps38 at about 1.5 attacks a round), a condition (conds_raw), a
+#     Range 1 Place (Control only). Bestow Power counts as Support, not damage.
+NEW_CARDS = {'hulkling', 'speed', 'wiccan'}
 OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading the cards
  'okoye': {'b': 'rr1 bl@PE~c'},
  'shuri': {'b': 'bsh'},   # Super Genius: count blocks instead of hits (1 Power, when it helps; 9 Dec)
@@ -56,7 +67,7 @@ OVERRIDES = {   # extra codes per side ('h', 'i' or 'b' both), from hand-reading
  # (not her main spender), so the Power she keeps back for This End Toward Target doesn't change
  'gwenpool': {'b': '$2apr2'},
  # Asgard card check (15 Dec 2026, Matthew asked; 12 cards read again on Jarvis Protocol, both sides)
- 'lady-sif': {'b': '$2ara'},                # Master Swordswoman also works on her attacks (reroll any attack dice, 2 Power)
+ 'lady-sif': {'b': '$2ara'},                # For Glory! For Asgard! (Master Swordswoman until 29 Dec 2026) also works on her attacks (reroll any attack dice, 2 Power)
  'loki-god-of-mischief': {'b': '$2abl'},    # I am a GOD! on attack too: blanks count as successes (2 Power); was defence only
  # Avengers card check (15 Dec 2026, Matthew asked; 27 cards read again on Jarvis Protocol, both sides and forms)
  'ronin': {'b': '$2awl'},                   # Specter of Death: a die becomes a hit for each critical or wild (2 Power), as Valkyrie's Warrior of Legend
@@ -182,8 +193,8 @@ DMG_H_ONLY = {'green-goblin', 'hela-queen-of-hel'}
 # throw: first throw 85% (only the enemy in the line limits it), second 51% (60% of the first). Magnetic Crush destroys
 # every interactive terrain feature of Size 3 or less within Range 2 of the defender and adds the chosen one's Size plus
 # 1 per other piece: taken as +2 dice (terrain there about 85% of the time, about 2.7 dice when there), so 9 dice in cards.txt.
-THROW_ACT = {k: [x.split(':', 1) for x in v.split(',')] for k, v in (e.split('=') for e in "abomination=B:$3xt64;agent-venom=B:$3xu3618;angela=B:$2xt52;beast=B:$2xu3215;beta-ray-bill=B:$3xu5227;bishop=B:$3xu5227;black-dwarf=B:$3xu5227;black-panther=B:$2xt28;black-panther-chosen-of-bast=B:$2xt28;blue-marvel=B:$3xu6034;cable=B:$2xt51;captain-marvel=B:$3xu5227;colossus=B:$2xt50;clea=B:$3xu3619;doctor-octopus=B:$3xu3619;doc-ock-sinister-scientist=B:$3xu4023;drax-the-destroyer=B:$3xu3618;ebony-maw=B:$3xt72;enchantress=B:$3xt51;frankensteins-monster=B:$3xt52;exodus=B:$2xt51;gamora=B:$2xt28;gladiator=B:$3xt64;green-goblin=I:$3xt39;gwenom=B:$3xu5025;hulkbuster=H:$3xt52;hulk=B:$2xt64;iron-lad=B:$2xt45;jean-grey=B:$3xt60;juggernaut=I:$3xu5025;killmonger-usurper=B:$2xt28;kingpin=B:$2xu5025;kang-the-conqueror=B:$2xt57;lockjaw=B:$3xt50;lizard=B:$3xu3618;logan-the-wolverine=B:$3xc24;luke-cage=B:$2xt32;malekith-the-accursed=B:$3xc24;magneto=B:$2xt85,B:$3xt51;mbaku=B:$2xt50;medusa=B:$3xc23;modok=B:$2xt69;modok-scientist-supreme=B:$2xt43;ms-marvel=B:$3xu3619;nimrod=B:$3xt60;phoenix=H:$3xu5228;onslaught=B:$3xt77;red-hulk=B:$3xu5227;red-skull-master-of-the-world=B:$3xt57;rhino=B:$3xt52;sabretooth-apex-predator=B:$3xc25,B:$3xt39;rogue=B:$3xt52;scarlet-spider=B:$3xc23;sensational-she-hulk=B:$3xt61;scarlet-witch=B:$3xt60;she-hulk=B:$3xu5227;spectacular-spider-man=B:$3xc23;skurge-the-executioner=B:$3xt36;spider-man=B:$3xu3619;spider-man-noir=B:$2xt51;storm=B:$3xu3619;sunspot=B:$2xu3819;the-blob=B:$3xt50;the-immortal-hulk=B:$3xu5227;mighty-thor=B:$3xt52;the-leader=B:$3xc23;thor-hero-of-midgard=B:$3xt39,B:$3xt64;thor-prince-of-asgard=B:$3xu5227;tigra=B:$3xt39;ultron=B:$3xt60;ulik=B:$3xt52;ursa-major=B:$2xt50;ultron-metal-tyrant=B:$3xt60;valkyrie=B:$3xu3215;venom=B:$3xu5025;vision=B:$2xu5025;wasp=B:$3xt50;werewolf-by-night=B:$2xt28;emma-frost/diamond=B:$3xu5025;captain-marvel-cosmic-avenger/binary=B:$2xu5227".split(';'))}
-THROW_ATK = [e.split('|') for e in "abomination|8|4|tc24;amazing-spider-man|5|0|td13;amazing-spider-man|8|4|td49;angel|7|3|tc32;adam-warlock|9|5|tc49;apocalypse|7|0|tc23;beta-ray-bill|7|3|tc9;black-bolt|7|3|tc26;black-swan|8|4|tc25;captain-america|6|2|tc32;captain-america-sam-wilson|6|4|tc24;colossus|7|3|tc22;crossbones|5|2|tc14;crossbones-merciless-merc|8|4|tc27;doctor-voodoo|5|0|tc12;drax-the-destroyer|3|3|tc12;dracula|8|4|tc49;ebony-maw|8|4|tc19;frankensteins-monster|6|4|tc16;gladiator|10|5|tc27;ghost-spider|6|3|tc24;gorgon|8|4|tc34;groot|8|5|tc50;hulkbuster|8|3|tc37;hulk|8|4|tc35;invincible-iron-man|7|3|tc27;iron-fist|9|8|tc18;jean-grey|9|5|tc34;iron-monger|7|4|tc30;kingpin|7|3|tc32;king-black-bolt|8|4|tc25;king-tchalla|8|4|tc32;lady-sif|7|3|tc25;luke-cage|7|4|tc21;maverick|7|3|tc21;mbaku|8|4|tc49;mysterio|6|4|tc20;nimrod|8|4|tc34;omega-sentinel|7|4|tc34;nova|5|0|tc18;onslaught|7|0|tc14;prowler|8|4|tc22;red-guardian|5|2|tc32;red-skull|7|4|tc26;red-skull-master-of-hydra|9|5|tc36;ronan-the-accuser|5|0|tc18;rogue|7|3|tc34;scarlet-spider|8|5|td49;sandman|5|0|tc14;sensational-she-hulk|8|4|tc49;spectrum|8|4|tc34;spider-man-miles-morales|4|0|tc15;spider-man-2099|8|4|tc24;spectacular-spider-man|7|4|td49;steve-rogers-captain-america|7|3|tc30;thanos-the-mad-titan|6|0|tc17;the-immortal-hulk|7|0|tc22;the-immortal-hulk|10|5|tc35;mighty-thor|6|0|tc21;the-wrecking-crew|4|0|tc8;thor-hero-of-midgard|10|4|tc49;thor-prince-of-asgard|6|0|tc21;ursa-major|7|3|tc34;ultron-metal-tyrant|8|4|tc34;vulture|8|4|tc46;warlock|7|4|tc21;werewolf-by-night|7|3|tc32;wolverine|7|3|tc24;captain-marvel-cosmic-avenger/binary|8|3|tc24".split(';')]
+THROW_ACT = {k: [x.split(':', 1) for x in v.split(',')] for k, v in (e.split('=') for e in "hulkling=B:$3xt57;abomination=B:$3xt64;agent-venom=B:$3xu3618;angela=B:$2xt52;beast=B:$2xu3215;beta-ray-bill=B:$3xu5227;bishop=B:$3xu5227;black-dwarf=B:$3xu5227;black-panther=B:$2xt28;black-panther-chosen-of-bast=B:$2xt28;blue-marvel=B:$3xu6034;cable=B:$2xt51;captain-marvel=B:$3xu5227;colossus=B:$2xt50;clea=B:$3xu3619;doctor-octopus=B:$3xu3619;doc-ock-sinister-scientist=B:$3xu4023;drax-the-destroyer=B:$3xu3618;ebony-maw=B:$3xt72;enchantress=B:$3xt51;frankensteins-monster=B:$3xt52;exodus=B:$2xt51;gamora=B:$2xt28;gladiator=B:$3xt64;green-goblin=I:$3xt39;gwenom=B:$3xu5025;hulkbuster=H:$3xt52;hulk=B:$2xt64;iron-lad=B:$2xt45;jean-grey=B:$3xt60;juggernaut=I:$3xu5025;killmonger-usurper=B:$2xt28;kingpin=B:$2xu5025;kang-the-conqueror=B:$2xt57;lockjaw=B:$3xt50;lizard=B:$3xu3618;logan-the-wolverine=B:$3xc24;luke-cage=B:$2xt32;malekith-the-accursed=B:$3xc24;magneto=B:$2xt85,B:$3xt51;mbaku=B:$2xt50;medusa=B:$3xc23;modok=B:$2xt69;modok-scientist-supreme=B:$2xt43;ms-marvel=B:$3xu3619;nimrod=B:$3xt60;phoenix=H:$3xu5228;onslaught=B:$3xt77;red-hulk=B:$3xu5227;red-skull-master-of-the-world=B:$3xt57;rhino=B:$3xt52;sabretooth-apex-predator=B:$3xc25,B:$3xt39;rogue=B:$3xt52;scarlet-spider=B:$3xc23;sensational-she-hulk=B:$3xt61;scarlet-witch=B:$3xt60;she-hulk=B:$3xu5227;spectacular-spider-man=B:$3xc23;skurge-the-executioner=B:$3xt36;spider-man=B:$3xu3619;spider-man-noir=B:$2xt51;storm=B:$3xu3619;sunspot=B:$2xu3819;the-blob=B:$3xt50;the-immortal-hulk=B:$3xu5227;mighty-thor=B:$3xt52;the-leader=B:$3xc23;thor-hero-of-midgard=B:$3xt39,B:$3xt64;thor-prince-of-asgard=B:$3xu5227;tigra=B:$3xt39;ultron=B:$3xt60;ulik=B:$3xt52;ursa-major=B:$2xt50;ultron-metal-tyrant=B:$3xt60;valkyrie=B:$3xu3215;venom=B:$3xu5025;vision=B:$2xu5025;wasp=B:$3xt50;werewolf-by-night=B:$2xt28;emma-frost/diamond=B:$3xu5025;captain-marvel-cosmic-avenger/binary=B:$2xu5227".split(';'))}
+THROW_ATK = [e.split('|') for e in "hulkling|8|4|tc21;abomination|8|4|tc24;amazing-spider-man|5|0|td13;amazing-spider-man|8|4|td49;angel|7|3|tc32;adam-warlock|9|5|tc49;apocalypse|7|0|tc23;beta-ray-bill|7|3|tc9;black-bolt|7|3|tc26;black-swan|8|4|tc25;captain-america|6|2|tc32;captain-america-sam-wilson|6|4|tc24;colossus|7|3|tc22;crossbones|5|2|tc14;crossbones-merciless-merc|8|4|tc27;doctor-voodoo|5|0|tc12;drax-the-destroyer|3|3|tc12;dracula|8|4|tc49;ebony-maw|8|4|tc19;frankensteins-monster|6|4|tc16;gladiator|10|5|tc27;ghost-spider|6|3|tc24;gorgon|8|4|tc34;groot|8|5|tc50;hulkbuster|8|3|tc37;hulk|8|4|tc35;invincible-iron-man|7|3|tc27;iron-fist|9|8|tc18;jean-grey|9|5|tc34;iron-monger|7|4|tc30;kingpin|7|3|tc32;king-black-bolt|8|4|tc25;king-tchalla|8|4|tc32;lady-sif|7|3|tc25;luke-cage|7|4|tc21;maverick|7|3|tc21;mbaku|8|4|tc49;mysterio|6|4|tc20;nimrod|8|4|tc34;omega-sentinel|7|4|tc34;nova|5|0|tc18;onslaught|7|0|tc14;prowler|8|4|tc22;red-guardian|5|2|tc32;red-skull|7|4|tc26;red-skull-master-of-hydra|9|5|tc36;ronan-the-accuser|5|0|tc18;rogue|7|3|tc34;scarlet-spider|8|5|td49;sandman|5|0|tc14;sensational-she-hulk|8|4|tc49;spectrum|8|4|tc34;spider-man-miles-morales|4|0|tc15;spider-man-2099|8|4|tc24;spectacular-spider-man|7|4|td49;steve-rogers-captain-america|7|3|tc30;thanos-the-mad-titan|6|0|tc17;the-immortal-hulk|7|0|tc22;the-immortal-hulk|10|5|tc35;mighty-thor|6|0|tc21;the-wrecking-crew|4|0|tc8;thor-hero-of-midgard|10|4|tc49;thor-prince-of-asgard|6|0|tc21;ursa-major|7|3|tc34;ultron-metal-tyrant|8|4|tc34;vulture|8|4|tc46;warlock|7|4|tc21;werewolf-by-night|7|3|tc32;wolverine|7|3|tc24;captain-marvel-cosmic-avenger/binary|8|3|tc24".split(';')]
 THROW_ATK_SIDE = {'hulkbuster': 'H'}
 # Grunts (8 Dec 2026, rulebook Appendix G; parents' and Grunts' cards read on Jarvis Protocol). A Grunt activates before its
 # Parent each turn, has no Power and no Injured side. In the duel it is an extra attack each Parent activation: xg{d}{p} =
@@ -378,13 +389,13 @@ CHARGE.update({'captain-marvel-cosmic-avenger/binary': {'cost': 0}, 'gladiator':
 def _reach():
     import os
     p = os.path.join(os.path.dirname(__file__), 'objdata.txt'); out = {}
-    fix = {'quicksilver': 1.1, 'electro': 0.0, 'gwenpool': 0.0}
+    fix = {'quicksilver': 1.1, 'speed': 1.1, 'electro': 0.0, 'gwenpool': 0.0}
     for line in open(p, encoding='utf-8'):
         if line.startswith('#') or not line.strip(): continue
         sl, spd, extra, size, fr, mr, _, tags = line.rstrip('\n').split(',')
         mob = {'S': 1, 'M': 1.5, 'L': 2}[spd] + min(1.5, fix.get(sl, float(extra))) + 0.15 * bool({'flight', 'wallCrawler'} & set(tags.split('+')))
         out[sl] = mob + int(fr) / 2
-    med = sorted(out.values())[len(out) // 2]
+    old = sorted(v for k, v in out.items() if k not in NEW_CARDS); med = old[len(old) // 2]
     return {k: min(0.75, max(0.25, 0.5 + 0.25 * (v - med))) for k, v in out.items()}, med
 P_IN, REACH_MED = _reach()
 # Engagement (7 Dec 2026): after it has attacked, it is next to a target, and half the time it is still in range at its next
@@ -716,7 +727,7 @@ def _assign_types():
                 new.append(a + ':ty' + (ch or t))
             side['atks'] = new
     # the field's defence spread: every base card's Healthy side, equal weight
-    base = [c for c in CARDS if not c.get('form') and '+' not in c['key']]
+    base = [c for c in CARDS if not c.get('form') and '+' not in c['key'] and c['slug'] not in NEW_CARDS]
     vals = {t: np.array([c['H'][t] for c in base]) for t in 'PEM'}
     for combo in ('P', 'E', 'M', 'PE', 'PM', 'EM', 'PEM'):
         v = np.min(np.stack([vals[t] for t in combo]), 0)
@@ -1530,7 +1541,7 @@ def needs_close(card):
 HEALING = ('hf', 'hact', 'hb', 'hpay', 'hmv', 'vamp', 'xheal', 'bs')
 def heals(card):
     return (any(parse_code(c) and parse_code(c)['k'] in HEALING for s in (card['H'], card['I']) for c in s['codes'])
-            or any(':h1' in a or ':hd' in a or ':hal' in a for s in (card['H'], card['I']) for a in s['atks']))
+            or any(':h1' in a or ':hx' in a or ':hd' in a or ':hal' in a for s in (card['H'], card['I']) for a in s['atks']))
 
 def burst_main(only=()):
     out = {}

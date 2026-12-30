@@ -513,3 +513,7 @@ thanos-the-mad-titan,b,,3,7,2,W/0/L/a
 thanos-the-mad-titan,b,,4,8,3,W/0/L/a
 spider-ham,f,,2,6,4,/0/G/a/0.2
 spider-ham,b,,2,6,4,/0/G/a/0.2
+wiccan,f,,0,5,0,/0/XISL/o/0.25
+wiccan,f,,1,7,3,/0/XISL/o/0.25
+wiccan,b,,0,5,0,/0/XISL/o/0.25
+wiccan,b,,1,7,3,/0/XISL/o/0.25

@@ -108,7 +108,7 @@ for card in FS.CARDS:
 def pct(vals, v):
     lo = sum(1 for x in vals if x < v); eq = sum(1 for x in vals if x == v)
     return round(100 * (lo + 0.5 * eq) / len(vals))
-base_rows = [x for x in rows if not x['is_form'] and not x.get('is_gem')]
+base_rows = [x for x in rows if not x['is_form'] and not x.get('is_gem') and x['slug'] not in FS.NEW_CARDS]   # new cards are ranked against the field but don't join it yet (30 Dec 2026)
 by_t = {}
 for x in base_rows: by_t.setdefault(x['threat'], []).append(x)
 def peers_for(t, gem=False):
@@ -142,7 +142,7 @@ for line in open('field/objdata.txt', encoding='utf-8'):
     if line.startswith('#') or not line.strip(): continue
     sl, spd, extra, size, fr, mr, _, tags = line.rstrip('\n').split(',')
     OBJ[sl] = dict(speed=spd, extra=float(extra), size=int(size), free_rng=int(fr), max_rng=int(mr), tags=set(tags.split('+')) - {''})
-MOVE_FIX = {'quicksilver': 1.1, 'electro': 0.0, 'gwenpool': 0.0}   # these movement powers make it drop objective tokens
+MOVE_FIX = {'quicksilver': 1.1, 'speed': 1.1, 'electro': 0.0, 'gwenpool': 0.0}   # these movement powers make it drop objective tokens
 CARRY_RISK = {'spider-ham', 'supergiant', 'green-goblin', 'wolverine', 'jubilee'}   # drop objective tokens when damaged (Green Goblin's Unstable Psyche and
 #   Wolverine's Wild Rage: Injured, they can't interact with or hold objective tokens; Jarvis Protocol, read 8 Dec 2026)
 NOT_STEALER = {'toad', 'multiple-man', 'sin', 'spider-man'}   # Jarvis tags them, but they only move tokens from allies (or not at all)
@@ -164,18 +164,18 @@ for line in open('field/objcarry.txt', encoding='utf-8'):
     if line.startswith('#') or not line.strip(): continue
     for kv in line.strip().split(';'):
         k, v = kv.split(','); CARRY[k] = float(v)
-CARRY_FIX = {'quicksilver': 0.0, 'electro': 0.0, 'gwenpool': 0.0}   # those powers make it drop tokens
+CARRY_FIX = {'quicksilver': 0.0, 'speed': 0.0, 'electro': 0.0, 'gwenpool': 0.0}   # those powers make it drop tokens
 METR = {c['slug']: c for c in json.load(open('metrics.json'))['chars']}
 for x in rows:
     o = OBJ[x['base_slug']]
     x['mobility_carry'] = round({'S': 1, 'M': 1.5, 'L': 2}[o['speed']] + min(1.5, CARRY_FIX.get(x['base_slug'], CARRY.get(x['base_slug'], 0))) + 0.15 * bool({'flight', 'wallCrawler'} & o['tags']), 2)
     x['spender_range'] = METR.get(x['base_slug'], {}).get('spRng', 0)
     if {'space', 'hz-famine'} & set(x.get('gems', ())): x['mobility_carry'] = round(x['mobility_carry'] + 0.5, 2)
-mob_all = [y['mobility'] for y in rows if not y['is_form'] and not y.get('is_gem')]
-car_all = [y['mobility_carry'] for y in rows if not y['is_form'] and not y.get('is_gem')]
+mob_all = [y['mobility'] for y in base_rows]
+car_all = [y['mobility_carry'] for y in base_rows]
 for x in rows:
     x['mobility_pct'] = pct(mob_all, x['mobility']); x['carry_pct'] = pct(car_all, x['mobility_carry'])
-    same = [y['stamina_healthy'] + y['stamina_injured'] for y in rows if not y['is_form'] and not y.get('is_gem') and y['threat'] == x['threat']] \
+    same = [y['stamina_healthy'] + y['stamina_injured'] for y in base_rows if y['threat'] == x['threat']] \
         or [y['stamina_healthy'] + y['stamina_injured'] for y in peers_for(x['threat'], x.get('is_gem'))]
     x['stamina_pct'] = rank(x, 'stamina', None, x['stamina_healthy'] + x['stamina_injured'], same)
 # Objective scores (7 Dec 2026, after the Longshanks check): how well it scores, judged against same-Threat characters.
@@ -373,7 +373,7 @@ def _hand_roles():
     ns = {}; exec(src[i:j + 3], {}, ns)
     # only the 28 whose roles were judged by hand (7-8 Dec); later hand-written summaries (Uncanny X-Men, 16 Dec) keep the community roles and the numbers' jobs
     import re as _re
-    later = {s for name in ('UXM', 'AVG', 'ONS') for s in _re.findall(r"'([a-z0-9-]+)'", _re.search(r"^%s = \[(.*?)\]" % name, src, _re.M).group(1))} | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^NEAR = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CAB = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^DEF = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CRS = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^GOG = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^WEB = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^B4 = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^LAST = \{(.*?)\}", src, _re.M).group(1)))
+    later = {s for name in ('UXM', 'AVG', 'ONS') for s in _re.findall(r"'([a-z0-9-]+)'", _re.search(r"^%s = \[(.*?)\]" % name, src, _re.M).group(1))} | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^NEAR = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CAB = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^DEF = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^CRS = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^GOG = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^WEB = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^B4 = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^LAST = \{(.*?)\}", src, _re.M).group(1))) | set(_re.findall(r"'([a-z0-9-]+)': ", _re.search(r"^YNG = \{(.*?)\}", src, _re.M).group(1)))
     return {k: v[0] for k, v in ns['FOCUS'].items() if k not in later}
 HAND = _hand_roles()
 # hit back when a nearby ALLY is attacked (card text, Jarvis Protocol, read 8 Dec 2026): Wicked's Judgement, Pick on Someone Your Own Size

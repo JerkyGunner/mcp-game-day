@@ -246,3 +246,7 @@ kang-the-conqueror,M,0.4,2,3,3,,flight
 yondu,M,0.6,2,5,5,,stealToken
 shang-chi,M,0.15,2,3,3,,
 wolverine,M,0.15,2,2,3,,noExtract+noSecure
+# Hulkling, Speed & Wiccan (Jarvis Protocol, 30 Dec 2026)
+hulkling,M,0,3,3,3,,flight+freeInteracts+longArm
+speed,L,1.9,2,3,3,,wallCrawler+batonPass
+wiccan,M,0.8,2,4,4,,flight
