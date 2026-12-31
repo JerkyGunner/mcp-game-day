@@ -167,7 +167,7 @@ body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.f
 .ocbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
 .ocbox summary{cursor:pointer;font-weight:600;font-size:15px}
 .sqroles{margin:6px 0 4px;padding-left:18px}.sqroles li{margin:2px 0;font-size:14px}.sqwarn{color:var(--bad,#b3261e)}
-.ocorder{margin:8px 0 6px;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.ocorder .injb{min-height:32px;padding:3px 10px;font-size:13px}.ocorder{margin:8px 0 6px;padding-left:22px;display:grid;gap:4px;font-size:14px}
 .ocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:8px 0 6px}
 .oc{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);display:grid;gap:5px;align-content:start}
 .oc p{margin:0}
@@ -2139,6 +2139,7 @@ function ocRemove(names){
     const f = st.live && st.live.foe; if(f){ if(f[n] != null) f[one] = f[n]; else delete f[one]; delete f[n]; } return one; });   /* the first one went, so the second takes its place */
   st.ocAuto = (st.ocAuto || []).filter(n => !gone.has(OC_NORM(n)));
   st.oppLeaders = st.oppLeaders.filter(l => !gone.has(OC_NORM(l)));
+  st.oppInj = (st.oppInj || []).filter(n => !gone.has(OC_NORM(n)));
 }
 function ocRows(){ return (st.oppChars || []).map(n => OC_TWO.get(n) || OC.get(OC_NORM(n))).filter(Boolean); }
 function ocAtks(r){ return (r[6] || '').split('|').filter(Boolean).map(a => { const [rg, dice] = a.slice(1).split('/'); return {ty:a[0], rg:+rg || 0, dice:+dice || 0}; }); }
@@ -2150,11 +2151,15 @@ function ocInfo(r){
   const isLeader = confirmed ? OC_NORM(st.oppLead) === OC_NORM(r[0]) : ocLeaderNames().some(l => OC_NORM(l) === OC_NORM(r[0]));
   return {d, stam, min, weak, flags: ocFlags(r), isLeader, confirmed};
 }
-function ocScore(r){
+/* Change 159 (Matthew): a Leadership lasts until its leader leaves the battlefield, so a Healthy one needs two takedowns: half the bonus. Once it is marked
+   Injured on Play, the next one ends it: the full bonus. `opening` leaves the mark out, so tapping it in play never moves the deployment plan. */
+const ocInj = n => (st.oppInj || []).includes(n);
+function ocScore(r, opening){
   /* Two questions, with Threat only breaking ties (in the sort): what losing it costs them, and how fast you can take it down. */
   const i = ocInfo(r), ro = ocRole(r[0]); let s = 0; const why = [];
   if(i.isLeader){ const lt = leadTag(oppLeadNote(r[0])), w = lt ? Math.max(1, lt[0]) : 1;
-    s += 2 + w; why.push(`${i.confirmed ? 'their leader' : 'possible leader'}${lt && lt[0] ? `, ${LEAD_W[w]} Leadership that ends when they leave the battlefield` : ''}`); }
+    const inj = !opening && ocInj(r[0]), who = i.confirmed ? 'their leader' : 'possible leader', ls = lt && lt[0] ? `${LEAD_W[w]} Leadership` : 'their Leadership';
+    s += (2 + w) / (inj ? 1 : 2); why.push(inj ? `${who}, Injured: one more takedown ends ${ls}` : `${who}, ${ls} that takes two takedowns to end`); }
   if(ro && ro.has('Support')){ s += 2; why.push(`${ro.pick('Supports','Enabler')}: the rest lean on it`); }
   if(ro && ro.has('Runner','Thief')){ s += 3; why.push(`${ro.pick('Thief','Runner')}: their extract scorer`); }
   if(ro && ro.has('Thief')){ s += 1; why.push('Thief: steals tokens or flips your points cheaply'); }
@@ -2264,7 +2269,7 @@ function roSquad(a, pool, T){
   }
   return null;
 }
-const RO_KEYS = ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppGems', 'oppTraits', 'live', 'squad', 'leader', 'pin'];
+const RO_KEYS = ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppInj', 'oppGems', 'oppTraits', 'live', 'squad', 'leader', 'pin'];
 function roRoll(){
   const pool = roPool(), affs = AFFILIATIONS.map(a => roAff(a, pool)).filter(Boolean);
   if(RO_SIG !== roSig() || !RO_WAS) RO_WAS = Object.fromEntries(RO_KEYS.map(k => [k, st[k]]));   /* keep what you had entered, not an earlier roll */
@@ -2273,7 +2278,7 @@ function roRoll(){
   /* The suggested crisis, and so the Threat, can depend on who they are: roll again for the new Threat if it moves. */
   for(let i = 0; i < 6; i++){
     const r = roSquad(a, pool, T); if(!r){ a = roPick(affs); continue; }
-    Object.assign(st, {opp: r.id, oppLeaders: r.can, oppLead: r.lead, oppChars: r.sq, ocAuto: [], oppGems: r.gems});
+    Object.assign(st, {opp: r.id, oppLeaders: r.can, oppLead: r.lead, oppChars: r.sq, ocAuto: [], oppInj: [], oppGems: r.gems});
     st.oppTraits = Object.fromEntries(ocTraitHints(ocRows()).map(x => [x[0], true]));
     RO_T = T; RO_SIG = roSig();
     const now = missionReady() ? derive().threat : T; if(now === T) break; T = now;
@@ -2578,8 +2583,9 @@ function ocDetails(squad, P){
   const rows = ocRows(); if(!rows.length) return '';
   let html = '';
   const order = ocOrder(rows);
-  html += ppFold('torder', 'Suggested target order', order.map(o => esc(o.r[0])).join(' → '), `${ocRoleMix(rows)}<ol class="ocorder">${order.map(o => `<li>${chIcon(o.r[0])}<b>${esc(o.r[0])}</b>${cdBtn(o.r[0])}${o.why.length ? ` <span class="note">${esc(o.why.join(' · '))}</span>` : ''}</li>`).join('')}</ol>
-    <p class="note">Ranked by what losing each character costs them (possible leader +3 to +5, by how much their squad leans on that Leadership; Runner or Thief +3, a Thief +1 more; Supports or a supporting Enabler +2; Holder, Backline, Striker or Hits hard +1; fragile or top damage for its Threat +1, very tough −1) and how fast you can take it down (stamina 5 or less +2, 6 +1, 9 or more −2; a defence of 2 or less +2; damage reduction −2; hit-cancelling −1). Threat only breaks ties. A rough guide from their cards, not game data; the crises and positioning come first.</p>`);
+  html += ppFold('torder', 'Suggested target order', order.map(o => esc(o.r[0])).join(' → '), `${ocRoleMix(rows)}<ol class="ocorder">${order.map(o => `<li>${chIcon(o.r[0])}<b>${esc(o.r[0])}</b>${cdBtn(o.r[0])}${o.why.length ? ` <span class="note">${esc(o.why.join(' · '))}</span>` : ''}${ocInfo(o.r).isLeader ? ` <button type="button" class="chip injb" data-act="oppInj" data-v="${esc(o.r[0])}" aria-pressed="${ocInj(o.r[0])}" aria-label="${esc(o.r[0])} is Injured">Injured</button>` : ''}</li>`).join('')}</ol>
+    <p class="note">Tap Injured once their leader has been Dazed and flipped: they move up, because the next takedown ends the Leadership.</p>
+    <p class="note">Ranked by what losing each character costs them (possible leader +1.5 to +2.5 while Healthy and +3 to +5 once Injured, by how much their squad leans on that Leadership; Runner or Thief +3, a Thief +1 more; Supports or a supporting Enabler +2; Holder, Backline, Striker or Hits hard +1; fragile or top damage for its Threat +1, very tough −1) and how fast you can take it down (stamina 5 or less +2, 6 +1, 9 or more −2; a defence of 2 or less +2; damage reduction −2; hit-cancelling −1). Threat only breaks ties. A rough guide from their cards, not game data; the crises and positioning come first.</p>`);
   html += ocMatchups(squad, order, P);
   html += throwHtml(squad);
   { const l = foeGrunts(); if(l.length) html += ppFold('ogr', 'Their Grunts', l.map(x => `${esc(x.g.g)} with ${esc(x.n)}`).join('; '), `<ul class="ocgr"><li>${gruntFoeText(l)}</li></ul><p class="note">A Grunt activates right before its character, in the same turn. It leaves the game once that character is KO’d (both, if two share it). The Daze chances and damage figures for its character already count the Grunt’s attack.</p>`); }
@@ -3261,7 +3267,7 @@ function genRec(threat, leader, mine, theirs){
   return out;
 }
 
-const DEFAULT = {aff:'inhumans', casual:false, prio:null, opp:'', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppTraits:{}, theirType:'S', a:null, b:null, theirPick:null, mine:null, threat:null, leader:null, squad:null, rolled:null, preset:null};
+const DEFAULT = {aff:'inhumans', casual:false, prio:null, opp:'', oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppInj:[], oppTraits:{}, theirType:'S', a:null, b:null, theirPick:null, mine:null, threat:null, leader:null, squad:null, rolled:null, preset:null};
 let st;
 try { st = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('mcp-gameday')||'{}')); } catch(e){ st = {...DEFAULT}; }
 if(st.aff === 'locked' && !DATA.locked) st = {...DEFAULT};
@@ -3581,14 +3587,14 @@ function depTheirs(objs, live){
   const load = [0, 0, 0]; let ri = 0, hi = 0;
   rows.forEach(r => { if(LF[r[0]] != null) load[LF[r[0]]]++; });
   return rows.map(r => { const ro = ocRole(r[0]), has = (...x) => !!(ro && ro.has(...x));
-    if(LF[r[0]] != null) return {r, lane: LF[r[0]], pri: ocScore(r).s, placed: true};
+    if(LF[r[0]] != null) return {r, lane: LF[r[0]], pri: ocScore(r, true).s, placed: true};
     let lane;
     if(has('Runner', 'Thief') && ext.length) lane = ext[ri++ % ext.length].lane;
     else if(has('Holder', 'Backline') && sec.length) lane = sec[hi++ % sec.length].lane;
     else if(has('Enabler', 'Controller') && !has('Striker', 'Frontline')) lane = 1;
     else lane = [0, 1, 2].sort((a, b) => (busy[b] - load[b] * .6) - (busy[a] - load[a] * .6) || Math.abs(a - 1) - Math.abs(b - 1))[0];
     load[lane]++;
-    return {r, lane, pri: ocScore(r).s};
+    return {r, lane, pri: ocScore(r, true).s};
   });
 }
 function depTokens(k){
@@ -6174,7 +6180,7 @@ function pinSquad(d){ if(st.pin) return; const p = {s: !st.squad, l: !st.leader}
 /* Changing who you play keeps everything about the opponent and the crises, and each roster's own picks for when you go back. */
 function switchAff(aff, keepOld){
   const kept = {...(st.kept || {})}; if(keepOld){ unpin(); kept[st.aff] = {mine: st.mine, threat: st.threat, leader: st.leader, squad: st.squad, gems: st.gems, gemsOwn: st.gemsOwn, gxAlt: st.gxAlt, gxPin: st.gxPin, gxAuto: st.gxAuto}; }
-  const o = {}; ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppKept', 'casual', 'prio', 'rolled', 'preset', 'theirType', 'a', 'b', 'theirPick'].forEach(k => { if(st[k] !== undefined) o[k] = st[k]; });
+  const o = {}; ['opp', 'oppLeaders', 'oppLead', 'oppChars', 'ocAuto', 'oppInj', 'oppKept', 'casual', 'prio', 'rolled', 'preset', 'theirType', 'a', 'b', 'theirPick'].forEach(k => { if(st[k] !== undefined) o[k] = st[k]; });
   st = {...DEFAULT, ...o, aff, kept, ...(kept[aff] || {})};
   A = DATA[aff];
   if(A && st.squad && missionReady()){ const t = derive().threat; if(sum(st.squad) !== t) setAside(`doesn’t add up to Threat ${t}`); }
@@ -6236,6 +6242,7 @@ document.addEventListener('click', e=>{
   else if(act==='jcCopy'){ jcShow(); return; }
   else if(act==='unlock'){ lockClear(); }
   else if(act==='oppLead'){ st.oppLead = v || null; }
+  else if(act==='oppInj'){ st.oppInj = ocInj(v) ? st.oppInj.filter(n => n !== v) : [...(st.oppInj || []), v]; }
   else if(act==='liveFoe' || act==='liveMine' || act==='liveClear'){ const d = derive(), L = liveSt(d);
     const nl = {key: L.key, foe: {...L.foe}, mine: {...L.mine}};
     if(act==='liveClear'){ unpin(); nl.foe = {}; nl.mine = {}; }
@@ -6258,7 +6265,7 @@ document.addEventListener('change', e=>{
   if(act==='aff'){ switchAff(s.value, true); }
   else if(act==='opp'){ unpin(); st.live=null;
     st.oppKept = {...(st.oppKept||{}), [st.opp]: {oppLeaders:st.oppLeaders, oppLead:st.oppLead, oppChars:st.oppChars, ocAuto:st.ocAuto}};
-    st.opp=s.value; Object.assign(st, {oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[]}, st.oppKept[s.value]||{}); ocMiss=''; }
+    st.opp=s.value; Object.assign(st, {oppLeaders:[], oppLead:null, oppChars:[], ocAuto:[], oppInj:[]}, st.oppKept[s.value]||{}); ocMiss=''; }
   else if(act==='a'||act==='b'){ st[act]=s.value; clearFrom(2); }
   else if(st.preset && (act==='presetS'||act==='presetE')){ st.preset = {...st.preset, [act==='presetS'?'s':'e']: s.value}; clearFrom(1); }
   else if(st.preset && act==='presetT'){ st.preset = {...st.preset, t: s.value ? +s.value : null}; clearFrom(1); }
