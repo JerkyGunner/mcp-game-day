@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@ body.noroster #gdHead[hidden]{display:grid}body.noroster :is(.summary,#gdHead>.f
 .apptabs{display:flex;gap:4px;padding:6px 10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .apptab{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 14px;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px}
 .apptab[aria-selected="true"]{background:var(--surface);color:var(--ink)}
-#rrFrame,#crFrame,#teFrame{display:block;width:100%;height:calc(100vh - 44px);border:0;background:var(--surface)}
+#rrFrame,#crFrame,#teFrame,#ctFrame{display:block;width:100%;height:calc(100vh - 44px);border:0;background:var(--surface)}
 .lnote h3{margin:0;font-size:15px;font-weight:600}
 .lnote summary{cursor:pointer;font-size:15px;font-weight:600}
 .lnote summary .ld{font-weight:400;color:var(--muted);font-size:13px}
@@ -434,7 +434,7 @@ body.chpop-open{overflow:hidden}
 .dnote{margin:6px 0;font-size:13px;color:var(--muted)}.dnote>summary{cursor:pointer;list-style:revert}.dnote>summary b{color:var(--ink)}.dnote[open]>summary{margin-bottom:4px}.dnote p{margin:4px 0 0}
 
 /* change 72: phones and tablets */
-#rrFrame,#crFrame,#teFrame{height:calc(100vh - var(--tabsH,44px));height:calc(100dvh - var(--tabsH,44px))}
+#rrFrame,#crFrame,#teFrame,#ctFrame{height:calc(100vh - var(--tabsH,44px));height:calc(100dvh - var(--tabsH,44px))}
 .chgrid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .ocgrid,.rocards{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
 .chpop .chpopx{min-width:44px;min-height:44px}
@@ -445,7 +445,7 @@ body.chpop-open{overflow:hidden}
   .apptabs{flex-wrap:wrap;gap:3px;padding:6px 6px 0;overflow:visible}
   .apptab,.tabmore{flex:1 1 auto;padding:8px 6px;font-size:14px;text-align:center;min-height:40px}
   .apptabs{position:relative;z-index:6;flex-wrap:nowrap}
-  .apptab[data-tab="rr"],.apptab[data-tab="cr"],.apptab[data-tab="te"],.apptab[data-tab="ti"]{display:none}
+  .apptab[data-tab="rr"],.apptab[data-tab="cr"],.apptab[data-tab="te"],.apptab[data-tab="ti"],.apptab[data-tab="ct"]{display:none}
   .tabmore{display:block;font-family:inherit;font-weight:600;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px;white-space:nowrap}
   .tabmore::after{content:" ▾"}
   .tabmore.on{background:var(--surface);color:var(--ink)}
@@ -565,6 +565,7 @@ body.chpop-open{overflow:hidden}
 .gmate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:start;margin-top:6px;font-size:14px;line-height:1.4}.gmate .chd{margin-right:0;transform:scale(.75);transform-origin:0 0;margin-bottom:-10px}.gmate .chd .ab{display:none}.dplan .gmate,.lrow .gmate{border-top:1px dashed var(--line);padding-top:6px}.ocgr{margin:0;padding-left:18px;display:grid;gap:6px}
 /* change 127: new visitors */
 button.homelink{font-family:inherit;background:transparent;cursor:pointer}.tabmenu a{font:600 15px var(--body);padding:12px 14px;border-top:1px solid var(--line);color:var(--accent);text-decoration:none}.tabmenu a[hidden]{display:none}@media (max-width:600px){body.canback #homeLink{display:none}}
+@media (max-width:900px){.apptab .ctl{display:none}}@media (max-width:430px){body.canback:not(.norosters) .apptabs :is(.apptab,.tabmore){padding:8px 2px;font-size:13px}body.canback:not(.norosters) .apptabs .homelink{padding:6px 8px;margin-right:0;font-size:13px}}
 body.noroster .apptab[data-tab="gd"]{}body.norosters :is(.apptab[data-tab="ro"]){display:none}
 @media (max-width:600px){body.norosters .apptab[data-tab="cr"]{display:block}body.norosters .tabmenu [data-more="cr"]{display:none}}
 .stcard{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}.stcard h2,.sth{margin:0;font-size:24px}.stcard p{margin:0;max-width:44em}.stgot{border-radius:8px;padding:10px 12px;background:var(--accent-soft)}.sth{font-size:20px;margin-top:10px}
@@ -583,10 +584,12 @@ body.noroster .apptab[data-tab="gd"]{}body.norosters :is(.apptab[data-tab="ro"])
 </head>
 <body>
 <link rel="stylesheet" href="/css/bar.css">
-<style>#rrFrame,#crFrame,#teFrame{height:calc(100vh - var(--tabsH,44px) - 52px);height:calc(100dvh - var(--tabsH,44px) - 52px)}</style>
+<style>#rrFrame,#crFrame,#teFrame,#ctFrame{height:calc(100vh - var(--tabsH,44px) - 52px);height:calc(100dvh - var(--tabsH,44px) - 52px)}</style>
 <nav class="sitebar" aria-label="Site"><a href="/" aria-label="Tabletop Tools, all tools"><span class="arrow" aria-hidden="true">&larr;</span><img src="/icons/favicon.svg" alt="" width="28" height="28"><span>Tabletop Tools</span></a><div id="account" hidden></div></nav>
-<nav class="apptabs" aria-label="App"><button type="button" class="homelink" id="backBtn" hidden>&larr; Back</button><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false"><span class="tlg">Roster </span>Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis<span class="tlg"> Roller</span></button><button type="button" class="apptab" data-tab="te" aria-selected="false">Terrain</button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button><button type="button" class="apptab" data-tab="ti" aria-selected="false">Tiers</button><button type="button" class="tabmore" id="tabMore" aria-expanded="false" aria-controls="tabMenu">More</button><div class="tabmenu" id="tabMenu" hidden><button type="button" data-more="rr">Roster Roulette</button><button type="button" data-more="cr">Crisis Roller</button><button type="button" data-more="te">Terrain setup</button><button type="button" data-more="ti">Affiliation tiers</button><a id="homeMenu" href="/" hidden>All tools</a></div></nav>
+<nav class="apptabs" aria-label="App"><button type="button" class="homelink" id="backBtn" hidden>&larr; Back</button><button type="button" class="apptab" data-tab="gd" aria-selected="true">Game Day</button><button type="button" class="apptab" data-tab="rr" aria-selected="false"><span class="tlg">Roster </span>Roulette</button><button type="button" class="apptab" data-tab="cr" aria-selected="false">Crisis<span class="tlg"> Roller</span></button><button type="button" class="apptab" data-tab="te" aria-selected="false">Terrain</button><button type="button" class="apptab" data-tab="ch" aria-selected="false">Characters</button><button type="button" class="apptab" data-tab="ro" aria-selected="false">Rosters</button><button type="button" class="apptab" data-tab="ti" aria-selected="false">Tiers</button><button type="button" class="apptab" data-tab="ct" aria-selected="false" hidden><span class="ctl">Collection </span>Tracker</button><button type="button" class="tabmore" id="tabMore" aria-expanded="false" aria-controls="tabMenu">More</button><div class="tabmenu" id="tabMenu" hidden><button type="button" data-more="rr">Roster Roulette</button><button type="button" data-more="cr">Crisis Roller</button><button type="button" data-more="te">Terrain</button><button type="button" data-more="ti">Affiliation tiers</button><button type="button" data-more="ct" hidden>Collection Tracker</button><a id="homeMenu" href="/" hidden>All tools</a></div></nav>
 <script>/* Back link to the Tools homepage: only on the GitHub Pages copy. */ if(/\.github\.io$/.test(location.hostname)) document.getElementById('homeMenu').hidden = false;</script>
+<script>/* The Collection Tracker is a page of the site (/collection-tracker/), so its tab is only there. */
+const ON_SITE = /\.github\.io$|^localhost$/.test(location.hostname); document.querySelectorAll('[data-tab="ct"],[data-more="ct"]').forEach(b => { b.hidden = !ON_SITE; });</script>
 <script>/* change 72: keep the Roulette and Roller frames one screen tall under the tab bar, however many rows the tabs take. */(function(){var n=document.querySelector('.apptabs');function f(){document.documentElement.style.setProperty('--tabsH',n.offsetHeight+'px')}f();addEventListener('resize',f);})();</script>
 <div id="gdView">
 <div class="summary"><div class="summary-inner" id="summary" aria-live="polite"></div>
@@ -630,6 +633,7 @@ body.noroster .apptab[data-tab="gd"]{}body.norosters :is(.apptab[data-tab="ro"])
 <div id="rrView" hidden><iframe id="rrFrame" title="Roster Roulette" allow="clipboard-write"></iframe></div>
 <div id="crView" hidden><iframe id="crFrame" title="Crisis Roller" allow="clipboard-write"></iframe></div>
 <div id="teView" hidden><iframe id="teFrame" title="Terrain setup" allow="clipboard-write"></iframe></div>
+<div id="ctView" hidden><iframe id="ctFrame" title="Collection Tracker"></iframe></div>
 <div id="roView" hidden>
   <div class="rohead"><h2 id="roTitle">Rosters</h2><div class="seg" role="group" aria-label="Roster" id="roPick"></div></div>
   <p class="note" id="roAcc" role="status" style="margin:0"></p><p class="note" id="roSrc" style="margin:0"></p>
@@ -5375,7 +5379,7 @@ function render(){
       ${R ? `<p class="stgot"><b>Your mission is ready:</b> ${esc(CRISES[R.s].s)} and ${esc(CRISES[R.e].s)} at Threat ${R.t}. Add a roster to plan for it.</p>` : ''}
       <div class="ppbs"><button type="button" class="ppb ngp" data-act="ownRR">Enter your roster</button><button type="button" class="ppb" data-act="exStart">See an example game</button><button type="button" class="ppb" data-act="rrRoll">${RR_WAIT ? 'Rolling…' : 'Try a random roster'}</button></div>${RR_FAIL ? rrFailNote() : ''}
       <p class="note">Squads and jobs are reasoned suggestions, not guarantees. Tactics and crisis figures come from tournament and league results.</p></section>
-      <h2 class="sth">No roster needed</h2><div class="sttools">${tool('cr', 'Crisis Roller', 'Roll a random mission for a casual game')}${tool('te', 'Terrain', 'Get a random table layout to set up')}${tool('ch', 'Characters', `What each of ${CH_CARDS.length} characters is good and bad at`)}${tool('ti', 'Affiliation tiers', 'How affiliations have done at recent events')}${tool('rr', 'Roster Roulette', 'Build a random roster, with your own settings')}</div>`; }
+      <h2 class="sth">No roster needed</h2><div class="sttools">${tool('rr', 'Roster Roulette', 'Build a random roster, with your own settings')}${tool('cr', 'Crisis Roller', 'Roll a random mission for a casual game')}${tool('te', 'Terrain', 'Get a random table layout to set up')}${tool('ch', 'Characters', `What each of ${CH_CARDS.length} characters is good and bad at`)}${tool('ti', 'Affiliation tiers', 'How affiliations have done at recent events')}${ON_SITE ? tool('ct', 'Collection Tracker', 'What’s painted, and what to paint next') : ''}</div>`; }
     exBar();
     return;
   }
@@ -6493,6 +6497,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-chca
    Characters, Threat mix, tactics, crises and squads for each detailed roster. Squads, crisis figures and
    Threat come from DATA (the game-day modules); list figures and roles from the roster docs (RO_DATA). */
 const RO = {aff: 'wakanda', built: false, focus: null};
+let RO_WANT = false;   /* #rosters was asked for before the account's rosters were here */
 /* Swap the account's rosters in or out ({id: {v, guide, view}}, or null when signed out). */
 function rostersSet(mine){
   if(RO_OWN) return;
@@ -6506,6 +6511,7 @@ function rostersSet(mine){
     GEN_MEMO.clear(); FX_MEMO.clear(); RO.built = false; RO.focus = null;
   }
   render(); if(TAB_NOW === 'ro') roBuild();
+  if(RO_WANT && mine){ RO_WANT = false; if(TAB_NOW === 'gd' && !NAV_N && Object.keys(RO_DATA).length) showTab('ro'); }
 }
 function roTip(text){ return `class="jt" tabindex="0" data-tip="${jtEsc(text)}"`; }
 function roPct(v, lo, hi){ return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); }
@@ -6526,7 +6532,7 @@ function roBuild(){
   document.getElementById('roView').classList.toggle('none', none);
   document.getElementById('roAcc').textContent = RO_STATE;
   if(none){ RO.built = false; document.getElementById('roTitle').textContent = 'Rosters'; document.getElementById('roPick').innerHTML = '';
-    document.getElementById('roSrc').textContent = document.getElementById('account').hidden ? 'No detailed rosters here.' : 'Detailed rosters are saved to an account. Sign in on the Game Day tab to see yours.'; return; }
+    document.getElementById('roSrc').textContent = document.getElementById('account').hidden ? 'No detailed rosters here.' : 'Detailed rosters are saved to an account. Sign in to see yours.'; return; }
   if(!RO_DATA[RO.aff]) RO.aff = Object.keys(RO_DATA)[0];
   if(!RO.built){
     RO.built = true;
@@ -6678,6 +6684,7 @@ function showTab(t){
   document.getElementById('rrView').hidden = t !== 'rr';
   document.getElementById('crView').hidden = t !== 'cr';
   document.getElementById('teView').hidden = t !== 'te';
+  document.getElementById('ctView').hidden = t !== 'ct';
   document.getElementById('chView').hidden = t !== 'ch';
   document.getElementById('roView').hidden = t !== 'ro';
   document.getElementById('tiView').hidden = t !== 'ti';
@@ -6685,16 +6692,18 @@ function showTab(t){
   if(t === 'ro') roBuild();
   if(t === 'ch') chBuild();
   document.querySelectorAll('.apptab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === (t === 'en' ? 'gd' : t))));
-  { const m = document.getElementById('tabMore'), n = {rr: 'Roulette', cr: 'Crisis', te: 'Terrain', ti: 'Tiers'}[t]; m.textContent = n || 'More'; m.classList.toggle('on', !!n); }
+  { const m = document.getElementById('tabMore'), n = {rr: 'Roulette', cr: 'Crisis', te: 'Terrain', ti: 'Tiers', ct: 'Tracker'}[t]; m.textContent = n || 'More'; m.classList.toggle('on', !!n); }
+  { const b = document.querySelector('.apptab[aria-selected="true"]'), n = b.parentNode; n.scrollLeft = b.offsetLeft + b.offsetWidth + 12 - n.clientWidth; }   /* the open tab in view when the row is wider than the screen */
   if(t === 'rr') rrLoad();
   if(t === 'cr'){ const fr = document.getElementById('crFrame'); if(!fr.getAttribute('srcdoc')) fr.setAttribute('srcdoc', CR_SRC); }
   if(t === 'te'){ const fr = document.getElementById('teFrame'); if(!fr.getAttribute('srcdoc')) fr.setAttribute('srcdoc', TE_SRC); }
+  if(t === 'ct'){ const fr = document.getElementById('ctFrame'); if(!fr.getAttribute('src')) fr.setAttribute('src', '/collection-tracker/'); }
   if(t === 'gd') phaseShow();
   navNote(); NAV_HOLD = performance.now() + 200; document.body.classList.remove('navup');
   window.scrollTo(0, back);
 }
 document.querySelectorAll('.apptab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-/* Phones: Roulette, Roller, Terrain and Tiers sit under "More", which takes the name of the one that's open. */
+/* Phones: Roulette, Roller, Terrain, Tiers and the Collection Tracker sit under "More", which takes the name of the one that's open. */
 function moreMenu(open){ document.getElementById('tabMenu').hidden = !open; document.getElementById('tabMore').setAttribute('aria-expanded', String(open)); }
 document.addEventListener('click', e => { const m = e.target.closest('[data-more]');
   if(m){ moreMenu(false); showTab(m.dataset.more); }
@@ -6945,10 +6954,11 @@ function siteCloud(F){
 }
 /* ===================== NEW VISITORS (change 127, 24 Dec 2026) =====================
    Addresses for each tool (#crisis-roller and so on), a screen for entering your own roster, and an example game. */
-const TAB_HASH = {gd: 'game-day', rr: 'roster-roulette', cr: 'crisis-roller', te: 'terrain', ch: 'characters', ti: 'tiers', ro: 'rosters', en: 'enter-roster'};
+const TAB_HASH = {gd: 'game-day', rr: 'roster-roulette', cr: 'crisis-roller', te: 'terrain', ch: 'characters', ti: 'tiers', ro: 'rosters', ct: 'collection-tracker', en: 'enter-roster'};
 function hashOpen(){
   const h = location.hash.slice(1); if(h === 'example'){ if(!A) exStart(); return; }
-  const t = Object.keys(TAB_HASH).find(k => TAB_HASH[k] === h); if(t && t !== TAB_NOW) showTab(t === 'ro' && !Object.keys(RO_DATA).length ? 'gd' : t);
+  const t = Object.keys(TAB_HASH).find(k => TAB_HASH[k] === h), no = t === 'ro' ? !Object.keys(RO_DATA).length : t === 'ct' && !ON_SITE;
+  RO_WANT = no && t === 'ro'; if(t && t !== TAB_NOW) showTab(no ? 'gd' : t);
 }
 
 /* ---------- Enter your roster. Roster Roulette's frame checks the list and locks it in, as it does for its own box. ---------- */
